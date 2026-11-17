@@ -1,0 +1,25 @@
+# Lean build cache (also covered by lean/.gitignore)
+.lake/
+
+# LaTeX intermediates. PDFs stay; they are the paper artifacts.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+*~
+.DS_Store
