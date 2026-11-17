@@ -1,0 +1,8 @@
+/.lake
+/lake-manifest.json
+*.olean
+*.ilean
+*.c
+*.trace
+*~
+.DS_Store
