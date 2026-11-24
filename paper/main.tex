@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper,oneside]{amsart}
 \usepackage[left=2.4cm,right=2.4cm,top=2.4cm,bottom=2.3cm]{geometry}
 \usepackage{setspace,amssymb,microtype}
-\setstretch{1.12}
+\setstretch{1.08}
 \usepackage{xcolor}
 \definecolor{LinkBlue}{RGB}{0,92,170}
 \definecolor{CiteGreen}{RGB}{0,128,90}
@@ -12,60 +12,160 @@ urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{analyticinput}[theorem]{Analytic input}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Pp}{\mathbb P}
 \newcommand{\R}{\mathbb R}
 \newcommand{\F}{\mathcal F}
 \newcommand{\one}{\mathbf1}
 \newcommand{\Var}{\operatorname{Var}}
-\newcommand{\cE}{\mathcal E}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \newcommand{\Fl}{\operatorname{Fl}}
 
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\numberwithin{equation}{section}
 \begin{document}
-\title[Hyperuniformity and number rigidity]{Hyperuniformity and number rigidity}
+\title[Local laws, hyperuniformity and rigidity]{Local laws, hyperuniformity and number rigidity\\
+for the planar Coulomb gas}
 \author{Simon Coste}
 \address{Laboratoire de Probabilit\'es, Statistique et Mod\'elisation,
 Universit\'e Paris Cit\'e, Paris, France}
 \email{simon.coste@u-paris.fr}
 \date{\today}
 \begin{abstract}
-The quartic bound $S(B(0,u))=O(u^4)$ on the covariance spectral measure
-implies both perimeter-order disk variance and number rigidity.
-For bulk limits of the planar Coulomb gas, we derive this bound from
-the microscopic Armstrong--Serfaty local law: Gibbs integration by parts
-controls smooth fluctuations, and localized translations yield stationarity.
-We give the full localized-translation proof and also obtain a quantitative
-finite-volume hyperuniformity bound by conditional centering and radial
-smoothing.
+We give a unified proof of bulk local laws, hyperuniformity and number
+rigidity for the planar Coulomb gas at fixed positive temperature.
+Circle averaging and a continuum replacement sampled in mass-one cells
+yield exponential local energy bounds through a fixed-parameter iteration.
+Gibbs integration by parts then controls smooth fluctuations, and
+infinitesimal localized translations give stationarity of bulk limits
+and the finite-volume discrepancy bound $CR^2(\log R)^{-2/3}$.
+A spectral transfer principle yields perimeter-order disk variance and
+number rigidity of every bulk limit. The local laws also hold for
+bounded positive backgrounds. All Coulomb-gas estimates are proved in
+the main text; the transfer principle is proved in the appendix.
 \end{abstract}
 \maketitle
 
 \section{Results and proof strategy}
-Let $\Sigma_N=B(0,\sqrt{N/\pi})$, $g(z)=-\log|z|$, and
+Let $\Sigma_N=B(0,\sqrt{N/\pi})$, $g(x)=-\log|x|$, and
 \[
- X_N=\sum_{j=1}^N\delta_{x_j},\qquad
- \nu_N=X_N-\one_{\Sigma_N}\,dy,\qquad
- H_N=\frac12\iint_{u\ne v}g(u-v)\,d\nu_N(u)\,d\nu_N(v).
+ X_N=\sum_{i=1}^N\delta_{x_i},\qquad
+ \nu_N=X_N-\one_{\Sigma_N}\,dx,\qquad
+ H_N=\frac12\iint_{x\ne y}g(x-y)\,d\nu_N(x)\,d\nu_N(y).
 \]
-The law of the labelled particles in $\Sigma_N^N$ is
-$d\Pp_{N,\beta}=Z_{N,\beta}^{-1}e^{-\beta H_N}\,dX$, with $\beta>0$ fixed.
-Write $D(A)=X_N(A)-|A|$, $\Fl(f)=X_N(f)-\int f$, and
-$\norm{Y}_p=(\E|Y|^p)^{1/p}$.
-A domain is in the bulk if its distance to $\partial\Sigma_N$ is at least
-a fixed positive multiple of $\sqrt N$; constants may depend on that
-multiple and on $\beta$.
+The labelled particles have density
+$p_N=Z_{N,\beta}^{-1}e^{-\beta H_N}$ on $\Sigma_N^N$, extended by
+zero outside, with $\beta>0$ fixed. The signed measure $\nu_N$ records
+the excess over a background of density one and has total charge zero.
+The energy measures the electrostatic cost of this imbalance; the
+diagonal exclusion removes each point charge's interaction with itself.
 
-\begin{theorem}\label{thm:main}
+Write $D(A)=X_N(A)-|A|$, $\Fl(f)=\int f\,d\nu_N$, and
+$\norm{Y}_p=(\E|Y|^p)^{1/p}$. For a fixed $\delta>0$, put
+\[
+ \Omega_N^\delta=\{x\in\Sigma_N:\dist(x,\partial\Sigma_N)\geq\delta\sqrt N\},
+ \qquad Q_R=z+(-R,R)^2,\qquad \Delta_R=D(Q_R).
+\]
+A domain is in the bulk if it lies in some $\Omega_N^\delta$ with
+$\delta$ fixed. Constants may depend on $\beta,\delta$, but not on
+$N$ or the allowed center. Set $A^{+t}=\{x:\dist(x,A)<t\}$.
+
+\subsection{Local laws}
+Define the truncation radii, truncated field and local energy by
+\begin{gather*}
+ r_i=\frac14\min\bigl(1,\min_{j\ne i}|x_i-x_j|\bigr),\qquad
+ f_r(x)=\log(r/|x|)_+,\\
+ E^{\rm tr}=\nabla(g*\nu_N)-\sum_i\nabla f_{r_i}(\,\cdot-x_i),\qquad
+ \mathcal W(A)=\int_A|E^{\rm tr}|^2+X_N(A).
+\end{gather*}
+Here $\log(a)_+=\max(\log a,0)$ and an empty minimum is $+\infty$.
+Coincidences have probability zero. The raw field behaves like
+$1/|x-x_i|$ near a particle, so its squared integral is infinite even
+for a well-spaced configuration. The subtraction removes this singular
+field inside $B(x_i,r_i)$. Equivalently, spread each particle uniformly
+on that circle: its exterior field is unchanged. The radii keep the
+disks disjoint and shrink near close pairs, making the energy finite
+without hiding their cost.
+
+Call $Q_R$ admissible if $R\geq1$ and $Q_{4R}\subset\Omega_N^\delta$.
+Let $\rho_{N,k}$ be the density of ordered $k$-tuples of distinct
+particles, with $\rho_{N,k}=0$ for $k>N$.
+
+\begin{theorem}[Planar local laws at every bulk scale]\label{thm:local-laws}
+There are $c,C>0$ such that every admissible square satisfies
+\begin{align}
+ \log\E e^{c\mathcal W(Q_R)}&\leq CR^2, \label{eq:local-energy}\\
+ \E e^{c\Delta_R^2/R^2}&\leq C, \label{eq:local-discrepancy}\\
+ \log\E\exp\!\left(c\Delta_R^2
+                   \min\{1,|\Delta_R|/R^2\}\right)&\leq CR^2.
+                   \label{eq:large-discrepancy}
+\end{align}
+If $f$ is Lipschitz, supported in $Q_R$, and $L=\norm{\nabla f}_\infty>0$,
+then
+\begin{equation}\label{eq:linear-statistics}
+ \log\E\exp\left(\frac{c}{R^2L^2}
+       \left|\int f\,d\nu_N\right|^2\right)\leq CR^2.
+\end{equation}
+For every $0<s<\beta+2$,
+\begin{equation}\label{eq:separation}
+ \E\sum_{x_i\in Q_R}r_i^{-s}\leq C_sR^2,\qquad
+ \Pp\left(\exists i\ne j:\ x_i\in Q_R,\ |x_i-x_j|<\varepsilon\right)
+       \leq CR^2\varepsilon^{\beta+2}\quad(0<\varepsilon<1).
+\end{equation}
+For every fixed $k$, the factorial correlation density satisfies
+\begin{equation}\label{eq:correlations}
+ \rho_{N,k}(y_1,\ldots,y_k)
+ \leq C_k\prod_{i<j}\min\{1,|y_i-y_j|\}^{\beta}
+ \quad\hbox{for a.e. }(y_1,\ldots,y_k)\in(\Omega_N^\delta)^k.
+\end{equation}
+\end{theorem}
+
+The energy bound is proportional to area. The discrepancy bound controls
+$\Delta_R/R$ with Gaussian tails; it does not yet assert variance
+$o(R^2)$. The separation estimate makes very close pairs rare, rather
+than imposing a deterministic minimum distance. At a fixed scale the
+energy bound takes the following form, used throughout the second half
+of the paper.
+
+\begin{theorem}[Microscopic local law]\label{thm:micro}
+Fix $\beta,\delta>0$ and $a>0$. There are $c>0$ and $K<\infty$,
+depending only on these parameters, such that every square $Q$ of
+side $a$ centered in $\Omega_N^\delta$ satisfies
+\begin{equation}\label{eq:micro}
+ \E e^{c\mathcal W(Q)}\leq K.
+\end{equation}
+\end{theorem}
+
+Thus the probability that the local energy plus count exceeds $t$ is
+at most $Ke^{-ct}$, uniformly as the system grows. Controlling counts
+alone would miss a strong field created by distant particles. This
+bound controls that field too and supplies every fixed local moment.
+
+\begin{theorem}[Bounded positive backgrounds]\label{thm:background}
+Let $\mu_N$ be measurable on $\Sigma_N$, with
+$m\leq\mu_N\leq\Lambda$ and $\int_{\Sigma_N}\mu_N=N$.
+Replace the background $\one_{\Sigma_N}\,dx$ in the charge, energy and
+fields by $\mu_N\,dx$. Theorems~\ref{thm:local-laws} and~\ref{thm:micro}
+hold with constants depending also on $m,\Lambda$, with
+$\Delta_R=X_N(Q_R)-\int_{Q_R}\mu_N$ and the corresponding $\nu_N$.
+No continuity or derivative bound on $\mu_N$ is required.
+\end{theorem}
+
+The symmetry and hyperuniformity statements below concern the constant
+background. We do not extend them here to arbitrary $\mu_N$.
+
+\subsection{Hyperuniformity and number rigidity}
+\begin{theorem}[Hyperuniformity and bulk limits]\label{thm:hyperuniform}
 If $\operatorname{dist}(B(x,R),\partial\Sigma_N)\geq\delta\sqrt N$, then,
 uniformly in $N,x$ and all sufficiently large $R$,
 \begin{equation}\label{eq:main}
  \E D(B(x,R))^2\leq
- C R^2\frac{(\log\log R)^{2/3}}{(\log R)^{2/3}}=o(R^2).
+ C R^2(\log R)^{-2/3}=o(R^2).
 \end{equation}
-Every subsequential local limit $X$ seen from points $x_N$ at distance
-at least $\delta\sqrt N$ from the boundary is stationary of intensity one,
+For every sequence $x_N\in\Omega_N^\delta$, the translated configurations
+$\sum_i\delta_{x_i-x_N}$ are tight for the vague topology. Every
+subsequential limit $X$ is simple, stationary of intensity one,
 is number-rigid, and satisfies
 \[
  \Var X(B(x,R))\leq CR\qquad(R\geq1).
@@ -74,7 +174,7 @@ Here number rigidity means that, for every bounded Borel set $A$,
 $X(A)$ is almost surely measurable with respect to $X|_{A^c}$.
 \end{theorem}
 
-\subsection{The common spectral step}
+\subsection{The transfer principle}
 For a stationary point process $X$ with local second moments, write
 $S$ for its covariance spectral measure (the structure factor), normalized by
 \begin{equation}\label{eq:spectralrep}
@@ -88,7 +188,7 @@ and number rigidity is the quartic bound
 \end{equation}
 This bounds the mass of a measure; no spectral density or isotropy is assumed.
 
-\begin{theorem}[A single smooth statistic suffices]\label{thm:spectral}
+\begin{theorem}[Transfer from one smooth statistic]\label{thm:spectral}
 Let $X$ be a stationary point process on $\R^2$ with
 $\E[X(K)^2]<\infty$ for every bounded set $K$.
 If one real $\psi\in C_c^\infty(\R^2)$ with $\int\psi\ne0$ satisfies
@@ -116,73 +216,982 @@ reconstructs the number of points from the exterior.
 Appendix~\ref{sec:spectral} proves both assertions.
 
 \subsection{Organization of the proof}
-The only Coulomb-gas input is the microscopic Armstrong--Serfaty local
-law (Input~\ref{in:local}). Section~\ref{sec:local} combines it with
-an electric-stress identity and Gibbs integration by parts to obtain
-bounded smooth fluctuations. Section~\ref{sec:translation} proves the
-small symmetric cost of localized translations, including the flow
-construction and its divergence correction. Conditional density
-comparison then proves stationarity and intensity one of bulk limits
-in Section~\ref{sec:bulk}. Thus the limit-process argument is
+The proof follows a single chain:
 \[
- \text{stationarity and \eqref{eq:stationarysmooth}}
- \ \Longrightarrow\ S(B_u)=O(u^4)
- \ \Longrightarrow\
- \begin{cases}
-  \Var X(B_R)=O(R),\\
-  \text{number rigidity}.
- \end{cases}
+ \text{averaging and replacement}
+ \ \Longrightarrow\ \text{local laws}
+ \ \Longrightarrow\ \text{smooth fluctuations and localized translations}.
 \]
-Section~\ref{sec:finite} proves the additional finite-volume rate
-\eqref{eq:main}: the same translation comparison controls conditional
-means of boundary pieces, which are summed and combined with radial
-smoothing. This estimate also applies to growing radii $R(N)$, beyond
-what follows by passing to a local limit.
+Sections~\ref{sec:averaging}--\ref{sec:iteration} prove the energy bounds
+and the microscopic law. Section~\ref{sec:local-consequences} proves
+the remaining local laws, bulk compactness and the background extension.
+Section~\ref{sec:local} derives smooth moments from the local law by
+Gibbs integration by parts. Sections~\ref{sec:translation}--\ref{sec:bulk}
+prove stationarity, then apply the transfer principle to obtain
+perimeter-order disk variance and number rigidity.
+Section~\ref{sec:finite} proves the finite-volume rate
+\eqref{eq:main} by conditional centering of boundary pieces and radial
+smoothing. It applies to growing radii $R(N)$, beyond what follows by
+passing to a local limit. Only the transfer-principle proof is deferred
+to the appendix.
 
-Lebl\'e proved finite-volume hyperuniformity in \cite{Leb} and rigidity
-and stationarity of bulk limits in \cite{DLR}. The spectral route to
-both conclusions appears in \cite[Section 4.1.2]{LR}; here a dyadic
-covariance sum replaces the general rigidity criterion of \cite{LRrig},
-followed by the exterior reconstruction of Ghosh--Peres \cite{GP}.
-Apart from the local law, the external ingredient is the spectral
-representation \eqref{eq:spectralrep}; the remaining estimates are
-proved below.
+\subsection{Origins, scope, and proof simplifications}\label{sec:origins}
+The principal conclusions have precedents. Armstrong--Serfaty
+\cite[Theorem 1 and Corollary 1.1]{AS} prove local laws and bulk
+compactness in greater generality, including quantitative temperature
+and boundary scales in every dimension $d\geq2$.
+Equations~\eqref{eq:local-energy}--\eqref{eq:linear-statistics} recover
+their energy, discrepancy and Lipschitz-statistic scales in the planar,
+fixed-temperature bulk regime. Their term ``rigidity'' concerns
+fluctuation bounds, distinct from exterior-measurability of the particle
+number. The correlation and separation estimates are also established
+in Thoma~\cite[Theorems 2--3]{Thoma}. We retain the hard-wall disk,
+a fixed positive temperature and a macroscopic bulk margin. We do not
+recover sharp temperature dependence, the free-energy expansion or
+the large-deviation principle of \cite{AS}.
 
-\section{Local control and smooth statistics}\label{sec:local}
-Put $h=g*\nu_N$ and
+The local-law proof combines the electric screening method of
+\cite[Sections 4--5 and Appendix C]{AS} with Thoma's isotropic averaging
+\cite[Section 2]{Thoma}. Its reductions are concrete. A weighted
+adjoint product identity controls the full close-pair defect by moving
+all particles in a region at once. Continuum filling uses explicit
+rectangular fields with zero internal flux; a separate global partition
+into mass-one cells removes integer rounding and interface corrections.
+Independent samples in those cells have the required \emph{mean}
+energy and a controlled labelled density. This avoids constructing a
+screened field for every sampled configuration and introducing local
+Dirichlet and Neumann free energies with their additivity defect.
+Adding the close-pair defect to the field energy gives one nonnegative
+additive observable, so a fixed exponential parameter and one exterior
+bad event suffice for descent through scales. The old self-energy
+cancellation and the continuum boundary construction remain essential.
+
+Lebl\'e proves finite-volume hyperuniformity in
+\cite[Theorem 1 and Corollary 1.1]{Leb}, number rigidity in
+\cite[Theorem 2]{DLR}, and stationarity of bulk limits in
+\cite[Corollary 1.1]{DLR}. The finite-volume translation estimate in
+\cite[Corollary 1.2]{Leb} already yields stationarity without first
+constructing infinite-volume conditional energies; see also
+\cite[Remark 1.4]{DLR}. The slowly damped divergence-free flow used
+here is the localized-translation construction of
+\cite[Sections 6.1--6.3]{Leb}. Electric-stress variations belong to the
+transport method of Lebl\'e--Serfaty and Serfaty~\cite{LS,Ser}.
+
+Here a single Gibbs moment calculation supplies orders two, four and
+eight from the local law proved earlier, without a central limit
+theorem or a free-energy expansion. A stream-function product rule
+splits the acceleration into a divergence-free field and a smaller
+quadratic correction. Differentiating the conditional density twice
+compares particle counts directly, avoiding finite-displacement energy
+remainders and clipping. The proof still estimates an infinitesimal
+two-variable kernel. For finite volume, an $L^2$ conditional-mean
+summation replaces the approximate-independence and subsystem analysis
+of \cite[Sections 4--5]{Leb}, while retaining its boundary decomposition.
+The outcome is a second-moment estimate, not Lebl\'e's tail
+$\exp[-(\log R)^{3/2}]$ at discrepancy $R(\log R)^{-0.3}$.
+Our exponent $2/3$ improves the displayed $0.6$ second-moment exponent
+in that paper; the latter is explicitly unoptimized, so this comparison
+does not establish a sharp rate.
+
+The spectral route to perimeter-order variance, quartic low-frequency
+mass and rigidity is already in Lachi\`eze-Rey
+\cite[Theorem 4.1, Section 4.1.2 and Corollary 4.1]{LR}.
+Theorem~\ref{thm:spectral} gives a short stationary formulation from
+one nonzero-mean test function. Its dyadic covariance sum constructs
+vanishing-variance cutoffs explicitly, rather than invoking the general
+criterion of \cite{LRrig}; exterior reconstruction is the
+Ghosh--Peres argument~\cite[Theorem 6.1]{GP}. Neither the transfer
+mechanism nor these consequences are claimed as new.
+
+The contribution is a unified proof with fewer analytic inputs and
+explicit elementary replacements for the steps just listed. No
+Coulomb-gas local law is assumed, and no DLR equation or free-energy
+expansion is used. Standard compactness and covariance spectral
+representation remain the general probabilistic and Fourier tools.
+We make no priority claim for the individual elementary identities.
+
+\section{Averaging, counts, and close pairs}\label{sec:averaging}
+We may assume $0<\delta\leq1/\sqrt\pi$. Constants denoted $C,c$
+may change from line to line. Write $M_r=X_N(B(z,r))$.
+
+
+The potential $b=g*\one_{\Sigma_N}$ is radial and satisfies
+$\Delta b=-2\pi$ in the disk. Thus
+\begin{equation}\label{eq:H}
+ H_N=\sum_{i<j}-\log|x_i-x_j|+\frac\pi2\sum_i|x_i|^2+C_N.
+\end{equation}
+We repeatedly use
+\begin{equation}\label{eq:newton}
+ \frac1{2\pi}\int_0^{2\pi}-\log|y-se^{it}|\,dt
+       =-\log\max(|y|,s).
+\end{equation}
+For $|y|\ne s$, expand $\log(1-w)=-\sum_{k\geq1}w^k/k$ and
+average real parts; continuity of the logarithmic integral gives the
+remaining case. Independent centered radial displacements therefore
+never increase the average interaction of a pair.
+
+\begin{lemma}[Counts]\label{lem:counts}
+There are $A,b,C>0$, depending only on $\beta,\delta$, such that
+\begin{equation}\label{eq:counttail}
+ \Pp(M_r\geq q)\leq C e^{-bq^2}
+ \quad(r\geq1,\ q\in\mathbb N,\ q\geq Ar^2).
+\end{equation}
+Consequently, for each fixed $t>0$,
+\begin{equation}\label{eq:countmgf}
+ \E e^{tM_r}\leq \exp(C_t(r^2+1)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $L=16r$ and suppose first that $B(z,L)\subset\Sigma_N$.
+Independently displace every particle in $B(z,r)$ by the uniform law
+$\eta_L$ on $\{L/2<|u|<3L/4\}$.
+For $n$ such particles the average decrease of the energy is at least
 \[
- r_i=\frac14\min\bigl(1,\min_{j\ne i}|x_i-x_j|\bigr),\quad
- f_r(z)=\max\{-\log(|z|/r),0\},\quad
- E^{\rm tr}=\nabla h-\sum_i\nabla f_{r_i}(\cdot-x_i).
+ (\log4)\binom n2-\frac\pi2 L^2n.
 \]
-An empty minimum is $+\infty$. If $\sigma_i$ is uniform probability
-measure on $\partial B(x_i,r_i)$, then
+Indeed each internal pair initially has distance at most $2r$,
+its averaged interaction is at most $-\log(L/2)$, all other pair
+interactions do not increase, and the quadratic cost is at most
+$\pi L^2/2$ per particle.
+Jensen, followed by moving this symmetric convolution onto the
+indicator of the initial positions, gives
+\begin{equation}\label{eq:joint}
+ \Pp(M_r=n,M_L=m)
+ \leq \binom mn a^n
+       e^{\beta\pi L^2n/2-\beta(\log4)n(n-1)/2}\Pp(M_L=m),
+ \qquad a=\frac{16r^2}{5L^2}.
+\end{equation}
+To verify the counting factor, prescribe the labels in both disks.
+The outer label set is unchanged, and each inner constraint costs at
+most $|B_r|\norm{\eta_L}_\infty=a$.
+For each outer label set there are $\binom mn$ inner label sets.
+
+If $n\geq q$ and $m<16^2q$, then $\binom mn\leq(e16^2)^n$.
+Summing \eqref{eq:joint} yields, for $q\geq A_0r^2$,
+\[
+ \Pp(M_r\geq q)\leq
+ \Pp(M_{16r}\geq16^2q)+2e^{-bq^2}.
+\]
+Iterate with $r_j=16^jr$, $q_j=16^{2j}q$, stopping at the first $J$
+with $q_J>N$. If $q\leq N$, then
+$r_J^2\leq16^2Nr^2/q\leq\delta^2N$ once
+$A\geq16^2/\delta^2$; hence every averaging disk stays inside the wall.
+The terminal probability is zero and the error terms form a summable
+geometric tail. If $q>N$ there is nothing to prove.
+Finally integrate the tail above $Ar^2$ to obtain \eqref{eq:countmgf}.
+\end{proof}
+
+Define the nonnegative close-pair defect
+\begin{equation}\label{eq:defect}
+ \mathcal D(A)=X_N(A^{+2})+
+ \sum_{\substack{i<j\\x_i,x_j\in A^{+2}\\|x_i-x_j|<2}}
+       \left(1+\log(1/|x_i-x_j|)_+\right).
+\end{equation}
+The defect $\mathcal D(A)$ records the short-distance information lost by fixed
+smoothing: how many particles are nearby and how tightly they cluster.
+The logarithm is the actual pair-repulsion cost. The enlargement includes
+pairs whose smoothing clouds can affect the field in $A$.
+
+\begin{lemma}[An extensive close-pair bound]\label{lem:defect}
+For some $b,C>0$, if $R\geq1$ and $Q_R^{+100}\subset\Sigma_N$, then
+\begin{equation}\label{eq:defectmgf}
+ \E e^{b\mathcal D(Q_R)}\leq e^{C(R^2+1)}.
+\end{equation}
+The same bound holds for any subset of $Q_R$.
+\end{lemma}
+\begin{proof}
+Put $U=Q_R^{+2}$ and let $\kappa$ be the uniform probability density
+on $\{32<|u|<48\}$. Independently displace every particle in $U$
+by $\kappa$, leaving the others fixed; call this averaging operator $T$.
+The margin $100$ keeps every move inside the wall. A pair in $U$ at
+distance $d<2$ has mean energy gain at least
+$\log(32/d)\geq1+\log(1/d)_+$, by \eqref{eq:newton}.
+All other pair interactions have nonnegative mean gain, and
+\eqref{eq:H} charges at most $C$ per moved particle. With $n=X_N(U)$,
+Jensen therefore gives, for a fixed $0<\theta\leq\beta$,
+\[
+ e^{\theta \mathcal D(Q_R)}p_N\leq e^{Cn}T p_N.
+\]
+
+The reverse integration factors particle by particle. Define
+$a_U(y)=\int_U\kappa(y-x)\,dx$, so $0\leq a_U\leq1$ and
+$a_U=0$ outside $U^{+48}$. Tonelli gives the exact identity
+\[
+ \int e^{C X_N(U)}T p_N(X)\,dX
+ =\int p_N(Y)\prod_{i=1}^N
+       \bigl(\one_{\{y_i\notin U\}}+e^C a_U(y_i)\bigr)\,dY.
+\]
+Each factor sums the two possibilities: the particle stayed fixed
+outside $U$, or arrived after a displacement from $U$. It is one
+outside $U^{+48}$ and at most $1+e^C$ inside. Consequently
+\[
+ \E e^{\theta \mathcal D(Q_R)}
+ \leq\E(1+e^C)^{X_N(U^{+48})}\leq e^{C(R^2+1)}
+\]
+by \eqref{eq:countmgf}. No independence of particle positions is used.
+Monotonicity of $D$ gives the assertion for subsets.
+\end{proof}
+
+\subsection{A smoothed field and an additive energy}
+Fix $\alpha=1/4$ and a smooth radial probability density $\vartheta$
+supported in $B(0,1/2)$. Let $\sigma_\alpha$ be uniform probability on
+$\partial B(0,\alpha)$, put $\varphi=\sigma_\alpha*\vartheta$, and set
+\[
+ E=\nabla g*\left(\sum_i\varphi(\,\cdot-x_i)-\one_{\Sigma_N}\right),
+ \qquad W(A)=\int_A|E|^2.
+\]
+This second field uses the same smooth cloud for every particle, which
+makes boundary estimates easier. It agrees with the point field away
+from the clouds, but can conceal very close pairs. We therefore track
+their cost separately and recover $E^{\rm tr}$ at the end.
+
+\paragraph{An additive observable.}
+Assign half of each close-pair cost to each endpoint:
+\begin{equation}\label{eq:additivedefect}
+ \Xi=\sum_i\left[1+\frac12\sum_{\substack{j\ne i\\|x_i-x_j|<2}}
+       \left(1+\log(1/|x_i-x_j|)_+\right)\right]\delta_{x_i},
+ \qquad V(A)=W(A)+\Xi(A).
+\end{equation}
+Both terms in $V$ are nonnegative measures. In particular, they are
+additive on disjoint sets, even when a close pair crosses their boundary.
+For every set $A$,
+\begin{equation}\label{eq:defectcomparison}
+ \Xi(A)\leq \mathcal D(A)\leq\Xi(A^{+2}).
+\end{equation}
+Thus Lemma~\ref{lem:defect} bounds exponential moments of $\Xi$ without
+an electric-energy estimate. This extra term will absorb all
+boundary-smearing errors in a single exterior event.
+
+\section{Field comparison and the global starting bound}\label{sec:field}
+
+Let $\sigma_\eta$ be uniform probability on $\partial B(0,\eta)$ and put
+\[
+ E_\eta=\nabla g*\left(\sum_i\sigma_\eta(\,\cdot-x_i)
+                                     -\one_{\Sigma_N}\right).
+\]
+By \eqref{eq:newton}, $g*\sigma_\eta=g-f_\eta$.
+These fields have finite squared integral on the plane: their charges
+have total mass zero and their singularities have been smeared.
+
+\begin{lemma}[Changing the smearing]\label{lem:smearing}
+For $0<\eta<1/4$ and any bounded set $A$,
+\begin{equation}\label{eq:smearcompare}
+ \int_A|E_\eta-E|^2
+ \leq C X_N(A^{+1})\log(1/\eta)+C \mathcal D(A).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:targetcompare}
+ \int_A|E^{\rm tr}-E|^2+X_N(A)\leq C \mathcal D(A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The single-particle difference
+$k_\eta=\nabla g*(\sigma_\eta-\varphi)$ vanishes outside $B_1$,
+by radial symmetry and \eqref{eq:newton}.
+It is bounded in modulus by $C(1+|x|^{-1})\one_{|x|<1}$, and
+$\int|k_\eta|^2\leq C\log(1/\eta)$.
+For two distinct centers at distance $d<2$,
+\begin{equation}\label{eq:kernelcross}
+ \int |k_\eta(x-u)k_{\eta'}(x-v)|\,dx
+ \leq C\left(1+\log(1/d)_+\right),
+\end{equation}
+uniformly in $\eta,\eta'<1/4$.
+In the two disks of radius $d/2$ about the centers, bound one
+denominator by $2/d$ and integrate the other; outside these disks,
+dyadic annuli give $\int_d^3 dr/r$. For $d\geq2$ the product vanishes.
+Expanding the square proves \eqref{eq:smearcompare}.
+The same argument with radii $r_i$ proves \eqref{eq:targetcompare},
+since
+\[
+ \sum_{x_i\in A^{+1}}\log(1/r_i)
+ \leq C X_N(A^{+1})
+ +2\sum_{\substack{i<j\\x_i,x_j\in A^{+2}\\|x_i-x_j|<1}}
+                          \log(1/|x_i-x_j|).
+\]
+Each particle selects a nearest neighbor, and each pair is selected
+at most twice.
+
+\end{proof}
+
+\begin{lemma}[The old self-energy]\label{lem:localself}
+Let $S=Q_s$ enclose $Q_{R+2}$, with $S\subset\Sigma_N$, and let
+$0<\eta<\alpha$. Set
+\[
+ I^\circ=\{i:x_i\in S,\ \dist(x_i,\partial S)>\alpha\},
+ \qquad n^\circ=|I^\circ|.
+\]
+Then
+\begin{equation}\label{eq:localself}
+ \int_S|E_\eta|^2
+ \geq W(Q_R)+2\pi n^\circ\log(1/\eta)-Cn^\circ.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $u=\sum_{i\in I^\circ}(f_\alpha-f_\eta)(\,\cdot-x_i)$ and
+$F=E_\eta-\nabla u$.
+For $\eta<\alpha$, $u\geq0$ is supported in $S$. Integration by parts gives
+\begin{align*}
+ \int_S(|E_\eta|^2-|F|^2)
+ &=2\int_S E_\eta\cdot\nabla u-\int_S|\nabla u|^2\\
+ &=2\pi\int u\sum_{i\in I^\circ}\sigma_{\eta,i}
+   +4\pi\int u\sum_{i\notin I^\circ}\sigma_{\eta,i}
+   +2\pi\int u\sum_{i\in I^\circ}\sigma_{\alpha,i}
+   -4\pi\int u\\
+ &\geq2\pi n^\circ\log(\alpha/\eta)-Cn^\circ.
+\end{align*}
+Here $\sigma_{\eta,i}=\sigma_\eta(\cdot-x_i)$.
+Every cross interaction in the middle line is nonnegative, and
+$\int(f_\alpha-f_\eta)\leq C$.
+On $Q_{R+1}$ the field $F$ equals the field with all circles of radius
+$\alpha$. Thus $F*\vartheta=E$ on $Q_R$, since convolution preserves the
+linear background field there. Jensen proves \eqref{eq:localself}.
+\end{proof}
+
+\begin{lemma}[A global starting bound]\label{lem:global}
+For some $a_0>0$ depending only on $\beta$,
+\begin{equation}\label{eq:global}
+ \log\E e^{a_0W(\R^2)}\leq C_\beta N.
+\end{equation}
+We may, and do, take $a_0\leq\beta/(16\pi)$.
+\end{lemma}
+\begin{proof}
+The energy identity for a neutral smeared charge $\mu$ is
+\[
+ \frac1{4\pi}\int|\nabla g*\mu|^2
+       =\frac12\iint g(x-y)\,d\mu(x)d\mu(y).
+\]
+It follows by integration by parts from $-\Delta g=2\pi\delta_0$;
+the boundary term at infinity vanishes by neutrality.
+For circle charges it follows by smoothing and passage to the limit.
+
+Write $g_{\varphi\varphi}=g*\varphi*\varphi$.
+Radial averaging gives $g_{\varphi\varphi}\leq g$.
+Also $b$ has a globally Lipschitz gradient, with an absolute Lipschitz
+constant: inside the disk it is quadratic, and outside it is
+$-N\log|x|$ plus a constant. Centered averaging gives
+$|b*\varphi-b|\leq C$. Expanding the energy identity yields
+\begin{equation}\label{eq:globalcompare}
+ \frac1{4\pi}W(\R^2)\leq H_N+CN.
+\end{equation}
+In particular $H_N\geq-CN$.
+
+In this proof write $Z_\gamma=N^{-N}\int_{\Sigma_N^N}e^{-\gamma H_N}\,dX$.
+Partition the disk into area-one cells of bounded diameter:
+take concentric annuli of integer area and widths between one and two,
+merge the last thin remainder with the preceding annulus, and divide
+into unit-area sectors. Divide the bounded central disk separately.
+
+More generally, let $\rho$ be bounded of mass $N$, with cells of
+$\rho$-mass one and bounded diameter. Write $H_\rho,Z_\beta$ for its
+Hamiltonian and partition function. Sample independently with density
+$\rho\one_{C_j}$ in each cell and permute labels. The resulting density
+is $q=(N!)^{-1}\prod_i\rho(x_i)$ on its support, and
+\begin{equation}\label{eq:celltrial}
+ \E_qH_\rho=-\frac12\sum_j\iint_{C_j^2}g(x-y)\rho(x)\rho(y)\,dx\,dy,
+ \qquad
+ \int q\log q=\int\rho\log\rho-\log N!.
+\end{equation}
+Distinct-cell and background terms match their continuum means;
+within-cell particle pairs are absent. Integrating $\log q$ gives the
+entropy identity. The cell self-interactions are uniformly bounded by
+integrability of the logarithmic singularity. Since
+$\int\rho\log\rho\leq N\log\|\rho\|_\infty$ and
+$\log N!\geq N\log N-N$, Jensen on the support of $q$ gives
+\begin{equation}\label{eq:cellpartition}
+ \log Z_\beta\geq-\beta\E_qH_\rho-\int\rho\log\rho
+                        +\log N!-N\log N\geq-C_\beta N.
+\end{equation}
+For fixed density and diameter bounds the constants are uniform.
+Take $\rho=\one_{\Sigma_N}$. Since $H_N\geq-CN$,
+$Z_{\beta-4\pi a_0}\leq e^{C_\beta N}$ for $4\pi a_0\leq\beta/2$.
+The ratio $Z_{\beta-4\pi a_0}/Z_\beta$ in \eqref{eq:globalcompare}
+proves the claim, and also $|\log Z_\beta|\leq C_\beta N$.
+\end{proof}
+
+We also need a consequence of the divergence equation.
+If $Q_{6R}\subset\Sigma_N$ and $R\geq2$, a smooth function equal to one
+on $Q_{5R}$, supported in $Q_{6R}$, with gradient bounded by $C/R$,
+gives
+\begin{equation}\label{eq:countfromfield}
+ X_N(Q_{5R-1})\leq C R^2+
+ C\,W(Q_{6R}\setminus Q_{5R})^{1/2}.
+\end{equation}
+Indeed $-\operatorname{div}E=2\pi(\sum_i\varphi_i-1)$ there,
+the $L^2$ norm of the test function's gradient is bounded, and every
+particle in $Q_{5R-1}$ contributes one to its convolution integral.
+
+\section{Continuum filling and mean-energy replacement}\label{sec:replacement}
+
+We give the construction used to remove a large interior field.
+Its boundary field need not be a gradient.
+
+The normal flux is the constraint imposed by the exterior: matching it
+lets us replace the interior field without creating charge on the
+boundary. A collar absorbs this flux, leaving a neutral interior with
+zero field. We first distribute charge continuously; mass-one cells
+then turn that density into particles at a controlled mean energy cost.
+
+\begin{lemma}[Continuum filling]\label{lem:filling}
+Let $S=(-s,s)^2$, $1\ll L\ll s$, and $f\in L^2(\partial S)$.
+Suppose
+\[
+ n=|S|-\frac1{2\pi}\int_{\partial S}f
+\]
+is a nonnegative integer and, for a sufficiently small absolute $c>0$,
+\begin{equation}\label{eq:smallflux}
+ B:=\int_{\partial S}f^2\leq cL^3.
+\end{equation}
+There are a density $1/2\leq\rho\leq2$ on $S$, of total mass $n$,
+and a field $G$ such that
+\begin{equation}\label{eq:fillenergy}
+ -\operatorname{div}G=2\pi(\rho-1),\qquad
+ G\cdot\mathbf n=f,\qquad
+ \int_S|G|^2\leq CLB.
+\end{equation}
+The density has a partition into mass-one cells of bounded diameter.
+\end{lemma}
+\begin{proof}
+Set $t=s-L$. Partition the ring $S\setminus(-t,t)^2$
+into rectangles $P_j$ with both side lengths comparable to $L$.
+Use four corner squares and subdivide each of the four remaining
+strips into rectangles of length between $s-t$ and $2(s-t)$.
+Put $b_j=\int_{\partial P_j\cap\partial S}f$.
+Then
+\[
+ |b_j|\leq C(LB)^{1/2},\qquad |P_j|\asymp L^2.
+\]
+Set $\rho_j=1-b_j/(2\pi|P_j|)$. Condition \eqref{eq:smallflux}
+ensures $\rho_j\in[1/2,2]$. Prescribe $f_j=f$ on the exterior
+sides of $P_j$ and zero on every other side. Then
+$\int_{\partial P_j}f_j=2\pi|P_j|(1-\rho_j)$.
+There is no need for $\rho_j|P_j|$ to be an integer.
+There is a field $G_j$ with
+\[
+ \operatorname{div}G_j=2\pi(1-\rho_j),\qquad
+ G_j\cdot\mathbf n=f_j,\qquad
+ \int_{P_j}|G_j|^2\leq C L\int_{\partial P_j}|f_j|^2.
+\]
+This has an explicit construction. On a rectangle $[0,w]\times[0,h]$
+write the outward data as $f_l(y),f_r(y),f_b(x),f_t(x)$ and put
+\[
+ A(y)=\frac{f_l(y)+f_r(y)}w,\qquad
+ B(x)=\frac{f_b(x)+f_t(x)}h,
+\]
+with $\bar A,\bar B$ their averages. Set
+\begin{align*}
+ G_1(x,y)&=-(1-x/w)f_l(y)+(x/w)f_r(y)
+                         +\int_0^x(\bar B-B(u))\,du,\\
+ G_2(x,y)&=-(1-y/h)f_b(x)+(y/h)f_t(x)
+                         +\int_0^y(\bar A-A(v))\,dv.
+\end{align*}
+The correction integrals vanish at both endpoints.
+Thus the normal data are correct and
+$\operatorname{div}G=\bar A+\bar B=(wh)^{-1}\int_{\partial P}f$.
+Cauchy--Schwarz bounds the squared norm of this field by
+$CL\int_{\partial P}f^2$ when $w,h\asymp L$.
+Summing over the rectangles gives
+\begin{equation}\label{eq:correctionenergy}
+ \sum_j\int_{P_j}|G_j|^2\leq C L B.
+\end{equation}
+
+Set $\rho=\rho_j$ on $P_j$, and $\rho=1$ on the inner square.
+Glue the $G_j$ and put $G=0$ on the inner square.
+All internal normal components are zero, so the fields glue without
+interface charges. Also $\int_S\rho=|S|-\sum_jb_j/(2\pi)=n$.
+This proves \eqref{eq:fillenergy}.
+
+Partition the \emph{whole} square, independently of the field rectangles.
+More generally, any measurable density $c\leq\rho\leq C$ on a square
+of side $d\gg1$ and integer total mass $n$ has such a partition.
+Take $k=\lfloor d\rfloor$ and distribute $n$ into $k$ positive integers
+$m_\ell$ differing by at most one. Since $n\asymp d^2$,
+each $m_\ell\asymp d$. Cut horizontal rows of successive masses
+$m_\ell$ using the continuous cumulative mass. The density bounds
+give row heights comparable to one. Cut each row vertically into
+$m_\ell$ cells of mass one; their widths are also comparable to one.
+This works across jumps of $\rho$ and does not require the cells to
+respect the field rectangles.
+\end{proof}
+
+\begin{lemma}[Mean energy improvement]\label{lem:replacement}
+Fix $M>1$. For all sufficiently large $R$ depending on $M$, suppose
+$Q_{8R}^{+100}\subset\Sigma_N$ and put
+\[
+ A_R=Q_{6R}\setminus Q_{2R},\qquad
+ \mathcal G_R=\{V(A_R)\leq MR^2\}.
+\]
+On $\mathcal G_R$ there is a probability kernel changing the $n\leq CR^2$
+particles in some $Q_s$, $3R<s<4R$, with output density at most
+$C^n/n!$ for prescribed labels, supported in $Q_{4R}^n$, and satisfying
+\begin{equation}\label{eq:gain}
+ \E[H_N(Y)\mid X]-H_N(X)
+ \leq-\frac1{4\pi}W(Q_R)+CR^2+C_MR^{3/2}\log R.
+\end{equation}
+The constants in $n\leq CR^2$ and the leading $CR^2$ term are
+independent of $M$.
+\end{lemma}
+The negative term in \eqref{eq:gain} is the energy saved by replacing
+the interior. If the old field is unusually large, this saving exceeds
+the cost of refilling. The Gibbs weight favors the cheaper configurations;
+the bound on the replacement density controls the volume cost of the
+comparison.
+\begin{proof}
+Take $\eta=R^{-4}$. Equation~\eqref{eq:countfromfield} gives
+$X_N(Q_{5R-1})\leq CR^2+C\sqrt M R\leq CR^2$ for large $R$.
+For $A=Q_{4R+1}\setminus Q_{3R-1}$, its fixed enlargements lie in $A_R$.
+Equations~\eqref{eq:smearcompare} and \eqref{eq:defectcomparison} give
+\[
+ \int_A|E_\eta|^2\leq C_MR^2+CR^2\log R\leq C_MR^2\log R.
+\]
+Exclude radii $s\in(3R,4R)$ whose boundaries are within $2\eta$ of
+a particle; their total length is $O(\eta R^2)=O(R^{-2})$.
+Averaging over the remaining radii, and applying Markov's inequality
+to both the boundary energy and the boundary-strip count, selects $s$ with
+\begin{equation}\label{eq:trace}
+ \int_{\partial Q_s}|E_\eta|^2\leq C_MR\log R,\qquad
+ \#\{i:\dist(x_i,\partial Q_s)\leq\alpha\}\leq CR.
+\end{equation}
+The integrals of these two quantities over $s$ are bounded by
+$C_MR^2\log R$ and $CR^2$; large fixed multipliers leave a positive
+measure of choices. All old circles lie entirely on one side of the
+selected boundary. Hence $f=E_\eta\cdot\mathbf n$ has
+$n=|Q_s|-(2\pi)^{-1}\int f$ an integer.
+
+Apply Lemma~\ref{lem:filling} with $L=\sqrt R$:
+$C_MR\log R=o(L^3)$. It gives $\rho$ and $G$ with
+$\int_{Q_s}|G|^2\leq C_MR^{3/2}\log R$.
+Sample independently with density $\rho$ in each mass-one cell and
+permute labels. Since $\rho\leq2$, the output density is at most
+$2^n/n!$. With the exterior particles fixed, the random-cell calculation
+of \eqref{eq:celltrial} gives
+\begin{equation}\label{eq:meanpoint}
+ \E[H_N(Y)\mid X]=H(\rho+X_{\rm out})
+       -\frac12\sum_C\iint_{C^2}g(x-y)\rho(x)\rho(y)\,dx\,dy
+ \leq H(\rho+X_{\rm out})+Cn.
+\end{equation}
+Here $H(\rho+X_{\rm out})$ uses continuum charge $\rho\,dx$ inside,
+the original point charges outside, and the original background.
+
+To compare this continuum energy with $H_N(X)$, let $\widetilde E$
+be the Coulomb field with density $\rho$ inside and the old
+$\eta$-circles outside. Gluing $G$ to $E_\eta(X)$ outside $Q_s$
+gives its divergence. Orthogonality to divergence-free fields gives
+\[
+ \int|\widetilde E|^2-\int|E_\eta(X)|^2
+ \leq\int_{Q_s}|G|^2-\int_{Q_s}|E_\eta(X)|^2.
+\]
+Expanding the circle energies yields
+\begin{equation}\label{eq:hybrid}
+ H(\rho+X_{\rm out})-H_N(X)
+ \leq\frac1{4\pi}
+       \left(\int|\widetilde E|^2-\int|E_\eta(X)|^2\right)
+       +\frac n2\log(1/\eta)+Cn\eta^2.
+\end{equation}
+Indeed each removed old circle contributes $\frac12\log(1/\eta)$.
+All exterior self-energies and exterior pair corrections cancel.
+Mixed interactions are unchanged by circle averaging, because the
+exterior circles are disjoint from $Q_s$ and old cross-boundary
+distances exceed $2\eta$. The remaining old interior pair correction
+$-\sum_{i<j,\ x_i,x_j\in Q_s}(g-g*\sigma_\eta*\sigma_\eta)(x_i-x_j)$
+is nonpositive. The background correction at each removed circle is
+$b-b*\sigma_\eta=\pi\eta^2/2$.
+
+Lemma~\ref{lem:localself} now cancels the $n^\circ$ interior
+self-energies in \eqref{eq:hybrid}. By \eqref{eq:trace},
+$n-n^\circ\leq CR$; the uncancelled cost is $CR\log R$.
+Together with \eqref{eq:meanpoint} this proves \eqref{eq:gain}.
+All choices can be made measurably, for example by taking the first
+rational radius satisfying strict versions of the selection bounds.
+\end{proof}
+
+\section{A fixed-parameter iteration}\label{sec:iteration}
+
+The next step passes an energy bound from a square to one eight times
+smaller, with the constant scaled by area. A moderate exterior permits
+the replacement just constructed. An unusually energetic exterior is
+charged to the larger square using additivity of $V$. Repetition turns
+the global bound into a local one without weakening the exponential
+parameter.
+
+Fix $0<\tau\leq\frac12\min(a_0,b)$, where $a_0$ and $b$ are from
+Lemmas~\ref{lem:global} and \ref{lem:defect}. In particular
+$2\tau\leq\beta/(16\pi)$. This parameter is independent of the scale.
+
+\begin{proposition}[One area-order step]\label{prop:step}
+There are $C_0,R_0$ such that, for $R\geq R_0$ and
+$Q_{8R}^{+100}\subset\Sigma_N$,
+\begin{equation}\label{eq:step}
+ \log\E e^{\tau V(Q_{8R})}\leq64C_0R^2
+ \quad\Longrightarrow\quad
+ \log\E e^{\tau V(Q_R)}\leq C_0R^2.
+\end{equation}
+Here $C_0$ may be chosen larger than any prescribed fixed constant.
+\end{proposition}
+\begin{proof}
+First bound the good-event contribution. Jensen and \eqref{eq:gain}
+give, for the replacement kernel $q_X$ and every $X\in\mathcal G_R$,
+\[
+ e^{2\tau W(Q_R)}p_N(X)
+ \leq \exp(CR^2+C_MR^{3/2}\log R)\int p_N(Y)\,q_X(dY).
+\]
+For prescribed moved labels $I$, of size $n$, use $q_X\leq C^n/n!$
+and enlarge the initial position domain to $Q_{4R}^n$.
+Integration contributes at most
+\[
+ \frac{(C|Q_{4R}|)^n}{n!}\,
+       \E\prod_{i\in I}\one_{\{x_i\in Q_{4R}\}}.
+\]
+Sum over $I$. Since $(C|Q_{4R}|)^n/n!\leq e^{C|Q_{4R}|}$ and
+$\sum_n\binom mn=2^m$, Lemma~\ref{lem:counts} gives
+\begin{equation}\label{eq:goodfield}
+ \E[e^{2\tau W(Q_R)}\one_{\mathcal G_R}]
+ \leq\exp(CR^2+C_MR^{3/2}\log R).
+\end{equation}
+Cauchy--Schwarz, $2\tau\leq b$ and \eqref{eq:defectcomparison} then give
+\begin{align}
+ \E[e^{\tau V(Q_R)}\one_{\mathcal G_R}]
+ &\leq
+ \bigl(\E[e^{2\tau W(Q_R)}\one_{\mathcal G_R}]\bigr)^{1/2}
+ \bigl(\E e^{2\tau\Xi(Q_R)}\bigr)^{1/2}\notag\\
+ &\leq\exp(C_1R^2+C_MR^{3/2}\log R).\label{eq:goodaugmented}
+\end{align}
+The constant $C_1$ is independent of $M$.
+
+There is only one bad event. The sets $Q_R$ and
+$A_R=Q_{6R}\setminus Q_{2R}$ are disjoint subsets of $Q_{8R}$.
+Additivity and nonnegativity of $V$ give
+\begin{equation}\label{eq:badaugmented}
+ \E[e^{\tau V(Q_R)}\one_{\mathcal G_R^c}]
+ \leq e^{-\tau MR^2}\E e^{\tau V(Q_{8R})}
+ \leq e^{(64C_0-\tau M)R^2}.
+\end{equation}
+Choose $C_0>4C_1$, then $\tau M>64C_0+1$, and finally $R_0$ large enough.
+The good term is at most $e^{C_0R^2/2}$ and the bad term at most
+$e^{-R^2}$, proving \eqref{eq:step}.
+The doubled parameter occurs only in \eqref{eq:goodfield}, where
+the replacement proves the estimate directly; it is never iterated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:micro} and the area-order energy bound]
+For any bulk square $Q_r$ with a fixed extra margin, Cauchy--Schwarz,
+\eqref{eq:global}, Lemma~\ref{lem:defect} and
+\eqref{eq:defectcomparison} give the initialization
+\[
+ \log\E e^{\tau V(Q_r)}\leq C_\beta N+C(r^2+1).
+\]
+Choose $C_0$ large enough to start \eqref{eq:step} at a radius
+comparable to $\delta\sqrt N$. For any $R\geq R_0$ below that scale,
+choose $8^JR$ between $\delta\sqrt N/(128\sqrt2)$ and
+$\delta\sqrt N/(16\sqrt2)$ and iterate downward.
+All squares used, with their fixed extra margins, fit inside the wall
+for sufficiently large $N$. Larger radii are controlled by the
+initialization itself, since $N\leq C_\delta R^2$.
+For $1\leq R<R_0$, use the bound at $R_0$ with bulk margin $\delta/2$.
+Thus we obtain
+\begin{equation}\label{eq:areaV}
+ \log\E e^{\tau V(Q_R)}\leq CR^2
+ \quad(R\geq1,\ Q_R\subset\Omega_N^\delta).
+\end{equation}
+In particular
+\begin{equation}\label{eq:smooth-energy}
+ \log\E e^{\tau W(Q_R)}\leq CR^2.
+\end{equation}
+By \eqref{eq:targetcompare} and \eqref{eq:defectcomparison},
+\[
+ \int_{Q_R}|E^{\rm tr}|^2+X_N(Q_R)
+ \leq 2W(Q_R)+C\mathcal D(Q_R)\leq C V(Q_{R+2}).
+\]
+Apply \eqref{eq:areaV} at $R+2$ with bulk margin $\delta/2$.
+A fixed square is contained in a $Q_R$ of fixed radius.
+This proves both the microscopic theorem and the area-order estimate
+\eqref{eq:local-energy}, for all sufficiently large $N$.
+
+Only finitely many $N$ remain. Take a circle centered at zero of
+fixed radius $T>2\sqrt{N/\pi}+2$, and let $\sigma_T$ be its uniform
+probability measure. The neutral-circle identity gives
+\[
+ \frac1{2\pi}\int_{\R^2}
+ \left|\nabla g*\left(\sum_i\sigma_{r_i}(\cdot-x_i)-N\sigma_T\right)\right|^2
+ =\sum_i\log(T/r_i)+
+                 2\sum_{i<j}\log(T/|x_i-x_j|).
+\]
+The circles of radii $r_i$ are disjoint. The identity follows by
+expanding their Coulomb energy and using \eqref{eq:newton}.
+On any square in question the remaining background field is bounded
+for fixed $N$. Hence the quantity in the theorem's exponential is
+bounded by a constant plus
+$C\sum_{i<j}\log(1/|x_i-x_j|)_+$.
+For $c$ small enough, multiplication by the Gibbs density
+$\prod_{i<j}|x_i-x_j|^\beta e^{-\beta\pi\sum_i|x_i|^2/2}/Z$
+leaves nonnegative powers of every collision distance.
+The integral is finite on the bounded configuration space,
+independently of $z$. Absorb the finitely many constants into $K$.
+
+For these finitely many $N$, $W$ is bounded on configuration space
+and $\Xi$ has only the same logarithmic collision singularities.
+Decreasing $\tau$ and $c$ if necessary therefore also gives
+\eqref{eq:areaV} and the area-order bound for all $N$.
+\end{proof}
+
+
+\section{Discrepancy, separation, and bulk compactness}\label{sec:local-consequences}
+The area-order energy estimate \eqref{eq:local-energy} is now proved.
+We derive the remaining conclusions of Theorem~\ref{thm:local-laws},
+then prove the bounded-background extension.
+
+\subsection{Discrepancy and Lipschitz statistics}
+
+We first prove \eqref{eq:local-discrepancy}. Smooth the indicator of $Q_R$ over
+a fixed width. The divergence equation
+$-\operatorname{div}E=2\pi(\sum_i\varphi_i-1)$ and the support of
+$\varphi$ show that
+\begin{equation}\label{eq:boundary-discrepancy}
+ |\Delta_R|\leq CR+
+ C\int_{Q_{R+2}\setminus Q_{R-2}}|E|
+ +C X_N(Q_{R+2}\setminus Q_{R-2})\qquad(R\geq3).
+\end{equation}
+For example, use a function equal to one on $Q_R$, zero outside
+$Q_{R+1}$, with bounded gradient. Its integral against the smeared
+charges differs from $X_N(Q_R)$ only through particles within distance
+two of the boundary; its background integral differs from $4R^2$
+by $O(R)$.
+
+Cover this strip by $m\leq CR$ fixed-size squares $S_j$ of bounded area,
+with fixed enlargements if necessary. Define
+\[
+ Y_j=1+X_N(S_j)+W(S_j)^{1/2}.
+\]
+The count tail and the fixed-scale case of \eqref{eq:smooth-energy} imply
+$\E e^{cY_j^2}\leq C$, uniformly in $j$.
+Cauchy--Schwarz on each square bounds the right side of
+\eqref{eq:boundary-discrepancy} by $C\sum_jY_j$.
+Convexity gives
+\[
+ \E\exp\left(c\left[m^{-1}\sum_jY_j\right]^2\right)
+ \leq \frac1m\sum_j\E e^{cY_j^2}\leq C.
+\]
+This proves \eqref{eq:local-discrepancy}; $1\leq R<3$ follows from the count
+bound on a fixed enlargement. No independence between squares is used.
+
+For the larger deviations, we claim the deterministic estimate
+\begin{equation}\label{eq:discrepancy-energy}
+ \Delta_R^2\min\{1,|\Delta_R|/R^2\}
+       \leq C W(Q_{3R})+CR^2.
+\end{equation}
+Suppose first $R\geq4$ and $d=|\Delta_R|\geq K R$, with $K$ a
+sufficiently large absolute constant.
+Choose $t=\min\{R/4,d/(K R)\}$.
+If $\Delta_R>0$, take a cutoff equal to one on $Q_{R+1}$, zero outside
+$Q_{R+1+t}$, and with gradient bounded by $C/t$.
+Its integral against the smeared particles is at least $X_N(Q_R)$,
+whereas its background integral is at most $4R^2+CR(t+1)$.
+If $\Delta_R<0$, take a cutoff equal to one on $Q_{R-t-1}$ and zero
+outside $Q_{R-1}$. Its particle integral is at most $X_N(Q_R)$ and
+its background integral is at least $4R^2-CR(t+1)$.
+Since $t\geq1$ and $Rt\leq d/K$, choosing $K$ large enough suffices.
+In either case the absolute charge integral is at least $d/2$, and
+the squared $L^2$ norm of the gradient is at most $CR/t$.
+The divergence equation therefore gives
+\[
+ d^2\leq C(R/t)W(Q_{3R}),\qquad
+ d^2\min\{1,d/R^2\}\leq C W(Q_{3R}).
+\]
+For $d<KR$ the left side of \eqref{eq:discrepancy-energy} is at most $CR^2$.
+For $1\leq R<4$, a fixed-width cutoff and the same divergence equation
+bound $X_N(Q_R)^2$ by $C W(Q_{3R})+C$.
+This proves the claim. Apply \eqref{eq:smooth-energy} at radius $3R$ to
+deduce \eqref{eq:large-discrepancy}. In particular, the hole probability obeys
+\[
+ \Pp(X_N(Q_R)=0)\leq \exp(CR^2-cR^4).
+\]
+
+For \eqref{eq:linear-statistics}, integration by parts and convolution give
+\[
+ \left|\int f\,d\nu_N\right|
+ \leq \frac1{2\pi}\norm{\nabla f}_2 W(Q_R)^{1/2}
+                +CLX_N(Q_{R+1})
+ \leq CRL W(Q_R)^{1/2}+CLX_N(Q_{R+1}).
+\]
+The second term is the error from averaging $f$ over each charge.
+It can be absorbed into the field estimate itself. Test the divergence
+equation with a nonnegative cutoff equal to one on $Q_{R+2}$ and supported
+in $Q_{4R}$, with gradient bounded by $C/R$. Each particle in $Q_{R+1}$
+contributes one, and the cutoff has bounded gradient $L^2$ norm. Hence
+\[
+ X_N(Q_{R+1})\leq CR^2+C W(Q_{4R})^{1/2},\qquad
+ \frac{|\int f\,d\nu_N|^2}{R^2L^2}\leq C W(Q_{4R})+CR^2.
+\]
+Now \eqref{eq:smooth-energy} proves \eqref{eq:linear-statistics} directly.
+Approximation, or the almost-everywhere gradient, handles Lipschitz $f$.
+This completes the field and fluctuation parts of
+Theorem~\ref{thm:local-laws}.
+
+\subsection{Correlations, separation, and bulk limits}
+
+Let $\rho_{N,k}$ be the factorial correlation density, normalized by
+\[
+ \E\sum_{i_1,\ldots,i_k\ {\rm distinct}}F(x_{i_1},\ldots,x_{i_k})
+   =\int F(y_1,\ldots,y_k)\rho_{N,k}(y_1,\ldots,y_k)\,dy_1\cdots dy_k.
+\]
+Set $\rho_{N,k}=0$ if $k>N$.
+The correlation bound \eqref{eq:correlations} follows from averaging,
+independently of the energy iteration. To prove it, displace the $k$ indicated labels independently and uniformly
+on $\{2<|u|<3\}$, leaving all other labels fixed.
+For sufficiently large $N$ these moves stay inside the wall.
+A pair of indicated labels at distance $d<1$ gives an average gain
+at least $\log(2/d)$; all other pair gains are nonnegative.
+The quadratic cost is at most $Ck$. Jensen, followed by integration
+of the unindicated labels, gives
+\[
+ \rho_{N,k}(y)\leq
+ e^{C_\beta k}\prod_{i<j}\min\{1,|y_i-y_j|\}^{\beta}\,
+                    T^{\otimes k}\rho_{N,k}(y).
+\]
+The convolution kernel is bounded and supported within distance three.
+Consequently its last factor is bounded by
+\[
+ C^k\,\E\prod_{\ell=1}^kX_N(B(y_\ell,3))
+ \leq C^k\prod_{\ell=1}^k
+       \left(\E X_N(B(y_\ell,3))^k\right)^{1/k}\leq C_k,
+\]
+using Lemma~\ref{lem:counts}. The finitely many smaller $N$ follow by
+bounding all factors of the Gibbs density except the displayed
+collision factors on the compact configuration space.
+This proves \eqref{eq:correlations}.
+
+Taking $k=2$ and integrating over $x\in Q_R$, $|x-y|<\varepsilon<1$,
+gives
+\[
+ \E\sum_{i\ne j}\one_{\{x_i\in Q_R,\ |x_i-x_j|<\varepsilon\}}
+       \leq CR^2\varepsilon^{\beta+2}.
+\]
+Together with $\E X_N(Q_R)\leq CR^2$, integration in $\varepsilon$
+proves both statements of \eqref{eq:separation}.
+In particular the exponent $s=\beta/2$ is allowed.
+
+\begin{proposition}[Bulk subsequences]\label{prop:bulk-limits}
+For any sequence $z_N\in\Omega_N^\delta$, the translated configurations
+$X_N(\,\cdot+z_N)$ have subsequential limits in distribution for the
+vague topology. Every such limit is simple, has locally bounded
+factorial correlation densities of every order, and satisfies
+\[
+ \frac{X((-R,R)^2)}{4R^2}\longrightarrow1
+       \quad\hbox{almost surely as }R\longrightarrow\infty.
+\]
+Stationarity is not part of this assertion.
+\end{proposition}
+\begin{proof}
+Use the constants for the slightly smaller bulk margin $\delta/2$.
+Uniform bounds on counts in every fixed disk give tightness:
+choose count bounds on successive integer disks with summable failure
+probabilities, and use the fact that configurations with those bounds
+form a relatively compact set for vague convergence.
+The standard subsequence theorem for tight probability measures gives
+a limit. The count moments of every order are uniformly integrable,
+so the factorial moment measures converge against compactly supported
+continuous tests and inherit \eqref{eq:correlations}.
+The two-point bound rules out coincident points in the limit and the
+one-point bound gives zero mass to any fixed square boundary.
+
+For each fixed $R$, \eqref{eq:local-discrepancy} passes to the limit:
+\[
+ \Pp\bigl(|X((-R,R)^2)-4R^2|>\varepsilon R^2\bigr)
+       \leq C e^{-c\varepsilon^2R^2}.
+\]
+Sum over integer $R$ and apply Borel--Cantelli. Monotonicity interpolates
+between successive integers.
+\end{proof}
+
+\subsection{Bounded positive backgrounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:background}]
+Here are the changes, including the field construction.
+For any centered radial displacement of radius at most $r$, Newton's
+identity gives
+\[
+ 0\leq b(x)-Tb(x)\leq C\Lambda r^2,\qquad b=g*\mu_N.
+\]
+Indeed $g-Tg$ is nonnegative, supported in $B_r$, and has integral
+at most $Cr^2$. This replaces the quadratic cost in both averaging
+arguments. Lemmas~\ref{lem:counts} and \ref{lem:defect} follow unchanged,
+with constants depending on $\Lambda$.
+
+The same bound at fixed radius proves $W(\R^2)/(4\pi)\leq H_N+CN$.
+Partition the disk into cells of $\mu_N$-mass one and bounded diameter:
+the annular-sector construction above works with mass in place of area.
+Choose a sufficiently large bounded central disk of integer mass, with
+radius depending only on $m,\Lambda$. Thereafter an interval of possible
+outer radii of fixed length changes the annular mass by at least one.
+The density bounds keep the annular widths and the lengths of the
+mass-one sector arcs uniformly bounded.
+Apply \eqref{eq:celltrial}--\eqref{eq:cellpartition} with $\rho=\mu_N$.
+The bound $\mu_N\leq\Lambda$ controls both the cell self-energies and
+$\int\mu_N\log\mu_N$. Thus $Z_\beta\geq e^{-C_\beta N}$, proving
+\eqref{eq:global} for this background as well.
+
+For filling, keep the inner square of side $2(s-L)$ and set, on each
+boundary rectangle,
+\[
+ \lambda_j=-\frac{b_j}{2\pi|P_j|},\qquad
+ \widetilde\mu_j=\mu_N+\lambda_j.
+\]
+If $B\leq c_mL^3$, then $|\lambda_j|\leq m/2$.
+The explicit field $G_j$ has constant divergence $-2\pi\lambda_j$,
+with exterior data $f$ and zero data on all internal sides.
+On the inner square set $\rho=\mu_N$ and $G=0$; on each
+boundary rectangle set $\rho=\widetilde\mu_j$ and $G=G_j$.
+The total mass is the prescribed integer
+$n=\int_S\mu_N-(2\pi)^{-1}\int_{\partial S}f$.
+Partition this whole density into mass-one cells by the row construction
+in Lemma~\ref{lem:filling}. This gives the continuum filling with
+uniform density bounds and energy $CLB$.
+Independent sampling with density $\rho$ in each
+mass-one cell still has density at most $C^n/n!$ and expected point
+energy at most the continuum energy plus $Cn$.
+
+In \eqref{eq:localself}, the last integral becomes $-4\pi\int u\mu_N$,
+still bounded below by $-Cn^\circ$.
+Convolution no longer preserves the background field exactly, but
+\[
+ \norm{\nabla b-\nabla b*\vartheta}_\infty
+ \leq \Lambda\norm{\nabla(g-g*\vartheta)}_1\leq C\Lambda.
+\]
+The kernel in the last norm is supported in a fixed disk and has an
+integrable $1/|x|$ singularity. Hence the required comparison becomes
+\[
+ \int_S|E_\eta|^2\geq
+ \tfrac12 W(Q_R)+2\pi n^\circ\log(1/\eta)-Cn^\circ-CR^2.
+\]
+Also $|b*\sigma_\eta-b|\leq C\Lambda\eta^2$.
+The background correction in \eqref{eq:hybrid} costs at most
+$Cn\eta^2$, so the mean gain \eqref{eq:gain} holds with $1/(8\pi)$ in place of
+$1/(4\pi)$ and another $CR^2$ term.
+The divergence-based count bound uses only $\mu_N\leq\Lambda$.
+The same good-event construction and area-order iteration now apply.
+
+Finally, every cutoff error in the discrepancy proofs is bounded by
+$\Lambda$ times the area of its boundary strip; the linear-statistic
+identity uses the new divergence equation without change.
+The correlation argument uses the bounded averaging cost already proved.
+These observations establish all the asserted estimates.
+\end{proof}
+
+
+\section{Smooth fluctuations from the local law}\label{sec:local}
+From now on the background is again constant. Write $h=g*\nu_N$ and
+let $\sigma_i$ be uniform probability on $\partial B(x_i,r_i)$.
+The definition of the truncated field gives
 \begin{equation}\label{eq:div}
  -\operatorname{div}E^{\rm tr}=2\pi\left(\sum_i\sigma_i-
  \one_{\Sigma_N}\,dy\right).
 \end{equation}
-For a set $U$, let $W(U)=\int_U|E^{\rm tr}|^2+X_N(U)$, and let
-$U^{+b}=\{z:\operatorname{dist}(z,U)\leq b\}$.
-
-\begin{analyticinput}[Microscopic local law]\label{in:local}
-For some fixed $a_*\geq1$ and $c,K>0$, every bulk square $Q$ of side $a_*$
-satisfies
-\begin{equation}\label{eq:micro}
- \E e^{cW(Q)}\leq K.
-\end{equation}
-\end{analyticinput}
-This is the fixed-scale consequence of \cite[Theorem 1, (1.18),
-and Lemma B.2]{AS}: Lemma B.2 converts their local energy into the
-truncated electric energy. Separate exponential bounds on energy and
-count combine by Cauchy--Schwarz, after decreasing $c$.
-The same specialization is explained in \cite[Appendix B.1]{Leb};
-no additional result of that paper is needed for this input.
-If $U$ is covered by $m$ such squares, H\"older and Minkowski give
+Fix a microscopic side length $a_*\geq1$ and the constants from
+Theorem~\ref{thm:micro}. If $U$ is covered by $m$ such squares, H\"older and Minkowski give
 \begin{equation}\label{eq:cover}
- \E e^{cW(U)/m}\leq K,\qquad
- \norm{W(U)}_p\leq C_p m\quad(1\leq p<\infty).
+ \E e^{c\mathcal W(U)/m}\leq K,\qquad
+ \norm{\mathcal W(U)}_p\leq C_p m\quad(1\leq p<\infty).
 \end{equation}
-Indeed $W(U)\leq\sum_{j=1}^mW(Q_j)$, and the individual moments are
+Indeed $\mathcal W(U)\leq\sum_{j=1}^m\mathcal W(Q_j)$, and the individual moments are
 bounded by \eqref{eq:micro}. Independence is unnecessary.
 
 \begin{lemma}[First variation, including the point singularities]\label{lem:stress}
@@ -193,7 +1202,7 @@ Let $v$ be a smooth vector field compactly supported in the bulk and put
 \]
 For $U=(\operatorname{supp}Dv)^{+1}$,
 \begin{equation}\label{eq:stress}
- |\mathcal A(v)|\leq C\norm{Dv}_\infty W(U).
+ |\mathcal A(v)|\leq C\norm{Dv}_\infty \mathcal W(U).
 \end{equation}
 This is the derivative of the energy when both the particles and the
 background are pushed by $\mathrm{Id}+tv$ at $t=0$.
@@ -244,7 +1253,7 @@ in $U$. Sum the bounds and use $\sqrt{1+b}\leq1+b$.
 \end{proof}
 
 Fix a grid of microscopic squares, and let $Q^+$ denote a fixed
-enlargement. The local law gives $\|W(Q^+)\|_p\leq C_p$ for each fixed
+enlargement. The local law gives $\|\mathcal W(Q^+)\|_p\leq C_p$ for each fixed
 $p<\infty$. The proof of the first-variation lemma, keeping the local
 supremum of $|Dv|$ in each term, gives
 \begin{equation}\label{eq:weightedstress}
@@ -263,14 +1272,15 @@ Let $f$ be smooth and compactly supported in the bulk, set
 $U=(\operatorname{supp}\nabla f)^{+1}$ and $M_j=\norm{D^jf}_\infty$.
 Then
 \begin{equation}\label{eq:smoothgeneral}
- \norm{\Fl(f)}_2\leq C\left(M_2\norm{W(U)}_2+
-                     M_1\sqrt{\E X_N(U)}\right).
+ \norm{\Fl(f)}_p\leq C\left(M_2\norm{\mathcal W(U)}_p+
+                     M_1\norm{X_N(U)}_{p/2}^{1/2}\right),
+ \qquad p\in\{2,4,8\}.
 \end{equation}
 If $\Lambda$ contains $\operatorname{supp}\nabla f$ in its interior and
 $\F_\Lambda=\sigma(X_N|_{\Sigma_N\setminus\Lambda})$, then
 \begin{equation}\label{eq:conditionalmean}
  \norm{\E[\Fl(f)\mid\F_\Lambda]}_2
- \leq C M_2\norm{W(U)}_2.
+ \leq C M_2\norm{\mathcal W(U)}_2.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -293,36 +1303,35 @@ Since $\int\nabla f\cdot\nabla h=2\pi\Fl(f)$, this reads
  \mathcal R_f=\frac{X_N(\Delta f)}{2\pi\beta}
                    -\frac{\mathcal A(\nabla f)}{2\pi}.
 \end{equation}
-Lemma~\ref{lem:stress} gives $|\mathcal R_f|\leq CM_2W(U)$.
-Take $G=\Fl(f)$, apply Cauchy--Schwarz, and solve
-$z^2\leq az+b$, using $z\leq a+\sqrt b$. This proves
-\eqref{eq:smoothgeneral}. For the conditional assertion take any bounded
+Lemma~\ref{lem:stress} gives $|\mathcal R_f|\leq CM_2\mathcal W(U)$.
+For $p\in\{2,4,8\}$ take $G=\Fl(f)^{p-1}$ and apply H\"older.
+With $z=\norm{\Fl(f)}_p$, this gives the single moment inequality
+\[
+ z^p\leq z^{p-1}\norm{\mathcal R_f}_p+
+ C(p-1)z^{p-2}M_1^2\norm{X_N(U)}_{p/2}.
+\]
+If $z>0$, divide by $z^{p-2}$ and use
+$z^2\leq az+b\Rightarrow z\leq a+\sqrt b$; the case $z=0$ is immediate.
+This proves \eqref{eq:smoothgeneral}. For the conditional assertion take any bounded
 exterior-measurable $G$. The flow leaves $G$ exactly unchanged, so its
 derivative term is zero even if $G$ is not smooth. Thus
 $\E[\Fl(f)\mid\F_\Lambda]=\E[\mathcal R_f\mid\F_\Lambda]$;
 conditional expectation contracts $L^2$.
 \end{proof}
 
-\begin{lemma}[Smooth fourth moments]\label{lem:smoothfourth}
+\begin{lemma}[Smooth moments]\label{lem:smoothmoments}
 If $f$ is supported in a bulk disk of radius $Cr$, with $r\geq a_*$,
 then
-\begin{equation}\label{eq:smoothfourth}
- \|\Fl(f)\|_4\leq C\bigl(r^2\|D^2f\|_\infty+
+\begin{equation}\label{eq:smoothmoments}
+ \|\Fl(f)\|_p\leq C\bigl(r^2\|D^2f\|_\infty+
                                    r\|\nabla f\|_\infty\bigr).
 \end{equation}
-The constant may depend on the fixed support factor.
+Here $p\in\{2,4,8\}$; the constant may depend on the fixed support factor.
 \end{lemma}
 \begin{proof}
-Take $G=\Fl(f)^3$ in \eqref{eq:ward} and apply H\"older.
-With $z=\|\Fl(f)\|_4$,
-\[
- z^4\leq z^3\|\mathcal R_f\|_4+
-            Cz^2\|\nabla f\|_\infty^2\|X_N(\operatorname{supp}\nabla f)\|_2.
-\]
-Equations \eqref{eq:stress} and \eqref{eq:cover} give
-$\|\mathcal R_f\|_4\leq Cr^2\|D^2f\|_\infty$ and
-$\|X_N(\operatorname{supp}\nabla f)\|_2\leq Cr^2$.
-Divide by $z^2$ when $z>0$ and solve the quadratic inequality.
+Apply \eqref{eq:smoothgeneral} and cover $U$ by $O(r^2)$
+microscopic squares. Equation \eqref{eq:cover} gives
+$\norm{\mathcal W(U)}_p+\norm{X_N(U)}_{p/2}\leq Cr^2$.
 Real and imaginary parts give the same assertion for complex $f$.
 \end{proof}
 
@@ -334,23 +1343,26 @@ whenever its support and a fixed enlargement are in the bulk:
 $M_2=O(s^{-2})$, $M_1=O(s^{-1})$, and $U$ has an $O(s^2)$-square
 cover. 
 
-\section{Localized translations with small symmetric cost}\label{sec:translation}
-\begin{proposition}[Symmetric translation cost]\label{prop:translation}
+\section{Infinitesimal localized translations}\label{sec:translation}
+\begin{proposition}[Small density derivatives]\label{prop:translation}
 Let $\ell$ be sufficiently large, $T=10\ell e^\ell$, and suppose
 $B(\omega,T)$ is in the bulk. For every unit vector $u$ there is a smooth
-area-preserving flow $\Phi_s$, with $\Phi_{-s}=\Phi_s^{-1}$, which for
-$|s|\leq\ell/10$ is translation by $su$ on $B(\omega,\ell/4)$ and
-the identity outside $B(\omega,T/5)$, and satisfies
-\begin{equation}\label{eq:symcost}
- \|\Delta_sH\|_2\leq C s^2/\ell,\qquad
- \Delta_sH(X)=\frac{H_N(\Phi_sX)+H_N(\Phi_{-s}X)}2-H_N(X).
+divergence-free field $w$ whose flow $\Phi_s$ is translation by $su$
+on $B(\omega,\ell/4)$ for $|s|\leq\ell/10$ and the identity outside
+$B(\omega,T/5)$. With $\mathcal L_w=\sum_iw(x_i)\cdot\nabla_i$ and
+$p_N=Z_{N,\beta}^{-1}e^{-\beta H_N}$, it satisfies
+\begin{equation}\label{eq:densitybounds}
+ \|\mathcal A(w)\|_8\leq C\ell^{-1/2},\qquad
+ \|K_w\|_4\leq C\ell^{-1},\qquad
+ K_w=\frac{\mathcal L_w^2p_N}{p_N}.
 \end{equation}
 \end{proposition}
 
-We estimate the quadratic remainder as a two-variable statistic and
-split the remaining first variation into a divergence-free field and
-a small explicit correction. Write $B_r=B(0,r)$; the estimates below
-translate to any bulk center.
+We estimate the infinitesimal quadratic kernel, then split the
+acceleration $(Dw)w$ into a divergence-free field and a smaller
+explicit correction. All moments used below follow from
+Theorem~\ref{thm:micro}; order eight suffices.
+Write $B_r=B(0,r)$; the estimates translate to any bulk center.
 
 \subsection{Estimating a smooth two-variable statistic}
 \begin{lemma}[Separated smooth factors]\label{lem:tensor}
@@ -363,7 +1375,7 @@ of radii $Cr$ and $Ct$, with $r,t$ above the microscopic scale, and
 \]
 Then
 \begin{equation}\label{eq:tensorbound}
- \left\|\iint K(x,y)\,d\nu_N(x)\,d\nu_N(y)\right\|_2\leq CM.
+ \left\|\iint K(x,y)\,d\nu_N(x)\,d\nu_N(y)\right\|_p\leq CM,\qquad p\in\{1,2,4\}.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -373,10 +1385,10 @@ coefficients satisfy
 $|c_{mn}|\leq CM(1+|m|+|n|)^{-12}$, by six integrations by parts
 with $1-\Delta_{x,y}$. Insert fixed smooth cutoffs equal to one on
 the original support. The kernel becomes an absolutely convergent sum
-$c_{mn}f_m(x)g_n(y)$, where \eqref{eq:smoothfourth} gives
+$c_{mn}f_m(x)g_n(y)$, where \eqref{eq:smoothmoments} gives
 \[
- \|\Fl(f_m)\|_4\leq C(1+|m|)^2,\qquad
- \|\Fl(g_n)\|_4\leq C(1+|n|)^2.
+ \|\Fl(f_m)\|_{2p}\leq C(1+|m|)^2,\qquad
+ \|\Fl(g_n)\|_{2p}\leq C(1+|n|)^2.
 \]
 H\"older and summation prove \eqref{eq:tensorbound}; the relevant
 series has dimension four and is summable. No independence is used.
@@ -395,7 +1407,7 @@ Let $\zeta_R=\zeta(\cdot/R)$, where $\zeta$ is a fixed smooth cutoff
  equal to one on $B_1$ and zero outside $B_2$, and suppose $B_{20R}$ is in the bulk. Set
 $U_R=g*((1-\zeta_R)\nu_N)$. Then
 \begin{equation}\label{eq:farfield}
- \left\|\sup_{B_{R/4}}|D^2U_R|\right\|_4\leq C/R.
+ \left\|\sup_{B_{R/4}}|D^2U_R|\right\|_p\leq C/R,\qquad p\in\{2,4,8\}.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -405,26 +1417,31 @@ For $x\in B_{R/2}$ the mean-value property expresses $D^2U_R(x)$ as
 the integral of $\nabla U_R$ against a derivative of $\eta(\cdot-x)$.
 Substitute $\nabla U_R=\nabla h-\nabla g*(\zeta_R\nu_N)$.
 
-The contribution of $E^{\rm tr}$ in $\nabla h$ has $L^4$ norm at most
+The contribution of $E^{\rm tr}$ in $\nabla h$ has $L^p$ norm at most
 \[
- C R^{-3}\left\|\int_{B_R}|E^{\rm tr}|\right\|_4
- \leq C R^{-2}\left\|\int_{B_R}|E^{\rm tr}|^2\right\|_2^{1/2}
+ C R^{-3}\left\|\int_{B_R}|E^{\rm tr}|\right\|_p
+ \leq C R^{-2}\left\|\int_{B_R}|E^{\rm tr}|^2\right\|_{p/2}^{1/2}
  \leq C/R.
 \]
 The truncation correction also costs $C/R$:
 $\|\nabla f_{r_i}\|_1=2\pi r_i\leq C$, whereas
-$\|X_N(B_{2R})\|_4\leq CR^2$.
+$\|X_N(B_{2R})\|_p\leq CR^2$.
 
 The remaining contribution is $\Fl(F_{R,x})$, where
 \[
  F_{R,x}(y)=\zeta_R(y)\int D\eta(z-x)\,\nabla g(z-y)\,dz.
 \]
-Componentwise, this is smooth, supported in $B_{2R}$, and satisfies
-$\|D_y^kF_{R,x}\|_\infty\leq C_kR^{-2-k}$.
-These bounds follow by scaling; derivatives can be put on the smooth
-kernel, since $\nabla g$ is locally integrable. Equation
-\eqref{eq:smoothfourth} bounds this contribution by $CR^{-2}$.
-We have proved the pointwise-in-$x$ $L^4$ bound $C/R$ on $B_{R/2}$.
+Componentwise, this is smooth, supported in $B_{2R}$, and
+$\|\nabla F_{R,x}\|_\infty\leq CR^{-3}$ by scaling, putting
+derivatives on the smooth kernel. A direct use of \eqref{eq:div},
+including the error between a point value and its circle average, gives
+\[
+ |\Fl(F_{R,x})|\leq CR^{-3}
+       \left(\int_{B_{3R}}|E^{\rm tr}|+X_N(B_{3R})\right).
+\]
+Its $L^p$ norm is at most $C/R$ by \eqref{eq:cover} and Cauchy--Schwarz.
+Thus this step needs no smooth-statistic bound.
+We have proved the pointwise-in-$x$ $L^p$ bound $C/R$ on $B_{R/2}$.
 Finally the harmonic mean-value inequality gives
 \[
  \sup_{B_{R/4}}|D^2U_R|
@@ -433,327 +1450,209 @@ Finally the harmonic mean-value inequality gives
 Minkowski proves \eqref{eq:farfield}.
 \end{proof}
 
-\subsection{The quadratic remainder}
-In the next lemma $a$ is a large inner radius, not the microscopic
-grid size. Put $\rho(x)=a+|x|$, assume $b\geq2a$, $R\geq10b$,
-and suppose $B_{20R}$ is in the bulk. Constants in derivative bounds
-are fixed independently of $a,b,R$; bounds up to order $14$ suffice.
+\subsection{The infinitesimal quadratic kernel}
+Put $\rho(x)=a+|x|$, where $a$ is a large inner radius. Assume
+$b\geq2a$, $R\geq10b$, and $B_{20R}$ is in the bulk.
+Constants in derivative bounds are fixed independently of $a,b,R$;
+derivatives through order fourteen suffice.
 
 \begin{lemma}[Quadratic kernels]\label{lem:quadratic}
-Let $0<\varepsilon\leq1$ and $0\leq t\leq a/10$.
-Let $\psi$ be supported in $B_b$, constant on $B_{a/2}$, with
-$\|D\psi\|_\infty\leq1/2$, and suppose
-\[
- \|\psi\|_\infty\leq C t,\qquad
- |D^k\psi(x)|\leq C_k t\varepsilon\,\rho(x)^{-k}\quad(k\geq1).
-\]
 Define
 \[
- \mathcal B(\psi)=\frac12\iint_{x\ne y}
- \bigl[g(x-y+\psi(x)-\psi(y))-g(x-y)
-       -\nabla g(x-y)\cdot(\psi(x)-\psi(y))\bigr]\,d\nu_N(x)\,d\nu_N(y).
+ \mathcal Q(z)=\frac12\iint_{x\ne y}
+ D^2g(x-y)[z(x)-z(y),z(x)-z(y)]\,d\nu_N(x)\,d\nu_N(y).
 \]
-Then
-\begin{equation}\label{eq:Bremainder}
- \|\mathcal B(\psi)\|_2
- \leq Ct^2\left\{\varepsilon^2(1+\log(b/a))+b^2/R\right\}.
+If $w$ is supported in $B_b$, constant on $B_{a/2}$, and
+$\|w\|_\infty\leq C$, $|D^kw|\leq C_k\varepsilon\rho^{-k}$
+for $k\geq1$ and $0<\varepsilon\leq1$, then, for $p=1,2,4$,
+\begin{equation}\label{eq:Qtranslation}
+ \|\mathcal Q(w)\|_p
+ \leq C\{\varepsilon^2(1+\log(b/a))+b^2/R\}.
 \end{equation}
-Also, if $v$ is supported in $B_b$ and
-$|D^kv(x)|\leq C_k A\rho(x)^{-1-k}$ for $k\geq0$, then
+If instead $z$ is supported in $B_b$ and
+$|D^kz|\leq C_k A\rho^{-1-k}$ for $k\geq0$, then
 \begin{equation}\label{eq:Qbound}
- \left\|\mathcal Q(v)\right\|_2
- \leq C\frac{A^2}{a^2}(1+b^2/R),\qquad
- \mathcal Q(v)=\frac12\iint_{x\ne y}
- D^2g(x-y)[v(x)-v(y),v(x)-v(y)]\,d\nu_N(x)\,d\nu_N(y).
+ \|\mathcal Q(z)\|_p\leq C A^2a^{-2}(1+b^2/R).
 \end{equation}
 \end{lemma}
 \begin{proof}
 First insert $\zeta_R(x)\zeta_R(y)$ in the double integral.
-Taylor's formula for the first kernel is
-\begin{equation}\label{eq:taylorkernel}
- \int_0^1(1-u)D^2g(x-y+u(\psi(x)-\psi(y)))
-             [\psi(x)-\psi(y),\psi(x)-\psi(y)]\,du.
-\end{equation}
-All shifted distances are comparable to $|x-y|$.
+Use smooth dyadic radial cutoffs, starting with a disk of radius $O(a)$
+and then regions of radii $r=2^ja$. For comparable radial regions,
+divide separations $d=|x-y|$ dyadically from a fixed microscopic scale
+$d_0$ to $Cr$. Localize $x,y$ to squares of side $cd$, with $c$ a
+small fixed constant. There are $O((r/d)^2)$ interacting square pairs:
+each $x$-square has only $O(1)$ partners at distance comparable to $d$.
+Multiplying grid cutoffs by a cutoff of $(x-y)/d$ gives derivatives
+of order $k$ bounded by $C_kd^{-k}$.
 
-Use smooth dyadic radial cutoffs: the first region is a disk of radius
-$O(a)$, and the subsequent regions have radii $r=2^ja$.
-For two comparable radial regions, further divide according to the
-separation $d=|x-y|$, dyadically from the fixed microscopic scale
-$d_0$ up to $Cr$. On a region with $d\geq d_0$, localize $x$ and $y$
-to squares of side $cd$, where $c$ is a small fixed constant.
-There are $O((r/d)^2)$ interacting pairs of squares: each $x$-square
-has only $O(1)$ possible partners at distance comparable to $d$.
-All pair cutoffs have derivatives of order $k$ bounded by $C_kd^{-k}$.
-Such a partition is obtained by multiplying a grid partition in each
-variable by a smooth cutoff of $(x-y)/d$.
+For $w$, the kernel and its rescaled derivatives on each pair are
+bounded by $C\varepsilon^2/r^2$. Indeed
+$|w(x)-w(y)|\leq C\varepsilon d/r$, using a segment for $d\ll r$
+and radial/angular paths otherwise. Differentiation and
+$|D^kg(z)|\leq C_k|z|^{-k}$ give the same bounds through order twelve.
+Lemma~\ref{lem:tensor} bounds the contribution at this separation by
+$C(r/d)^2\varepsilon^2/r^2=C\varepsilon^2/d^2$.
+Its dyadic sum is bounded by $C\varepsilon^2$ per radial region.
+For $d<d_0$, use the pointwise kernel bound and
+$\|(X_N(Q^+)+|Q^+|)^2\|_p\leq C$ on $O(r^2)$ microscopic squares.
+Only $O(1+\log(b/a))$ comparable radial regions contribute.
 
-On each pair the kernel \eqref{eq:taylorkernel}, including its
-derivatives in the rescaled variables, is bounded by
-$Ct^2\varepsilon^2/r^2$. Indeed
-$|\psi(x)-\psi(y)|\leq Ct\varepsilon d/r$ (use a segment for
-$d\ll r$, and radial/angular paths otherwise).
-Differentiation and $|D^kg(z)|\leq C_k|z|^{-k}$ give the stated
-bounds through order $12$. Lemma~\ref{lem:tensor} bounds the
-$L^2$ contribution of all pairs at this separation by
-\[
- C(r/d)^2\,t^2\varepsilon^2/r^2
-                  =Ct^2\varepsilon^2/d^2.
-\]
-The dyadic sum over $d\geq d_0$ is bounded uniformly in $r$.
-For $d<d_0$ the kernel is still bounded by
-$Ct^2\varepsilon^2/r^2$; cover by $O(r^2)$ fixed-size squares
-and use $\|(X_N(Q^+)+|Q^+|)^2\|_2\leq C$.
-This costs $Ct^2\varepsilon^2$ as well.
-Only $O(1+\log(b/a))$ radial regions contribute.
-
-For noncomparable radial regions of radii $r=2^ia$ and $q=2^ja$,
-$j\geq i+3$, a radial path followed by an angular path gives
-\[
- |\psi(x)-\psi(y)|\leq Ct\varepsilon(1+j-i).
-\]
+For noncomparable scales $r=2^ia$, $t=2^ja$, $j\geq i+3$,
+a radial and angular path gives $|w(x)-w(y)|\leq C\varepsilon(1+j-i)$.
 The kernel and its rescaled derivatives are bounded by
-$Ct^2\varepsilon^2(1+j-i)^2/q^2$.
-One application of Lemma~\ref{lem:tensor} per pair of radial regions
-therefore gives a total bounded by
+$C\varepsilon^2(1+j-i)^2/t^2$. Lemma~\ref{lem:tensor} gives a total
 \[
- Ct^2\varepsilon^2 a^{-2}
+ C\varepsilon^2a^{-2}
        \sum_{j\geq0}4^{-j}\sum_{i=0}^j(1+j-i)^2
-       \leq Ct^2\varepsilon^2/a^2.
+ \leq C\varepsilon^2/a^2.
 \]
-The zero displacement outside $B_b$ causes no difficulty.
+For the decaying field $z$, replace the comparable and noncomparable
+kernel bounds by $CA^2/r^4$ and $CA^2/(r^2t^2)$.
+The corresponding sums are $CA^2/a^2$ and $CA^2/a^4$.
 
-For $\mathcal Q(v)$ the same argument uses
-$CA^2/r^4$ in place of $Ct^2\varepsilon^2/r^2$ on comparable regions,
-and $CA^2/(r^2q^2)$ on noncomparable ones. The respective sums are
+To remove the cutoff, observe that both kernels vanish when both
+points are outside $B_b$. Since $\zeta_R=1$ on $B_b$, the omitted
+part is exactly
 \[
- C\sum_{r=2^ja} A^2/r^2\leq CA^2/a^2,\qquad
- C\sum_{q\geq4r} A^2/(r^2q^2)\leq CA^2/a^4.
+ \int D^2U_R(x)[z(x),z(x)]\,d\nu_N(x),
 \]
-
-It remains to remove the artificial cutoff $\zeta_R$.
-Both kernels vanish if both points are outside $B_b$.
-By symmetry, the omitted part of $\mathcal B(\psi)$ is exactly
-\[
- \int\bigl[U_R(x+\psi(x))-U_R(x)
-                       -\nabla U_R(x)\cdot\psi(x)\bigr]\,d\nu_N(x).
-\]
-It is bounded by
-$Ct^2(X_N(B_b)+|B_b|)\sup_{B_{R/4}}|D^2U_R|$.
-Here $x+\psi(x)\in B_{2b}$: a map with displacement supported in
-$B_b$ and Lipschitz constant at most $1/2$ moves points by at most
-$b$ there. Lemma~\ref{lem:farfield} and H\"older give the $L^2$ bound
-$Ct^2b^2/R$. For $\mathcal Q(v)$ the omitted integrand is
-$D^2U_R(x)[v(x),v(x)]$, which costs
-$CA^2b^2/(a^2R)$. These are the remaining terms in the lemma.
+with $z=w$ in the first case. Lemma~\ref{lem:farfield} in $L^{2p}$,
+the $L^{2p}$ count bound and H\"older give respectively $Cb^2/R$
+and $CA^2b^2/(a^2R)$, completing the proof.
 \end{proof}
 
-\subsection{Divergence-free first variations}
-\begin{lemma}\label{lem:score}
-Suppose $v$ is divergence-free, supported in $B_b$, and
-$|D^kv(x)|\leq C_kA(a+|x|)^{-1-k}$.
-If $R\geq\max(10b,b^2)$ and $B_{20R}$ is in the bulk, then
-\begin{equation}\label{eq:scorebound}
- \|\mathcal A(v)\|_2\leq CA/a.
-\end{equation}
-\end{lemma}
-\begin{proof}
-Let $\mathcal L_v=\sum_i v(x_i)\cdot\nabla_i$.
-Since $\operatorname{div}v=0$ and $v$ is compactly supported in the bulk,
-$\mathcal L_vH_N=\mathcal A(v)$.
-Gibbs integration by parts thus gives
-$\E[G\mathcal A(v)]=\beta^{-1}\E[\mathcal L_vG]$.
-Differentiating the pair expression for $\mathcal A(v)$ gives exactly
-\[
- \mathcal L_v\mathcal A(v)=\mathcal Q(v)+\mathcal A((Dv)v),
- \qquad
- \E\mathcal A(v)^2
-       =\beta^{-1}\E\{\mathcal Q(v)+\mathcal A((Dv)v)\}.
-\]
-These differentiations are legitimate at collisions by cancellation:
-the differences of velocities cancel the derivatives of $\log$.
-Alternatively differentiate the smooth flow before integrating; for
-fixed $N$ the first two energy derivatives are bounded by constants
-times $N^2$, uniformly in the minimum interparticle distance.
-
-Lemma~\ref{lem:quadratic} bounds the first expectation by $CA^2/a^2$.
-For the second,
-$|D((Dv)v)(x)|\leq CA^2(a+|x|)^{-4}$, so
-\eqref{eq:weightedstress} bounds its absolute expectation by
-\[
- CA^2\int_{\R^2}(a+|x|)^{-4}\,dx\leq CA^2/a^2.
-\]
-Taking square roots proves \eqref{eq:scorebound}.
-\end{proof}
-
-\subsection{The flow and its small divergence correction}
+\subsection{The flow and its acceleration}
 Translate the center to zero and rotate $u$ to $e_1$.
-Let $a$ be large, $m\geq1$, $b=ae^m$, $\varepsilon=1/m$.
-Choose a fixed smooth nonincreasing $\chi:\R\to[0,1]$ equal to one
-on $(-\infty,0]$ and zero on $[1,\infty)$, and set
+Choose a fixed smooth nonincreasing $\chi$, equal to one on
+$(-\infty,0]$ and zero on $[1,\infty)$. Write
+$\nabla^\perp=(\partial_2,-\partial_1)$ and set
 \[
- F(x)=x_2\chi\left(\frac{\log(|x|/a)}m\right),\qquad
- w=(\partial_2F,-\partial_1F).
+ b=ae^m,\qquad h(x)=\chi(\log(|x|/a)/m),\qquad
+ F(x)=x_2h(x),\qquad w=\nabla^\perp F.
 \]
-The expression extends smoothly through zero because $F=x_2$ on $B_a$.
-Thus $\operatorname{div}w=0$, $w=e_1$ on $B_a$, and $w=0$ outside
-$B_b$. Moreover $\|w\|_\infty\leq2$ for sufficiently large $m$, and
-\begin{equation}\label{eq:velocity}
- |D^kw(x)|\leq C_k\varepsilon(a+|x|)^{-k}\qquad(k\geq1).
-\end{equation}
-Let $\Phi_s$ be its flow and write
-$\psi_s=\Phi_s-\mathrm{Id}$ and $\gamma=(\psi_s+\psi_{-s})/2$.
-For $|s|\leq a/10$, the flow is translation on $B_{a/2}$, fixes
-$B_b^c$, and is area-preserving. The flow equation gives
-\begin{align}
- \|\psi_s\|_\infty&\leq2|s|,&
- |D^k\psi_s(x)|&\leq C_k|s|\varepsilon(a+|x|)^{-k}\quad(k\geq1),
- \label{eq:flowderivatives}\\
- |D^k\gamma(x)|&\leq C_ks^2\varepsilon(a+|x|)^{-1-k}\quad(k\geq0).
- \label{eq:gammaderivatives}
-\end{align}
-To verify these bounds, trajectories move by at most $2|s|$, so
-$a+|\Phi_s(x)|$ is comparable to $a+|x|$.
-Differentiate $\partial_s\Phi_s=w(\Phi_s)$ and apply Gronwall, then
-induct on $k$. For \eqref{eq:gammaderivatives}, use
-$\partial_s^2\Phi_s=(Dw)w(\Phi_s)$ and the symmetric second-difference
-formula. The fields $\gamma$ and all its derivatives vanish on
-$B_{a/2}$ and outside $B_b$.
+The field is divergence-free, equals $e_1$ on $B_a$, and vanishes
+outside $B_b$. For large $m$, $\|w\|_\infty\leq2$, and
+$|D^kw|\leq C_km^{-1}\rho^{-k}$ for $k\geq1$.
+Its flow preserves area and is translation on $B_{a/2}$ for
+$|s|\leq a/10$.
 
-\begin{lemma}[An explicit divergence correction]\label{lem:correction}
-There is a smooth vector field $q$, zero on $B_{a/2}$ and outside $B_b$,
-such that
-\begin{equation}\label{eq:qbound}
- \operatorname{div}q=\operatorname{div}\gamma,\qquad
- |D^kq(x)|\leq C_ks^2\varepsilon^2(a+|x|)^{-1-k}\quad(k\geq0).
+The acceleration has a useful product-rule splitting. Set
+$\xi=\nabla^\perp h$, so $w=he_1+x_2\xi$. Then
+\begin{equation}\label{eq:accelerationcorrection}
+ a_w:=(Dw)w=v+q,\qquad
+ v=\nabla^\perp(x_2h\partial_1h),\qquad
+ q=x_2^2(D\xi)\xi-2x_2(\partial_1h)\xi.
 \end{equation}
-\end{lemma}
-\begin{proof}
-Area preservation in dimension two gives the exact identity
-$\operatorname{div}\psi_s=-\det D\psi_s$.
-Consequently $f=\operatorname{div}\gamma$ satisfies
-\begin{equation}\label{eq:divbounds}
- |D^kf(x)|\leq C_ks^2\varepsilon^2(a+|x|)^{-2-k}.
+Indeed $\xi\cdot\nabla h=0$, $\xi_2=-\partial_1h$, and
+$(D\xi)e_1=\nabla^\perp\partial_1h$; expanding both sides proves
+the identity. Since $v$ is a rotated gradient, it is divergence-free.
+Every term of $q$ contains two differentiated factors of $h$, gaining
+two powers of $m^{-1}$ rather than one. Consequently
+\begin{equation}\label{eq:accelerationbounds}
+ |D^kq|\leq C_km^{-2}\rho^{-1-k},\qquad
+ |D^kv|\leq C_km^{-1}\rho^{-1-k}.
 \end{equation}
-We also need the cancellation
-\begin{equation}\label{eq:fluxbound}
- \left|\int_{B_r}f\right|\leq Cs^2\varepsilon^2
-                  \qquad\text{for every }r.
-\end{equation}
-Indeed, Green's formula gives, for a smooth planar map $\psi$,
-\[
- \int_{B_r}\det D\psi
-   =\frac12\int_0^{2\pi}\psi(re^{i\theta})
-                    \mathbin{\times}\partial_\theta\psi(re^{i\theta})\,d\theta,
- \qquad z\times z'=z_1z'_2-z_2z'_1.
-\]
-Subtract the angular mean of $\psi$ in the first factor; its contribution
-is zero. Equation \eqref{eq:flowderivatives} bounds both the angular
-oscillation of $\psi_{\pm s}$ and its angular derivative by
-$C|s|\varepsilon$. Average the two determinant identities to obtain
-\eqref{eq:fluxbound}.
+They vanish on $B_a$ and outside $B_b$ and are smooth at the endpoints.
+The splitting itself holds for any smooth scalar cutoff $h$;
+radial symmetry is used only to obtain the stated derivative bounds.
 
-Here is a direct solution of the divergence equation. In polar coordinates
-put $\bar f(r)=(2\pi)^{-1}\int_0^{2\pi}f(r,\theta)\,d\theta$, and let
-$P$ be the periodic, mean-zero angular primitive on mean-zero functions.
-Define
-\[
- M(r)=\int_0^r t\bar f(t)\,dt,\qquad
- q(r,\theta)=\frac{M(r)}r e_r
-                  +rP(f(r,\cdot)-\bar f(r))(\theta)e_\theta.
-\]
-Then $\operatorname{div}q=f$. By \eqref{eq:fluxbound},
-$|M(r)|\leq Cs^2\varepsilon^2$; equation \eqref{eq:divbounds}
-bounds all its derivatives and those of the angular term.
-This proves \eqref{eq:qbound}.
-Since $f=0$ on $B_{a/2}$ and outside $B_b$, and $\int f=0$,
-the field $q$ vanishes there as well. There is no singularity at the origin.
-\end{proof}
+\subsection{Gibbs scores}
+For a smooth divergence-free field $z$ compactly supported in the bulk,
+put $\mathcal L_z=\sum_i z(x_i)\cdot\nabla_i$. Gibbs integration by
+parts and differentiation along its flow give
+\begin{equation}\label{eq:scoreidentity}
+ \mathcal L_zH_N=\mathcal A(z),\qquad
+ \E[G\mathcal A(z)]=\beta^{-1}\E\mathcal L_zG,\qquad
+ B_z:=\mathcal L_z\mathcal A(z)=\mathcal Q(z)+\mathcal A((Dz)z).
+\end{equation}
+For the last identity, transport both particles and background: the
+background is unchanged by the divergence-free flow. Velocity
+differences cancel the derivatives of the logarithm at collisions.
+At fixed $N$ the first two energy derivatives are bounded uniformly
+in the minimum interparticle distance, justifying these identities
+and the polynomial choices of $G$ below.
 
-The flux estimate is essential. Bounding $\int_{B_r}|f|$ would introduce
-$\log(r/a)$ and lose the small factor that the argument needs.
+Taking $G=\mathcal A(z)^{2p-1}$ and applying H\"older gives
+\begin{equation}\label{eq:scorebootstrap}
+ \|\mathcal A(z)\|_{2p}^2
+ \leq (2p-1)\beta^{-1}\|B_z\|_p,\qquad p=1,2,4.
+\end{equation}
+For a decaying field as in \eqref{eq:Qbound},
+$|D((Dz)z)|\leq CA^2\rho^{-4}$. Hence \eqref{eq:weightedstress},
+Lemma~\ref{lem:quadratic} and \eqref{eq:scorebootstrap} give
+\begin{equation}\label{eq:scorebound}
+ \|\mathcal A(z)\|_{2p}\leq CA/a
+ \quad\text{if }R\geq\max(10b,b^2).
+\end{equation}
+Indeed $\|B_z\|_p\leq CA^2/a^2$ since
+$\int_{\R^2}(a+|x|)^{-4}\,dx\leq C/a^2$.
 
 \begin{proof}[Proof of Proposition~\ref{prop:translation}]
-Take
+Take $a=\ell$, $m=a/10$, $b=ae^m$, and $R=b^4$.
+For large $a$, $20R<T$ and $b<T/5$, so the construction has the
+required support and all auxiliary regions lie in the bulk.
+Lemma~\ref{lem:quadratic} gives $\|\mathcal Q(w)\|_4\leq C/m$.
+For $a_w=v+q$, \eqref{eq:scorebound} with $A=C/m$ gives
+$\|\mathcal A(v)\|_4\leq C/(ma)$, and weighted stress gives
 \[
- a=\ell,\qquad m=a/10,\qquad b=ae^{a/10},\qquad R=b^4.
+ \|\mathcal A(q)\|_4
+ \leq Cm^{-2}\int_{a/2<|x|<2b}|x|^{-2}\,dx\leq C/m.
 \]
-For large $a$, $20R<T$ and $b<T/5$.
-Thus every region used above is in the prescribed bulk.
-The flow has the required support and translation properties. Also $\|D\psi_{\pm s}\|_\infty\leq1/2$ for large $a$.
-
-Because $\Phi_{\pm s}$ preserve the background, the exact energy expansion is
+Consequently $\|B_w\|_4\leq C/m$; \eqref{eq:scorebootstrap} gives
+$\|\mathcal A(w)\|_8^2\leq C/m$. Finally,
 \[
- H_N(\Phi_{\pm s}X)-H_N(X)
-       =\mathcal A(\psi_{\pm s})+\mathcal B(\psi_{\pm s}).
+ K_w=\beta^2\mathcal A(w)^2-\beta B_w,
 \]
-It follows that
-\begin{equation}\label{eq:costsplit}
- \Delta_sH=\mathcal A(\gamma)
-               +\tfrac12\{\mathcal B(\psi_s)+\mathcal B(\psi_{-s})\}.
-\end{equation}
-Lemma~\ref{lem:quadratic} gives
-\[
- \|\mathcal B(\psi_{\pm s})\|_2
- \leq Cs^2\{m^{-2}(1+m)+b^{-2}\}\leq Cs^2/m.
-\]
-
-Let $q$ be the field from Lemma~\ref{lem:correction} and put $v=\gamma-q$.
-This field is divergence-free and satisfies the hypotheses of
-Lemma~\ref{lem:score} with $A=Cs^2/m$. Hence
-\[
- \|\mathcal A(v)\|_2\leq Cs^2/(ma).
-\]
-For the correction, \eqref{eq:weightedstress} and \eqref{eq:qbound} give
-\[
- \|\mathcal A(q)\|_2
- \leq C\frac{s^2}{m^2}\int_{a/3<|x|<2b}|x|^{-2}\,dx
- \leq C\frac{s^2}{m^2}(1+\log(b/a))\leq Cs^2/m.
-\]
-Combine these bounds in \eqref{eq:costsplit} and use $m=a/10=\ell/10$.
+which proves \eqref{eq:densitybounds}.
 \end{proof}
 
-
 \section{Stationarity of bulk limits}\label{sec:bulk}
-\begin{lemma}[Conditional symmetric comparison]\label{lem:TV}
-Let $\mu=\Pp_{N,\beta}$, and let $\Phi$ preserve configuration Lebesgue
-measure and leave the exterior configuration $Y=X_N|_{\Sigma_N\setminus\Lambda}$
-unchanged. Put $\Delta H=(H_N\circ\Phi+H_N\circ\Phi^{-1})/2-H_N$.
-For the conditional laws
-$\mu_Y$ and $\nu_Y=(\Phi_\#\mu_Y+\Phi^{-1}_\#\mu_Y)/2$,
-\begin{equation}\label{eq:conditionalTV}
- \left\|\|\mu_Y-\nu_Y\|_{\rm TV}\right\|_{L^2(Y)}
-       \leq\beta\|(\Delta H)_+\|_2.
-\end{equation}
-Here total variation is $\sup_A|\mu_Y(A)-\nu_Y(A)|$.
-The unconditional total variation is at most $\beta\E(\Delta H)_+$.
+\begin{lemma}[Conditional comparison along a flow]\label{lem:comparison}
+Let $\Phi_s$ be the flow of Proposition~\ref{prop:translation}, supported
+inside $\Lambda$, and let $Y=X_N|_{\Sigma_N\setminus\Lambda}$.
+For $|s|\leq\ell/10$ set
+$M_F=\sup_{|t|\leq|s|}\|F\circ\Phi_t\|_4$.
+For bounded measurable observables $F$,
+\begin{align}
+ \left\|\E[F\circ\Phi_s-F\mid Y]\right\|_2
+      &\leq C|s|M_F/\sqrt\ell,\label{eq:firstcomparison}\\
+ \left\|\E[F-\tfrac12(F\circ\Phi_s+F\circ\Phi_{-s})\mid Y]\right\|_2
+      &\leq Cs^2M_F/\ell.\label{eq:secondcomparison}
+\end{align}
+In particular these estimates apply to $F=D(B)$, bounded at fixed $N$,
+with constants independent of that bound.
 \end{lemma}
 \begin{proof}
 Conditionally on $Y$, the number of interior particles is fixed and
-their density is proportional to $e^{-\beta H_N}$ with the exterior
-held fixed. This follows by disintegrating the Gibbs density;
-the combinatorial factor for the interior labels cancels.
-The map preserves the interior Lebesgue measure. If $p_Y$ is the
-conditional density, AM--GM gives
+their density $p_Y$ is proportional to $e^{-\beta H_N}$.
+Its logarithmic derivatives along the flow equal those of $p_N$.
+Put $G_Y(t)=\E[F\circ\Phi_t\mid Y]$. Volume preservation gives
+$G_Y(t)=\int F(X)p_Y(\Phi_{-t}X)\,dX$. Differentiating this density
+and changing variables back gives
 \[
- q_Y=\tfrac12(p_Y\circ\Phi+p_Y\circ\Phi^{-1})
-                  \geq p_Ye^{-\beta\Delta H}.
+ G_Y'(t)=\beta\E[(F\circ\Phi_t)\mathcal A(w)\mid Y],\qquad
+ G_Y''(t)=\E[(F\circ\Phi_t)K_w\mid Y].
 \]
-Therefore
+These are valid also for bounded measurable $F$: at fixed $N$ the
+energy derivatives and density ratios on a bounded time interval
+are bounded, by the collision cancellation in \eqref{eq:scoreidentity}.
+Alternatively the identities follow by two integrations by parts for
+smooth $F$ and approximation. The exterior variable is fixed by the flow.
+Conditional contraction, H\"older and \eqref{eq:densitybounds} bound
+the two derivatives in $L^2(Y)$ by $CM_F/\sqrt\ell$ and $CM_F/\ell$.
+Integrate the first derivative, or use
 \[
- \|\mu_Y-\nu_Y\|_{\rm TV}
- =\int(p_Y-q_Y)_+
- \leq\E_{\mu_Y}(1-e^{-\beta\Delta H})_+
- \leq\beta\,\E_{\mu_Y}(\Delta H)_+.
+ G_Y(s)+G_Y(-s)-2G_Y(0)
+       =\int_{-|s|}^{|s|}(|s|-|t|)G_Y''(t)\,dt,
 \]
-Conditional expectation contracts $L^2$, proving
-\eqref{eq:conditionalTV}. Without conditioning the same calculation
-gives the last assertion.
+to prove the assertions.
 \end{proof}
 
 \subsection{Passage to a bulk limit}
-Let $X$ be a subsequential local limit of
-$X_{N,x_N}=\sum_i\delta_{x_i-x_N}$ as in the theorem.
+Proposition~\ref{prop:bulk-limits} gives tightness and simplicity of bulk
+limits. Let $X$ be any subsequential local limit of
+$X_{N,x_N}=\sum_i\delta_{x_i-x_N}$ as in Theorem~\ref{thm:hyperuniform}.
 For a fixed smooth $\psi_s=\psi(\cdot/s)$, Portmanteau and
 \eqref{eq:boundeddilations}, with the deterministic centering
 $\int\psi_s$, give
@@ -766,38 +1665,30 @@ of bounded-set indicators and \eqref{eq:cover}.
 
 Fix a vector $v$ and a bounded continuous local observable $F$.
 Use Proposition~\ref{prop:translation} with $\ell=100L$, centered at $x_N$.
-For sufficiently large $L$, the flow agrees with translation by $\pm v$
-throughout the region observed by $F$.
-Lemma~\ref{lem:TV} and \eqref{eq:symcost} give
+For large $L$ the flow agrees with translation by $v$ throughout the
+observed region. Equation~\eqref{eq:firstcomparison} gives
 \[
- \left|\E F(X_{N,x_N})-\tfrac12\E\{F(\theta_vX_{N,x_N})+
-                                      F(\theta_{-v}X_{N,x_N})\}\right|
- \leq C\norm F_\infty\frac{|v|^2}{L},
+ \left|\E F(X_{N,x_N})-\E F(\theta_vX_{N,x_N})\right|
+       \leq C\|F\|_\infty |v|/\sqrt L.
 \]
-where $\theta_v$ translates configurations by $v$.
 First let $N\to\infty$ with $L$ fixed, then $L\to\infty$.
-It follows that $2\E F(X)=\E F(\theta_vX)+\E F(\theta_{-v}X)$.
-Apply this also to $F\circ\theta_{kv}$: the bounded sequence
-$a_k=\E F(\theta_{kv}X)$ has constant first differences, hence is
-constant. Bounded continuous local observables determine the law,
-so $X$ is stationary.
+Bounded continuous local observables determine the law, so $X$ is stationary.
 
 Its mean measure is therefore $\lambda\,dy$.
 Choose $\int\psi\ne0$ in \eqref{eq:limitsmooth}; Jensen gives
 $|(\lambda-1)s^2\int\psi|\leq C_\psi^{1/2}$ for all $s\geq1$, hence
 $\lambda=1$. Theorem~\ref{thm:spectral} now gives perimeter-order disk
 variance and number rigidity, proving the bulk-limit assertions of
-Theorem~\ref{thm:main}.
+Theorem~\ref{thm:hyperuniform}.
 
 \section{Finite-volume hyperuniformity}\label{sec:finite}
-\subsection{Boundary tails and conditional centering}\label{sec:centering}
-\begin{lemma}[Boundary-piece tails]\label{lem:tails}
+\subsection{Boundary moments and conditional centering}\label{sec:centering}
+\begin{lemma}[Boundary-piece moments]\label{lem:boundarymoments}
 Let $B$ be an annular-sector piece of radial and tangential widths
 comparable to $L\geq1$, in the bulk. Uniformly over such pieces and
 their bulk translates,
-\begin{equation}\label{eq:tails}
- \E e^{c|D(B)|/L}\leq C,\qquad
- \norm{D(B)\one_{|D(B)|>Lu}}_2\leq CL e^{-cu}\quad(u\geq1).
+\begin{equation}\label{eq:boundarymoments}
+ \|D(B)\|_4\leq CL.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -806,50 +1697,40 @@ in a fixed-width boundary strip $\Gamma$, covered by $O(L)$ microscopic
 squares. Enlarge $\Gamma$ by one. From \eqref{eq:div}, Cauchy--Schwarz,
 and the fact that each charge is spread by distance at most $1/4$,
 \[
- |D(B)|\leq C\sqrt{L W(\Gamma)}+CW(\Gamma)+CL.
+ |D(B)|\leq C\sqrt{L\mathcal W(\Gamma)}+C\mathcal W(\Gamma)+CL.
 \]
-Consequently $|D(B)|/L\leq C(1+W(\Gamma)/L)$, and
-\eqref{eq:cover} proves the exponential bound. For the tail use
-$z^2\one_{z>u}\leq C e^{cz}e^{-cu/2}$ with a smaller positive $c$,
-and take square roots. In particular $\norm{D(B)}_p\leq C_pL$.
+Equation~\eqref{eq:cover} gives \eqref{eq:boundarymoments}.
 \end{proof}
 
 \begin{proposition}[Conditional centering]\label{prop:center}
 Let $\ell=100L$, $T=10\ell e^\ell$, and suppose
 $\Lambda=B(\omega,T)$ is in the bulk.
-For a boundary piece $B\subset B(\omega,10L)$ as in Lemma~\ref{lem:tails},
+For a boundary piece $B\subset B(\omega,10L)$ as in
+Lemma~\ref{lem:boundarymoments},
 \begin{equation}\label{eq:center}
- \norm{\E[D(B)\mid\F_\Lambda]}_2
-        \leq C L^{2/3}(\log L)^{1/3}.
+ \norm{\E[D(B)\mid\F_\Lambda]}_2\leq CL^{2/3}.
 \end{equation}
 \end{proposition}
 \begin{proof}
-For $|v|\leq t\ll L$, the maps of Proposition~\ref{prop:translation}
-give $D(B)(\Phi_{\pm|v|}X)=D(B\mp v)$.
+For $0<|v|\leq t\ll L$, the flow in direction $v/|v|$ gives
+$D(B)\circ\Phi_{\pm|v|}=D(B\mp v)$.
 All preimages lie in the translation region by bijectivity.
-Clip these observables at height $\sigma=C_0L\log L$.
-Lemma~\ref{lem:TV} and \eqref{eq:symcost} bound the $L^2$ norm of
-the difference of the conditional clipped means by
-$C\sigma t^2/\ell\leq Ct^2\log L$.
-The unclipping errors have $L^2$ norm at most $CL e^{-c\sigma/L}$
-by conditional contraction and \eqref{eq:tails}. This also holds for
-the transported laws: their errors are the conditional tails of
-$D(B\pm v)$ under the original law. Choose $C_0$ large enough to obtain
+Lemma~\ref{lem:boundarymoments} gives $M_{D(B)}\leq CL$.
+Thus \eqref{eq:secondcomparison} yields directly
 \begin{equation}\label{eq:translate}
  \left\|\E\left[D(B)-\tfrac12\{D(B-v)+D(B+v)\}
-                    \mid\F_\Lambda\right]\right\|_2
- \leq Ct^2\log L+CL^{-1}.
+                      \mid\F_\Lambda\right]\right\|_2
+ \leq Ct^2L/\ell\leq Ct^2.
 \end{equation}
 Average over an even smooth probability kernel $\chi_t$ supported in
-$B(0,t)$, and put $f=\one_B*\chi_t$.
-Then $\norm{D^2f}_\infty\leq Ct^{-2}$ and the enlarged gradient strip
+$B(0,t)$ and put $f=\one_B*\chi_t$.
+Then $\norm{D^2f}_\infty\leq Ct^{-2}$, and the enlarged gradient strip
 has an $O(Lt)$-square cover, for $a_*\leq t\ll L$.
-Equations \eqref{eq:conditionalmean} and \eqref{eq:cover} yield
+Equations~\eqref{eq:conditionalmean} and \eqref{eq:cover} give
 \[
- \norm{\E[D(B)\mid\F_\Lambda]}_2
- \leq C\{L/t+t^2\log L+L^{-1}\}.
+ \norm{\E[D(B)\mid\F_\Lambda]}_2\leq C\{L/t+t^2\}.
 \]
-Take $t=(L/\log L)^{1/3}$.
+Take $t=L^{1/3}$.
 \end{proof}
 
 \subsection{Annulus summation and radial smoothing}
@@ -881,12 +1762,12 @@ Each $B_i$ lies in $B(\omega_i,10L)$ for large $R/L$.
 At most $CT/L$ other sectors meet $\Lambda_i$: their centers lie on
 the circle of radius $R-L$, with spacing comparable to $L$, and must
 be within $T+O(L)$ of $\omega_i$. All other sector discrepancies are
-$\F_i$-measurable. Apply \eqref{eq:sum}, Lemma~\ref{lem:tails} and
-Proposition~\ref{prop:center}, with $v=CL$, $b=CL^{2/3}(\log L)^{1/3}$
+$\F_i$-measurable. Apply \eqref{eq:sum}, Lemma~\ref{lem:boundarymoments} and
+Proposition~\ref{prop:center}, with $v=CL$, $b=CL^{2/3}$
 and $K\leq CT/L$. Uniformly in $r$,
 \begin{equation}\label{eq:ann}
  \norm{D(B(x,R)\setminus B(x,r))}_2
- \leq C\{\sqrt{RT}+R L^{-1/3}(\log L)^{1/3}\}.
+ \leq C\{\sqrt{RT}+R L^{-1/3}\}.
 \end{equation}
 
 Choose a smooth probability density $w$ on $[R-2L,R-L]$, obtained by
@@ -902,7 +1783,7 @@ $D(B(x,R))=\Fl(\phi)+\int w(r)D(B(x,R)\setminus B(x,r))\,dr$
 and Minkowski's inequality now give
 \begin{equation}\label{eq:master}
  \frac{\norm{D(B(x,R))}_2}{R}
- \leq C\{L^{-1}+\sqrt{T/R}+L^{-1/3}(\log L)^{1/3}\}.
+ \leq C\{L^{-1}+\sqrt{T/R}+L^{-1/3}\}.
 \end{equation}
 Take $L=a_0\log R$ with $0<a_0<1/100$. Then
 $T=1000L e^{100L}=1000a_0(\log R)R^{100a_0}=o(R)$.
@@ -910,8 +1791,9 @@ Squaring \eqref{eq:master} proves \eqref{eq:main}.
 All auxiliary disks remain in the bulk, since their centers lie in
 $B(x,R)$, $R=O(\sqrt N)$, and their radii are $o(R)$.
 
+
 \appendix
-\section{From the quartic spectral bound to variance and rigidity}\label{sec:spectral}
+\section{Proof of the transfer principle}\label{sec:spectral}
 \begin{proof}[Proof of Theorem~\ref{thm:spectral}]
 \emph{Spectral bounds.}
 Stationarity and local second moments give \eqref{eq:spectralrep}
@@ -998,6 +1880,12 @@ No boundary regularity of $A$ is needed.
 \begin{thebibliography}{9}
 \small
 \bibitem{AS} S. Armstrong and S. Serfaty, \emph{Local laws and rigidity for Coulomb gases at any temperature}, Ann. Probab. \textbf{49} (2021), 46--121. \url{https://arxiv.org/abs/1906.09848v3}.
+\bibitem{Thoma} E. Thoma,
+\emph{Overcrowding and separation estimates for the Coulomb gas},
+Comm. Pure Appl. Math. \textbf{77} (2024), 3227--3276.
+\url{https://arxiv.org/abs/2210.05902}.
+\bibitem{LS} T. Lebl\'e and S. Serfaty, \emph{Fluctuations of two-dimensional Coulomb gases}, Geom. Funct. Anal. \textbf{28} (2018), 443--508. \url{https://arxiv.org/abs/1609.08088}.
+\bibitem{Ser} S. Serfaty, \emph{Gaussian fluctuations and free energy expansion for Coulomb gases at any temperature}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{59} (2023), 1074--1142. \url{https://arxiv.org/abs/2003.11704}.
 \bibitem{Leb} T. Lebl\'e, \emph{The two-dimensional one-component plasma is hyperuniform}, arXiv:2104.05109v4 (2025). \url{https://arxiv.org/abs/2104.05109v4}.
 \bibitem{DLR} T. Lebl\'e, \emph{DLR equations, number-rigidity and translation-invariance for infinite-volume limit points of the 2DOCP}, arXiv:2410.04958v1 (2024). \url{https://arxiv.org/abs/2410.04958v1}.
 \bibitem{GP} S. Ghosh and Y. Peres, \emph{Rigidity and tolerance in point processes: Gaussian zeros and Ginibre eigenvalues}, Duke Math. J. \textbf{166} (2017), 1789--1858. \url{https://arxiv.org/abs/1211.2381v3}.
