@@ -33,19 +33,16 @@ Universit\'e Paris Cit\'e, Paris, France}
 \email{simon.coste@u-paris.fr}
 \date{\today}
 \begin{abstract}
-We give a unified proof of bulk local laws, hyperuniformity and number
-rigidity for the planar Coulomb gas at fixed positive temperature.
-Circle averaging and a continuum replacement sampled in mass-one cells
-yield exponential local energy bounds through a fixed-parameter iteration.
-Gibbs integration by parts then controls smooth fluctuations, and
-infinitesimal localized translations give stationarity of bulk limits
-and the finite-volume discrepancy bound $CR^2(\log R)^{-2/3}$.
-A spectral transfer principle yields perimeter-order disk variance and
-number rigidity of every bulk limit. The local laws also hold for
-bounded positive backgrounds. All Coulomb-gas estimates are proved in
-the main text; the transfer principle is proved in the appendix.
+We give a unified and simplified proof of bulk local laws, hyperuniformity and number
+rigidity for the planar Coulomb gas at any fixed positive temperature. The proof recombines, simplifies and reproves from scratch various known results from the works of Leblé, Armstrong--Serfaty, Thoma and Lachièze-Rey in a considerably more efficient and readable presentation (approximately 17 pages). No external result is assumed, apart from standard probabilistic tools or Fourier analysis.
 \end{abstract}
 \maketitle
+
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
 
 \section{Results and proof strategy}
 Let $\Sigma_N=B(0,\sqrt{N/\pi})$, $g(x)=-\log|x|$, and
@@ -152,8 +149,6 @@ $\Delta_R=X_N(Q_R)-\int_{Q_R}\mu_N$ and the corresponding $\nu_N$.
 No continuity or derivative bound on $\mu_N$ is required.
 \end{theorem}
 
-The symmetry and hyperuniformity statements below concern the constant
-background. We do not extend them here to arbitrary $\mu_N$.
 
 \subsection{Hyperuniformity and number rigidity}
 \begin{theorem}[Hyperuniformity and bulk limits]\label{thm:hyperuniform}
@@ -309,6 +304,9 @@ Coulomb-gas local law is assumed, and no DLR equation or free-energy
 expansion is used. Standard compactness and covariance spectral
 representation remain the general probabilistic and Fourier tools.
 We make no priority claim for the individual elementary identities.
+
+
+\newpage
 
 \section{Averaging, counts, and close pairs}\label{sec:averaging}
 We may assume $0<\delta\leq1/\sqrt\pi$. Constants denoted $C,c$
@@ -1792,6 +1790,28 @@ All auxiliary disks remain in the bulk, since their centers lie in
 $B(x,R)$, $R=O(\sqrt N)$, and their radii are $o(R)$.
 
 
+
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AS} S. Armstrong and S. Serfaty, \emph{Local laws and rigidity for Coulomb gases at any temperature}, Ann. Probab. \textbf{49} (2021), 46--121. \url{https://arxiv.org/abs/1906.09848v3}.
+\bibitem{Thoma} E. Thoma,
+\emph{Overcrowding and separation estimates for the Coulomb gas},
+Comm. Pure Appl. Math. \textbf{77} (2024), 3227--3276.
+\url{https://arxiv.org/abs/2210.05902}.
+\bibitem{LS} T. Lebl\'e and S. Serfaty, \emph{Fluctuations of two-dimensional Coulomb gases}, Geom. Funct. Anal. \textbf{28} (2018), 443--508. \url{https://arxiv.org/abs/1609.08088}.
+\bibitem{Ser} S. Serfaty, \emph{Gaussian fluctuations and free energy expansion for Coulomb gases at any temperature}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{59} (2023), 1074--1142. \url{https://arxiv.org/abs/2003.11704}.
+\bibitem{Leb} T. Lebl\'e, \emph{The two-dimensional one-component plasma is hyperuniform}, arXiv:2104.05109v4 (2025). \url{https://arxiv.org/abs/2104.05109v4}.
+\bibitem{DLR} T. Lebl\'e, \emph{DLR equations, number-rigidity and translation-invariance for infinite-volume limit points of the 2DOCP}, arXiv:2410.04958v1 (2024). \url{https://arxiv.org/abs/2410.04958v1}.
+\bibitem{GP} S. Ghosh and Y. Peres, \emph{Rigidity and tolerance in point processes: Gaussian zeros and Ginibre eigenvalues}, Duke Math. J. \textbf{166} (2017), 1789--1858. \url{https://arxiv.org/abs/1211.2381v3}.
+\bibitem{LR} R. Lachi\`eze-Rey, \emph{From smooth to discontinuous kernels: a variance transfer principle for hyperuniform processes}, arXiv:2606.22940v1 (2026). \url{https://arxiv.org/abs/2606.22940v1}.
+\bibitem{LRrig} R. Lachi\`eze-Rey, \emph{Rigidity of random stationary measures and applications to point processes}, arXiv:2409.18519v3 (2025). \url{https://arxiv.org/abs/2409.18519v3}.
+\end{thebibliography}
+
+
+\newpage
+
+
 \appendix
 \section{Proof of the transfer principle}\label{sec:spectral}
 \begin{proof}[Proof of Theorem~\ref{thm:spectral}]
@@ -1871,25 +1891,19 @@ Since $f_{m_n}=1$ on $A$, and the mean measure is $\lambda\,dy$,
  \lambda\int f_{m_n}(y)\,dy-\int_{A^c}f_{m_n}(y)\,dX(y)\right\}
  \quad\text{almost surely}.
 \end{equation}
-Every term depends only on $X|_{A^c}$, proving number rigidity.
-No boundary regularity of $A$ is needed.
+Every term depends only on $X|_{A^c}$, which closes the proof for number rigidity.
 \end{proof}
 
 
 
-\begin{thebibliography}{9}
-\small
-\bibitem{AS} S. Armstrong and S. Serfaty, \emph{Local laws and rigidity for Coulomb gases at any temperature}, Ann. Probab. \textbf{49} (2021), 46--121. \url{https://arxiv.org/abs/1906.09848v3}.
-\bibitem{Thoma} E. Thoma,
-\emph{Overcrowding and separation estimates for the Coulomb gas},
-Comm. Pure Appl. Math. \textbf{77} (2024), 3227--3276.
-\url{https://arxiv.org/abs/2210.05902}.
-\bibitem{LS} T. Lebl\'e and S. Serfaty, \emph{Fluctuations of two-dimensional Coulomb gases}, Geom. Funct. Anal. \textbf{28} (2018), 443--508. \url{https://arxiv.org/abs/1609.08088}.
-\bibitem{Ser} S. Serfaty, \emph{Gaussian fluctuations and free energy expansion for Coulomb gases at any temperature}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{59} (2023), 1074--1142. \url{https://arxiv.org/abs/2003.11704}.
-\bibitem{Leb} T. Lebl\'e, \emph{The two-dimensional one-component plasma is hyperuniform}, arXiv:2104.05109v4 (2025). \url{https://arxiv.org/abs/2104.05109v4}.
-\bibitem{DLR} T. Lebl\'e, \emph{DLR equations, number-rigidity and translation-invariance for infinite-volume limit points of the 2DOCP}, arXiv:2410.04958v1 (2024). \url{https://arxiv.org/abs/2410.04958v1}.
-\bibitem{GP} S. Ghosh and Y. Peres, \emph{Rigidity and tolerance in point processes: Gaussian zeros and Ginibre eigenvalues}, Duke Math. J. \textbf{166} (2017), 1789--1858. \url{https://arxiv.org/abs/1211.2381v3}.
-\bibitem{LR} R. Lachi\`eze-Rey, \emph{From smooth to discontinuous kernels: a variance transfer principle for hyperuniform processes}, arXiv:2606.22940v1 (2026). \url{https://arxiv.org/abs/2606.22940v1}.
-\bibitem{LRrig} R. Lachi\`eze-Rey, \emph{Rigidity of random stationary measures and applications to point processes}, arXiv:2409.18519v3 (2025). \url{https://arxiv.org/abs/2409.18519v3}.
-\end{thebibliography}
+
+
+
+
+
+
+
+
+
 \end{document}
+

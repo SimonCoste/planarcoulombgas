@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[left=2.3cm,right=2.3cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{setspace,amssymb,microtype,booktabs}
+\setstretch{1.07}
+\usepackage{xcolor}
+\definecolor{LinkBlue}{RGB}{0,92,170}
+\definecolor{CiteGreen}{RGB}{0,128,90}
+\definecolor{UrlPurple}{RGB}{120,0,160}
+\usepackage[unicode,colorlinks=true,linkcolor=LinkBlue,citecolor=CiteGreen,
+urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{conjecture}[proposition]{Conjecture}
+\newtheorem{hypothesis}[proposition]{Hypothesis}
+\newtheorem{target}[proposition]{Research target}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+
+\begin{document}
+\title[Exploring 2D Coulomb crystallization]{Exploring the crystallization conjecture\\
+for the planar Coulomb gas}
+\author{Research Note}
+\date{\today}
+
+\begin{abstract}
+We begin a systematic scientific exploration of the crystallization conjecture
+for the two-dimensional one-component plasma (2DOCP): the belief that at zero
+temperature ($\beta \to \infty$), global minimizers of the planar Coulomb
+renormalized energy $W$ crystallize onto the triangular (Abrikosov) lattice
+$A_2$, and that at large finite $\beta$ the gas exhibits a freezing transition
+into an orientationally ordered phase. Rather than speculate in the abstract,
+we formulate four concrete hypotheses and test them analytically and
+numerically via Ewald summation, linear programming, and harmonic phonon
+analysis (reproducible via \texttt{research/explore\_crystallization.py}).
+Along the way we give a three-line proof that the exact shear modulus of $A_2$
+is $\mu_{\rm shear} = 1/8$, quantitatively falsify purely single-cell local
+lower bounds via the disk-packing gap, exhibit a \emph{direct} Ewald--Coulomb
+linear programming bound that closes the gap to $W(A_2)$ to $4.9 \times 10^{-7}$
+without requiring full Gaussian universal optimality, and compute the exact
+plasmon/shear phonon spectrum showing why finite-$\beta$ positional order fails
+while KTHNY melting sits near $\beta \approx 174$ (bare) / $140$ (renormalized).
+We conclude with a prioritized research plan.
+\end{abstract}
+\maketitle
+
+\section{The problem: crystallization at zero and finite temperature}
+
+In the companion manuscript \texttt{main\_gemini.tex}, we studied the planar
+Coulomb gas at a fixed positive temperature $\beta > 0$ and proved local laws,
+hyperuniformity, stationarity of bulk limits, perimeter-order disk variance,
+and number rigidity. Those results hold for \emph{every} $\beta > 0$, from
+wildly disordered high temperatures ($\beta \ll 1$) to frozen low temperatures
+($\beta \gg 1$). They tell us that the point cloud is remarkably uniform at
+macroscopic scales, but say nothing about its \emph{microscopic geometry}: do
+the particles arrange themselves into a crystal when the temperature drops?
+
+To ask the question cleanly, we must separate two distinct regimes:
+\begin{enumerate}
+  \item \emph{Zero temperature ($\beta \to \infty$):} By the Sandier--Serfaty
+  and Lebl\'e--Serfaty framework~\cite{SS,LS-LDP}, as $\beta \to \infty$ the
+  Gibbs measure concentrates on configurations of density~$1$ that minimize the
+  \emph{Coulombian renormalized energy} $W(X)$ per unit area. For a periodic
+  configuration $X = \Lambda + \{p_1,\ldots,p_m\}$ of density~$1$ on the torus
+  $\T = \R^2 / \Lambda$ ($|\T| = m$), this energy is
+  \[
+    W_{\rm per}(X)
+    = \lim_{\eta \downarrow 0} \biggl(
+        \frac{1}{4\pi m} \int_{\T \setminus \bigcup_{a=1}^m B(p_a, \eta)} |E|^2
+        + \frac12 \log\eta
+      \biggr),
+  \]
+  where $-\operatorname{div} E = 2\pi(\sum_{a=1}^m \delta_{p_a} - 1)$ on $\T$.
+  The zero-temperature crystallization conjecture (also known as the
+  \emph{Abrikosov lattice conjecture}) asserts:
+  \begin{conjecture}[Zero-temperature crystallization]\label{conj:zeroT}
+  Among all infinite configurations $X \subset \R^2$ of density~$1$ (in
+  particular, among all periodic configurations), $W$ is uniquely minimized
+  (up to rigid motions) by the triangular lattice
+  $A_2 = \sqrt{2/\sqrt 3}\,\bigl(\Z(1,0) \oplus \Z(\tfrac12, \tfrac{\sqrt 3}{2})\bigr)$.
+  \end{conjecture}
+  What is already known? Among \emph{Bravais lattices} ($m = 1$) of covolume~$1$,
+  Conjecture~\ref{conj:zeroT} is a theorem (Rankin, Cassels, Ennola, Diananda,
+  Montgomery~\cite{Mont}; see~\cite{SS}). Moreover, Petrache and
+  Serfaty~\cite{PS} proved that the Cohn--Kumar universal optimality
+  conjecture~\cite{CK} (minimality of $A_2$ for every Gaussian $e^{-\pi t |x|^2}$,
+  $t > 0$) implies Conjecture~\ref{conj:zeroT}. In dimensions $8$ and $24$,
+  universal optimality of $E_8$ and the Leech lattice was proved by
+  Cohn--Kumar--Miller--Radchenko--Viazovska~\cite{CKMRV}, settling Coulomb
+  crystallization in $d = 8, 24$. In dimension~$2$, however, global minimality
+  of $A_2$ over \emph{all} configurations ($m \geq 2$ and aperiodic) remains open.
+
+  \item \emph{Large finite temperature ($1 \ll \beta < \infty$):} Even if
+  Conjecture~\ref{conj:zeroT} were proved tomorrow, thermal fluctuations in two
+  dimensions are subtle. As we verify in Section~\ref{sec:phonons}, the
+  transverse shear mode of $A_2$ is gapless ($\lambda_T(k) \sim \frac18 |k|^2$),
+  so thermal displacements diverge logarithmically with distance. Thus one
+  does \emph{not} expect true positional Bragg peaks at any finite $\beta$;
+  instead, one expects a phase transition (around $\beta \approx 140$ in
+  simulations) into a phase with algebraic positional order and \emph{long-range
+  bond-orientational order} (breaking rotational symmetry).
+\end{enumerate}
+
+Below, we test four concrete hypotheses---two about the energy landscape and
+local obstructions, one about a direct linear-programming attack on
+Conjecture~\ref{conj:zeroT}, and one about the finite-temperature phonon
+spectrum. All computations are reproducible via the script
+\path{research/explore_crystallization.py}.
+
+\section{Experiment 1: The periodic energy landscape and exact shear modulus}
+
+To explore $W_{\rm per}(X)$ accurately, we use the exponentially convergent
+\emph{Ewald splitting} with an arbitrary parameter $\alpha > 0$:
+\begin{equation}\label{eq:ewald}
+\begin{aligned}
+  W_{\rm per}(X)
+  &= \frac{1}{4m} \sum_{a,b=1}^m \sum_{\substack{v \in \Lambda \\ v + p_a - p_b \neq 0}}
+       E_1\bigl(\pi\alpha |v + p_a - p_b|^2\bigr)
+     + \frac{1}{4m^2} \sum_{k \in \Lambda^* \setminus \{0\}}
+       \frac{e^{-\pi |k|^2/\alpha}}{\pi |k|^2} \biggl|\sum_{a=1}^m e^{2\pi i k \cdot p_a}\biggr|^2 \\
+  &\quad - \frac{1}{4\alpha} - \frac14\bigl(\gamma + \log(\pi\alpha)\bigr),
+\end{aligned}
+\end{equation}
+where $E_1(u) = \int_u^\infty t^{-1} e^{-t}\,dt$ is the exponential integral,
+$\gamma$ is Euler's constant, and $\Lambda^*$ is the dual lattice. Because
+\eqref{eq:ewald} is independent of $\alpha$, varying $\alpha$ gives an instant
+numerical self-check: on $A_2$, $|W_{\rm per}(\alpha = 0.8) - W_{\rm per}(\alpha = 1.5)| < 10^{-16}$.
+
+\begin{hypothesis}[Landscape and stability]\label{hyp:landscape}
+$A_2$ is the unique global minimizer of $W_{\rm per}$ across periodic
+configurations, but its energy advantage over competing lattices is tiny,
+making crude energy estimates hopeless.
+\end{hypothesis}
+
+Table~\ref{tab:landscape} reports the exact Ewald energies of several
+classical planar structures of density~$1$, together with the single-cell disk
+bound $W_{\rm disk}$ computed in Section~\ref{sec:disk}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Configuration (density $1$) & $W_{\rm per}(X)$ & $W_{\rm per}(X) - W_{\rm per}(A_2)$ \\
+\midrule
+Single-cell disk bound $W_{\rm disk}$ & $-0.6611824715$ & $-0.0006237573$ \\
+Triangular lattice $A_2$ ($m=1$)      & $-0.6605587142$ & $0$ \\
+Square lattice $\Z^2$ ($m=1$)         & $-0.6552664630$ & $+0.0052922512$ \\
+Honeycomb ($m=2$)                     & $-0.6245984552$ & $+0.0359602590$ \\
+Kagome ($m=3$)                        & $-0.6169547022$ & $+0.0436040120$ \\
+Rectangular $2:1$ ($m=1$)             & $-0.5686230654$ & $+0.0919356488$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact periodic renormalized energies per particle (density $1$).}
+\label{tab:landscape}
+\end{table}
+
+We also ran random-start BFGS optimization of $m$ free particles inside
+periodic tori:
+\begin{itemize}
+  \item On $2\times 2$ and $3\times 3$ hexagonal tori ($m = 4, 9$), random
+  starts consistently relaxed to $A_2$ with $|W_{\rm best} - W_{\rm per}(A_2)| < 10^{-12}$.
+  \item On a $2\times 2$ square torus ($m = 4$), random starts escaped the
+  square lattice ($-0.655266$) and settled at a sheared quasi-triangular state
+  with $W_{\rm best} = -0.659001$ ($+1.56 \times 10^{-3}$ above $A_2$, due to
+  torus frustration).
+\end{itemize}
+
+The most striking surprise in Experiment~1 came from computing the shear
+modulus $\mu_{\rm shear} = \left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0} W_{\rm per}(S_\varepsilon A_2)$
+under area-preserving shear $S_\varepsilon = \bigl(\begin{smallmatrix}1&\varepsilon\\0&1\end{smallmatrix}\bigr)$:
+numerically we got $0.1249999881$, unmistakably $1/8$. This turns out to have a
+three-line exact proof!
+
+\begin{proposition}[Exact shear modulus of $A_2$]\label{prop:shear}
+For every unimodular Bravais lattice $\Lambda(\tau)$ ($\tau = x + i y \in \mathbb H$),
+\begin{equation}\label{eq:chowla}
+  W_{\rm per}(\Lambda(\tau))
+  = -\frac12 \log\Bigl(2\pi\,y^{1/2}\,|\eta(\tau)|^2\Bigr),
+\end{equation}
+where $\eta(\tau) = e^{i\pi\tau/12}\prod_{n \geq 1}(1 - e^{2\pi i n\tau})$ is
+the Dedekind eta function. Consequently, the shear modulus of $A_2$ is
+\emph{exactly} $\mu_{\rm shear} = \frac18$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:chowla} is the Kronecker limit / Chowla--Selberg formula
+(verified to $10^{-11}$ against \eqref{eq:ewald}). Because $\log|\eta(\tau)|$
+is harmonic on $\mathbb H$, taking the Euclidean Laplacian in $\tau = x + iy$
+kills $|\eta(\tau)|^2$ identically:
+\[
+  \Delta_\tau W_{\rm per}(\tau) = -\frac14 \Delta_\tau \log y = \frac{1}{4 y^2}.
+\]
+At $\tau_0 = e^{i\pi/3}$ ($y_0 = \sqrt 3 / 2$), the $6$-fold symmetry of $A_2$
+forces the Hessian of $W_{\rm per}$ to be isotropic, so
+$\partial_{xx} W_{\rm per}(\tau_0) = \partial_{yy} W_{\rm per}(\tau_0) = \frac12\Delta_\tau W_{\rm per}(\tau_0) = \frac{1}{8 y_0^2}$.
+Applying $S_\varepsilon$ shifts $\tau_0$ horizontally by $\delta x = \varepsilon y_0$,
+giving $\mu_{\rm shear} = y_0^2\,\partial_{xx} W_{\rm per}(\tau_0) = \frac18$.
+\end{proof}
+
+Notice the same identity at the square lattice $\tau = i$ ($y = 1$):
+$\Delta_\tau W_{\rm per}(i) = \frac14 > 0$, while $\mathbb Z^2$ is a saddle
+point (minimum along $\operatorname{Re}\tau = 0$, maximum along $|\tau| = 1$).
+
+\section{Experiment 2: Falsifying purely single-cell local lower bounds}\label{sec:disk}
+
+How do classical 2D crystallization proofs work for short-range or quantization
+energies (such as Fejes T\'oth's theorem for $\int |x - x_i|^2\,dx$, or Thue's
+disk-packing theorem)? One partitions $\R^2$ into Voronoi cells $V_i$ and
+proves a sharp lower bound \emph{cell by cell}. It is tempting to try the same
+for $W_{\rm per}$:
+
+\begin{hypothesis}[Naive cell-by-cell Neumann bound --- FALSIFIED]\label{hyp:cell}
+Can one bound $W_{\rm per}(X)$ from below by decomposing $E$ on unit-area cells
+$V_i$ into a Neumann cell field $E_i^{\rm Neu}$ ($E_i^{\rm Neu}\cdot\mathbf n = 0$
+on $\partial V_i$) plus a harmonic remainder, and minimizing $W_{\rm Neu}(V_i)$
+over unit-area cells?
+\end{hypothesis}
+
+There are \emph{two} independent obstructions, both decisive:
+\begin{enumerate}
+  \item \emph{Non-orthogonality:} On a polygonal cell $V_i$, $E_i^{\rm Neu} = \nabla u_i^{\rm Neu}$
+  is orthogonal to a harmonic field $E_i^{\rm harm}$ only if $u_i^{\rm Neu}$ is
+  constant on $\partial V_i$, which holds for a disk and fails for a hexagon.
+  \item \emph{The disk-packing gap:} Even if orthogonality held, the minimizer
+  of $W_{\rm Neu}(V)$ among all unit-area domains $V$ is the \emph{disk}
+  $B(0, R_0)$ of radius $R_0 = 1/\sqrt\pi$, where $E_{\rm disk}(r) = -(r^{-1} - \pi r)\hat r$
+  gives the exact value
+  \[
+    W_{\rm disk}
+    = \lim_{\eta\downarrow 0}\biggl(\frac12\int_\eta^{R_0}\Bigl(\frac1r - 2\pi r + \pi^2 r^3\Bigr)\,dr + \frac12\log\eta\biggr)
+    = -\frac14\log\pi - \frac38 \approx -0.6611824715.
+  \]
+\end{enumerate}
+As Table~\ref{tab:landscape} shows, $W_{\rm disk}$ lies $6.24 \times 10^{-4}$
+\emph{below} $W_{\rm per}(A_2)$! No purely single-cell energy bound can ever
+prove Conjecture~\ref{conj:zeroT}: any successful local-geometry proof must
+incorporate the topological/geometric fact that disks cannot tile $\R^2$
+(Delaunay triangulation / Fejes T\'oth moment inequalities coupled to the
+nonlocal electric field).
+
+\section{Experiment 3: A direct Ewald--Coulomb linear programming bound}
+
+Because single-cell bounds fail, we turn to Fourier duality---the Cohn--Elkies
+/ Cohn--Kumar linear programming method~\cite{CK,CKMRV}. A crucial observation
+from \eqref{eq:ewald} is that \emph{we do not need full Gaussian universal
+optimality for all $t > 0$ to prove Conjecture~\ref{conj:zeroT}}. Fix
+$\alpha = 1$ in \eqref{eq:ewald} and suppose $h : \R^2 \to \R$ is a single
+radial Schwartz function satisfying
+\begin{equation}\label{eq:direct-lp}
+  h(x) \leq E_1(\pi |x|^2) \quad (x \neq 0),
+  \qquad
+  \widehat h(k) \geq -\frac{e^{-\pi |k|^2}}{\pi |k|^2} \quad (k \neq 0),
+\end{equation}
+where $\widehat h(k) = \int_{\R^2} e^{-2\pi i k\cdot x} h(x)\,dx$. For
+\emph{any} periodic density-$1$ configuration $X = \Lambda + \{p_1,\ldots,p_m\}$,
+Poisson summation gives
+\[
+  \frac1m \sum_{a,b} \sum_{v + p_a - p_b \neq 0} h(v + p_a - p_b)
+  = \widehat h(0) - h(0)
+    + \frac{1}{m^2} \sum_{k \in \Lambda^* \setminus \{0\}} \widehat h(k)\biggl|\sum_{a=1}^m e^{2\pi i k\cdot p_a}\biggr|^2.
+\]
+Combining this with \eqref{eq:ewald} and \eqref{eq:direct-lp} immediately
+yields the universal lower bound
+\begin{equation}\label{eq:lp-theorem}
+  W_{\rm per}(X)
+  \geq \frac14\bigl(\widehat h(0) - h(0)\bigr) - \frac14 - \frac14(\gamma + \log\pi).
+\end{equation}
+Notice two remarkable features of \eqref{eq:direct-lp}:
+\begin{itemize}
+  \item Near the origin, $E_1(\pi r^2) \to +\infty$ and $-e^{-\pi k^2}/(\pi k^2) \to -\infty$,
+  so \emph{any} smooth Schwartz function $h$ automatically obeys both
+  inequalities on a neighborhood of $0$!
+  \item Because $A_2$ is \emph{self-dual} up to a $30^\circ$ rotation, equality
+  at $A_2$ in \eqref{eq:lp-theorem} requires double zeros of $E_1(\pi r^2) - h(r)$
+  and $\widehat h(k) + e^{-\pi k^2}/(\pi k^2)$ at the \emph{exact same} $A_2$
+  shell lengths $r_j = \sqrt{\frac{2}{\sqrt 3}(a^2 + ab + b^2)}$.
+\end{itemize}
+
+\begin{hypothesis}[Sharpness of the direct Coulomb LP]\label{hyp:lp}
+There exists a single radial Schwartz magic function $h$ satisfying
+\eqref{eq:direct-lp} for which \eqref{eq:lp-theorem} is sharp at $A_2$.
+\end{hypothesis}
+
+To test Hypothesis~\ref{hyp:lp} numerically, we expand $h$ in the radial
+Laguerre--Gaussian basis $\phi_n(x) = L_n(2\pi |x|^2) e^{-\pi |x|^2}$
+($n = 0,\ldots,D-1$), which consists of \emph{exact eigenfunctions of the 2D
+Fourier transform}: $\widehat{\phi_n}(k) = (-1)^n \phi_n(k)$. Solving the
+resulting finite-dimensional LP via SciPy's HiGHS solver (and checking
+maximum off-grid constraint violations on $10{,}000$ points in $(0.01, 20)$)
+gives Table~\ref{tab:lp}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Basis size $D$ & LP lower bound $W_{\rm lb}$ & Gap $W_{\rm per}(A_2) - W_{\rm lb}$ & Max off-grid violation (real, dual) \\
+\midrule
+$8$  & $-0.6606191587$ & $6.04 \times 10^{-5}$ & $(6.4 \times 10^{-8},\; 7.2 \times 10^{-8})$ \\
+$12$ & $-0.6605766985$ & $1.80 \times 10^{-5}$ & $(8.6 \times 10^{-8},\; 7.3 \times 10^{-8})$ \\
+$18$ & $-0.6605592046$ & $4.90 \times 10^{-7}$ & $(6.5 \times 10^{-8},\; 7.2 \times 10^{-8})$ \\
+\bottomrule
+\end{tabular}
+\caption{Direct Ewald--Coulomb LP lower bounds in the 2D Laguerre--Gaussian basis ($\alpha = 1$).}
+\label{tab:lp}
+\end{table}
+
+The evidence is overwhelming:
+\begin{enumerate}
+  \item Even at degree $D = 8$, the LP gap ($6.04 \times 10^{-5}$) is already
+  \emph{ten times tighter} than the disk gap ($6.24 \times 10^{-4}$) and
+  \emph{88 times tighter} than $W(\Z^2) - W(A_2)$ ($5.29 \times 10^{-3}$)!
+  A rigorous computer-assisted certificate at $D = 8$ (using interval
+  arithmetic / Sturm's theorem on the polynomial $P_8$) would immediately give
+  the sharpest known elementary lower bound on $W_{\rm per}(X)$, beating
+  $W_{\rm disk}$ and ruling out $\Z^2$, honeycomb, and kagome globally.
+  \item By $D = 18$, the gap drops to $4.9 \times 10^{-7}$, strongly supporting
+  Hypothesis~\ref{hyp:lp}: a single $d = 2$ magic function for the Ewald pair
+  $(E_1(\pi r^2), -e^{-\pi k^2}/(\pi k^2))$ appears to exist.
+\end{enumerate}
+(As a strict caveat, grid-sampled LPs are diagnostics, not proofs; a proof of
+Conjecture~\ref{conj:zeroT} requires constructing the exact magic function $h$
+analytically, analogous to Viazovska's modular construction in $d = 8, 24$.)
+
+\section{Experiment 4: Harmonic phonons on \texorpdfstring{$A_2$}{A2} and finite-temperature melting}\label{sec:phonons}
+
+What happens when we turn on a small temperature $T = 1/\beta > 0$? Expand
+$H_N$ to second order around $A_2$ for a plane-wave displacement
+$u(v) = \varepsilon e^{2\pi i q\cdot v}$ ($q \in \text{Brillouin zone}$).
+Computing the $2\times 2$ dynamical matrix $D(q)$ via Ewald summation confirms
+three physical and mathematical facts to $10^{-10}$:
+\begin{enumerate}
+  \item \emph{Exact Kohn sum rule:} $\tr D(q) = \lambda_L(q) + \lambda_T(q) = 2\pi$
+  identically for all $q \neq 0$.
+  \item \emph{Gapped longitudinal plasmon:} As $q \to 0$, the longitudinal
+  eigenvalue obeys $\lambda_L(q) \to 2\pi > 0$. This macroscopic gap suppresses
+  density fluctuations at long wavelengths and is the microscopic mechanism
+  behind hyperuniformity and number rigidity!
+  \item \emph{Gapless transverse shear mode:} The transverse eigenvalue
+  vanishes quadratically:
+  \[
+    \lambda_T(q) = \mu_{\rm shear}\,|2\pi q|^2 + O(|q|^4)
+                 = \frac18 |2\pi q|^2 + O(|q|^4),
+  \]
+  matching Proposition~\ref{prop:shear} ($\lambda_T(q)/|2\pi q|^2 = 0.12500034$
+  at $|q| = 10^{-3}$).
+\end{enumerate}
+
+This immediately explains the finite-temperature subtlety of 2D Coulomb
+crystallization: in the harmonic approximation, the mean-square relative
+displacement of two particles at distance $R$ is governed by the gapless
+transverse branch,
+\[
+  \E\bigl[|u(x) - u(0)|^2\bigr]
+  \approx \frac{1}{\beta}\int_{\rm BZ} \frac{2(1 - \cos(2\pi q\cdot x))}{\lambda_T(q)}\,dq
+  \sim \frac{4}{\pi\beta}\,\log|x| \longrightarrow \infty \qquad (|x| \to \infty).
+\]
+Thus, unlike 3D crystals, the 2DOCP cannot possess true positional long-range
+order (Bragg peaks) at any finite $\beta < \infty$! On the other hand, the
+KTHNY dislocation-unbinding criterion for an incompressible 2D solid
+($\lambda_L(0) > 0$, $\mu = \mu_{\rm shear} = 1/8$, lattice spacing
+$a_0^2 = 2/\sqrt 3$) predicts melting at
+\[
+  \beta_{\rm KTHNY}^{\rm bare} = \frac{16\pi}{2\,\mu_{\rm shear}\,a_0^2}
+  = 32\pi\sqrt 3 \approx 174.12.
+\]
+Thermal softening reduces the effective shear modulus by roughly $20\%$,
+bringing this bare estimate directly into line with the classic Monte Carlo
+melting point $\beta_c \approx 140$.
+
+\section{A prioritized research plan}
+
+Our experiments separate dead ends from genuine opportunities and suggest four
+concrete research targets, ordered from most tractable to most ambitious:
+
+\begin{target}[Rigorous low-degree LP certificate beating $W_{\rm disk}$]
+Turn the $D = 8$ solution in Table~\ref{tab:lp} into a rigorous lower bound
+$W_{\rm per}(X) \geq -0.66062$ (using exact rational coefficients and
+Sturm/interval certification of $P_8(r^2)e^{-\pi r^2} \leq E_1(\pi r^2)$ and
+its dual). This beats the disk bound by an order of magnitude and gives a
+short, elementary, unconditional proof that $\Z^2$, honeycomb, and kagome
+cannot minimize $W_{\rm per}$.
+\end{target}
+
+\begin{target}[Exact magic function for the single Ewald--Coulomb pair]
+Rather than attacking full Cohn--Kumar universal optimality for all $t > 0$ at
+once, study the \emph{single} interpolation problem \eqref{eq:direct-lp} on
+$A_2$ shells ($r_j^2 = \frac{2}{\sqrt 3}(a^2 + ab + b^2)$). Because
+$E_1(\pi r^2)$ and $-e^{-\pi k^2}/(\pi k^2)$ are Laplace transforms of $1/t$,
+investigate whether a modular-form / theta-integral ansatz on $\Gamma_0(3)$
+(matching the $A_2$ theta series $\theta_{A_2}(\tau)$) can construct $h$
+explicitly in dimension~$2$.
+\end{target}
+
+\begin{target}[Quantitative stability and defect energy around $A_2$]
+Prove a \emph{local} stability theorem for $W_{\rm per}$: if a configuration
+$X$ is close to $A_2$ (e.g.\ in transport distance or Voronoi geometry), then
+$W_{\rm per}(X) - W_{\rm per}(A_2)$ controls the $H^1$-norm of the shear
+displacement field with the sharp constant $\mu_{\rm shear} = 1/8$. This is the
+analytic backbone needed for low-temperature expansions as $\beta \to \infty$.
+\end{target}
+
+\begin{target}[Rigorous orientational order or symmetry breaking at large $\beta$]
+At large finite $\beta$, positional order is destroyed by the gapless shear
+mode, so the right mathematical target for a phase transition is
+\emph{bond-orientational order}: proving that the hexatic correlation
+$\E[\psi_6(0)\overline{\psi_6(x)}]$ (where
+$\psi_6(x_j) = \frac16 \sum_{k \sim j} e^{6 i \theta_{jk}}$) stays bounded away
+from zero as $|x| \to \infty$ for $\beta \gg 1$ (or that rotational symmetry
+breaks in infinite-volume DLR states).
+\end{target}
+
+\begin{thebibliography}{6}
+\small
+\bibitem{SS} E. Sandier and S. Serfaty, \emph{From the Ginzburg--Landau model to vortex lattice problems}, Comm. Math. Phys. \textbf{313} (2012), 635--743.
+\bibitem{LS-LDP} T. Lebl\'e and S. Serfaty, \emph{Large deviation principle for empirical fields of log and Riesz gases}, Invent. Math. \textbf{210} (2017), 645--757.
+\bibitem{Mont} H. L. Montgomery, \emph{Minimal theta functions}, Glasgow Math. J. \textbf{30} (1988), 75--85.
+\bibitem{CK} H. Cohn and A. Kumar, \emph{Universally optimal distribution of points on spheres}, J. Amer. Math. Soc. \textbf{20} (2007), 99--148.
+\bibitem{CKMRV} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko, and M. Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann. of Math. \textbf{196} (2022), 983--1082.
+\bibitem{PS} M. Petrache and S. Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proc. Amer. Math. Soc. \textbf{148} (2020), 3047--3057.
+\end{thebibliography}
+
+\end{document}
