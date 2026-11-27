@@ -35,3 +35,35 @@ x = todo
 - [x] finite-volume perimeter-order variance
 - [x] crystallization as beta = infty
 - [x] crystallization phase transition
+
+## WRITING
+
+- use geqslant/leqslant instead of geq, leq 
+- avoid using mathcal, prefer the use of mathscr 
+- avoid using mathsf or mathttt 
+- keep the notations as light as possible 
+- indicator functions should be \mathbf{1} 
+- in plain text, you can favor normal language sometimes, eg instead of writing "a=b$ you can have a sentence like "a is equal to b" or variant. 
+- don’t overuse mathematical notations, try to keep a decent amount of plain language
+- avoid big blocks of maths 
+- sometimes, refer to theorems or results or equations using the page reference, eg "as proved in equation \eqref{…} at \pageref{…}"
+- the spaces of continuous function must be with \mathscr{C} and not C
+- never use l in math, always \ell 
+- avoid using \epsilon, use \varepsilon
+- appendices are after the bibliography and always start at a newpage
+- use \varnothing instead of \emptyset
+- first page is: title, abstract, table of contents. then newpage.
+- this is very original, but you must speak from my point of view, in the first person (« I ») instead of the usual academic « we ». I want this document to feel really personal. 
+- this is not a rule, but use brackets for big expectations. I’m ok with \mathbb{E}X, but if the expression is big, use brackets: \mathbb{E}\left[exp(a+b+c+whatever) \right]. 
+- Use parentheses for variance
+
+
+## OTHER 
+
+- regularly archive the main paper in the legacy folder, and regularly git push your work. You don’t need to do these after every prompt. 
+- only keep .tex and .pdf. Clean other files like logs, etc 
+- keep a separate .bib file
+
+## ASSETS 
+
+All the important papers relevant to the field must be downloaded into "docs" under an understandable naming. 

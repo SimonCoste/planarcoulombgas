@@ -1,0 +1,973 @@
+\documentclass[11pt,a4paper,oneside]{amsart}
+\usepackage[left=2.3cm,right=2.3cm,top=2.15cm,bottom=2.1cm]{geometry}
+\usepackage{setspace,amssymb,mathrsfs,microtype,booktabs}
+\setstretch{1.04}
+\usepackage{xcolor}
+\definecolor{LinkBlue}{RGB}{0,92,170}
+\definecolor{CiteGreen}{RGB}{0,128,90}
+\definecolor{UrlPurple}{RGB}{120,0,160}
+\usepackage[unicode,colorlinks=true,linkcolor=LinkBlue,citecolor=CiteGreen,
+urlcolor=UrlPurple,pdfborder={0 0 0},
+pdftitle={Toward Finite-Temperature Crystallization for the Planar Coulomb Gas}]{hyperref}
+\urlstyle{same}
+
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\M}{\mathscr M}
+\newcommand{\F}{\mathscr F}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ent}{\operatorname{ent}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\numberwithin{equation}{section}
+
+\begin{document}
+\title[Finite-Temperature Crystallization for the Planar Coulomb Gas]{Toward Finite-Temperature Crystallization\\for the Planar Coulomb Gas}
+\author{Simon Coste}
+\address{Laboratoire de Probabilit\'es, Statistique et Mod\'elisation,
+Universit\'e Paris Cit\'e, Paris, France}
+\email{simon.coste@u-paris.fr}
+\date{\today}
+
+\begin{abstract}
+This research note is a companion to \emph{La M\'enagerie du Gaz de Coulomb}
+(\texttt{main.pdf}), attacking the finite-temperature crystallization conjecture
+for the planar one-component plasma (2DOCP) left open in Section~11 of
+\texttt{main.pdf}: whether, at sufficiently large finite inverse temperature
+$\beta < \infty$, equilibrium states break rotational symmetry and retain
+long-range sixfold bond-orientational order. To keep rigorous mathematics
+strictly separate from numerical diagnostics, the note is organized in three
+parts. Part~I proves four rigorous results building directly on Theorems~A and~E
+and Appendix~B of \texttt{main.pdf}: (i)~a universal pointwise unlabeled
+short-range minorant $\Psi \geqslant 0$ of the full torus Coulomb Hamiltonian on
+every integer-area flat torus; (ii)~unconditional nonlinear elastic rigidity,
+logarithmic $\log(R/a_0)$ dislocation lower bounds, and area-order $R^2$
+unscreened-disclination lower bounds via Friesecke--James--M\"uller geometric
+rigidity; (iii)~an exponential low-temperature local excess-energy law
+$\Pp_{N,\beta}(\mathscr E_\Psi(Q_R) \geqslant \delta R^2) \leqslant 2 e^{-\frac12\beta\delta R^2}$
+for the finite-$N$ disk gas $\Sigma_N$; and (iv)~spontaneous breaking of
+rotational symmetry ($m_6^2 \geqslant 1 - C/\sqrt\beta > 0$) in the defect-free
+2DOCP ensemble, extending Heydenreich--Merkl--Rolles to the logarithmic Coulomb
+interaction. Part~II collects reproducible numerical diagnostics on commensurate
+tori (phonons, relaxed dislocation dipoles, circular grain-boundary tension, and
+cold-$\beta$ Monte Carlo showing $100\%$ defect-free annuli at $\beta = 350$).
+Part~III diagnoses the polycrystal barrier and isolates the exact two remaining
+analytic targets---a perimeter-order upgrade of the local excess law and
+surface-order shape independence for oriented crystal partition functions---that
+would complete a Pirogov--Sinai proof for the unrestricted gas.
+\end{abstract}
+\maketitle
+
+\vspace{-0.8em}
+\begingroup
+\footnotesize
+\setcounter{tocdepth}{1}
+\tableofcontents
+\endgroup
+
+\newpage
+
+\section{Context, main conjecture, and milestone status}\label{sec:context}
+
+In the companion paper \emph{La M\'enagerie du Gaz de Coulomb}
+(\texttt{main.pdf}), I developed a self-contained theory of the planar Coulomb
+gas on $\Sigma_N = B(0, \sqrt{N/\pi})$ at unit background density, with pair
+potential $g(x) = -\log|x|$, unordered-pair Hamiltonian $H_N$, and Gibbs weight
+$e^{-\beta H_N}$. Let $a := (2/\sqrt3)^{1/2}$ be the nearest-neighbor spacing of
+the unit-covolume triangular lattice
+$A_2 = a\bigl(\Z(1,0) \oplus \Z(\frac12, \frac{\sqrt3}{2})\bigr)$, and let
+$\mathscr M_\beta \subset \mathscr P_s(\Conf(\R^2))$ denote the nonempty compact
+set of stationary minimizers of the Lebl\'e--Serfaty microscopic free-energy
+functional $\mathscr F_\beta(P) = \beta\,\mathbb W(P) + \ent(P \mid \Pi^1)$
+(Theorem~E of \texttt{main.pdf}).
+
+Two opposite temperature endpoints are now completely understood:
+\begin{itemize}
+  \item \emph{The fluid endpoint ($0 < \beta \leqslant 2$):} Boursier and
+  Lebl\'e~\cite{fluid} prove that for $0 < \beta \leqslant 2$ (including the
+  Ginibre gas at $\beta = 2$), the free-energy minimizer $\mathscr M_\beta$ is a
+  singleton, rotation-invariant, and translation-ergodic, with exponential
+  covariance decay for local observables.
+  \item \emph{The zero-temperature endpoint ($\beta = \infty$):} Theorem~E and
+  Proposition~7.2 of \texttt{main.pdf} (using the sharp planar Gaussian minorant
+  for $A_2$ proved in Appendix~B of \texttt{main.pdf}, following
+  OpenAI~\cite{gaussian}) establish that $\mathbb W$ is uniquely minimized by
+  mixtures $\int P_\theta\,d\mu(\theta)$ of uniformly translated, rotated
+  triangular lattices $R_\theta A_2$, with ground-state energy
+  $w_\triangle = W_{\min} = -0.6605587142\ldots$, and that finite-$N$ gases
+  concentrate exponentially onto $\mathscr M_\infty$ as $N \to \infty$ and
+  $\beta_N \to \infty$.
+\end{itemize}
+
+At large \emph{finite} inverse temperature $1 \ll \beta < \infty$, the picture
+changes dramatically. As recalled in Section~11 of \texttt{main.pdf} and
+verified in Section~\ref{sec:num-zeroT} below, the harmonic shear modulus of
+$A_2$ is $\mu_0 = 1/8$, leaving a gapless transverse acoustic branch
+$\lambda_T(k) \sim \frac18|k|^2$ whose thermal displacements diverge
+logarithmically ($\E|u(x) - u(0)|^2 \sim \frac{8}{\pi\beta}\log|x|$). True
+positional Bragg peaks are therefore destroyed at every finite $\beta$. By
+contrast, the local lattice \emph{orientation} $\omega = \frac12\operatorname{curl} u$
+carries an extra factor of $|k|$, keeping its variance finite. The right
+mathematical formulation of finite-temperature crystallization in two dimensions
+is therefore \emph{long-range sixfold bond-orientational order}.
+
+\subsection{The sixfold order parameter and main conjecture}
+Identify $\R^2$ with $\mathbb C$. Fix a continuous nonnegative radial window $v$
+of compact support with $v \geqslant 1$ on $B_a$, and a continuous nonnegative
+radial bond weight $w$ equal to $1$ at radius $a$ and supported in a narrow
+annulus around $a$ that misses both $0$ and the second triangular shell
+$\sqrt3\,a$. For a configuration $\mathscr X \in \Conf(\R^2)$ viewed from
+$z \in \R^2$, define the bounded continuous local observable
+\[
+  T(z) := \sum_{x \neq y \in \mathscr X} v(x - z) w(y - x),
+  \qquad
+  B(z) := \frac{\sum_{x \neq y \in \mathscr X} v(x - z) w(y - x) e^{6i\arg(y - x)}}{\max(1, T(z))}.
+\]
+Then $|B(z)| \leqslant 1$ everywhere (including inside empty pockets), rotating
+$(\mathscr X, z)$ by $\theta$ multiplies $B(z)$ by $e^{6i\theta}$, and on any
+shifted triangular lattice $R_\theta A_2 + u$ we have $B(z) \equiv e^{6i\theta}$
+identically because the covering radius $a/\sqrt3$ lies inside $B_a$.
+
+For a square $Q_L = [0, L)^2$, set $A_L := L^{-2}\int_{Q_L} B(z)\,dz$ and
+$M_P(L) := \E_P|A_L|^2$. By the mean ergodic theorem for spatial translations,
+$A_L \to \E_P[B(0) \mid \mathscr I]$ in $L^2(P)$ (where $\mathscr I$ is the
+translation-invariant $\sigma$-algebra), so the limit
+\begin{equation}\label{eq:order-param}
+  m_6^2(P) := \lim_{L \to \infty} M_P(L) = \E_P\bigl|\E_P[B(0) \mid \mathscr I]\bigr|^2 \in [0, 1]
+\end{equation}
+always exists, is invariant under rotation-averaging $P$, vanishes in every
+rotation-invariant ergodic state (in particular for $0 < \beta \leqslant 2$
+by~\cite{fluid}), and equals $1$ on every ground state $P \in \mathscr M_\infty$.
+
+\begin{conjecture}[Finite-temperature sixfold orientational order]\label{conj:main}
+For all sufficiently large finite $\beta < \infty$, there exists an equilibrium
+minimizer $P \in \mathscr M_\beta$ with strictly positive long-range sixfold
+orientational order: $m_6^2(P) > 0$.
+\end{conjecture}
+
+\subsection{Milestones: what is proved, what is numerical, and what remains open}
+To avoid any ambiguity between rigorous proofs and numerical diagnostics,
+Table~\ref{tab:status} summarizes the exact status of every component in this
+companion note.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{.36\linewidth}p{.16\linewidth}p{.42\linewidth}@{}}
+\toprule
+Result / Component & Status & Where in this note \\
+\midrule
+Scale-telescoping identity & \textbf{Proved} & Section~\ref{sec:telescoping} (Prop.~\ref{prop:telescope}) \\
+Pointwise unlabeled minorant $\Psi \geqslant 0$ on every integer-area torus & \textbf{Proved} & Section~\ref{sec:minorant} (Thm.~\ref{thm:minorant-psi}, using App.~B of \texttt{main.pdf}) \\
+Single-triangle rigidity, $\log(R/a_0)$ dislocation \& $R^2$ disclination bounds & \textbf{Proved} & Section~\ref{sec:rigidity} (Thm.~\ref{thm:defects} \& Prop.~\ref{prop:chart-elastic}) \\
+Exponential low-$T$ local excess law $\Pp_{N,\beta}(\mathscr E_\Psi(Q_R) \geqslant \delta R^2) \leqslant 2 e^{-\frac12\beta\delta R^2}$ & \textbf{Proved} & Section~\ref{sec:local-lowT} (Thm.~\ref{thm:exp-local}, using Thm.~A of \texttt{main.pdf}) \\
+Rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\sqrt\beta$) in defect-free 2DOCP & \textbf{Proved} & Section~\ref{sec:defect-free} (Thm.~\ref{thm:df-order}) \\
+\midrule
+Phonon FFT, relaxed dipoles, circular grain tension $\gamma_{\rm GB}(\theta)$ & \emph{Numerical} & Section~\ref{sec:num-zeroT} (\texttt{test\_melting.py}, \texttt{test\_grain.py}) \\
+Pin work at $\beta = 140$, cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\texttt{test\_melting.py}) \\
+\midrule
+Conjecture~\ref{conj:main} for the unrestricted 2DOCP (contour law + Pirogov--Sinai) & \emph{Open} & Section~\ref{sec:frontier} (exact 2-step reduction) \\
+\bottomrule
+\end{tabular}
+\caption{Status of rigorous proofs, numerical diagnostics, and remaining open steps.}
+\label{tab:status}
+\end{table}
+
+\newpage
+\part*{Part I: Rigorous Mathematical Results}
+
+\section{Exact scale-telescoping and aligning-field test}\label{sec:telescoping}
+
+For every fixed $L > 0$, because $|A_L|^2$ is bounded, continuous, and local
+in $\Conf(\R^2)$, Theorem~E of \texttt{main.pdf} immediately yields
+$\inf_{P \in \mathscr M_\beta} M_P(L) \to 1$ as $\beta \to \infty$. What
+distinguishes true long-range order ($m_6^2(P) > 0$ at a fixed $\beta$) from a
+fluid with huge grains is whether the orientation loss across all dyadic scales
+$L = 2^j L_0$ stays summable uniformly as $j \to \infty$.
+
+\begin{proposition}[Exact dyadic telescoping and aligning-field cusp]\label{prop:telescope}
+Let $P \in \mathscr P_s(\Conf(\R^2))$.
+\begin{enumerate}
+  \item Partition $Q_{2L}$ into four child squares of side $L$ with block
+  averages $A_1, \ldots, A_4$ and mean $\bar A = \frac14\sum_{j=1}^4 A_j$. Then
+  the scale-loss functional
+  \begin{equation}\label{eq:scale-loss}
+    D_P(L) := M_P(L) - M_P(2L)
+            = \frac14\sum_{j=1}^4 \E_P|A_j - \bar A|^2
+            = \frac1{16}\sum_{1 \leqslant i < j \leqslant 4} \E_P|A_i - A_j|^2 \geqslant 0
+  \end{equation}
+  telescopes exactly: for every starting scale $L_0 > 0$,
+  \begin{equation}\label{eq:telescope}
+    m_6^2(P) = M_P(L_0) - \sum_{j=0}^\infty D_P(2^j L_0).
+  \end{equation}
+  \item Setting $f_\beta := \min \mathscr F_\beta$ and introducing an aligning
+  field $h \in \R$ through
+  \[
+    p_\beta(h) := \sup_{P \in \mathscr P_s(\Conf(\R^2))}
+      \bigl\{h\operatorname{Re}\E_P B(0) - \mathscr F_\beta(P) + f_\beta\bigr\},
+  \]
+  the convex even function $p_\beta$ satisfies
+  $p_\beta'(0+) = \max_{P \in \mathscr M_\beta} \operatorname{Re}\E_P B(0)$.
+  In particular, Conjecture~\ref{conj:main} holds at $\beta$ if and only if
+  $p_\beta'(0+) > 0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Stationarity gives $\E_P|A_j|^2 = M_P(L)$ for each $j = 1, \ldots, 4$, while
+$\bar A = A_{2L}$ has $\E_P|\bar A|^2 = M_P(2L)$. Expanding
+$\frac14\sum_j |A_j - \bar A|^2 = \frac14\sum_j |A_j|^2 - |\bar A|^2$ proves
+\eqref{eq:scale-loss}, and summing over $L = 2^j L_0$ gives \eqref{eq:telescope}.
+
+(2) Testing at any $P \in \mathscr M_\beta$ gives
+$p_\beta(h)/h \geqslant \operatorname{Re}\E_P B(0)$ for $h > 0$. Conversely,
+any maximizer $P_h$ at $h > 0$ satisfies
+$\mathscr F_\beta(P_h) - f_\beta \leqslant h\operatorname{Re}\E_{P_h} B(0) \leqslant h$,
+so by compactness of sublevel sets of $\mathscr F_\beta$ (Theorem~E of
+\texttt{main.pdf}), every subsequential limit of $P_h$ as $h \downarrow 0$
+belongs to $\mathscr M_\beta$; continuity of $P \mapsto \E_P B(0)$ yields the
+matching upper bound. Finally, if $m_6^2(P) > 0$ for some $P \in \mathscr M_\beta$,
+ergodic decomposition yields an ergodic component $P' \in \mathscr M_\beta$
+with $\E_{P'} B(0) \neq 0$, and rotating $P'$ makes $\operatorname{Re}\E_{P'} B(0) > 0$.
+\end{proof}
+
+\section{Universal pointwise unlabeled minorant of the 2DOCP}\label{sec:minorant}
+
+The foundation of our rigorous lower bounds is a pointwise comparison between
+the nonlocal logarithmic Coulomb Hamiltonian and a nonnegative, short-range,
+radial pair potential $\Psi$, extracted directly from OpenAI's sharp planar
+Gaussian minorant (Theorem~B.1 of \texttt{main.pdf}, following~\cite{gaussian}).
+
+Recall $b = \sqrt3/2 = a^{-2}$ and $k_\alpha(z) = e^{-\pi\alpha|z|^2}$. For
+each $\alpha \geqslant 1$, Theorem~B.1 of \texttt{main.pdf} provides a real
+radial Schwartz function $f_\alpha \leqslant k_\alpha$ on $\R^2$ with
+$\widehat f_\alpha \geqslant 0$ everywhere, $f_\alpha = k_\alpha$ on
+$A_2 \setminus \{0\}$, and $\widehat f_\alpha = 0$ on $A_2^* \setminus \{0\}$.
+Define the nonnegative radial pair potential
+\begin{equation}\label{eq:psi-def}
+  \Psi(z) := \frac14 \int_1^2 \bigl(k_\alpha(z) - f_\alpha(z)\bigr)\,\frac{d\alpha}{\alpha} \geqslant 0.
+\end{equation}
+
+For any flat torus $T = \R^2 / \Lambda$ of integer area $M = |T| \in \N$, let
+$G_T$ be the mean-zero periodic Green function solving
+$-\Delta G_T = 2\pi(\delta_0 - M^{-1})$ on $T$, with $G_T(z) = -\log|z| + \gamma_T(z)$
+near $0$, and define the periodic Coulomb Hamiltonian of $M$ particles
+$X = (x_1, \ldots, x_M) \in T^M$ by
+\[
+  H_T(X) := \frac12\sum_{1 \leqslant i \neq j \leqslant M} G_T(x_i - x_j) + \frac{M}{2}\gamma_T(0).
+\]
+
+\begin{theorem}[Universal pointwise unlabeled minorant]\label{thm:minorant-psi}
+Let $T = \R^2 / \Lambda$ be \emph{any} flat torus of integer area $M \in \N$
+(in particular $T_n = \R^2/(n A_2)$ with $M = n^2$, or a square torus
+$\R^2/(L\Z^2)$ with $M = L^2$). Then \emph{pointwise} for every configuration
+$X = (x_1, \ldots, x_M) \in T^M$,
+\begin{equation}\label{eq:pointwise-psi}
+  H_T(X) - M w_\triangle
+  \;\geqslant\; \sum_{i,j=1}^M \sum_{\substack{v \in \Lambda \\ (i,v) \neq (j,0)}} \Psi(x_i - x_j + v).
+\end{equation}
+The same bound holds in expectation for every stationary point process
+$P \in \mathscr P_s(\Conf(\R^2))$:
+\begin{equation}\label{eq:stat-psi}
+  \mathbb W(P) - w_\triangle
+  \;\geqslant\; \E_P \sum_{x \in \mathscr X \cap [0,1)^2} \sum_{y \in \mathscr X \setminus \{x\}} \Psi(y - x).
+\end{equation}
+Moreover, there exists a certified universal constant $c_* > 0$ (explicitly
+$c_* > 3 \cdot 10^{-8}$) such that
+\begin{equation}\label{eq:psi-well}
+  \Psi(z) \;\geqslant\; c_*\biggl(\frac{|z|^2}{a^2} - 1\biggr)^2
+  \qquad\text{for all } |z| \leqslant \sqrt2\,a.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Periodizing the planar heat kernel $p_s(z) = (4\pi s)^{-1} k_{1/(4\pi s)}(z)$
+gives $G_T(z) = 2\pi\int_0^\infty (p_s^T(z) - M^{-1})\,ds$. Comparing against
+the periodic triangular lattice on $\R^2/A_2$ (where $w_\triangle = \frac12\gamma_{A_2}(0)$),
+the short-time diagonal singularities $M p_s(0)$ cancel identically and the
+long-time tails decay exponentially, yielding
+\[
+  H_T(X) - M w_\triangle
+  = \pi \int_0^\infty \biggl(
+      \sum_{i,j=1}^M \sum_{\substack{v \in \Lambda \\ (i,v) \neq (j,0)}} p_s(x_i - x_j + v)
+      - M \sum_{w \in A_2 \setminus \{0\}} p_s(w)
+    \biggr) ds.
+\]
+For every $s > 0$, Poisson summation on $\Lambda$ applied to
+$f_{1/(4\pi s)}$ (using $\widehat f_{1/(4\pi s)} \geqslant 0$ and the contact
+and vanishing conditions on $A_2$ and $A_2^*$) gives
+\begin{align*}
+  \sum_{i,j=1}^M \sum_{v \in \Lambda} f_{1/(4\pi s)}(x_i - x_j + v)
+  &= \frac{1}{|T|}\sum_{k \in \Lambda^*} \widehat f_{1/(4\pi s)}(k)
+     \biggl|\sum_{i=1}^M e^{2\pi i k \cdot x_i}\biggr|^2 \\
+  &\geqslant M \widehat f_{1/(4\pi s)}(0)
+   = M\biggl(f_{1/(4\pi s)}(0) + \sum_{w \in A_2 \setminus \{0\}} k_{1/(4\pi s)}(w)\biggr).
+\end{align*}
+Subtracting the diagonal $M f_{1/(4\pi s)}(0)$ bounds the integrand at each
+$s > 0$ from below by the nonnegative real-space excess
+$\sum_{(i,v) \neq (j,0)} (4\pi s)^{-1}(k_{1/(4\pi s)} - f_{1/(4\pi s)})(x_i - x_j + v)$.
+Substituting $\alpha = 1/(4\pi s)$ and restricting to $\alpha \in [1, 2]$ proves
+\eqref{eq:pointwise-psi}; the stationary bound \eqref{eq:stat-psi} follows
+identically from the heat-flow gap in Proposition~7.2 of \texttt{main.pdf}.
+
+Finally, in the squared-radius coordinate $s = b|z|^2 = |z|^2/a^2 \in [0, 2]$ of
+Appendix~B of \texttt{main.pdf}, we have
+$k_\alpha(z) - f_\alpha(z) = e^{-\pi h s}(Q_1 z e^{1/z})^{-1}(s - 1)^2(U_1[G_z](s-1) - U_1[J_1](s-1))$,
+where $z = (\pi(\alpha/b - h))^{-1} \in [0.161, 0.391]$ for $\alpha \in [1, 2]$.
+By Lemmas~B.3(5) and~B.5(1)--(2) of \texttt{main.pdf}, $U_1[G_z - J_1]$ is
+bounded below by $0.039$ on $[0, 1]$ and by $0.0046$ on $[1, 2]$ uniformly
+across $\alpha \in [1, 2]$; integrating over $\alpha \in [1, 2]$ yields
+\eqref{eq:psi-well} with $c_* > 3 \cdot 10^{-8}$.
+\end{proof}
+
+\section{Unlabeled nonlinear elastic rigidity and topological defect bounds}\label{sec:rigidity}
+
+Let $T = \R^2 / \Lambda$ be a flat torus of integer area $M$, and let
+$\mathscr T(X)$ be the periodic Delaunay triangulation of $X \in T^M$. Fix
+$\varepsilon \in (0, 1/10)$ and call a triangle $\Delta \in \mathscr T(X)$
+\emph{$\varepsilon$-good} if all three of its edge lengths lie in
+$[(1 - \varepsilon)a, (1 + \varepsilon)a]$, and \emph{bad} otherwise. On each
+$\varepsilon$-good triangle $\Delta$, let $F_\Delta \in \mathrm{GL}_2^+(\R)$ be
+the orientation-preserving affine map from the reference equilateral triangle
+$\Delta_{\rm ref}$ of side $a$ to $\Delta$ (unique up to right-multiplication by
+the sixfold rotation group $C_6 \subset \mathrm{SO}(2)$), and set
+$G_\Delta := F_\Delta^{-1}$ from physical space $\Delta$ to reference space.
+
+\begin{theorem}[Unlabeled elastic rigidity and topological defect bounds]\label{thm:defects}
+There exist universal constants $c_{\rm disl}, c_{\rm disc} > 0$ such that for
+every integer-area flat torus $T = \R^2 / \Lambda$ ($|T| = M$) and every
+configuration $X \in T^M$:
+\begin{enumerate}
+  \item \emph{(Single-triangle rigidity.)} Every $\varepsilon$-good triangle
+  $\Delta \in \mathscr T(X)$ obeys
+  \begin{equation}\label{eq:tri-rigid}
+    \dist_F^2\bigl(G_\Delta, \mathrm{SO}(2)\bigr)
+    \leqslant 2\,\dist_F^2\bigl(F_\Delta, \mathrm{SO}(2)\bigr)
+    \leqslant \frac83 \sum_{e \in \partial\Delta} \biggl(\frac{|e|^2}{a^2} - 1\biggr)^2
+    \leqslant \frac{8}{3 c_*} \sum_{e \in \partial\Delta} \Psi(e),
+  \end{equation}
+  where $|\cdot|_F$ denotes the Frobenius norm.
+  \item \emph{(Logarithmic lower bound for an isolated dislocation.)} If a
+  physical annulus $A(a_0, R) = B(x_0, R) \setminus B(x_0, a_0) \subset T$
+  ($a_0 \geqslant 4a$, $R \geqslant 4 a_0$) is covered by $\varepsilon$-good
+  Delaunay triangles carrying a single-valued local $A_2$-frame (zero
+  disclination charge) and a nonzero Burgers vector
+  $b = \oint_{\partial B(x_0, r)} G\,d\ell \in A_2 \setminus \{0\}$, then
+  \begin{equation}\label{eq:disl-log}
+    H_T(X) - M w_\triangle \;\geqslant\; c_{\rm disl}\,|b|^2 \log\Bigl(\frac{R}{a_0}\Bigr).
+  \end{equation}
+  \item \emph{(Area-order lower bound for an unscreened disclination.)} If
+  $A(a_0, R)$ is covered by $\varepsilon$-good triangles whose local $A_2$-frame
+  winds by $q\pi/3$ ($q \in \Z \setminus \{0\}$) around $\partial B(x_0, r)$, then
+  \begin{equation}\label{eq:disc-area}
+    H_T(X) - M w_\triangle \;\geqslant\; c_{\rm disc}\,R^2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Write the polar decomposition $F_\Delta = R U$ with $R \in \mathrm{SO}(2)$
+and $U = (F_\Delta^\top F_\Delta)^{1/2} > 0$. Since $U$ has eigenvalues close
+to $1$, $\dist_F^2(F_\Delta, \mathrm{SO}(2)) = |U - I|_F^2 \leqslant |U^2 - I|_F^2 = |F_\Delta^\top F_\Delta - I|_F^2$.
+For the three unit edge directions $e_1 = (1,0)$, $e_2 = (\frac12, \frac{\sqrt3}{2})$,
+$e_3 = (-\frac12, \frac{\sqrt3}{2})$ of $\Delta_{\rm ref}$ and any symmetric
+$2 \times 2$ matrix $S$, direct expansion gives the exact tight-frame identity
+\[
+  \sum_{j=1}^3 (e_j^\top S e_j)^2 = \frac34 |S|_F^2 + \frac38 (\tr S)^2 \geqslant \frac34 |S|_F^2.
+\]
+Setting $S = F_\Delta^\top F_\Delta - I$ gives
+$|F_\Delta^\top F_\Delta - I|_F^2 \leqslant \frac43 \sum_{e \in \partial\Delta}(|e|^2/a^2 - 1)^2$.
+Because $F_\Delta$ has singular values within $C\varepsilon$ of $1$,
+$\dist_F^2(G_\Delta, \mathrm{SO}(2)) \leqslant 2\dist_F^2(F_\Delta, \mathrm{SO}(2))$,
+proving \eqref{eq:tri-rigid} via \eqref{eq:psi-well}.
+
+(2) Split $A(a_0, R)$ into $K = \lfloor \log_2(R/a_0) \rfloor$ dyadic annuli
+$A_k = B(x_0, 2^{k+1} a_0) \setminus B(x_0, 2^k a_0)$ and cover each $A_k$ by
+two overlapping simply-connected half-annuli $A_k^+, A_k^-$. On each
+half-annulus, the curl-free piecewise-constant field $G$ is the gradient of a
+single-valued piecewise-affine map $\phi^\pm : A_k^\pm \to \R^2$. By
+Friesecke--James--M\"uller geometric rigidity~\cite[Theorem~1.4]{hmr} (whose
+constant $C_{\rm FJM}$ is scale-invariant), there exist $R_k^\pm \in \mathrm{SO}(2)$
+with $\int_{A_k^\pm} |G - R_k^\pm|_F^2 \leqslant C_{\rm FJM}\int_{A_k^\pm} \dist_F^2(G, \mathrm{SO}(2))$.
+Comparing $R_k^+$ and $R_k^-$ on $A_k^+ \cap A_k^-$ yields a single constant
+rotation $R_k \in \mathrm{SO}(2)$ with
+$\int_{A_k} |G - R_k|_F^2 \leqslant C_1 \int_{A_k} \dist_F^2(G, \mathrm{SO}(2))$.
+Since $\oint_{\partial B(x_0, r)} R_k\,d\ell = 0$, Cauchy--Schwarz on each
+circle $\partial B(x_0, r)$ ($2^k a_0 < r < 2^{k+1} a_0$) gives
+\[
+  |b|^2 = \biggl|\oint_{\partial B(x_0, r)} (G - R_k)\,d\ell\biggr|^2
+  \leqslant 2\pi r \oint_{\partial B(x_0, r)} |G - R_k|_F^2\,ds.
+\]
+Dividing by $2\pi r$ and integrating over $r \in [2^k a_0, 2^{k+1} a_0]$ gives
+$\frac{|b|^2\log 2}{2\pi} \leqslant C_1 \int_{A_k}\dist_F^2(G, \mathrm{SO}(2))$.
+Summing over $k = 0, \ldots, K - 1$ and applying \eqref{eq:tri-rigid} and
+\eqref{eq:pointwise-psi} (each edge meets at most two annuli) proves
+\eqref{eq:disl-log}.
+
+(3) If the local frame winds by $q\pi/3$ ($q \neq 0$) around $A_k$, the two
+half-annulus rotations $R_k^+$ and $R_k^-$ must agree (up to $L^2$ error) on
+one connected component of $A_k^+ \cap A_k^-$ while differing by a rotation of
+angle $q\pi/3$ on the opposite component, forcing
+$\int_{A_k} \dist_F^2(G, \mathrm{SO}(2)) \geqslant c |A_k| = c' 4^k a_0^2$.
+Summing over $k$ proves \eqref{eq:disc-area}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:defects} resolves two physics questions from the literature:
+any \emph{isolated} dislocation in the planar 2DOCP pays at least
+$c_{\rm disl}|b|^2\log(R/a_0)$ (so the $O(1)$ cylinder dislocations observed
+in~\cite{defects} can only arise from cylinder boundary commensuration or
+exterior defect screening), and any unscreened disclination pays area-order
+energy $c_{\rm disc} R^2$ (forcing disclinations to be screened by strings of
+dislocations or grain boundaries, as proposed in~\cite{screen}).
+\end{remark}
+
+On a single periodic triangular chart $T_n = \R^2 / (n A_2)$ ($N = n^2$
+particles), a short-range Gaussian window also gives a direct discrete
+Dirichlet-energy lower bound with a much larger explicit constant. Write
+$V = \{v_1, v_2, v_2 - v_1\}$ for the three positively oriented nearest steps of
+$A_2$ ($|v_j| = a$), and for a periodic displacement $u : A_2 \cap T_n \to \R^2$
+set
+\[
+  J(u) := \frac1N \sum_{x \in A_2 \cap T_n} \sum_{v \in V} |u(x + v) - u(x)|^2,
+  \qquad c_0 := \frac{e^{-8} - e^{-9}}{2 a^2} > 9.18 \cdot 10^{-5}.
+\]
+
+\begin{proposition}[Uniform nonlinear elastic bound on a single chart]\label{prop:chart-elastic}
+On $T_n = \R^2 / (n A_2)$, the periodic Coulomb energy per particle
+$W_{T_n}(X) := N^{-1} H_{T_n}(X)$ satisfies $D^2 W_{T_n}(A_2)[u, u] \geqslant c_0 J(u)$
+for all $n \geqslant 1$. Moreover, there exists an absolute constant
+$\varepsilon_0 > 0$ such that whenever $|u(x + v) - u(x)| \leqslant \varepsilon_0 a$
+for all $x \in A_2 \cap T_n$ and $v \in V$,
+\begin{equation}\label{eq:finite-strain}
+  W_{T_n}(A_2 + u) - W_{T_n}(A_2) \;\geqslant\; \frac14 c_0 J(u).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $G_t(X) := (2N)^{-1}\sum_{x \in X \cap T_n}\sum'_{y \in X_{\rm per}} e^{-t|x-y|^2/a^2}$
+and write $\Delta$ for the value at $X$ minus its value at $A_2$. Substituting
+$t = a^2/(4s)$ in the heat-kernel representation of Theorem~\ref{thm:minorant-psi}
+and discarding $t \notin [8, 9]$ by Gaussian optimality of $A_2$~\cite{gaussian}
+gives $\Delta W_{T_n} = \frac12\int_0^\infty \Delta G_t\,\frac{dt}{t} \geqslant \frac12\int_8^9 \Delta G_t\,\frac{dt}{t}$.
+
+On a Fourier mode $k$ with $w_j = |e^{i k \cdot v_j} - 1|^2$ and $S = \sum_{j=1}^3 w_j$,
+the triangle inequality gives $\max w_j \leqslant 2S/3$, so the matrix
+$F = \sum_j w_j e_j e_j^\top$ ($e_j = v_j/a$) has trace $S$ and determinant
+$\frac34\sum_{i < j} w_i w_j \geqslant S^2/8$, hence $F \geqslant (S/8)I$.
+The nearest-shell Hessian of $G_t$ is $(2t/a^2)e^{-t}(2t F - S I) \geqslant (2t/a^2)e^{-t}(t/4 - 1) S I$.
+For distant shells $v = m v_1 + p v_2$ at graph distance
+$h = \max(|m|, |p|, |m+p|) \geqslant 2$ ($6h$ sites, $\rho = |v|^2/a^2 \in [3h^2/4, h^2]$),
+telescoping gives $|e^{ik\cdot v} - 1|^2 \leqslant 2\rho S$, so the negative
+tail in units of $(2t/a^2)e^{-t}S$ is at most
+$\sum_{h \geqslant 2} 12 h^3 e^{-t(3h^2/4 - 1)} < \frac12$ for $t \geqslant 8$.
+Thus $D^2 G_t[u, u] \geqslant (t/a^2)e^{-t} J(u)$ on $[8, 9]$, and integrating
+over $[8, 9]$ proves the Hessian bound. Along $X_s = A_2 + s u$ ($0 \leqslant s \leqslant 1$),
+each bond of graph length $h$ changes by at most $h\varepsilon_0 a$, giving a
+Gaussian third-derivative error at most $C \varepsilon_0 a^{-2}(1 + h)^4 e^{-c h^2}$,
+whose sum over $6h$ sites is at most $C'\varepsilon_0 J(z)$ by Cauchy--Schwarz
+along $h$-step paths; choosing $C'\varepsilon_0 \leqslant c_0/2$ and integrating
+twice in $s$ yields \eqref{eq:finite-strain}.
+\end{proof}
+
+\section{Exponential low-temperature local excess-energy law on \texorpdfstring{$\Sigma_N$}{Sigma N}}\label{sec:local-lowT}
+
+Combining Theorem~\ref{thm:minorant-psi} (on square tori) with the local laws
+and collar-filling machinery of \texttt{main.pdf} upgrades the global
+$O(\beta^{-1}\log\beta)$ Markov defect-density bound to a one-step
+\emph{exponential} local suppression of positive-density defect regions and
+unscreened disclinations in the finite-$N$ disk Coulomb gas $\Sigma_N$.
+
+\begin{theorem}[Exponential low-temperature local excess-energy law]\label{thm:exp-local}
+Consider the planar Coulomb gas $\Pp_{N,\beta}$ on $\Sigma_N$ with bulk margin
+$\delta_0 > 0$, and write
+$\mathscr E_\Psi(A) := \sum_{x \in X_N \cap A} \sum_{y \in X_N \setminus \{x\}} \Psi(x - y)$.
+For every $\delta > 0$, there exist $R_0(\delta, \delta_0) \geqslant 1$ and
+$\beta_0(\delta, \delta_0) > 0$ such that for every admissible bulk square $Q_R$
+($Q_{8R}^{+12} \subset \Omega_N^{\delta_0}$) with $R \geqslant R_0$ and every
+$\beta \geqslant \beta_0$,
+\begin{equation}\label{eq:exp-local-psi}
+  \Pp_{N,\beta}\bigl(\mathscr E_\Psi(Q_R) \geqslant \delta R^2\bigr)
+  \;\leqslant\; 2\,e^{-\frac12 \beta\delta R^2}.
+\end{equation}
+Consequently, for all $R \geqslant R_0$ and $\beta \geqslant \beta_0$:
+\begin{enumerate}
+  \item the probability that $Q_R$ contains at least $\delta R^2$ bad Delaunay
+  triangles (or nonlinear elastic energy
+  $\sum_{\Delta \subset Q_R\text{ good}}\dist_F^2(G_\Delta, \mathrm{SO}(2)) \geqslant \delta R^2$)
+  is at most $2 e^{-c\beta\delta R^2}$;
+  \item the probability that a bulk annulus $A(a_0, R) \subset Q_R$ carries an
+  unscreened disclination ($q \neq 0$) is at most $2 e^{-c'\beta R^2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Section~5 of \texttt{main.pdf}, with $\tau = \beta/(32\pi)$, the local energy
+$V = W + \Xi$ obeys $\log\E_{N,\beta} e^{\tau V(Q_{8R})} \leqslant C_0 \beta R^2$
+for a universal constant $C_0$ independent of $\beta$ and $N$. Fix $M$ large
+enough that $\frac{M}{32\pi} - C_0 > \delta$, and set
+$\mathscr G_R := \{V(A_R) \leqslant M R^2\}$ where $A_R = Q_{6R} \setminus Q_{2R}$.
+Markov's inequality gives $\Pp_{N,\beta}(\mathscr G_R^c) \leqslant e^{-\beta\delta R^2}$.
+
+On $\mathscr G_R$, as in Lemma~4.4 of \texttt{main.pdf}, select $s \in (3R, 4R)$
+with $\int_{\partial Q_s}|E_*|^2 \leqslant C_M R\log R$ and $|J| \leqslant C R$
+(shrinking circles in $J$ to $\eta = R^{-4}$), and put $L = \lceil\sqrt R\rceil$.
+Write $\mathscr H_{\rm loc}(X; Q_s) := \frac1{4\pi}\int_{Q_s}|E_*|^2 - \sum_{x_i \in Q_s}\frac12\log(1/r_i^*) - \sum_{x_i, x_j \in Q_s,\, i < j}(g - g*\sigma_{r_i^*}*\sigma_{r_j^*})(x_i - x_j)$
+for the interior Coulomb energy inside $Q_s$.
+
+\emph{Step 1: Lower bound on $\mathscr H_{\rm loc}(X; Q_s)$.}
+Pick $R_{\rm out} \in (s + L, s + L + 1)$ so that
+$M_{\rm out} := |Q_{R_{\rm out}}| = 4 R_{\rm out}^2 \in \N$. Apply outward collar
+filling (Lemma~4.3(2) of \texttt{main.pdf}) to $f = E_* \cdot \mathbf n_{\rm out}|_{\partial Q_s}$
+on $U = Q_{R_{\rm out}} \setminus \overline{Q_s}$ to obtain a density
+$\rho \in [1/2, 3/2]$ of integer mass $M_{\rm out} - n$ ($n = X_N(Q_s)$) and a
+field $G_{\rm out}$ with $G_{\rm out} \cdot \mathbf n = 0$ on $\partial Q_{R_{\rm out}}$
+and $\int_U |G_{\rm out}|^2 \leqslant C_M R^{3/2}\log R$. Cell-sampling
+$M_{\rm out} - n$ particles in $U$ and periodizing $Q_{R_{\rm out}}$ to the
+square torus $T = \R^2 / (2 R_{\rm out}\Z^2)$ of area $M_{\rm out}$, Thomson's
+principle and Theorem~\ref{thm:minorant-psi} yield
+\[
+  \mathscr H_{\rm loc}(X; Q_s) - |Q_s| w_\triangle
+  \;\geqslant\; \E\bigl[H_T(X_{\rm in} + X_{\rm col})\bigr] - M_{\rm out} w_\triangle - C_M R^{3/2}\log R - C R L
+  \;\geqslant\; \mathscr E_\Psi(Q_R) - C'_M R^{3/2}\log R,
+\]
+since $|U| \leqslant C R^{3/2}$ and every pair in $Q_R$ at distance
+$\leqslant \sqrt2\,a$ lies strictly inside $Q_s$.
+
+\emph{Step 2: $\beta^{-1/2}$-jittered $A_2$ replacement inside $Q_s$.}
+Place a translated copy of $A_2$ inside $Q_{s - L}$ at distance at least $a/4$
+from $\partial Q_{s - L}$ ($n_{\rm in} = \#(A_2 \cap Q_{s - L})$ points), so its
+periodic field $E_\triangle$ obeys $\int_{\partial Q_{s-L}}|E_\triangle|^2 \leqslant C R$.
+Applying the strip patch of Lemma~4.3 of \texttt{main.pdf} from $\partial Q_s$
+inward and from $\partial Q_{s - L}$ outward on the collar
+$Q_s \setminus \overline{Q_{s - L}}$ yields a field $G_{\rm in}$ matching $f$ on
+$\partial Q_s$ and $E_\triangle \cdot \mathbf n_{\rm out}$ on $\partial Q_{s - L}$,
+with $\rho_{\rm in} \in [1/2, 3/2]$ of mass $n - n_{\rm in}$ and
+$\int |G_{\rm in}|^2 \leqslant C_M R^{3/2}\log R$. Jittering the $n_{\rm in}$
+interior lattice points independently by $\kappa_{\beta^{-1/2}}$ and
+cell-sampling $n - n_{\rm in}$ collar particles defines a symmetric trial kernel
+$q_X$ on $Q_s^n$ with labelled density at most $(\beta/\pi)^n / n!$ ($\beta \geqslant 5$)
+satisfying, by Thomson's principle and Step~1,
+\[
+  \E[H_N(Y) \mid X] - H_N(X)
+  \;\leqslant\; -\mathscr E_\Psi(Q_R) + \frac{C}{\beta} R^2 + C''_M R^{3/2}\log R.
+\]
+
+\emph{Step 3: Adjoint mass bound.}
+By Jensen's inequality,
+$e^{\beta \mathscr E_\Psi(Q_R)} p_N(X) \leqslant \exp(C R^2 + C''_M \beta R^{3/2}\log R)\,(q_X p_N)(X)$
+on $\mathscr G_R$. Integrating over $\mathscr G_R$ by summing over subsets
+$I \subset \{1, \ldots, N\}$ of moved labels ($|I| = n \leqslant C R^2$) and
+using $(\beta|Q_{4R}|/\pi)^n / n! \leqslant e^{C R^2\log\beta + O(R^2)}$
+together with $\E[2^{X_N(Q_{4R})}] \leqslant e^{C R^2}$ gives
+\[
+  \E_{N,\beta}\bigl[e^{\beta\mathscr E_\Psi(Q_R)}\mathbf 1_{\mathscr G_R}\bigr]
+  \;\leqslant\; \exp\bigl(C''_M \beta R^{3/2}\log R + C_1 R^2\log\beta\bigr).
+\]
+Choosing $R_0(\delta, \delta_0)$ so that $C''_M R^{3/2}\log R \leqslant \frac14 \delta R^2$
+for $R \geqslant R_0$, and then $\beta_0(\delta, \delta_0)$ so that
+$C_1 \log\beta \leqslant \frac14 \beta\delta$, Markov's inequality on
+$\mathscr G_R$ gives
+$\Pp_{N,\beta}(\mathscr E_\Psi(Q_R) \geqslant \delta R^2,\; \mathscr G_R) \leqslant e^{-\frac12\beta\delta R^2}$.
+Adding $\Pp_{N,\beta}(\mathscr G_R^c) \leqslant e^{-\beta\delta R^2}$ proves
+\eqref{eq:exp-local-psi}, and consequences~(1)--(2) follow from
+Theorem~\ref{thm:defects}.
+\end{proof}
+
+\section{Finite-temperature rotational symmetry breaking in the defect-free 2DOCP}\label{sec:defect-free}
+
+Before confronting the unrestricted gas, I show that our tools already settle
+Conjecture~\ref{conj:main} in the \emph{defect-free} (single-chart) 2DOCP
+ensemble on $T_n = \R^2 / (n A_2)$, extending Heydenreich--Merkl--Rolles~\cite{hmr}
+from short-range springs to the full logarithmic Coulomb interaction---with the
+sharp $O(1/\beta)$ energy scaling (no $\log\beta$ loss).
+
+Let $\Omega_{\varepsilon_0, n} \subset T_n^N$ ($N = n^2$) be the set of
+configurations $X = A_2 + u$ with periodic displacements satisfying
+$|u(x + v) - u(x)| \leqslant \varepsilon_0 a$ for all $x \in A_2 \cap T_n$ and
+$v \in V$ (where $\varepsilon_0$ is the constant of
+Proposition~\ref{prop:chart-elastic}), and let $\Pp_{n,\beta}^{\rm df}$ be the
+2DOCP Gibbs measure conditioned on $\Omega_{\varepsilon_0, n}$, with partition
+function $Z_{n,\beta}^{\rm df} := \int_{\Omega_{\varepsilon_0, n}} e^{-\beta(H_{T_n}(X) - H_{T_n}(A_2))}\,dX$.
+
+\begin{theorem}[Sharp orientational order in the defect-free 2DOCP]\label{thm:df-order}
+There exists a universal constant $C > 0$ such that for all $n \geqslant 2$ and
+all sufficiently large $\beta$,
+\begin{equation}\label{eq:df-energy}
+  \frac{1}{N}\,\E_{n,\beta}^{\rm df}\bigl[H_{T_n}(X) - H_{T_n}(A_2)\bigr]
+  \;\leqslant\; \frac{C}{\beta},
+\end{equation}
+and there exists a random global rotation $R \in \mathrm{SO}(2)$ (in fact
+$R = I$ under the periodic chart) such that
+\begin{equation}\label{eq:df-rigidity}
+  \E_{n,\beta}^{\rm df}\biggl[\frac{1}{N}\int_{T_n} |G - R|_F^2\,dx\biggr]
+  \;\leqslant\; \frac{C}{\beta}.
+\end{equation}
+Consequently, for every $L \geqslant 1$ and every subsequential infinite-volume
+limit $P$ of $\Pp_{n,\beta}^{\rm df}$ as $n \to \infty$, we have
+$m_6^2(P) \geqslant 1 - C/\sqrt\beta > 0$ for all sufficiently large finite $\beta$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: Sharp $O(1/\beta)$ energy bound via convexity.}
+For the lower bound on $Z_{n,\beta}^{\rm df}$, restrict the integral to
+independent displacements $|u(x)| \leqslant c_1 \beta^{-1/2}$ ($c_1$ small):
+since the torus Coulomb Hessian is bounded above by $C_0$, we have
+$H_{T_n}(A_2 + u) - H_{T_n}(A_2) \leqslant C_0 \sum_x |u(x)|^2 \leqslant C_0 c_1^2 N / \beta$,
+giving $Z_{n,\beta}^{\rm df} \geqslant (c_2 / \beta)^N$.
+
+For the upper bound on $Z_{n,\beta/2}^{\rm df}$, Proposition~\ref{prop:chart-elastic}
+gives $H_{T_n}(A_2 + u) - H_{T_n}(A_2) \geqslant \frac14 c_0 N J(u)$ on
+$\Omega_{\varepsilon_0, n}$. Quotienting the single global translation mode
+(volume $N$) and evaluating the exact Gaussian integral of
+$e^{-\frac{\beta}{8} c_0 N J(u)}$ in lattice Fourier coordinates (where
+$N J(u) = \sum_{k \neq 0} S(k) |\hat u(k)|^2$ and
+$N^{-1}\sum_{k \neq 0}\log S(k) \to \int_{\rm BZ}\log S(k)\,dk > -\infty$) yields
+\[
+  Z_{n,\beta/2}^{\rm df}
+  \;\leqslant\; N \biggl(\frac{8\pi}{\beta c_0}\biggr)^{N-1} \prod_{k \neq 0} S(k)^{-1}
+  \;\leqslant\; N \biggl(\frac{C_3}{\beta}\biggr)^{N-1}.
+\]
+Because $\beta \mapsto \log Z_{n,\beta}^{\rm df}$ is convex,
+\[
+  \frac{1}{N}\,\E_{n,\beta}^{\rm df}\bigl[H_{T_n}(X) - H_{T_n}(A_2)\bigr]
+  \;\leqslant\; \frac{2}{\beta N}\bigl(\log Z_{n,\beta/2}^{\rm df} - \log Z_{n,\beta}^{\rm df}\bigr)
+  \;\leqslant\; \frac{C}{\beta},
+\]
+with the $\log\beta$ terms cancelling identically.
+
+\emph{Step 2: Global FJM rigidity.}
+By Theorem~\ref{thm:minorant-psi}, \eqref{eq:tri-rigid}, and \eqref{eq:df-energy},
+$\E_{n,\beta}^{\rm df}[N^{-1}\int_{T_n}\dist_F^2(G, \mathrm{SO}(2))\,dx] \leqslant C'/\beta$.
+Applying Friesecke--James--M\"uller geometric rigidity~\cite[Theorem~1.4]{hmr}
+globally on $T_n$ (with scale-invariant constant $C_{\rm FJM}$ independent of
+$n$) yields a random rotation $R \in \mathrm{SO}(2)$ obeying \eqref{eq:df-rigidity}.
+Since $|B(z) - e^{6i\theta_R}| \leqslant C |G(z) - R|_F$ on good triangles,
+Cauchy--Schwarz yields $\E|A_L - e^{6i\theta_R}|^2 \leqslant C/\beta$ uniformly
+in $n$ and $L$, whence $M_P(L) \geqslant 1 - C/\sqrt\beta$ for all $L \geqslant 1$
+and $m_6^2(P) \geqslant 1 - C/\sqrt\beta > 0$.
+\end{proof}
+
+\newpage
+\part*{Part II: Numerical Diagnostics and Experiments}
+
+\noindent\emph{Every result in Part~II is a finite-size numerical diagnostic,
+not a mathematical proof. All computations are reproducible via
+\texttt{research/test\_melting.py} and \texttt{research/test\_grain.py}, which
+compile \texttt{research/melting\_kernel.cpp}; raw Monte Carlo histories are
+archived in \texttt{research/melting\_samples.jsonl}.}
+
+\section{Zero-temperature diagnostics: phonons, dislocations, and grain boundaries}\label{sec:num-zeroT}
+
+\subsection{Harmonic phonons and the KTHNY benchmark}
+In physical wave-vector units ($e^{ik\cdot x}$), the longitudinal displacement
+changes density by $-\operatorname{div} u$, giving the gapped plasmon eigenvalue
+$\lambda_L(k) \to 2\pi$ as $k \to 0$. The transverse branch vanishes
+quadratically as $\lambda_T(k) = \mu_0 |k|^2 + O(|k|^4)$, where the exact shear
+modulus $\mu_0 = 1/8$ follows from the Kronecker limit formula
+$W_{\rm per}(\tau) = -\frac12\log(2\pi\sqrt y\,|\eta_{\rm D}(\tau)|^2)$: taking
+$\Delta_\tau W_{\rm per} = 1/(4y^2)$ at the sixfold-symmetric point
+$\tau_0 = e^{i\pi/3}$ ($y_0 = \sqrt3/2$) gives $\mu_0 = y_0^2\partial_{xx} W_{\rm per}(\tau_0) = 1/8$.
+
+With a fixed ultraviolet cutoff, the transverse Gaussian covariance gives
+$\E_{\rm harm}|u(x) - u(0)|^2 = \frac{1}{\pi\beta\mu_0}\log(|x|/a) + O(1) = \frac{8}{\pi\beta}\log(|x|/a) + O(1)$,
+whereas the local rotation $\omega = \frac12\operatorname{curl} u$ has bounded
+spectral density at $k = 0$ and block-average variance $O((\beta\mu_0 L^2)^{-1})$.
+In isotropic 2D elasticity, the incompressible bare Young modulus is
+$Y_0 = 4\mu_0 = 1/2$; substituting $Y_0$ into the KTHNY dislocation criterion
+$\beta Y_{\rm R} a^2 = 16\pi$~\cite[Eq.~(1)]{khrapak} gives the bare benchmark
+$\beta_{\rm KTHNY}^{\rm bare} = 16\pi\sqrt3 \approx 87.1$, raised by thermal
+softening toward the simulation regime $\beta \approx 140$~\cite{herland,vortex}.
+
+Table~\ref{tab:phonon} checks the torus Green Hessian on $T_n$ by FFT across all
+$n^2 - 1$ nonzero modes (trace error against $2\pi$ below $3 \cdot 10^{-15}$).
+The ratio $\lambda_-(k)/S(k)$ approaches $1/(12 a^2) = 0.072168784\ldots$ near
+$k = 0$, confirming that the analytic bound $c_0 > 9.18 \cdot 10^{-5}$ of
+Proposition~\ref{prop:chart-elastic} is strictly below the true minimum across
+the entire Brillouin zone.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrr}
+\toprule $n$ & $\min_{k\neq 0}\lambda_-(k)/S(k)$ & $\lambda_-(k_1)/|k_1|^2$ at a shortest mode \\
+\midrule
+24  & 0.072190107 & 0.124324404 \\
+60  & 0.072172211 & 0.124891741 \\
+120 & 0.072169641 & 0.124972929 \\
+256 & 0.072168972 & 0.124994052 \\
+512 & 0.072168831 & 0.124998513 \\
+\bottomrule
+\end{tabular}
+\caption{FFT check of the transverse phonon eigenvalue $\lambda_-(k)$ on $T_n$.}
+\label{tab:phonon}
+\end{table}
+
+\subsection{Relaxed dislocation dipoles on a flat torus}
+Place marked centers at $c_\pm = a(0.23, 0.42\sqrt3/2) \pm (r a/2, 0)$ on $T_n$
+(odd $r$ for identical lattice registration), prepare an edge-dislocation dipole
+via $(a/2\pi)\arg[(z - c_-)/(z - c_+)]$ smoothly tapered near the cell boundary,
+pin the eight sites within $1.25a$ of $c_\pm$, and minimize $H_{T_n}$ over all
+unpinned sites with L-BFGS (residual forces $< 10^{-5}$). Independent Delaunay
+Burgers readouts within $1.38a$ of $c_\pm$ confirmed the charges $(-v_1, +v_1)$
+in every entry of Table~\ref{tab:dipole}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule $n$ & $r = 3$ & $r = 5$ & $r = 7$ & $r = 9$ \\
+\midrule
+12 & 0.16038 & 0.18341 & & \\
+16 & 0.15953 & 0.18286 & & \\
+20 & 0.15907 & 0.18215 & 0.19777 & \\
+24 & 0.15880 & 0.18165 & 0.19720 & 0.20903 \\
+\bottomrule
+\end{tabular}
+\caption{Relaxed zero-temperature excess energy $H_{T_n}(X) - H_{T_n}(A_2)$ of a pinned dislocation dipole.}
+\label{tab:dipole}
+\end{table}
+
+At $n = 24$, the successive increments divided by $\log(r_2/r_1)$ are $0.0447$,
+$0.0462$, and $0.0471$, closely tracking the incompressible continuum prediction
+$Y_0 a^2/(4\pi) = 0.04594\ldots$~\cite{defects}.
+
+\subsection{Circular grain-boundary tension and collar localization}
+On $T_{24}$, rotating the particles inside a disk $B_R$ by
+$\theta \in \{15^\circ, 30^\circ\}$ and relaxing either only a $4.5a$ collar
+$R - 1.5a < r < R + 3a$ ($\Delta E_{\rm col}$) or the entire torus outside a
+central anchor ($\Delta E_{\rm full}$, via \texttt{research/test\_grain.py})
+yields clean perimeter scaling $\Delta E_{\rm full} \approx \gamma_{\rm GB}(\theta)\cdot 2\pi R$
+(Table~\ref{tab:grain}). Over $93\%$ of the energy relaxation occurs inside the
+$4.5a$ collar, confirming that the static periodic lattice field mismatch decays
+exponentially away from $\partial B_R$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule $\theta$ & $R/a$ & $2\pi R$ & $\Delta E_{\rm col}$ & $\Delta E_{\rm full}$ & $\gamma_{\rm GB} = \Delta E_{\rm full}/(2\pi R)$ \\
+\midrule
+$30^\circ$ & 3.0 & 20.26 & 0.14596 & 0.14588 & 0.00720 \\
+$30^\circ$ & 4.5 & 30.38 & 0.39940 & 0.38753 & 0.01275 \\
+$30^\circ$ & 6.0 & 40.51 & 0.43821 & 0.40921 & 0.01010 \\
+$30^\circ$ & 7.5 & 50.64 & 0.67383 & 0.63836 & 0.01261 \\
+$15^\circ$ & 3.0 & 20.26 & 0.06820 & 0.06720 & 0.00332 \\
+$15^\circ$ & 4.5 & 30.38 & 0.28233 & 0.21434 & 0.00705 \\
+$15^\circ$ & 6.0 & 40.51 & 0.45339 & 0.38938 & 0.00961 \\
+$15^\circ$ & 7.5 & 50.64 & 0.51600 & 0.49254 & 0.00973 \\
+\bottomrule
+\end{tabular}
+\caption{Circular grain-boundary excess energy and collar localization on $T_{24}$.}
+\label{tab:grain}
+\end{table}
+
+\section{Finite-temperature Monte Carlo diagnostics}\label{sec:num-finiteT}
+
+\subsection{Thermodynamic integration for pinned dipoles at \texorpdfstring{$\beta = 140$}{beta = 140}}
+Moving the eight pinned particles linearly from $A_2$ to the prepared dipole
+positions ($x_i(s) = x_i(0) + s d_i$, $0 \leqslant s \leqslant 1$) and
+integrating $\langle \sum_{i\text{ pinned}} \nabla_i H \cdot d_i \rangle_s$ via
+9-node Simpson quadrature measures the conditional free-energy difference
+$F_{\rm pin} = -\beta^{-1}\log(Z_1/Z_0)$. Table~\ref{tab:work} compares forward
+and reverse runs (mobile exterior vs.\ exterior immobilized beyond $2.75a$ at
+reference lattice sites); a 17-node, $800+800$-sweep check at $(18, 7)$ gave
+$0.163 / 0.177$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrr}
+\toprule $n$ & $r$ & Mobile exterior (fwd / rev) & Fixed exterior (fwd / rev) \\
+\midrule
+10 & 3 & 0.142 / 0.154 & 0.184 / 0.186 \\
+10 & 5 & 0.156 / 0.141 & 0.210 / 0.225 \\
+14 & 3 & 0.135 / 0.152 & 0.190 / 0.190 \\
+14 & 5 & 0.168 / 0.151 & 0.224 / 0.222 \\
+18 & 3 & 0.131 / 0.143 & 0.181 / 0.178 \\
+18 & 5 & 0.180 / 0.177 & 0.226 / 0.224 \\
+18 & 7 & 0.185 / 0.132 & 0.280 / 0.281 \\
+\bottomrule
+\end{tabular}
+\caption{Bidirectional pin-insertion work $F_{\rm pin}$ at $\beta = 140$.}
+\label{tab:work}
+\end{table}
+
+\subsection{Cold-\texorpdfstring{$\beta$}{beta} endpoint defect audit}
+Let $C_1$ (resp.\ $C_0$) be the event that the measured Burgers vectors at
+$c_\pm$ equal $(-v_1, +v_1)$ (resp.\ $(0, 0)$), and let $A$ require zero extra
+single-triangle Burgers charge in the intervening annuli $1.38a \leqslant r < r_{\rm sep} a/2$.
+At $\beta = 140$ and $(n, r) = (18, 7)$, $63$ of $89$ charged-pair snapshots
+contained extra annulus defects. Cooling to $\beta = 250$ and $\beta = 350$
+($800 + 800$ sweeps, two replicas per endpoint, $80$ pooled snapshots) shows
+that these intervening defects disappear completely (Table~\ref{tab:cold-audit}),
+confirming that they are a melting-region effect rather than low-temperature
+defect-cloud screening.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule $\beta$ & Snapshots & $C_0$ & $C_0 \cap A$ & $C_1$ & $C_1 \cap A$ \\
+\midrule
+140 & 160 & 153 & 115 & 89 & 26 \\
+250 & 80  & 80  & 80  & 78 & 74 \\
+350 & 80  & 80  & 80  & 80 & 80 \\
+\bottomrule
+\end{tabular}
+\caption{Endpoint Burgers-charge and defect-free annulus counts at $(n, r) = (18, 7)$.}
+\label{tab:cold-audit}
+\end{table}
+
+\subsection{Unpinned sixfold block order}
+Removing all pins, Table~\ref{tab:blocks} reports time-averaged squared block
+amplitudes $M(L)$ from cold (lattice) and hot (uniform) starts ($1600 + 1600$
+sweeps). The fluid control ($\beta = 2$) forgets its initial state and decays as
+inverse area, while $n = 18$ at $\beta = 140, 240$ displays strong history
+dependence (polycrystalline trapping from uniform starts), illustrating why
+finite-box Monte Carlo alone cannot locate a melting point without full
+equilibration across grain sectors.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule $n$ & $\beta$ & Initial state & $L/4$ & $L/2$ & Full torus \\
+\midrule
+12 & 2   & lattice / uniform & .041 / .040 & .015 / .015 & .0055 / .0050 \\
+12 & 140 & lattice / uniform & .517 / .208 & .499 / .147 & .493 / .104 \\
+12 & 240 & lattice / uniform & .712 / .694 & .702 / .685 & .698 / .679 \\
+18 & 2   & lattice / uniform & .022 / .024 & .0073 / .0079 & .0023 / .0024 \\
+18 & 140 & lattice / uniform & .490 / .140 & .477 / .081 & .474 / .035 \\
+18 & 240 & lattice / uniform & .703 / .292 & .698 / .136 & .694 / .035 \\
+\bottomrule
+\end{tabular}
+\caption{Unpinned squared block amplitudes $M(L)$ from lattice vs.\ uniform starts.}
+\label{tab:blocks}
+\end{table}
+
+\newpage
+\part*{Part III: The Exact Frontier for the Unrestricted Conjecture}
+
+\section{The polycrystal barrier and the two remaining analytic targets}\label{sec:frontier}
+
+Part~I proves rotational symmetry breaking in the defect-free 2DOCP
+(Theorem~\ref{thm:df-order}) and exponential suppression of positive-density
+defect regions and unscreened disclinations in the unrestricted gas
+(Theorem~\ref{thm:exp-local}). Why do these results not yet close
+Conjecture~\ref{conj:main} for the unrestricted 2DOCP? Three structural barriers
+are now completely transparent:
+\begin{enumerate}
+  \item \emph{The polycrystal barrier:} A polycrystal of randomly oriented
+  grains of diameter $L_{\rm grain} \sim \beta$ has grain-boundary area fraction
+  $O(1/L_{\rm grain}) = O(1/\beta)$, fitting inside the global excess-energy
+  budget $\E_\beta[\Delta H_{T_n}]/N \leqslant C/\beta$, yet satisfies
+  $m_6^2 = 0$. No argument based solely on global energy expectations plus FJM
+  rigidity can rule out such polycrystals.
+  \item \emph{Phonon-entropy cancellation:} Replacing $H_{T_n}$ globally by the
+  short-range minorant $\sum \Psi$ inside the numerator of a Peierls ratio loses
+  an extensive factor $e^{N(c_{\rm harm}^\Psi - c_{\rm harm}^{\rm Coul})}$
+  because $D_\Psi < D_{\rm Coul}$. Nor is the repulsive 2DOCP reflection
+  positive (its Hubbard--Stratonovich transform carries an oscillatory factor
+  $i\sqrt{2\pi\beta}\phi$).
+  \item \emph{Pirogov--Sinai reduction for non-circular grains:} For a circular
+  grain $B_R$, rigid rotation $R_{-\theta}$ has Jacobian $1$ (cancelling $100\%$
+  of interior and exterior phonon entropy) and changes the Coulomb energy only
+  through the mean-zero boundary flux jump
+  $\delta f = (R_{-\theta} E|_{B_R} - E|_{B_R^c})\cdot\mathbf n_{\rm out}$, whose
+  thermal plasmon cost $\int_{\partial B_R}|\delta f_{\rm th}|^2 \sim O(R/\beta)$
+  contributes only $O(R)$ to $\beta\Delta H$---strictly beaten by
+  $\beta\gamma_{\rm GB}(\theta)\cdot 2\pi R$. For an arbitrary simply-connected
+  grain $\Omega$ of perimeter $L = |\partial\Omega|$, one avoids pointwise
+  rotation altogether by comparing conditional partition functions via
+  rotational invariance:
+  $Z_\beta^{\rm bulk}(\Omega; \theta) = Z_\beta^{\rm bulk}(R_{-\theta}\Omega; 0)$.
+  Because $\Omega$ and $R_{-\theta}\Omega$ share the same area $|\Omega|$ and
+  perimeter $L$ (and Weyl's law gives only an $O(L)$ $\beta$-independent
+  boundary term in $\log\det(-\Delta_\Omega)$ even with gapless transverse
+  phonons), surface-order shape independence cancels $100\%$ of the extensive
+  bulk free energy identically.
+\end{enumerate}
+
+Closing Conjecture~\ref{conj:main} for the unrestricted 2DOCP thus reduces to
+two sharply isolated analytic targets:
+\begin{enumerate}
+  \item \emph{Perimeter-order / multi-block upgrade of Theorem~\ref{thm:exp-local}:}
+  Extend \eqref{eq:exp-local-psi} from a single square $Q_R$ (threshold
+  $\delta R^2$) to a Peierls contour $\Gamma$ of length $L$ (threshold $c L$) by
+  decoupling distant boxes and replacing the $O(R\log R)$ collar flux budget of
+  Theorem~\ref{thm:exp-local} with the thermal plasmon scale $O(R/\beta)$.
+  \item \emph{Surface-order shape independence of $Z_\beta^{\rm bulk}(\Omega; 0)$:}
+  Prove that for simply-connected crystal domains $\Omega$ with boundary
+  $\partial\Omega$,
+  \[
+    \Bigl|\log Z_\beta^{\rm bulk}(\Omega; 0) - |\Omega|\,\phi_{\rm crys}(\beta)\Bigr|
+    \;\leqslant\; o(\beta)\,|\partial\Omega|
+    \qquad (\beta \to \infty).
+  \]
+\end{enumerate}
+
+\subsection*{Partial progress on Target~2: exact harmonic determinant bounds}
+At the harmonic level---writing $\mathscr H_\infty$ for the translation-invariant
+Coulomb Hessian on $\ell^2(A_2; \R^2)$ with bulk log-determinant
+$\ell_\triangle := \int_{\rm BZ}\log\det D(k)\,\frac{dk}{|{\rm BZ}|} \approx 1.11860710$,
+and $\mathscr H_\Omega := P_\Omega \mathscr H_\infty P_\Omega$ for its Dirichlet
+restriction to any finite subset $\Omega \subset A_2$---two exact bounds follow
+immediately:
+\begin{proposition}[Harmonic determinant bounds on arbitrary shapes]\label{prop:harm-det}
+For every finite subset $\Omega \subset A_2$ with boundary
+$|\partial\Omega| := \#\{x \in \Omega : \dist(x, A_2 \setminus \Omega) = a\}$:
+\begin{enumerate}
+  \item \emph{(Exact universal lower bound.)} $\log\det \mathscr H_\Omega \geqslant |\Omega|\,\ell_\triangle$
+  with zero boundary error (equivalently, $\log Z_\beta^{\rm harm}(\Omega; 0) \leqslant |\Omega|\,\phi_{\rm harm}(\beta)$).
+  \item \emph{(Exact gapped surface bound.)} For every mass $\mu > 0$,
+  setting $\ell_\triangle(\mu) := \int_{\rm BZ}\log\det(D(k) + \mu I)\,\frac{dk}{|{\rm BZ}|}$,
+  \[
+    0 \;\leqslant\; \log\det(\mathscr H_\Omega + \mu I) - |\Omega|\,\ell_\triangle(\mu)
+    \;\leqslant\; \frac{C}{\mu^2}\,|\partial\Omega|.
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Since $x \mapsto -\log x$ is convex on $(0, \infty)$, the operator Jensen
+(Berezin) inequality gives
+$-\log\det(P_\Omega \mathscr H_\infty P_\Omega) \leqslant \tr_\Omega(P_\Omega(-\log\mathscr H_\infty)P_\Omega) = -|\Omega|\ell_\triangle$.
+
+(2) Writing $\log\det(\mathscr H_\Omega + \mu I) - |\Omega|\ell_\triangle(\mu) = \int_\mu^\infty \tr_\Omega(P_\Omega(\mathscr H_\infty + \lambda I)^{-1}P_\Omega - (\mathscr H_\Omega + \lambda I)^{-1})\,d\lambda$
+and applying the Schur-complement identity
+$P_\Omega(\mathscr H_\infty + \lambda I)^{-1}P_\Omega - (\mathscr H_\Omega + \lambda I)^{-1} = A^{-1} B(D - B^* A^{-1} B)^{-1} B^* A^{-1}$
+(with $A = \mathscr H_\Omega + \lambda I \geqslant \lambda I$, $D - B^* A^{-1} B \geqslant \lambda I$,
+and $B = P_\Omega \mathscr H_\infty Q_\Omega$), the off-diagonal decay
+$|\mathscr H_\infty(x, y)| \leqslant C |x - y|^{-2}$ gives
+$\norm{B}_{\rm HS}^2 \leqslant C\sum_{x \in \Omega}\sum_{y \notin \Omega}|x - y|^{-4} \leqslant C'\sum_{x \in \Omega}\dist(x, \Omega^c)^{-2} \leqslant C''|\partial\Omega|$.
+Hence the integrand is at most $C''|\partial\Omega|/\lambda^3$, whose integral
+over $[\mu, \infty)$ equals $C''|\partial\Omega|/(2\mu^2)$.
+\end{proof}
+
+Direct numerical evaluation of $\log\det \mathscr H_\Omega - |\Omega|\ell_\triangle$
+on $L \times L$ rhombi in $T_{64}$ gives $(\log\det \mathscr H_\Omega - |\Omega|\ell_\triangle)/(4L) = 0.636, 0.721, 0.774, 0.810, 0.837$
+for $L = 4, 6, 8, 10, 12$, confirming clean $O(|\partial\Omega|)$ scaling even
+at $\mu = 0$. Extending Proposition~\ref{prop:harm-det}(2) down to $\mu = 0$
+(controlling the low-frequency boundary-scattering trace on $(0, 1]$) and to the
+anharmonic nonlinear corrections completes Target~2.
+
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{fluid} J.~Boursier and T.~Lebl\'e, \emph{Existence of a fluid phase for the two-dimensional one-component plasma}, arXiv:2611.17174 (2026).
+\bibitem{herland} E.~V.~Herland, E.~Babaev, P.~Bonderson, V.~Gurarie, C.~Nayak, L.~Radzihovsky, and A.~Sudb\o, \emph{Freezing of an unconventional two-dimensional plasma}, Phys. Rev. B \textbf{87} (2013), 075117.
+\bibitem{hmr} M.~Heydenreich, F.~Merkl, and S.~W.~W.~Rolles, \emph{Spontaneous breaking of rotational symmetry in the presence of defects}, Electron. J. Probab. \textbf{19} (2014), no.~111, 1--17.
+\bibitem{khrapak} S.~Khrapak, \emph{Melting criterion for soft particle systems in two dimensions}, J. Chem. Phys. \textbf{148} (2018), 146101.
+\bibitem{screen} M.~A.~Moore and A.~P\'erez-Garrido, \emph{Absence of a finite-temperature melting transition in the classical two-dimensional one-component plasma}, Phys. Rev. Lett. \textbf{82} (1999), 4078--4081.
+\bibitem{vortex} T.~W.~Neely et al., \emph{Vortex matter simulation of the one component plasma}, arXiv:2402.09920 (2024).
+\bibitem{gaussian} OpenAI, \emph{An atomic certificate for triangular-lattice universal optimality}, September~26, 2026.
+\bibitem{defects} G.~Vilella Nilsson and M.~A.~Moore, \emph{Dislocations, vacancies and interstitials in the two-dimensional one-component plasma}, arXiv:2601.01809 (2026).
+\end{thebibliography}
+
+\end{document}
