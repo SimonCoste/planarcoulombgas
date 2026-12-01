@@ -53,9 +53,10 @@ x = todo
 - appendices are after the bibliography and always start at a newpage
 - use \varnothing instead of \emptyset
 - first page is: title, abstract, table of contents. then newpage.
-- this is very original, but you must speak from my point of view, in the first person (« I ») instead of the usual academic « we ». I want this document to feel really personal. 
+- this is very original, but you must speak from my point of view, in the first person (« I ») instead of the usual academic « we », at least in some expository parts. However, avoid doing it inside the proofs, where you must prefer the « we ». 
 - this is not a rule, but use brackets for big expectations. I’m ok with \mathbb{E}X, but if the expression is big, use brackets: \mathbb{E}\left[exp(a+b+c+whatever) \right]. 
 - Use parentheses for variance
+- Never use ".... multiplied by 2pi" or stuff like this. if you must really use sentences, use "2pi times ", and try to avoid it if necessary. 
 
 
 ## OTHER 
