@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathbb W}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\de}{d_\alpha}
+\newcommand{\Ent}{\operatorname{Ent}}
+\DeclareMathOperator{\diam}{diam}
+\title{Shorter proofs for the Coulomb m\'enagerie}
+\author{}
+\date{Notes on sections 4--10 of the 40-page manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+I retain the pair energy lost under circle smearing. It pays for local
+replacement in sections 4--5 and for restoring the original particles in the
+variational principle of section 7. A dyadic partition simplifies the disk
+packing in section 6. Reflection in the faces of a lattice Voronoi cell gives
+a direct zero-temperature trial. In the fluctuation proofs I use orthogonal
+projection for the transported field and a square sum over scales for the
+stress. Parenthesized equation numbers below refer to the manuscript.
+\end{abstract}
+\tableofcontents
+\newpage
+
+\section{Sections 4--5. Keep the pair energy in the descent}
+
+For $\alpha=1/4$ put $\de=g-g*\sigma_\alpha*\sigma_\alpha$. Newton's formula
+makes $\de$ nonnegative, supported on $\overline B_{2\alpha}$, and at least
+$\log_+(\alpha/|x|)$. I charge half of each pair to each endpoint and set
+\[
+ V(A)=\frac1{4\pi}\int_A |E_\alpha|^2+X_N(A)
+       +\frac12\sum_{x_i\in A}\sum_{j\ne i}\de(x_i-x_j).
+\]
+Equation (4.2) gives $V(\R^2)\leqslant H_N+CN$. The cell lower bound on the
+partition function and stability therefore give
+$\log\E e^{\tau V(\R^2)}\leqslant C_\beta N$ for any fixed $0<\tau<\beta$,
+by taking the ratio of the partition functions at $\beta-\tau$ and $\beta$.
+
+\paragraph{Changing radii.}
+For $r_i\leqslant\alpha$ put $\mu_i=\sigma_{r_i,i}-\sigma_{\alpha,i}$.
+Only centers in $I=\{i:x_i\in A^{+\alpha}\}$ affect the change on $A$
+(boundary tangencies have zero area). Enlarge the field integral to the
+whole plane \emph{after} restricting the sum to $I$. The diagonal energy is
+explicit, and monotonicity of circular averages gives
+\[
+ \frac1{4\pi}\int_A |E_{\mathbf r}-E_\alpha|^2
+ \leqslant \frac12\sum_{i\in I}\log\frac{\alpha}{r_i}
+          +\sum_{i<j,\ i,j\in I}\de(x_i-x_j).
+\]
+Indeed the mutual energy of $\mu_i,\mu_j$ expands into four terms. The
+small-small interaction is bounded above by $g$ and each mixed interaction
+is bounded below by $g*\sigma_\alpha*\sigma_\alpha$. For a common radius
+$\eta$ this gives (4.3) with the new defect. For the nearest-neighbor radii,
+$\log(\alpha/r_i)\leqslant\log4+\de(x_i-x_j)$ when $j$ is the nearest
+neighbor, and the summand is zero at an isolated particle of radius $\alpha$.
+This proves $\mathscr W(A)\leqslant C V(A^{+\alpha})$.
+
+\paragraph{Replacing a square.}
+Keep the cut and the sampling kernel of Lemma 4.4. In its last use of (4.2),
+every pair contributing to $V(Q_R)$ has both circles of radius $\alpha$
+strictly inside $Q_s$. Its defect enters the energy change with a minus
+sign. The good-annulus count estimate gives $X_N(Q_s)\leqslant CR^2$. Thus
+the same calculation gives the stronger conclusion
+\[
+ \E[H_N(Y)\mid X]-H_N(X)
+ \leqslant -V(Q_R)+CR^2+C_M R^{3/2}\log R .
+\]
+Jensen now controls $e^{\tau V(Q_R)}$ directly on the good event. In the
+label sum on page 16 the factor $2^{X_N(Q_{4R})}$ is at most $e^{CR^2}$:
+the count in $Q_{4R}$ is preserved by the kernel and already bounded on the
+good event by (4.9) at $5R$. On the bad event additivity gives the original
+penalty $e^{-\tau MR^2}$. The descent thus needs neither of the probabilistic
+count and pair estimates from section 3 as input. Overcrowding can itself
+be recovered by testing the divergence with the cutoff of (4.9) and using
+the area-order moment. At radii comparable to the distance to the wall the
+threshold $Ar^2$ already exceeds $N$ if $A$ is large depending on $\delta$.
+The separate endpoint estimate at exponent $\beta$ in Lemma 3.3 can still
+be retained if desired.
+
+\section{Section 6. Partition all unused area at once}
+
+Let $U$ be any measurable subset of integer area $m\geqslant1$ inside a square
+of area at most $C N$. There is a partition into unit-area sets satisfying
+\[
+ \sum_{j=1}^m\log_+\diam C_j
+       \leqslant C' m\bigl(1+\log_+(N/m)\bigr).
+\]
+Enclose the square in a square of dyadic side of comparable size and start
+at side one. In each square cut as many unit masses as possible, retaining
+the fraction of mass left over. Pool the four fractions in each parent and
+repeat. The root has integer mass, so the construction exhausts $U$. After
+scale $2^k$ the remaining mass is at most $\min(m,C'N4^{-k})$. Every cell
+already cut has diameter at most $\sqrt2\,2^k$. Summing these tail bounds
+over $k\geqslant0$ proves the estimate.
+
+Pack the near-optimal integer-area disks directly. At a fixed radius $r$ use
+a grid of spacing $3r$. The grid blocks wholly in the available open region
+contribute a disk fraction $\pi/9$. The lost blocks lie within $O(r)$ of
+the original boundary or of earlier disks. At fixed $r$, the former strip
+has area $o(N)$ if the fixed-width boundary strip has area $o(N)$, by covering
+with unit squares. For earlier disks of radii $r'\geqslant r_{\rm next}\gg r$,
+the latter strips have total area $O(\sum rr')=O(Nr/r_{\rm next})$.
+Separated radii and finitely many stages thus leave at most $\varepsilon N$
+area, with arbitrarily small $\varepsilon$. The displayed estimate makes
+the entire remainder cost $O(\varepsilon[1+\log(1/\varepsilon)]N)$ in
+(6.2). The identical estimate applies when a prescribed $\Omega_N$ occupies
+part of the enclosing disk for the reverse inequality. Take the measurable
+remainder after removing the actual pieces, including any unused boundary
+of positive area. Its uniform cell samples have zero mean signed charge as
+in Lemma 6.1. This removes the enlarged lattice tiles, their polar collars
+and the separate boundary partition. It also suffices that
+$|(\partial\Omega_N)^{+4}|=o(N)$.
+
+\section{Section 7. Keep the interior process in the entropy bound}
+
+The entropy paragraph on page 22 assigns a labelled density bound
+$(C\eta^{-2})^n/n!$ to independently displaced centers. Its symmetrization
+is a sum of $n!$ products divided by $n!$. If all centers are sufficiently
+close, there is a common open subset of their displacement annuli; on its
+$n$-fold product every permutation contributes the same density.
+The factorial saving in Lemma 4.2 comes from disjoint cells. Here I can
+avoid the displacement kernel altogether.
+
+\paragraph{Recovering the pair defect.}
+Write $d_\eta=g-g*\sigma_\eta*\sigma_\eta$ and let $D$ be the reduced
+ordered-pair measure from page 19. Retaining the off-diagonal term in the
+proof of Lemma 7.1, for $0<r<\eta$ I obtain
+\[
+ \W_r(P)-\frac\pi2r^2
+ \ \geqslant\ \W_\eta(P)-\frac\pi2\eta^2+
+ \frac12 D(g*\sigma_r*\sigma_r-g*\sigma_\eta*\sigma_\eta).
+\]
+Indeed the image of an $r$-extension is an admissible $\eta$-extension, and
+the pair term depends only on $P$. The product intensity in the coordinates
+$(x,y-x)$ is $dx\,D(dz)$, so averaging the cutoff in the integration by
+parts contributes its integral one. Monotone convergence as $r\downarrow0$
+gives $\W_\eta(P)+D(d_\eta)/2\leqslant\W(P)+\pi\eta^2/2$. This pays for
+putting back every pair inside a square.
+
+\paragraph{A deterministic square cut.}
+Only $P$ of finite energy and finite specific entropy needs a recovery law.
+Take a square $Q_R$ of integer area $M$, put $\eta=R^{-4}$, $L=\sqrt R$,
+and choose a deterministic $s\in(R-3L,R-2L)$ with a valid normal trace.
+Use a stationary $\eta$-extension with energy within $o(1)$ of $\W_\eta$.
+Its mean field energy per unit area is $O_P(\log R)$. Coarea gives such
+an $s$ with $\E\int_{\partial Q_s}|E_\eta|^2\leqslant C_P R\log R$.
+Keep the event where no center is within $2\eta$ of the cut and the trace
+energy is at most $R(\log R)^4$. Unit intensity and Markov's inequality
+give its probability $p=1-O_P((\log R)^{-3}+R\eta)$, where the constants
+depend on $P$. In particular $(1-p)\log R\to0$.
+
+Every smeared circle is now on the correct side. Keep the original points
+in $Q_s$. Glue the restricted field to the square collar of Lemma 4.3 and
+sample one particle per collar cell. Gauss's law gives
+$M-n=|Q_R\setminus Q_s|+O(R(\log R)^2)$ on the event, where $n=X(Q_s)$.
+This is positive, $O(R^{3/2})$, and the collar field costs at most
+$C R^{3/2}(\log R)^4=o(M)$.
+
+Thomson's principle bounds the continuum trial energy by the glued field
+energy. Removing the $n$ interior self-energies subtracts
+$\frac n2\log(1/\eta)$, and restoring the interior pairs adds
+$\sum_{i<j\ {\rm inside}}d_\eta(x_i-x_j)$. Interactions with the collar
+density agree by Newton's formula. The background correction is nonpositive
+and each collar cell costs $O(1)$. If $\bar e_\eta$ is the extension's mean
+field energy per unit area, stationarity bounds the conditional mean
+energy per particle from above by
+\[
+ \frac1p\left(\frac{\bar e_\eta}{4\pi}+\frac12D(d_\eta)\right)
+       -\frac12\log(1/\eta)+o(1)
+ \leqslant \W(P)+o(1).
+\]
+Here the interior pair sum is bounded by half the ordered sum rooted in
+$Q_s$ with unrestricted second point. The error from $n/M$ is
+$O(R^{-1/2}\log R)$, and the factor $p^{-1}$ costs $o(1)$ even on the
+logarithmically divergent self-energy.
+
+For the entropy, write $P_s$ for the original restriction and $Q_s'$ for
+its law after conditioning. Decomposition over the two values of the good
+event gives
+$p\,\Ent(Q_s'\mid\Pi_s)\leqslant\Ent(P_s\mid\Pi_s)+\log2$, also when
+the event uses the auxiliary field. By the definition of specific entropy
+the right side is at most $|Q_s|\operatorname{ent}(P\mid\Pi^1)+\log2$.
+The conditional collar law is a mixture of cell samples. Convexity and
+(4.5) bound its entropy relative to the independent collar Poisson process
+by $|Q_R\setminus Q_s|+\int\rho\log\rho=O(R^{3/2})$ for each component.
+The entropy chain rule and the finite-volume Gibbs inequality finish the
+upper bound on $1+f_1(\beta)$ with coefficient one on the specific entropy.
+This uses only the square collar, one limit $R\to\infty$, and the original
+interior points.
+
+\section{Section 7. A disk trial from the triangular Voronoi cell}
+
+For the simultaneous zero-temperature bound the triangular minimizer has
+infinite specific entropy. I use its reflection symmetries to construct a
+finite-entropy trial directly in $\Sigma_N$, independently of the preceding
+recovery argument.
+
+Take every closed triangular-lattice Voronoi hexagon contained in the disk,
+up to the null overlaps along edges. Each has area one. Their complement has
+integer area $m=O(\sqrt N)$, because it lies in a strip of bounded width.
+Partition that remainder into arbitrary unit-area sets. Independently draw
+one uniform point per remaining set and one point of radial density
+$\kappa_\varepsilon=\mathbf1_{B_\varepsilon}/(\pi\varepsilon^2)$ around
+each retained lattice site, with $\varepsilon$ smaller than half the
+inradius. Randomize the labels. The sampling supports are disjoint.
+
+Let $h$ be the mean-zero triangular-periodic Green function of page 19 and
+$H(x)=h(x)-g(x)$ near zero, so that $H(0)/2=w_\triangle$.
+Reflection across each face preserves the lattice and $h$; consequently
+$\nabla(h*\kappa_\varepsilon)$ has zero normal trace there. Use this field in
+each retained hexagon and zero in the remainder. It has the divergence of
+the mean trial charge. Thomson's principle and the exact one-point-per-cell
+formula (4.5) bound the expected energy contribution per hexagon by
+\[
+ \frac1{4\pi}\int_{\rm hex}|\nabla(h*\kappa_\varepsilon)|^2
+ -\frac12\iint g(x-y)\kappa_\varepsilon(x)\kappa_\varepsilon(y)\,dx\,dy
+ =\frac12\iint H(x-y)\kappa_\varepsilon(x)\kappa_\varepsilon(y)\,dx\,dy .
+\]
+The equality follows by periodic integration by parts. Smoothness and
+evenness of $H$ give $w_\triangle+O(\varepsilon^2)$. Each remainder cell
+costs at most $\frac12\log_+\diam\Sigma_N$. Hence the trial has mean energy
+per particle at most $w_\triangle+C\varepsilon^2+O(N^{-1/2}\log(2N))$
+and entropy per particle relative to the disk Poisson law at most
+$1+\log_+(1/(\pi\varepsilon^2))$, by disjointness. Insert it in Gibbs's
+inequality at $\beta_N$, send $N,\beta_N\to\infty$ at fixed $\varepsilon$,
+then $\varepsilon\downarrow0$. This supplies the required partition-function
+lower bound; (7.5) supplies the concentration upper bound as on page 22.
+The disk case of the collar construction on page 14 can be dropped.
+The identification of $w_\triangle$ as the minimum still uses Proposition 7.2.
+
+\section{Sections 8--9. Project the field and sum the smooth sectors}
+
+\paragraph{The Piola--Thomson bound (8.7).}
+Keep the original radii $r_i$ throughout a rigid-disk flow $\Psi$.
+The circles stay disjoint for small time and the background correction in
+(4.2) is constant on each moved disk, by the quadratic background potential;
+unmoved terms cancel. Put $E=E^{\rm tr}$, write $A=D\Psi$, and let $P$ be
+orthogonal projection onto gradient fields in whole-plane $L^2$.
+The transported vector field $U=(AE)\circ\Psi^{-1}$ has the prescribed
+divergence, so $PU$ is the new Coulomb field. The pulled-back potential
+has gradient $G=(A^{-T}E)\circ\Psi^{-1}$. Therefore
+\[
+ 0\leqslant\|U\|_2^2-\|PU\|_2^2
+  =\|(I-P)U\|_2^2\leqslant\|U-G\|_2^2
+  =\int |(A-A^{-T})E|^2 .
+\]
+Volume preservation and $A=I$ on the particle disks give (8.7) immediately.
+This also shortens (4.1) to its projection identity.
+
+\paragraph{The smooth part of the annulus on page 28.}
+Use the manuscript's sectors, smoothing radius $t=L^{1/3}$ and
+$f_i=\mathbf1_{B_i}*\chi_t$. Equation (8.10) alone gives
+$\|\operatorname{Fl}(f_i)\|_2\leqslant C(L/t+\sqrt{L/t})$ since its
+derivatives live on $O(Lt)$ unit squares. Thus Cauchy--Schwarz gives the
+first far-sector estimate for any square-integrable exterior observable.
+In particular the flow-invariant gradient Ward bound (8.11) has no
+independent use here. Equivalently, sum the smooth parts first:
+$\sum_i f_i=\mathbf1_{A_r}*\chi_t$ has derivatives on $O(Rt)$ squares, so
+its fluctuation has norm $O(R/t)$. Pair only the residuals with the near
+and far sectors, using (9.2) on the far part and the $O(L)$ sector bounds
+on the near part. This gives the same logarithmic exponent.
+
+\section{Section 10. Use all separated scales in one window}
+
+Fix $f$ and $t$. Let $a(R)$ be the sum of the absolute characteristic-function
+and second-moment errors on page 29, in the stationary bulk limit. For
+every finite list $1\leqslant R_1<\cdots<R_k$ with $R_{i+1}\geqslant2R_i$,
+I claim $\sum_{i=1}^k a(R_i)^2\leqslant C_{f,t}$ independently of the list.
+
+Indeed $\Phi=\widehat{D^2 f}$ vanishes at zero, is Lipschitz, and decays
+rapidly. For every frequency $\xi$,
+\[
+ \sum_i|\Phi(R_i\xi)|^2\leqslant C_f .
+\]
+At $\xi=0$ all terms vanish. Otherwise split at $R_i|\xi|=1$ and sum two
+geometric series. Use a common window $[-L,L]^2$ with its inner window
+shrunk by $R_k$ times a radius enclosing the support of $f$ (plus one).
+Apply the manuscript's two Stein bounds at each translated center and each
+$R_i$. Square the errors, average in the center, and sum in $i$.
+The mollification and smooth-statistic errors contribute at most
+$C_{f,t}\sum_i R_i^{-2}$. Plancherel on this \emph{single} truncated field
+$F_{j,L}$ bounds the remaining sum by
+\[
+ \frac{C_{f,t}}{|Q^*|}\E\int_{[-L,L]^2}|F_j|^2 ,
+\]
+using the frequency estimate above under the Fourier integral. The local
+second moment bounds this by $C_{f,t}(2L)^2/|Q^*|$. At fixed list and $L$,
+pass to the given bulk subsequence on the left: stationarity of its point
+marginal makes each limiting error independent of the center, and local
+count moments give uniform integrability. Then send $L\to\infty$.
+
+If $a(R)$ failed to tend to zero there would be an infinite doubling
+subsequence on which $a(R)$ stayed above a positive constant, contradicting
+the bound on its finite initial segments. Polarization and Cram\'er--Wold
+finish Theorem C. This argument uses only the local second moment of the
+smoothed stress and stationarity of the limiting \emph{points}. It removes
+both extractions of spectral measures on pages 28--29.
+\end{document}

@@ -1,0 +1,822 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amssymb,mathrsfs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SO}{\mathrm{SO}(2)}
+\newcommand{\dd}{\,d}
+\newcommand{\en}{\mathscr E}
+\newcommand{\bp}{\overline\partial}
+\newcommand{\trig}{\triangle}
+\title{The surface cost of losing sixfold order\\in the planar Coulomb gas}
+\author{Research note for the Coulomb m\'enagerie}
+\date{28 November 2026}
+\begin{document}
+\begin{abstract}
+On a triangular torus of side proportional to $n$ with $n^2$ particles,
+I bound the excess Coulomb energy of any configuration with a fixed loss of
+global bond order from below by $c n$. I construct three commensurate grains
+whose mean sixfold orientation tends to zero at cost $C n$. The lower bound
+uses a scalar complex field on the Delaunay triangles. Across each good edge
+its Cauchy--Riemann equation has an error quadratic in the elastic strain.
+A successive integration over particle positions gives the unrestricted gas
+an excess energy per particle of order $1/\beta$ in the thermodynamic limit.
+Together the estimates give global order under joint cooling when
+$\beta/n\to\infty$, and order on windows of side $o(\beta)$ in the bulk.
+At fixed large inverse temperature I also obtain long-range order in a
+sector permitting dislocation dipoles with arbitrary separations and
+bounded overlap of their surrounding disks. For unrestricted equilibrium
+I give sufficient conditions in terms of signed correlations or the
+statistics of defect clusters.
+\end{abstract}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{The energy barrier}
+Write $\omega=e^{i\pi/3}$, $a=(2/\sqrt3)^{1/2}$,
+$A_2=a(\Z+\omega\Z)$ and $T_n=\C/(nA_2)$, of area $N=n^2$.
+I use the unordered-pair periodic Hamiltonian of \emph{melting.pdf},
+including its diagonal regular part. Its excess above a triangular
+configuration is $E=H_{T_n}(X)-Nw_\trig$. All constants below are independent
+of $n$ and $\beta$. Statements about geometry concern sufficiently large $n$.
+I use the periodic lift of $X$ whenever I work on a planar disk.
+
+For fixed continuous radial weights $v,w$ as in Section 1 of \emph{melting.pdf},
+let $t_{xy}(z)=v(x-z)w(y-x)$ and
+\[
+ B(z)=\frac{\sum_{x\ne y}t_{xy}(z)e^{6i\arg(y-x)}}
+                 {\max(1,\sum_{x\ne y}t_{xy}(z))},\qquad
+ A_U=\frac1{|U|}\int_U B(z)\dd z .
+\]
+Here $v,w$ are nonnegative and compactly supported, $v\geqslant1$ on
+$B(0,a)$, $w(a)=1$, and the closed annulus supporting $w$ lies between
+$0$ and $\sqrt3 a$. A translated copy of $e^{i\theta}A_2$ has
+$B=e^{6i\theta}$. In particular $|B|\leqslant1$.
+
+\begin{theorem}[Surface-order orientational barrier]\label{th:barrier}
+For every configuration of distinct particles,
+\begin{equation}\label{eq:global}
+  1-|A_{T_n}|^2\ \leqslant\ C\frac{E}{n}.
+\end{equation}
+There are configurations with $|A_{T_n}|\leqslant C/n$
+and $E\leqslant Cn$. Consequently, for every fixed $0<\delta<1$,
+the infimum of $E$ subject to $|A_{T_n}|\leqslant1-\delta$ lies
+between $c_\delta n$ and $Cn$ for all sufficiently large $n$.
+\end{theorem}
+
+I use two inputs from \emph{melting.pdf}, its pointwise minorant
+(Theorem 3.1) and its local crystallinity criterion (Lemma 4.1).
+Precisely, there is a positive periodic measure $\en$, the one in its
+display defining $\widetilde{\mathscr E}$, with these properties.
+Its mass on $T_n$ is at most $C E$. It dominates the sum, over particles
+in a given set, of a nonnegative pair potential $\Psi$ to all other
+particles in the periodic lift. For $r\leqslant\sqrt2a$,
+$\Psi(r)\geqslant c(r^2/a^2-1)^2$.
+Fix a sufficiently small $\varepsilon>0$ depending only on the weights.
+A triangle is good if its three lengths belong to
+$[(1-\varepsilon)a,(1+\varepsilon)a]$. If a bad triangle meets
+$B(z,2a)$, or that disk contains a vertex of degree different from six,
+then $\en(B(z,R_1))\geqslant\eta$ for fixed $R_1,\eta>0$.
+These inputs concern individual configurations.
+
+Let $S$ be the union of closed bad triangles and vertices of degree
+different from six. Fix any Delaunay triangulation in case of ties.
+Write $U^{+s}$ for the $s$-neighborhood of $U$. The following local
+consequences will be used with fixed radii throughout. For each fixed $s$
+there is $r=r(s)$ such that
+\begin{equation}\label{eq:cores}
+ |U\cap S^{+s}|\leqslant C_s\en(U^{+r}).
+\end{equation}
+Indeed, for every $z$ on the left the ball $B(z,r)$ contains a ball
+of mass at least $\eta$ centered on $S$. Integrate in $z$ and use Fubini.
+The number of good edges meeting $U$ and bordering bad triangles has
+the same bound: their good triangles have disjoint interiors, area
+bounded below, and bounded diameter. Finally, if $G$ is the affine
+gradient taking a good physical triangle to an equilateral reference triangle,
+then
+\begin{equation}\label{eq:strain}
+ \sum_{D\ {\rm good},\,D\cap U\ne\varnothing}
+         \dist(G_D,\SO)^2 \leqslant C\en(U^{+r}).
+\end{equation}
+The three edge directions determine the symmetric metric tensor, so its
+squared deviation from the identity is bounded by the sum of the three
+squared length errors. Inversion on good triangles has bounded derivative.
+The pair well pays for each edge, which occurs at most twice.
+
+\section{A scalar equation for the orientation}
+I orient each affine identification with the reference triangular lattice
+positively and write its real-linear part as
+$G_D z=p_D z+q_D\bar z$. The freedom in the identification multiplies
+both coefficients by the same sixth root of unity. Thus the piecewise
+constant fields
+\[
+             g=p_D^6,\qquad h=6p_D^5q_D
+\]
+are single-valued, even around a disclination. I set both to zero on bad
+triangles. I write $\partial=(\partial_x-i\partial_y)/2$,
+$\bp=(\partial_x+i\partial_y)/2$, and introduce the complex edge measure
+\[
+                   \mu=\bp g-\partial h .
+\]
+On a perfect crystal of angle $\theta$, $g=e^{-6i\theta}$.
+
+\begin{lemma}[Quadratic edge error]\label{lem:edge}
+For a fixed $r$ sufficiently large, and every bounded region $U$ in the lift,
+\begin{align}
+ |\mu|(U)&\leqslant C\en(U^{+r}),\label{eq:edge}\\
+ \int_U\left(|h|^2+(|g|-1)^2+|B-\bar g|^2+1-|B|^2\right)
+   &\leqslant C\en(U^{+r}).\label{eq:compare}
+\end{align}
+The same inequalities hold on the torus.
+\end{lemma}
+\begin{proof}
+On neighboring good triangles choose the reference images to agree on their
+common edge. If $\nu$ is its complex unit normal, tangential continuity gives
+$\nu[p]=\bar\nu[q]$, by applying the two gradients to $i\nu$.
+Here brackets denote the jump across the edge. In particular
+$|[p]|\leqslant |q_+|+|q_-|$. The density of $2\mu$ on this edge is,
+up to its common sign, $\nu[g]-\bar\nu[h]$. In the expansion of $[p^6]$
+the term $6p_-^5[p]$ cancels exactly against the term from $6p_-^5[q]$
+in $[h]$. The remaining terms have magnitude at most
+$C(|[p]|^2+|q_+|\,|[p]|)$. Since $|q_D|$ and $||p_D|-1|$ are bounded
+by $C\dist(G_D,\SO)$, summation gives \eqref{eq:edge} by \eqref{eq:strain}.
+A good--bad edge has bounded density and length, and is paid for by
+\eqref{eq:cores}. Both fields vanish on a bad--bad edge.
+This also proves the first two integrand bounds in \eqref{eq:compare}.
+
+Here are details relating the physical bond observable to this field.
+Take a fixed neighborhood larger than the two window radii plus $10a$.
+Away from its translate about $S$, a point $z$ is within $a$ of a vertex
+of its good triangle. Its six neighbors have $w\geqslant1/2$ if
+$\varepsilon$ is small enough, so the bond weights normalize to one.
+Only nearest-neighbor edges contribute. Indeed the first two rings at a
+regular vertex develop into the corresponding triangular patch: unfold across
+successive edges, using the six incident faces to close each interior star.
+The outer boundary of the patch surrounds the open disk of radius
+$(\sqrt3-O(\varepsilon))a$ as far as additional vertices are concerned.
+More explicitly the six triangles across the opposite edges of the first
+star and the six intervening pairs of triangles complete the second ring.
+Its new vertices have radii $(\sqrt3+O(\varepsilon))a$ or
+$(2+O(\varepsilon))a$, and its outer hexagon has inradius
+$(\sqrt3+O(\varepsilon))a$. These assertions follow by placing its
+finitely many triangles successively, each with angular and length error
+$O(\varepsilon)$ from its reference placement. For sufficiently small
+$\varepsilon$ the distinct reference vertices stay separated.
+
+Along each good edge $|[g]|\leqslant C(|q_-|+|q_+|)$. On a contributing
+bond in triangle $D$, its sixth angular phase differs from $\bar g_D$ by
+at most $C\dist(G_D,\SO)$, since $G_D$ sends it to a reference edge.
+Connecting this triangle to the one at $z$ crosses only a bounded number
+of good triangles in a fixed disk. This follows by following a segment
+and using the area and diameter bounds, with a perturbation at vertices.
+Thus the squared discrepancy is bounded by the sum of squared strains in
+that disk, uniformly in the normalized weights. The same estimate controls
+$1-|B(z)|^2$: it is the weighted variance of unit bond phases, bounded
+by their weighted squared distances from the single number $\bar g(z)$.
+Integration and bounded
+overlap give \eqref{eq:compare}. The excluded neighborhood is covered by
+\eqref{eq:cores}, and $B,g$ are bounded there.
+\end{proof}
+
+\begin{lemma}[Interior analytic estimate]\label{lem:analytic}
+If $f$ is holomorphic on $B(0,2)$, there exists $|u|=1$ such that
+\[
+       \sup_{B(0,1)}|f-u|
+          \leqslant C\av_{B(0,2)}\bigl||f|-1\bigr|.
+\]
+\end{lemma}
+\begin{proof}
+Write $d$ for the average on the right. Interior mean-value estimates
+give $\sup_{B(0,7/4)}|f|\leqslant C(1+d)$, which suffices if $d$ is
+bounded below. For all sufficiently small $d$, $|f|\geqslant1/2$ on
+$B(0,3/2)$. Otherwise a sequence with $d\to0$ has a locally uniformly
+convergent subsequence there whose limit has unit modulus everywhere,
+contradicting a value of modulus at most $1/2$ on the closed inner disk.
+The compactness here follows on all compact subsets of $B(0,2)$ from
+the same mean-value bound. On $B(0,3/2)$ choose a holomorphic logarithm.
+Its real part has $L^1$ norm at most $C d$ since
+$|\log t|\leqslant2|t-1|$ for $t\geqslant1/2$.
+Interior harmonic estimates bound this real part and its gradient on
+$B(0,1)$ by $Cd$. The Cauchy--Riemann equations give the same gradient
+bound for its imaginary part. Take $u=f(0)/|f(0)|$.
+\end{proof}
+
+\begin{proposition}[Local orientational rigidity]\label{prop:local}
+For a disk or square $U$ of radius or side $L\geqslant1$ centered at $z$,
+put $e=\en(B(z,4L+r))$, with $r$ as in Lemma~\ref{lem:edge}. Then
+\begin{equation}\label{eq:local}
+       1-|A_U|^2\leqslant C e/L .
+\end{equation}
+\end{proposition}
+\begin{proof}
+On the plane restrict $h$ and $\mu$ to $D=B(z,2L)$, extending them by
+zero. Let $K(\zeta)=1/(\pi\zeta)$, so $\bp K=\delta_0$. On $D$,
+\[
+             f=g-(\partial K)*(\mathbf1_D h)-K*(\mathbf1_D\mu)
+\]
+is holomorphic in the distributional sense, hence has a holomorphic
+representative. The operator $(\partial K)*$ has Fourier multiplier of
+modulus one, hence preserves the $L^2$ norm. Also
+$\sup_{y\in D}\int_D|K(x-y)|\dd x\leqslant CL$.
+It follows that $\av_D |g-f|\leqslant C(\sqrt e+e)/L$.
+By \eqref{eq:compare} this bounds $\av_D ||f|-1|$ as well, after enlarging
+$C$. Lemma~\ref{lem:analytic} supplies $|u|=1$ with
+$\sup_{B(z,L)}|f-u|\leqslant C(\sqrt e+e)/L$. If $e/L\geqslant1$ the
+conclusion follows from $|A_U|\leqslant1$. Otherwise the square of this
+supremum is at most $C(e/L^2+e/L)$. To estimate $\av_U|B-\bar u|^2$,
+split off the set where $|K*(\mathbf1_D\mu)|>1$. Its area fraction is at
+most $Ce/L$ and $|B-\bar u|\leqslant2$. Elsewhere the square of this
+potential is bounded by its absolute value. The $h$ term has mean square
+at most $Ce/L^2$, as does $B-\bar g$. Both a disk of radius $L$ and a
+square of side $L$ fit in $B(z,L)$ with comparable area. Altogether
+$\av_U|B-\bar u|^2\leqslant Ce/L$. Now use
+\[
+  1-|A_U|^2=\av_U(1-|B|^2)+\av_U|B-A_U|^2
+       \leqslant \av_U(1-|B|^2)+\av_U|B-\bar u|^2
+\]
+and \eqref{eq:compare}, which bounds the first term by $Ce/L^2$.
+\end{proof}
+
+A disk of radius $2an$ contains a fundamental parallelogram and its
+enlargement in Proposition~\ref{prop:local} meets only a bounded number of
+periods. The two nonnegative averages in the last upper bound increase by
+at most a fixed factor on restriction to the parallelogram. This proves
+\eqref{eq:global}.
+
+\section{Three grains with cancelling orientations}
+I now prove the upper bound in Theorem~\ref{th:barrier}.
+Put $z_*=2+\omega$, $\rho=z_*/\bar z_*$, and use the three motifs
+$A_2,\rho A_2,\bar\rho A_2$. Since $|z_*|^2=7$, each contains $7A_2$
+and is contained in $\tfrac17 A_2$. Tile by translates of the centered
+fundamental parallelogram of $7A_2$. Its coordinate faces in the basis
+$a,a\omega$ are at $\pm7/2$, so none contains a motif point. Every motif
+thus has exactly 49 points in a cell and their sum is zero relative to the
+center, by inversion. Different cells keep a uniform positive separation
+between their particles for all choices of motifs.
+
+First suppose $7\mid n$ and index the cells on $T_n$ by
+$i\in(\Z/(n/7)\Z)^2$. Let $D_i^s$ be the
+signed difference between motif $s$ and the unrotated motif in cell $i$.
+Its total mass and both first moments vanish. For distinct cells write
+$I_{ij}^{st}=\iint G_{T_n}(x-y)\dd D_i^s(x)\dd D_j^t(y)$.
+With periodic cell distance $d(i,j)$,
+\begin{equation}\label{eq:mult}
+                |I_{ij}^{st}|\leqslant C(1+d(i,j))^{-4}.
+\end{equation}
+Indeed the derivatives of order four of the periodic Green function are
+bounded by $C\dist(x,nA_2)^{-4}$ by scaling to $T_1$ and its logarithmic
+singularity. Subtract the affine Taylor polynomial in each cell variable
+in succession. The remainder has two derivatives in each variable.
+For neighboring cells the charged atoms remain separated and the common
+additive constant in the scaled Green function cancels by neutrality.
+
+Let $L_s$ be the energy change upon replacing just one cell by motif $s$ in
+the pure reference crystal. It includes the entire within-cell change and
+is independent of the cell by periodicity. Direct expansion of the pair
+sum gives $\sum_i L_{s_i}+\tfrac12\sum_{i\ne j}I_{ij}^{s_i s_j}$ for the
+excess of a coloring $(s_i)$. Each of the three pure periodic crystals has
+energy $Nw_\trig$: its lifted charge is a rotated triangular lattice and
+the periodic field repeats its unit cell. Equivalently sum the mean-zero
+Green function over the cosets of its unit lattice modulo $nA_2$ and
+compare regular parts at the origin. Hence
+$L_s=-\tfrac12\sum_{j\ne i}I_{ij}^{ss}$ for each $i$. In the resulting
+formula only unlike cells contribute,
+\[
+ E=\frac12\sum_{i\ne j}
+             \left(I_{ij}^{s_i s_j}-I_{ij}^{s_i s_i}\right).
+\]
+Let $P$ count unlike nearest-neighbor cell edges in the two coordinate
+directions. At offset $v$ at most $P|v|_1$ starting cells have a different
+color at the endpoint, by telescoping along a shortest coordinate path.
+By \eqref{eq:mult} and $\sum_{v\in\Z^2}|v|_1(1+|v|_1)^{-4}<\infty$,
+the excess is at most $CP$.
+
+Finally $c=\operatorname{Re}\rho^6<0$. For example
+$\rho=(11+5i\sqrt3)/14$ and $\operatorname{Re}\rho^3
+=4(11/14)^3-3(11/14)$ lies in $(-1/2,0)$.
+Use three parallel strips, with respective width fractions
+$p=-c/(1-c)$ and $(1-p)/2,(1-p)/2$, rounded to whole cell columns.
+Their limiting phases have mean $p+(1-p)c=0$. Rounding changes the mean
+by $O(1/n)$, as does the fixed-width interface neighborhood on which the
+local observable sees more than one motif. Here $P=O(n)$, as required.
+
+For general $n$, cut the fundamental rhombus into the same three strips
+and use only whole cells of the centered $7A_2$ grid inside each strip.
+Keep the reference crystal in the leftover strips of bounded width.
+Repeat the result on $T_{7n}$, which contains 49 copies. The centers of
+the modified cells are in $A_2$, and within each copy they belong to a
+translate of $7A_2$. Each such grid continues periodically over $T_{7n}$.
+The single-cell cost $L_s$ in the reference background satisfies the pure
+crystal identity on this continued grid, since the reference is invariant
+under all center translations and the pure rotated crystal is periodic on
+$T_{7n}$. For each modified cell subtract this identity from its contribution
+to the mixed energy as above. If the cell center is distance $d$ from the
+nearest strip edge or copy boundary, the actual and continued sums agree
+within distance $d-O(1)$. Both remaining tails are at most $C(1+d)^{-2}$:
+the centers have fixed separation, and the fourth-derivative estimate
+\eqref{eq:mult} applies to pairs of full cells on different grids as well.
+For close cells the bound follows from separation of the atoms: they lie
+in $\tfrac17 A_2$ and in disjoint cell interiors. There are $O(n)$ centers
+in each unit distance layer about these finitely many straight boundaries.
+Summation gives $O(n)$, and the repeated energy is exactly 49 times that
+on $T_n$, by the same Green function periodization identity. The discarded
+area on $T_n$ is $O(n)$, preserving $|A_{T_n}|\leqslant C/n$.
+
+\section{Entropy and the unrestricted gas}
+Let $P_{n,\beta}$ be the full periodic Gibbs law with density proportional
+to $e^{-\beta E}$. Let $\mathscr M_\beta$ denote the stationary minimizers
+of $\beta\mathbb W+\operatorname{ent}(\cdot\mid\Pi^1)$ in the companion
+paper. I use its normalization $w_\trig=\min\mathbb W$.
+
+\begin{theorem}[Thermal energy and the scale of coherence]\label{th:thermal}
+For sufficiently large $\beta$ and $n$,
+\begin{align}
+ N^{-1}\E_{n,\beta}E
+   &\leqslant C\beta^{-1}(1+n^{-1}\log\beta),\label{eq:torustherm}\\
+ \sup_{P\in\mathscr M_\beta}(\mathbb W(P)-w_\trig)
+   &\leqslant C/\beta .\label{eq:stationtherm}
+\end{align}
+The minimum specific free energy is $\beta w_\trig+\log\beta+O(1)$.
+For every square of side $L\geqslant1$ and every $P\in\mathscr M_\beta$,
+\begin{equation}\label{eq:meso}
+       1-\E_P|A_{Q_L}|^2 \leqslant C L/\beta .
+\end{equation}
+On $T_n$, for each $0<\delta<1$ there is $c_\delta>0$ such that
+\begin{equation}\label{eq:tail}
+ \Prob_{n,\beta}(|A_{T_n}|\leqslant1-\delta)
+ \leqslant \exp\{CN+Cn\log\beta-c_\delta\beta n\}
+\end{equation}
+for all sufficiently large $n$ depending on $\delta$. In particular,
+if $\beta_n/n\to\infty$, then $|A_{T_n}|\to1$ in probability and in mean.
+\end{theorem}
+
+\subsection{Two earlier neighbors per particle}
+I describe the position integral that gives the coefficient one of
+$\log\beta$ in the free energy. Divide a fundamental rhombus into tiny
+congruent bins of sides $a/q$ in the lattice directions, with $q$ a fixed
+large integer. Order the bins by their first lattice coordinate, breaking
+ties arbitrarily. I use the same bins in a finite planar rhombus of side
+$an$. For a singleton bin $i$, let $x$ be its particle. Consider ordered
+pairs of earlier singleton bins in a fixed neighborhood of $i$, with
+particles $y_1,y_2$. Write $r_j=|x-y_j|$ and $d=(r_1-a)^2+(r_2-a)^2$.
+Call a pair admissible when both lengths are in the good bond interval
+and the absolute sine of their included angle is at least $1/3$.
+I use ordinary differences within the rhombus and make no choices across
+its boundary. Define, for $t\geqslant2$,
+\[
+ F_t=\prod_{i\ {\rm singleton}}
+   \left(1+t\sum_{(y_1,y_2)\ {\rm admissible}}e^{-t d}\right).
+\]
+Only finitely many pairs per bin need be considered, with a bound depending
+on $q$. Under either unit Poisson measure or the uniform law of $N$
+independent points, conditional on the bin counts the singleton positions
+are independent uniform points in their bins. For two fixed parents,
+the map $x\mapsto(r_1,r_2)$ has absolute Jacobian at least $1/3$ on the
+admissible set and multiplicity at most two. Its Gaussian integral over
+the bin is at most $6\pi/t$. Integration in reverse bin order therefore
+bounds the conditional expectation of $F_t$ by $C$ to the number of bins.
+In particular
+\begin{equation}\label{eq:ideal}
+             \log\E_{\rm ideal}F_t\leqslant C N
+\end{equation}
+for either reference law, also when the Poisson count varies.
+
+Every particle outside a fixed-width neighborhood of $S$ and of the
+rhombus boundary has an admissible pair. Indeed it has a sixfold star of
+directions within $O(\varepsilon)$ of a regular hexagon. Take the two
+consecutive directions bracketing the negative normal to the first
+coordinate lines. Their projections on this normal are at least
+$a(1/2-O(\varepsilon))$. The bins of their endpoints precede $i$
+for $q$ large enough. All three bins are singletons because the good stars
+give fixed separation in that neighborhood. If the normal agrees with a
+star direction either neighboring pair works.
+Summed over these particles the chosen $d$ is at most $C\en$ on the
+enlarged rhombus, by the pair well. On the torus it is at most $CE$.
+
+There are at most $C(E+n)$ excluded particles on the torus. Bins meeting
+the fixed neighborhood of $S$ number at most $CE$ by \eqref{eq:cores}
+with a slightly larger radius, and the boundary strip meets $O(n)$ bins.
+Multiply occupied bins contribute at most $CE$ particles in total:
+all their ordered internal pairs have $\Psi\geqslant c>0$.
+The same counting argument in a planar rhombus $V$ bounds the excluded
+count by $C\en(V^{+r'})+Cn$, for a fixed $r'$. Taking one term from each
+eligible factor gives on the torus
+\begin{equation}\label{eq:encoding}
+ \log F_t\geqslant(N-Cn)\log t-C(t+\log t) E .
+\end{equation}
+In $V$ the same lower bound holds with $N$ in the first term replaced
+by $X(V)$ and $E$ in the last by $\en(V^{+r'})$.
+
+\subsection{The periodic partition function}
+Use $Z_b=(N!)^{-1}\int_{T_n^N}e^{-bE}\dd X$. For $t=\kappa b$, with
+$\kappa>0$ fixed small and $b$ large, the last coefficient in
+\eqref{eq:encoding} is at most $b$. Since $N^N/N!\leqslant e^N$,
+\eqref{eq:ideal} yields
+\[
+          \log Z_b\leqslant -N\log b+CN+Cn\log b.
+\]
+For the lower bound place one independent uniform displacement in a disk of
+radius $s=b^{-1/2}$ about each triangular site. Take $2s<a/2$.
+For two distinct sites, $G_{T_n}$ has Laplacian $2\pi/N$ throughout the
+disk swept out by their relative displacement. Subtract
+$\pi|u|^2/(2N)$ in the displacement variable $u$ and apply the harmonic
+mean-value identity to the radial difference of the two jitters.
+The expected increase per pair is $\pi s^2/(2N)$.
+The disjoint disks allow all $N!$ assignments of labels, so Jensen gives
+$\log Z_b\geqslant-N\log b-CN$. Using these bounds at $b=\beta/2,\beta$
+gives
+\[
+     \log\E_{n,\beta} e^{\beta E/2}
+       =\log Z_{\beta/2}-\log Z_\beta
+       \leqslant CN+Cn\log\beta .
+\]
+Jensen gives \eqref{eq:torustherm}. On the loss event in
+\eqref{eq:tail}, \eqref{eq:global} implies $E\geqslant c_\delta n$.
+The exponential moment proves \eqref{eq:tail}.
+
+\subsection{Stationary minimizers}
+Here I spell out why the local energy and entropy arguments apply directly
+to the variational problem in the plane. If $P$ has finite $\mathbb W$,
+write $w_P=\mathbb W(P)-w_\trig$. There is a stationary version of the
+positive local measure used above with
+\begin{equation}\label{eq:specific}
+                 \E_P\en(U)\leqslant C|U|w_P .
+\end{equation}
+For detail, let $D$ denote the mean ordered pair-displacement measure per
+unit area and let $D_\trig$ be its lattice value. The heat-gap inequality in
+the stationary ground-state proof of \emph{main.pdf} bounds $w_P$ below by
+$\pi\int_0^\infty (D-D_\trig)(p_s)\dd s$, with nonnegative integrand.
+In the frequency band used to define $\Psi$ in \emph{melting.pdf}, keep
+both terms in the minorant comparison. For a real even Schwartz kernel $f$,
+the covariance quadratic form per area is
+$\mathscr V(f)=f(0)+D(f)-\int f$. It is positive for $\widehat f\geqslant0$
+by applying the kernel to the centered counting measure on expanding squares
+and dividing by their area. Local second moments are finite at finite energy.
+Poisson summation on $A_2$ gives, with $k_\alpha,f_\alpha$ the Gaussian and
+its minorant, $(D-D_\trig)(k_\alpha)=D(k_\alpha-f_\alpha)+\mathscr V(f_\alpha)$.
+The integrated minorant has Fourier transform at least
+$c_K|\widehat K|^2$ with the normalization of Theorem 3.1 of
+\emph{melting.pdf}. Since $\mathscr V(K*\check K)=
+\E|(K*X)(0)-1|^2$, this proves the pair and density bounds in mean.
+In this identity $K$ is the bandlimited density kernel of that theorem.
+Delete the particles in multiply occupied tiny bins when forming the
+density term, exactly as in the definition of $\en$. The resulting change
+in mean squared norm is bounded by $C$ times the density of
+$\sum_i m_i(m_i-1)$, where $m_i$ is the bin count: use the summable
+Schwartz envelope of $K$ on bin translates and weighted Cauchy--Schwarz.
+The pair term pays this cost. An independent uniform shift of the bin grid
+makes the measure stationary, proving \eqref{eq:specific}.
+
+The local crystallinity criterion applies to this planar version as well.
+In its compactness proof a sequence with mass tending to zero on expanding
+disks is locally separated, and the singleton-bin measure has uniformly
+bounded Schwartz tails. The limit $Y$ has $K*Y=1$ and all its nonzero
+squared distances in $a^2\mathbb N$, with the gap $(a,\sqrt3a)$.
+For clarity, here is a short way to finish the equality argument. Integrating
+$K*Y=1$ in a square of side $R$ gives $Y(Q_R)=|Q_R|+O(R)$: separation bounds
+the discrepancy between the smoothed and sharp counts by the boundary
+strip estimate integrated against $|K|$. The disjoint truncated Voronoi
+cells of Lemma 4.1 of \emph{melting.pdf} have area at least one, with
+a fixed surplus at each vertex with fewer than six contacts. Summing in
+the square shows that only $O(R)$ of its vertices can have fewer than
+six contacts. Thus $Y$ contains an equilateral face of side $a$.
+Set $a=1$ momentarily and place this face at $0,1,\omega$. For any $x\in Y$,
+$u=2x\cdot1$ and $v'=2x\cdot\omega$ are integers by subtracting squared
+distances. Since $(u^2-uv'+v'^2)/3=|x|^2$ is integral, $u+v'$ is
+divisible by three, so the coordinates $(2u-v')/3,(2v'-u)/3$ are integers.
+Hence $Y$ lies in this lattice. Its missing sites form a positive measure
+annihilated by $K$, since $K*A_2=1$ in the original units.
+Convolve with a nonnegative Schwartz kernel positive at zero whose Fourier
+support lies where $\widehat K=1$ (square a bandlimited bump in physical
+space). This excludes every missing site. Local convergence to the full
+lattice then gives good triangles and sixfold vertices on each fixed disk.
+This proves the required criterion with the same compactness argument
+for the plane and tori, also for a shifted grid.
+
+Relative entropy on $V$ is at least
+$\E_P\log F_t-\log\E_{\Pi^1}F_t$. Divide by $|V|=n^2$ and send
+$n\to\infty$ in the planar form of \eqref{eq:encoding}, using unit intensity
+and \eqref{eq:specific}. Specific Poisson entropy along these rhombi agrees
+with the usual square definition by tiling and the vanishing boundary
+fraction (equivalently one can cut the tiny bins at the boundary of a square
+and omit its boundary strip). This gives
+\[
+  \operatorname{ent}(P\mid\Pi^1)
+  \geqslant \log t-C-C(t+\log t)w_P .
+\]
+For a matching trial, independently jitter every triangular site uniformly
+in a disk of radius $\beta^{-1/2}$ and shift the origin uniformly in a
+fundamental cell. Its specific relative entropy is at most $\log\beta+C$:
+conditional on the shift each full cell has the Poisson law conditioned
+to contain just one point in its disk and none elsewhere. Boundary cells
+are harmless by restriction from the covering full cells and convexity
+under the shift. Its specific excess energy is at most $C/\beta$.
+Indeed periodically repeat the jitter sample on $T_n$, randomize its origin,
+and use the smeared periodic gradient as a stationary trial field. Integration
+by parts over a period, followed by removal of the diagonal logarithm,
+gives its renormalized field energy $H_{T_n}/N$. The pair mean-value
+calculation above bounds its expectation by $w_\trig+C/\beta$. The
+periodized samples converge locally to the independent jitter process,
+and lower semicontinuity of $\mathbb W$ gives the stated bound.
+
+For a minimizer, $\beta w_P+\operatorname{ent}(P\mid\Pi^1)
+\leqslant \log\beta+C$. Take $t=\kappa\beta$ in the entropy lower bound
+so that $C(t+\log t)\leqslant\beta/2$. This proves \eqref{eq:stationtherm}
+and sandwiches the minimum specific free energy between
+$\beta w_\trig+\log\beta-C$ and $\beta w_\trig+\log\beta+C$.
+Finally, take expectations in \eqref{eq:local} with
+$\E_P e\leqslant C L^2/\beta$ to obtain \eqref{eq:meso}.
+
+\section{The missing fixed-temperature estimate}
+There is a way to express the remaining loss entirely through a signed
+measure on Delaunay edges. This distinguishes the effect of oppositely
+signed edge errors from their total density, which already obeys
+$\E|\mu|([0,1]^2)\leqslant C/\beta$.
+
+For a stationary minimizer let $\sigma_\mu$ denote the spectral measure
+of the stationary random distribution $\mu$. I use angular frequencies,
+so that for a smooth compactly supported test $\varphi$,
+\[
+ \E\left|\int\varphi\dd\mu\right|^2
+   =\int |\widehat\varphi(-k)|^2\dd\sigma_\mu(k),\qquad
+ \widehat\varphi(k)=\int e^{-ik\cdot x}\varphi(x)\dd x.
+\]
+The measure exists since $\mu$ is a derivative of bounded stationary
+fields. Ties in the triangulation have probability zero under a minimizer:
+finite specific Poisson entropy implies local absolute continuity.
+The fields $g,h$ are therefore stationary without a frame choice.
+
+\begin{proposition}[Infrared criterion]\label{prop:infra}
+For every $P\in\mathscr M_\beta$ and $L\geqslant1$,
+\begin{equation}\label{eq:infra}
+ \left|1-m_6^2(P)
+ -4\int_{0<|k|<1/L}\frac{\dd\sigma_\mu(k)}{|k|^2}\right|
+ \leqslant C(\beta^{-1/2}+L/\beta).
+\end{equation}
+In particular, a sufficient fixed-temperature formulation is the following.
+Suppose for every sufficiently large $\beta$ some minimizer obeys, with
+$\eta>0$ fixed and $b_\beta$ bounded,
+\[
+          \sigma_\mu(\{0<|k|<s\})\leqslant b_\beta s^{2+\eta}
+                   \qquad(0<s\leqslant\beta^{-1/2}).
+\]
+Then these minimizers have $m_6^2(P)\to1$ and in particular satisfy the
+finite-temperature conjecture.
+\end{proposition}
+\begin{proof}
+Use the joint spectral resolution of translations on $L^2(P)$, writing
+$P_0$ for projection onto invariant random variables. On $k\ne0$ the
+multipliers of $\bp$ and $\partial$ have equal modulus $|k|/2$, so
+$\bp^{-1}\partial$ acts unitarily on $(1-P_0)L^2$. The distributional
+identity of Section 2 gives, for each Borel set $J$ excluding the origin,
+\[
+  4\int_J |k|^{-2}\dd\sigma_\mu(k)
+   =\|P_J g-(\bp^{-1}\partial)P_J h\|_2^2 .
+\]
+This follows first on compact frequency annuli and then by exhaustion.
+By \eqref{eq:compare}, \eqref{eq:specific} and \eqref{eq:stationtherm},
+$\|h\|_2+\|B-\bar g\|_2+\||g|-1\|_2\leqslant C/\sqrt\beta$,
+where the random variables are evaluated at the origin. Since $g$ is
+bounded, the last display differs from $\|P_J g\|_2^2$ by
+$O(\beta^{-1/2})$, uniformly in $J$. Taking all nonzero frequencies and
+using $m_6^2(P)=\|P_0 B\|_2^2$ gives the identity with the full integral
+to that accuracy.
+
+To discard $|k|\geqslant1/L$, the normalized square window has Fourier
+modulus uniformly bounded by a number less than one on that set, by
+scaling and the product of its sinc factors. Since $|B|\leqslant1$,
+\eqref{eq:meso} bounds $\|P_{\{|k|\geqslant1/L\}}B\|_2^2$ by
+$C(\beta^{-1/2}+L/\beta)$. The frequency set is symmetric so conjugation
+preserves this norm. The same estimate transfers to $g$ and to the omitted
+integral, proving \eqref{eq:infra}. For the last assertion set
+$L=\sqrt\beta$ and sum the assumed bound on dyadic annuli up to $1/L$.
+\end{proof}
+
+This criterion also gives a test in physical space. Fix a real smooth
+mollifier $\chi$ of integral one and compact support, put $Y=\chi*\mu$,
+and let $C_Y(x)=\E[Y(x)\overline{Y(0)}]$. Its mean vanishes by stationarity
+of $g,h$. For a minimizer with
+\[
+             J=\int_{\R^2}(1+|x|)\,|C_Y(x)|\dd x<\infty
+\]
+the spectral density of $Y$ is continuous and Lipschitz with constant
+$C J$, by Fourier inversion. It must vanish at the origin: positivity
+there would make the inverse-square spectral integral infinite, since
+$\widehat\chi(0)=1$. Thus the density of $\mu$ on a fixed disk about zero
+is bounded by $C J |k|$, using
+$\sigma_Y=|\widehat\chi|^2\sigma_\mu$. Formula~\eqref{eq:infra} now gives
+\[
+        1-m_6^2(P)\leqslant
+          C\bigl(\beta^{-1/2}+L/\beta+J/L\bigr)
+\]
+for all $L$ exceeding a fixed constant. Taking
+$L=\max(C_\chi,\sqrt{\beta J})$ shows that $J=o(\beta)$ along a family
+of minimizers suffices for $m_6^2\to1$. Conversely, a disordered minimizer
+at large $\beta$ must have $J\geqslant c\beta$, allowing $J=\infty$.
+The covariance here is that of a signed error whose mean absolute mass
+per unit area is $O(1/\beta)$.
+
+The surface cost alone cannot make the rightmost integral small at fixed
+$\beta$. The construction in Section 3 allows complete macroscopic
+orientational cancellation at vanishing excess energy per unit area.
+Proposition~\ref{prop:infra} identifies a Gibbs correlation estimate that
+would exclude this behavior. I have no bound of the required strength for
+the signed edge measure at arbitrarily small frequencies.
+
+\section{Global order in the presence of dislocation dipoles}
+The signed measure of Section 2 includes errors on good edges. Lifting the
+lattice frame gives a different test involving only defects. It gives a
+fixed-temperature theorem for the Coulomb Hamiltonian in a sector allowing
+dislocations with unbounded pair separation.
+
+In the periodic lift of $T_n$, cover the closed bad set $S$ by interiors
+of disjoint closed disks, each meeting $S$, with radii $r_i\in[1,r_*]$,
+where $r_*$ is fixed. Require the disks to be periodic and embedded on
+the original torus. Develop the inverse equilateral triangles along the
+exterior by matching each common edge. Continuing around a disk may
+change the developed chart by a rotation through a multiple of $\pi/3$
+followed by a translation. Require its rotational part to be the identity
+at each disk. The remaining counterclockwise period is its Burgers vector
+$b_i$. These vectors can be compared in a common frame. Indeed every
+compact loop in the plane with these locally finite disks removed is
+generated up to homotopy by disk boundaries. The exterior angular frame
+therefore has a single-valued lift, unique up to a common sixth root of
+unity. The primitive can still have translational periods. Translating
+a lifted frame by a period of $T_n$ changes it by a sixth root, so the
+coframe is periodic on $T_{6n}$.
+
+Pair the nonzero $b_i$ into opposite vectors in the common frame, using a
+periodic matching in the plane with periods $6nA_2$. For a pair at distance
+$d_j$ use the disk $D_j'$ about its midpoint of radius $2(d_j+2r_*)$.
+Fix $K\geqslant1$ and require each point of the plane to belong to at
+most $K$ of the $D_j'$, counting all translates. Denote by $\mathscr D_n$
+the configurations admitting these choices. The empty disk collection is
+allowed. The event is invariant under translations and label permutations.
+Existence of the finite collections in one period is universally measurable
+by projection of the coordinate and triangulation conditions; choices of
+matching translations are countable.
+
+\begin{theorem}[A sector with dislocation pairs]\label{th:dipoles}
+For $P^{\rm dip}_{n,\beta}=P_{n,\beta}(\cdot\mid\mathscr D_n)$, fixed
+$r_*,K$ and large finite $\beta$,
+\[
+  \liminf_{n\to\infty}\E^{\rm dip}_{n,\beta}|A_{T_n}|^2
+       \geqslant 1-C_{r_*,K}\frac{\log(2+\beta)}{\beta}.
+\]
+Every stationary local limit of these laws satisfies the same bound on
+$m_6^2$. The estimate permits a number of defects proportional to the
+area and is uniform over pair separations.
+\end{theorem}
+\begin{proof}
+On the exterior let $G$ be the lifted coframe, sending a vector $w$ to
+$pw+q\bar w$. I extend it through each core disk $D_i$ centered at $z_i$.
+Along its boundary a developed primitive $u(\theta)$ satisfies
+$|u'|\leqslant C r_i$ and $u(2\pi)-u(0)=b_i$. Subtract
+$u(0)+\theta b_i/(2\pi)$ and extend the periodic trace linearly in
+radius from zero at the center. This cone has bounded gradient, because
+the trace and its angular derivative are $O(r_i)$. To its gradient add
+$b_i\otimes (x-z_i)^\perp/(2\pi r_i^2)$, with the perpendicular vector
+rotated through $\pi/2$. The tangential traces agree, the extended
+coframe is bounded, and its distributional row-wise curl is exactly
+\[
+       \nu=\sum_i b_i\,\frac{\mathbf1_{D_i}}{\pi r_i^2}.
+\]
+The construction respects periods on $T_{6n}$.
+
+Each pair contributes a field $V_j$ supported in $D_j'$ whose curl is
+its part of $\nu$ and whose squared $L^2$ norm is bounded by
+$C|b_i|^2[1+\log(2+d_j)]$ with $C$ depending on $r_*$. To see this,
+take the perpendicular gradient of the planar logarithmic potential
+with Laplacian equal to the difference of the two uniform disk
+probabilities. Each radial gradient has magnitude at most
+$C/\max(r_i,|x-z_i|)$, giving the stated integral on $D_j'$.
+To extend the field by zero, subtract the perpendicular gradient of a
+harmonic function on $D_j'$ with the same normal derivative as the
+potential on its boundary. Those Neumann data have mean zero by
+neutrality and supremum at most $C/\operatorname{rad}(D_j')$. The energy
+of the correction is bounded uniformly: on a radius-$t$ disk the Fourier
+expression for Neumann data $f$ is
+$2\pi t^2\sum_{m\ne0}|\widehat f_m|^2/|m|$. The corrected field has zero
+tangential trace, giving the claimed curl upon extension by zero and
+multiplication by $b_i$.
+
+Write $\langle\cdot\rangle$ for the area average on $T_{6n}$, and $s$
+for the number of core disks per unit area. Bounded overlap gives
+\[
+    \langle|V|^2\rangle \leqslant
+        C K(36N)^{-1}\sum_{j\ {\rm mod}\ 6nA_2}[1+\log(2+d_j)],
+        \qquad V=\sum_jV_j ,
+\]
+using $|b_i|\leqslant C r_*$. Integrating the overlap count gives
+$(36N)^{-1}\sum_j(d_j+2r_*)^2\leqslant CK$. Jensen bounds the last
+energy by $C_{r_*,K}s\log(2+K/s)$, interpreted as zero at $s=0$.
+Indeed the estimate with pair density in place of $s$ follows by concavity
+of the logarithm, and $u\log(2+K/u)$ is increasing. Also
+$s\leqslant C_{r_*} E/N$: choose one bad point in each disk and apply the
+local energy gap there. The balls of radius $R_1$ about the witnesses
+have bounded overlap, by disjointness and the bounds on core radii.
+The area fraction of the cores is at most $\pi r_*^2s$.
+
+The coframe $G-V$ is closed. For a periodic row-wise closed matrix
+field written as $p'w+q'\bar w$, the equation is $\bp p'=\partial q'$.
+Parseval gives the identity
+$\langle|p'-\langle p'\rangle|^2\rangle
+=\langle|q'-\langle q'\rangle|^2\rangle$.
+Apply it to $G-V$. On the exterior $|q|^2$ is paid for by the strain,
+and on the disks the extension is bounded. It follows that
+\[
+ \langle|p-\langle p\rangle|^2\rangle
+   \leqslant C(\langle|V|^2\rangle+s+E/N).
+\]
+Outside the cores $p^6=g$, and everywhere the extended $p$ is bounded.
+By \eqref{eq:compare}, $\langle|B-\bar p^6|^2\rangle\leqslant C(E/N+s)$.
+The sixth power is Lipschitz on the relevant disk. Bound the variance
+of $B$ by its mean squared distance from $\overline{\langle p\rangle}^{\,6}$
+and use $\langle1-|B|^2\rangle\leqslant CE/N$. The result is
+\begin{equation}\label{eq:dipoles}
+       1-|A_{T_n}|^2\leqslant C_{r_*,K}
+                \bigl(E/N+s\log(2+K/s)\bigr).
+\end{equation}
+
+For the conditional ensemble the product of sufficiently small disjoint
+jitter disks from Section 4 consists entirely of configurations with
+triangular Delaunay combinatorics and all triangles good, by stability
+of the strict empty-circumcircle inequalities for the triangular lattice.
+The lower partition function bound holds inside $\mathscr D_n$.
+At $\beta/2$ use the unrestricted upper bound. The partition ratio
+gives \eqref{eq:torustherm} also for the conditional mean energy.
+Use $s\leqslant C_{r_*}E/N$ and concavity of $s\log(2+K/s)$ in
+\eqref{eq:dipoles}, first sending $n$ to infinity. For a fixed window
+the expected squared block average is at least the expected squared torus
+average, by averaging translates and Jensen. Local convergence of the
+bounded window observable and then the spatial mean ergodic theorem
+transfer the result to the limit.
+\end{proof}
+
+There is also a sufficient condition directly on a stationary
+$P\in\mathscr M_\beta$. Suppose its configurations admit a jointly
+stationary marking by disks and pairs satisfying the same bounds in the
+plane. Then $m_6^2(P)\geqslant1-C_{r_*,K}\log(2+\beta)/\beta$.
+The proof above applies with stationary means. Choose the exterior
+angular lift uniformly among its six values to make the extended fields
+stationary. The spectral identity for closed fields holds off the
+invariant subspace as in Proposition~\ref{prop:infra}. Area fractions
+and the pair integrals are estimates per unit area by stationarity
+(integrate over all translates of each marked disk). The intensity
+of witnesses is at most $C_{r_*}(\mathbb W(P)-w_\trig)$ by
+\eqref{eq:specific}. The invariant projection of $B$ is the spatial
+mean of the original observable also on this marked space, since its
+block averages are functions of the original configuration alone.
+Theorem~\ref{th:thermal} finishes the estimate.
+
+The bookkeeping allows rare large cores or large overlaps in an
+unrestricted state. More precisely, suppose the marking is stationary,
+the disjoint core disks form a locally finite family of finite disks, and
+their radii are at least one. Require zero rotational periods and pair
+opposite Burgers vectors as above. In this version set
+$t_j=2(d_j+r_i+r_{i'})$ for the pair $(i,i')$,
+let $D_j'$ have radius $t_j$, and let $K_j$ be the essential supremum
+on $D_j'$ of the number of pair disks covering a point. Define
+\[
+ \alpha=P(0\text{ lies in a core disk}),\qquad
+ T=\E\sum_{\operatorname{mid}(j)\in[0,1)^2}
+ K_j |b_i|^2\left(1+\log\frac{t_j}{\min(r_i,r_{i'})}\right).
+\]
+Then, with an absolute constant depending only on the bond windows,
+\begin{equation}\label{eq:random-dipoles}
+ 1-m_6^2(P)\leqslant C\bigl(\mathbb W(P)-w_\trig+\alpha+T\bigr).
+\end{equation}
+Indeed the cone extension has bounded gradient uniformly in the core
+radius, since $|b_i|\leqslant Cr_i$. The disk potential integral for
+pair $j$ now costs $C|b_i|^2(1+\log(t_j/\min(r_i,r_{i'})))$.
+Pointwise Cauchy--Schwarz bounds $|\sum_j V_j|^2$ by
+$\sum_j K_j|V_j|^2$; stationary integration turns its specific mean into
+at most $CT$. For finite $T$ the sum is locally defined almost everywhere
+and converges in local mean square by the same bound on tails (exhaust
+pairs by midpoint, then use dominated convergence on each bounded
+window). The core contribution to the strain estimate is now $C\alpha$.
+The same closed-field identity proves \eqref{eq:random-dipoles}. In
+particular, allowing large cores in a thermal state costs their occupied
+area fraction, while the separation of a neutral pair enters only
+logarithmically before the overlap factor. I have no estimate making
+$\alpha+T$ small in an unrestricted minimizer.
+
+The missing inverse Laplacian in the earlier harmonic calculation is
+addressed in the revised proof of Theorem 7.1(3) of \emph{melting.pdf}.
+It uses a weighted Dirichlet inequality and an analytic expansion of
+the exterior Coulomb field on interior blocks. The nonlinear matching
+condition above remains a separate question.
+
+\end{document}

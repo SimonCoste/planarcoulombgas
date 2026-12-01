@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathbb W}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\pa}{\mathbb E^{!}}
+\title{The Coulomb energy seen from a typical particle}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+I express the expected planar Coulomb energy as a heat integral of the mean
+neighbour count seen from one particle. The short-time part measures close
+pairs. The long-time part is the variance of a smoothed density seen from a
+uniform location. Identifying this formula with the electric energy fixes the
+additive constant in the normalization of the paper. It also turns the
+Gaussian comparison in the crystallization argument into an exact energy
+difference.
+\end{abstract}
+\tableofcontents
+\newpage
+\noindent\textit{A possible definition for the main text.}
+Let $P$ be a stationary point process of intensity one with finite local second
+moments. Under its reduced Palm law I look out from a typical particle and
+erase that particle. Write $D(f)$ for the expected sum of $f$ over the
+neighbours that I see, and put
+$p_s(z)=(4\pi s)^{-1}\exp(-|z|^2/(4s))$. Then the energy in (2.13) is
+\begin{equation}\label{eq:front}
+ \boxed{\displaystyle
+ \W(P)=\lim_{T\to\infty}
+ \left\{\pi\int_0^T [D(p_s)-1]\dd s
+             +\frac{\log(4T)-\gamma}{4}\right\}.}
+\end{equation}
+Here $\gamma$ is Euler's constant. The quantity in braces increases with $T$.
+Whenever finite, its derivative is $\pi\Var((p_{T/2}*X)(0))$. The subtraction of one
+accounts for the background. Erasing the chosen particle accounts for the
+diagonal. The logarithmic term calibrates the result to the circle self-energy
+in the paper.
+
+\section{Rooting at a particle}
+Write $\theta_x X=X(\cdot+x)$ and $Q=[0,1)^2$. The reduced Palm expectation
+at intensity one is characterized by the refined Campbell formula
+\cite[Theorem 9.1]{LP}. For a bounded Borel set $A$ and any nonnegative
+measurable observable $F$,
+\[
+ \E\sum_{x\in X\cap A} F(\theta_x X-\delta_0)
+       = |A|\,\pa F(Y).
+\]
+Indeed the left side defines a translation-invariant measure in $A$, whose
+density is its value on $Q$. Taking $F=1$ normalizes the rooted law. The sum
+counts indices, so erasing one particle retains any other particle at the
+same location. In particular $D(f)=\pa\sum_{y\in Y}f(y)$ is exactly the
+pair-displacement measure of Section 7. For the uniform translate of a
+covolume-one lattice $\Lambda$, $Y=\Lambda\setminus\{0\}$ almost surely.
+This description allows atoms and requires no pair-correlation density.
+
+There are two origins in the argument. The spatial origin of the empirical
+process (2.12) samples the medium uniformly. The particle origin samples the
+neighbours entering pair sums. Campbell's formula relates the two. For a real
+Schwartz test function $h$, write $\widetilde h(z)=h(-z)$. Expanding a square
+by separating the equal and distinct indices gives
+\[
+ \Var((h*X)(0))
+ = (h*\widetilde h)(0)+D(h*\widetilde h)-\Big(\int h\Big)^2 .
+\]
+All terms are finite. In fact $D(u+Q)$ is bounded uniformly in $u$ by applying
+Cauchy--Schwarz to $X(Q)X(u+Q+Q)$. Applied to $h=p_{s/2}$ this gives
+\begin{equation}\label{eq:variance}
+ V(s):=\Var((p_{s/2}*X)(0))=p_s(0)+D(p_s)-1 .
+\end{equation}
+Thus $D(p_s)-1$ is the excess density near the typical particle at scale
+$\sqrt{s}$. At large scales it is convenient to restore the tagged particle,
+so that the integrand becomes a variance.
+
+\paragraph{A formula with two nonnegative terms.}
+For every $a>0$, \eqref{eq:front} is equivalently
+\begin{equation}\label{eq:split}
+ \W(P)=\pi\int_0^a D(p_s)\dd s
+       +\pi\int_a^\infty V(s)\dd s
+       -\pi a+\frac{\log(4a)-\gamma}{4}.
+\end{equation}
+Both integrals exist in $[0,\infty]$. The first is finite exactly when
+$D(\mathbf 1_{\{|z|<1\}}\log(1/|z|))$ is finite (with infinite value at
+zero). This follows from the kernel expansion on page~\pageref{eq:kernel}
+and the unit-square bound. The second tests density fluctuations over
+arbitrarily large scales. The same convention as in (2.13) assigns infinite
+energy to stationary laws of other intensities or with infinite local second
+moment. Indeed, testing the smeared divergence against a nonnegative smooth
+cutoff which dominates a unit-ball count bounds that count by a constant
+plus a local $L^2$ norm of the field. Taking expectations in the stationary
+divergence equation then forces unit intensity.
+
+\section{Matching the electric normalization}
+I give the equivalence because removing the diagonal from a logarithmic pair
+sum still leaves a choice of summation at infinity. Correlation-based
+logarithmic energies and spectral criteria for finite regularized electric
+energy are discussed in \cite{Leble,HL}. Here the heat kernel specifies the
+summation and the circle in (2.13) fixes the constant.
+
+\paragraph{A stationary inverse Laplacian.}
+Let $\sigma_\eta$ be uniform probability on the circle of radius $\eta$,
+$m_\eta=\sigma_\eta*\sigma_\eta$, and $V_\eta(s)=
+\Var((p_{s/2}*\sigma_\eta*X)(0))$. The infimum of the mean field energy at
+this fixed radius, before subtracting the self-energy, equals
+\begin{equation}\label{eq:inverse}
+ \inf_E\frac{1}{4\pi}\E\int_Q|E|^2
+    =\pi\int_0^\infty V_\eta(s)\dd s .
+\end{equation}
+To see this, take the spectral measure $S$ of $X-dx$ in the paper's convention
+$\Var(X(f))=\int|\widehat f(k)|^2\dd S(k)$, $\widehat f(k)=\int e^{-ik\cdot x}f(x)\dd x$.
+The heat multiplier gives $V_\eta(s)=\int e^{-s|k|^2}
+|\widehat\sigma_\eta(k)|^2\dd S(k)$. Integrating in $s$ gives the multiplier
+$|\widehat\sigma_\eta(k)|^2/|k|^2$, with infinite cost for a zero-frequency
+atom. On every annulus away from zero the two field equations uniquely fix
+the field multiplier on the charge as $2\pi i k\,\widehat\sigma_\eta(k)/|k|^2$.
+Parseval therefore bounds the field norm from below by the integral over these
+annuli. A zero-frequency charge is impossible for a stationary square-integrable
+field since divergence annihilates its invariant component. This last assertion
+can also be seen by testing against $R^{-2}\phi(\cdot/R)$, $\int\phi=1$:
+the mean-square pairing with the divergence is $O(R^{-2})$, whereas a spectral
+atom at zero survives.
+
+Conversely, when the integral is finite, apply the field multiplier with smooth
+cutoffs to $1/n<|k|<n$, exhausting the punctured plane. Each cutoff produces
+a stationary gradient by convolution with the centered charge. The spectral
+isometry gives convergence in $L^2(P\times Q)$ and, by stationarity, on every
+bounded box. Testing against compactly supported smooth functions passes the
+divergence and curl equations to the limit. For the divergence this uses
+dominated convergence against $|\widehat f|^2\dd S$ and the absence of an
+atom at zero. The limit realizes the infimum, including among joint
+extensions carrying extra randomness. This proves \eqref{eq:inverse}.
+
+\paragraph{The circle constant.}
+Fix $a>0$ and set
+\begin{equation}\label{eq:kernel}
+ K_a(z)=2\pi\int_0^a p_s(z)\dd s
+ =\tfrac12\int_{|z|^2/(4a)}^\infty e^{-v}\frac{dv}{v}
+ =-\log|z|+c_a+O_a(|z|^2),\quad c_a=\tfrac12(\log(4a)-\gamma).
+\end{equation}
+Campbell's formula splits the short-time part of \eqref{eq:inverse} into
+\[
+ \pi\int_0^a V_\eta(s)\dd s
+ =\tfrac12(K_a*m_\eta)(0)+\tfrac12 D(K_a*m_\eta)-\pi a.
+\]
+The first term is $\frac12\log(1/\eta)+c_a/2+O_a(\eta^2)$.
+Indeed the circle average of $g=-\log|\cdot|$ is
+$g*\sigma_\eta(z)=-\log\max(|z|,\eta)$, and the remaining circle average
+at the origin just evaluates this at radius $\eta$.
+
+For the pair term $K_a*m_\eta\to K_a$ pointwise, also at zero in the
+extended sense. On a fixed ball the logarithmic singularity is bounded
+above uniformly by $C_a+\log^+(1/|z|)$ for $\eta\leqslant1$, by the circle
+identity applied twice and the bounded remainder in \eqref{eq:kernel}.
+Outside a sufficiently large ball the kernels have a common Gaussian tail.
+The unit-square bound on $D$ gives dominated convergence when $D(K_a)$ is
+finite, and Fatou gives divergence otherwise. For the long-time integral,
+$0\leqslant V_\eta(s)\leqslant V(s)$ and $V_\eta(s)\to V(s)$ by the spectral
+formula. The same finite/infinite argument applies. Subtracting the self-energy
+and letting $\eta\downarrow0$ now proves \eqref{eq:split} with precisely the
+normalization of (2.13), since $\pi\eta^2/2\to0$. Equation \eqref{eq:variance}
+integrated from $a$ to $T$ proves \eqref{eq:front}.
+
+\section{What changes in the proofs}
+\paragraph{The close-pair estimate becomes an equality.}
+At positive radii $0<r<\eta$, the change of field
+$E_r\mapsto E_\eta=E_r-\nabla[(g*\sigma_r-g*\sigma_\eta)*X]$ used in
+Lemma 7.1 is reversible. The kernel of the potential difference has compact
+support and bounded gradient for fixed $r,\eta$, so local second moments
+give finite mean-square cost in either direction. The stationary integration
+by parts of that lemma thus gives equality after taking infima. Writing
+$g_u=g*m_u$, the difference of the corrected energies at $r$ and $\eta$
+is exactly $\frac12 D(g_r-g_\eta)$. Indeed the diagonal contributes
+$\frac12\log(\eta/r)$ before self-energy subtraction, and the background
+contributes $-\pi(\eta^2-r^2)/2$. Since $m_r$ is radial and scales with $r$,
+the circle identity gives $g_r(z)=\int-\log\max(|z|,|y|)\dd m_r(y)$.
+Hence $g_r\uparrow g$ as $r\downarrow0$. At any radius of finite field cost,
+monotone convergence upgrades (7.1) to
+\[
+ \W(P)=\W_\eta(P)-\frac{\pi}{2}\eta^2
+            +\frac12\pa\sum_{y\in Y}(g-g_\eta)(y).
+\]
+Only neighbours within $2\eta$ contribute. This improvement can be used on
+its own, with the present electric definition.
+
+\paragraph{Lower semicontinuity.}
+On the intensity-one domain the braces in \eqref{eq:front} at fixed $T$ are
+a constant plus $\frac12 D(K_T)$. To see lower semicontinuity under local
+weak convergence, localize the first particle with a smooth compactly
+supported weight of integral one. Approximate $K_T$ from below by continuous
+nonnegative compactly supported kernels. For each such kernel the localized
+sum over distinct indices is continuous for vague convergence of counting
+measures with multiplicities (expand the product measure and subtract its
+diagonal). Truncation and Portmanteau give the claim. Taking the supremum
+over $T$ gives lower semicontinuity of $\W$. For a limit of a bounded-energy
+sequence, the fixed-radius field bound and the cutoff estimate of Lemma 7.1
+give uniform second moments on bounded sets, hence preserve unit intensity
+in the limit. This is one reason to retain the short Gauss-law estimate.
+
+\paragraph{Comparing with the triangular lattice.}
+For two finite-energy processes $P,L$, subtraction in \eqref{eq:split} gives
+\begin{equation}\label{eq:gap}
+ \W(P)-\W(L)=\pi\int_0^\infty (D_P-D_L)(p_s)\dd s .
+\end{equation}
+The difference is absolutely integrable. Below time one, bound it by the sum
+of the two Palm terms. Above time one, use the sum of the two variances.
+For a uniformly translated lattice, finite energy follows from the bounded
+positive-radius periodic field energy and positive point separation.
+With $L$ the translated triangular lattice, \eqref{eq:gap} replaces all
+of Step 2 of Proposition 7.2 and strengthens (7.3) to equality.
+The Gaussian comparison in Step 1 still requires its stated minorant.
+In the equality case, Step 3 gives zero expected neighbours closer than $d$
+and six at $d$ under the reduced Palm law. Campbell transfers the first
+property to every particle almost surely. Planar packing then bounds the
+Palm count at $d$ by six, so it equals six almost surely. A second application
+of Campbell transfers the full six-neighbour star to every particle.
+The geometric propagation of one star in the manuscript finishes the proof.
+
+\paragraph{Entropy and screening.}
+I would keep (2.11), the spatial empirical process (2.12), and the specific
+relative entropy under uniform spatial sampling. The Palm mean $D$ captures
+the quadratic energy. Entropy depends on the full configuration law and its
+finite-volume Gibbs comparison uses the spatial Poisson reference. In the
+recovery construction the normal flux through a box boundary must also be
+matched for each sampled configuration. Formula \eqref{eq:inverse} supplies an
+optimal field for that construction. A scalar pair average supplies its
+expected cost alone. I would place \eqref{eq:front} next to (2.13), move the
+equivalence proof to the spectral appendix, and quote \eqref{eq:gap} when the
+first Gaussian minorant is introduced.
+
+\section{Normalization checks}
+For unit Poisson, $D=dz$ by the Mecke formula \cite{LP}. All pair terms in
+\eqref{eq:front} cancel the background, leaving $\frac14\log T+O(1)$.
+The energy is infinite despite a locally integrable pair singularity. This
+example explains the large-distance prescription in the definition.
+
+For the unit-intensity Ginibre process the determinantal two-point function
+gives $D(dz)=(1-e^{-\pi|z|^2})\dd z$ (the squared modulus of its normalized
+kernel is $e^{-\pi|z-w|^2}$). Gaussian integration gives
+$D(p_s)-1=-(1+4\pi s)^{-1}$. Formula \eqref{eq:front} yields
+\[
+ \W(P_{\rm Gin})=\lim_{T\to\infty}
+ \frac{\log(4T)-\gamma-\log(1+4\pi T)}4
+ =-\frac{\gamma+\log\pi}{4}.
+\]
+Here the screening cloud has an integrable logarithmic moment, so there is
+also a direct check: its interaction with the root is
+$\frac12\int \log|z|\,e^{-\pi|z|^2}\dd z=-(\gamma+\log\pi)/4$.
+The substitution $v=\pi|z|^2$ gives the last equality.
+
+\bibliographystyle{plain}
+\bibliography{palm_energy}
+\end{document}

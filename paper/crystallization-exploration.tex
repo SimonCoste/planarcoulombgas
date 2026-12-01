@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper,oneside]{amsart}
 \usepackage[left=2.3cm,right=2.3cm,top=2.2cm,bottom=2.2cm]{geometry}
-\usepackage{setspace,amssymb,microtype,booktabs}
+\usepackage{setspace,amssymb,microtype,booktabs,mathrsfs}
 \setstretch{1.07}
 \usepackage{xcolor}
 \definecolor{LinkBlue}{RGB}{0,92,170}
@@ -29,38 +29,34 @@ for the planar Coulomb gas}
 \date{\today}
 
 \begin{abstract}
-We begin a systematic scientific exploration of the crystallization conjecture
-for the two-dimensional one-component plasma (2DOCP): the belief that at zero
-temperature ($\beta \to \infty$), global minimizers of the planar Coulomb
-renormalized energy $W$ crystallize onto the triangular (Abrikosov) lattice
-$A_2$, and that at large finite $\beta$ the gas exhibits a freezing transition
-into an orientationally ordered phase. Rather than speculate in the abstract,
-we formulate four concrete hypotheses and test them analytically and
-numerically via Ewald summation, linear programming, and harmonic phonon
-analysis (reproducible via \texttt{research/explore\_crystallization.py}).
-Along the way we give a three-line proof that the exact shear modulus of $A_2$
-is $\mu_{\rm shear} = 1/8$, quantitatively falsify purely single-cell local
-lower bounds via the disk-packing gap, exhibit a \emph{direct} Ewald--Coulomb
-linear programming bound that closes the gap to $W(A_2)$ to $4.9 \times 10^{-7}$
-without requiring full Gaussian universal optimality, and compute the exact
-plasmon/shear phonon spectrum showing why finite-$\beta$ positional order fails
-while KTHNY melting sits near $\beta \approx 174$ (bare) / $140$ (renormalized).
-We conclude with a prioritized research plan.
+I construct a sharp Schwartz minorant for the Ewald splitting of the planar
+Coulomb energy by integrating the known triangular-lattice Gaussian
+certificate. For a smooth area-preserving deformation of a large periodic
+crystal I derive the local Bravais energy and its first finite-size correction.
+Averaging the Bravais energy over the directions of a shear gives an exact
+nonlinear energy for rotating a circular grain. For two crystalline regions
+pinned on either side of a fixed-width circular collar, I prove matching
+perimeter-order energy and low-temperature free-energy bounds, uniform
+once the radius times the misorientation exceeds a constant. Orientational order in the
+unrestricted gas at fixed positive temperature remains the probabilistic target.
 \end{abstract}
 \maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
 
 \section{The problem: crystallization at zero and finite temperature}
 
-In the companion manuscript \texttt{main\_gemini.tex}, we studied the planar
+In the companion manuscript \emph{main.tex}, I studied the planar
 Coulomb gas at a fixed positive temperature $\beta > 0$ and proved local laws,
 hyperuniformity, stationarity of bulk limits, perimeter-order disk variance,
 and number rigidity. Those results hold for \emph{every} $\beta > 0$, from
 wildly disordered high temperatures ($\beta \ll 1$) to frozen low temperatures
-($\beta \gg 1$). They tell us that the point cloud is remarkably uniform at
+($\beta \gg 1$). They show that the point cloud is remarkably uniform at
 macroscopic scales, but say nothing about its \emph{microscopic geometry}: do
 the particles arrange themselves into a crystal when the temperature drops?
 
-To ask the question cleanly, we must separate two distinct regimes:
+I consider two regimes.
 \begin{enumerate}
   \item \emph{Zero temperature ($\beta \to \infty$):} By the Sandier--Serfaty
   and Lebl\'e--Serfaty framework~\cite{SS,LS-LDP}, as $\beta \to \infty$ the
@@ -79,9 +75,8 @@ To ask the question cleanly, we must separate two distinct regimes:
   The zero-temperature crystallization conjecture (also known as the
   \emph{Abrikosov lattice conjecture}) asserts:
   \begin{conjecture}[Zero-temperature crystallization]\label{conj:zeroT}
-  Among all infinite configurations $X \subset \R^2$ of density~$1$ (in
-  particular, among all periodic configurations), $W$ is uniquely minimized
-  (up to rigid motions) by the triangular lattice
+  In the class of periodic configurations of density one, the minimizers
+  are precisely rigid copies of the triangular lattice
   $A_2 = \sqrt{2/\sqrt 3}\,\bigl(\Z(1,0) \oplus \Z(\tfrac12, \tfrac{\sqrt 3}{2})\bigr)$.
   \end{conjecture}
   What is already known? Among \emph{Bravais lattices} ($m = 1$) of covolume~$1$,
@@ -92,12 +87,17 @@ To ask the question cleanly, we must separate two distinct regimes:
   $t > 0$) implies Conjecture~\ref{conj:zeroT}. In dimensions $8$ and $24$,
   universal optimality of $E_8$ and the Leech lattice was proved by
   Cohn--Kumar--Miller--Radchenko--Viazovska~\cite{CKMRV}, settling Coulomb
-  crystallization in $d = 8, 24$. In dimension~$2$, however, global minimality
-  of $A_2$ over \emph{all} configurations ($m \geq 2$ and aperiodic) remains open.
+  crystallization in $d = 8, 24$. For the plane, the subsequent
+  results~\cite{OpenAI-atomic,OpenAI-coul} establish triangular minimality.
+  The periodic equality case follows from Gaussian comparison as recalled on
+  page~\pageref{sec:certificate}. For stationary laws the corresponding
+  statement concerns mixtures of translated and rotated lattices
+  (see \emph{main.tex}). An energy per unit area cannot in general detect a
+  finite modification of an individual infinite configuration.
 
   \item \emph{Large finite temperature ($1 \ll \beta < \infty$):} Even if
   Conjecture~\ref{conj:zeroT} were proved tomorrow, thermal fluctuations in two
-  dimensions are subtle. As we verify in Section~\ref{sec:phonons}, the
+  dimensions are subtle. As I check in Section~\ref{sec:phonons}, the
   transverse shear mode of $A_2$ is gapless ($\lambda_T(k) \sim \frac18 |k|^2$),
   so thermal displacements diverge logarithmically with distance. Thus one
   does \emph{not} expect true positional Bragg peaks at any finite $\beta$;
@@ -106,15 +106,16 @@ To ask the question cleanly, we must separate two distinct regimes:
   bond-orientational order} (breaking rotational symmetry).
 \end{enumerate}
 
-Below, we test four concrete hypotheses---two about the energy landscape and
+I first test four concrete hypotheses---two about the energy landscape and
 local obstructions, one about a direct linear-programming attack on
 Conjecture~\ref{conj:zeroT}, and one about the finite-temperature phonon
-spectrum. All computations are reproducible via the script
-\path{research/explore_crystallization.py}.
+spectrum. The original numerical experiments are in
+\path{research/explore_crystallization.py}. I give the exact sign checks
+below and the independent elasticity checks on page~\pageref{sec:checkpoint}.
 
-\section{Experiment 1: The periodic energy landscape and exact shear modulus}
+\section{Experiment 1. The periodic energy landscape and exact shear modulus}
 
-To explore $W_{\rm per}(X)$ accurately, we use the exponentially convergent
+To explore $W_{\rm per}(X)$ accurately, I use the exponentially convergent
 \emph{Ewald splitting} with an arbitrary parameter $\alpha > 0$:
 \begin{equation}\label{eq:ewald}
 \begin{aligned}
@@ -141,7 +142,7 @@ Table~\ref{tab:landscape} reports the exact Ewald energies of several
 classical planar structures of density~$1$, together with the single-cell disk
 bound $W_{\rm disk}$ computed in Section~\ref{sec:disk}.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \small
 \begin{tabular}{@{}lrr@{}}
@@ -160,7 +161,7 @@ Rectangular $2:1$ ($m=1$)             & $-0.5686230654$ & $+0.0919356488$ \\
 \label{tab:landscape}
 \end{table}
 
-We also ran random-start BFGS optimization of $m$ free particles inside
+I also ran random-start BFGS optimization of $m$ free particles inside
 periodic tori:
 \begin{itemize}
   \item On $2\times 2$ and $3\times 3$ hexagonal tori ($m = 4, 9$), random
@@ -171,11 +172,10 @@ periodic tori:
   torus frustration).
 \end{itemize}
 
-The most striking surprise in Experiment~1 came from computing the shear
+I computed the shear
 modulus $\mu_{\rm shear} = \left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0} W_{\rm per}(S_\varepsilon A_2)$
 under area-preserving shear $S_\varepsilon = \bigl(\begin{smallmatrix}1&\varepsilon\\0&1\end{smallmatrix}\bigr)$:
-numerically we got $0.1249999881$, unmistakably $1/8$. This turns out to have a
-three-line exact proof!
+numerically I obtained $0.1249999881$, leading to the following identity.
 
 \begin{proposition}[Exact shear modulus of $A_2$]\label{prop:shear}
 For every unimodular Bravais lattice $\Lambda(\tau)$ ($\tau = x + i y \in \mathbb H$),
@@ -183,7 +183,7 @@ For every unimodular Bravais lattice $\Lambda(\tau)$ ($\tau = x + i y \in \mathb
   W_{\rm per}(\Lambda(\tau))
   = -\frac12 \log\Bigl(2\pi\,y^{1/2}\,|\eta(\tau)|^2\Bigr),
 \end{equation}
-where $\eta(\tau) = e^{i\pi\tau/12}\prod_{n \geq 1}(1 - e^{2\pi i n\tau})$ is
+where $\eta(\tau) = e^{i\pi\tau/12}\prod_{n \geqslant 1}(1 - e^{2\pi i n\tau})$ is
 the Dedekind eta function. Consequently, the shear modulus of $A_2$ is
 \emph{exactly} $\mu_{\rm shear} = \frac18$.
 \end{proposition}
@@ -206,7 +206,7 @@ Notice the same identity at the square lattice $\tau = i$ ($y = 1$):
 $\Delta_\tau W_{\rm per}(i) = \frac14 > 0$, while $\mathbb Z^2$ is a saddle
 point (minimum along $\operatorname{Re}\tau = 0$, maximum along $|\tau| = 1$).
 
-\section{Experiment 2: Falsifying purely single-cell local lower bounds}\label{sec:disk}
+\section{Experiment 2. Falsifying purely single-cell local lower bounds}\label{sec:disk}
 
 How do classical 2D crystallization proofs work for short-range or quantization
 energies (such as Fejes T\'oth's theorem for $\int |x - x_i|^2\,dx$, or Thue's
@@ -229,7 +229,7 @@ There are \emph{two} independent obstructions, both decisive:
   \item \emph{The disk-packing gap:} Even if orthogonality held, the minimizer
   of $W_{\rm Neu}(V)$ among all unit-area domains $V$ is the \emph{disk}
   $B(0, R_0)$ of radius $R_0 = 1/\sqrt\pi$, where $E_{\rm disk}(r) = -(r^{-1} - \pi r)\hat r$
-  gives the exact value
+  gives the value
   \[
     W_{\rm disk}
     = \lim_{\eta\downarrow 0}\biggl(\frac12\int_\eta^{R_0}\Bigl(\frac1r - 2\pi r + \pi^2 r^3\Bigr)\,dr + \frac12\log\eta\biggr)
@@ -243,18 +243,18 @@ incorporate the topological/geometric fact that disks cannot tile $\R^2$
 (Delaunay triangulation / Fejes T\'oth moment inequalities coupled to the
 nonlocal electric field).
 
-\section{Experiment 3: A direct Ewald--Coulomb linear programming bound}
+\section{Experiment 3. A direct Ewald--Coulomb linear programming bound}
 
-Because single-cell bounds fail, we turn to Fourier duality---the Cohn--Elkies
+Because single-cell bounds fail, I turn to Fourier duality---the Cohn--Elkies
 / Cohn--Kumar linear programming method~\cite{CK,CKMRV}. A crucial observation
-from \eqref{eq:ewald} is that \emph{we do not need full Gaussian universal
+from \eqref{eq:ewald} is that \emph{the Ewald comparison does not require Gaussian universal
 optimality for all $t > 0$ to prove Conjecture~\ref{conj:zeroT}}. Fix
 $\alpha = 1$ in \eqref{eq:ewald} and suppose $h : \R^2 \to \R$ is a single
 radial Schwartz function satisfying
 \begin{equation}\label{eq:direct-lp}
-  h(x) \leq E_1(\pi |x|^2) \quad (x \neq 0),
+  h(x) \leqslant E_1(\pi |x|^2) \quad (x \neq 0),
   \qquad
-  \widehat h(k) \geq -\frac{e^{-\pi |k|^2}}{\pi |k|^2} \quad (k \neq 0),
+  \widehat h(k) \geqslant -\frac{e^{-\pi |k|^2}}{\pi |k|^2} \quad (k \neq 0),
 \end{equation}
 where $\widehat h(k) = \int_{\R^2} e^{-2\pi i k\cdot x} h(x)\,dx$. For
 \emph{any} periodic density-$1$ configuration $X = \Lambda + \{p_1,\ldots,p_m\}$,
@@ -268,7 +268,7 @@ Combining this with \eqref{eq:ewald} and \eqref{eq:direct-lp} immediately
 yields the universal lower bound
 \begin{equation}\label{eq:lp-theorem}
   W_{\rm per}(X)
-  \geq \frac14\bigl(\widehat h(0) - h(0)\bigr) - \frac14 - \frac14(\gamma + \log\pi).
+  \geqslant \frac14\bigl(\widehat h(0) - h(0)\bigr) - \frac14 - \frac14(\gamma + \log\pi).
 \end{equation}
 Notice two remarkable features of \eqref{eq:direct-lp}:
 \begin{itemize}
@@ -286,7 +286,7 @@ There exists a single radial Schwartz magic function $h$ satisfying
 \eqref{eq:direct-lp} for which \eqref{eq:lp-theorem} is sharp at $A_2$.
 \end{hypothesis}
 
-To test Hypothesis~\ref{hyp:lp} numerically, we expand $h$ in the radial
+To test Hypothesis~\ref{hyp:lp} numerically, I expand $h$ in the radial
 Laguerre--Gaussian basis $\phi_n(x) = L_n(2\pi |x|^2) e^{-\pi |x|^2}$
 ($n = 0,\ldots,D-1$), which consists of \emph{exact eigenfunctions of the 2D
 Fourier transform}: $\widehat{\phi_n}(k) = (-1)^n \phi_n(k)$. Solving the
@@ -294,7 +294,7 @@ resulting finite-dimensional LP via SciPy's HiGHS solver (and checking
 maximum off-grid constraint violations on $10{,}000$ points in $(0.01, 20)$)
 gives Table~\ref{tab:lp}.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \small
 \begin{tabular}{@{}rccc@{}}
@@ -306,34 +306,63 @@ $12$ & $-0.6605766985$ & $1.80 \times 10^{-5}$ & $(8.6 \times 10^{-8},\; 7.3 \ti
 $18$ & $-0.6605592046$ & $4.90 \times 10^{-7}$ & $(6.5 \times 10^{-8},\; 7.2 \times 10^{-8})$ \\
 \bottomrule
 \end{tabular}
-\caption{Direct Ewald--Coulomb LP lower bounds in the 2D Laguerre--Gaussian basis ($\alpha = 1$).}
+\caption{Sampled LP objectives and off-grid violations in the Laguerre--Gaussian basis ($\alpha = 1$).}
 \label{tab:lp}
 \end{table}
 
-The evidence is overwhelming:
-\begin{enumerate}
-  \item Even at degree $D = 8$, the LP gap ($6.04 \times 10^{-5}$) is already
-  \emph{ten times tighter} than the disk gap ($6.24 \times 10^{-4}$) and
-  \emph{88 times tighter} than $W(\Z^2) - W(A_2)$ ($5.29 \times 10^{-3}$)!
-  A rigorous computer-assisted certificate at $D = 8$ (using interval
-  arithmetic / Sturm's theorem on the polynomial $P_8$) would immediately give
-  the sharpest known elementary lower bound on $W_{\rm per}(X)$, beating
-  $W_{\rm disk}$ and ruling out $\Z^2$, honeycomb, and kagome globally.
-  \item By $D = 18$, the gap drops to $4.9 \times 10^{-7}$, strongly supporting
-  Hypothesis~\ref{hyp:lp}: a single $d = 2$ magic function for the Ewald pair
-  $(E_1(\pi r^2), -e^{-\pi k^2}/(\pi k^2))$ appears to exist.
-\end{enumerate}
-(As a strict caveat, grid-sampled LPs are diagnostics, not proofs; a proof of
-Conjecture~\ref{conj:zeroT} requires constructing the exact magic function $h$
-analytically, analogous to Viazovska's modular construction in $d = 8, 24$.)
+The off-grid violations in the table leave the polynomial signs undecided.
+The following slightly weaker degree-seven bound holds on the entire half-line.
 
-\section{Experiment 4: Harmonic phonons on \texorpdfstring{$A_2$}{A2} and finite-temperature melting}\label{sec:phonons}
+\begin{proposition}\label{prop:finite}
+For every periodic configuration of density one,
+$W_{\rm per}(X)\geqslant-0.660619677$.
+\end{proposition}
+\begin{proof}
+Put $s=\pi|x|^2$, $p(s)=\sum_{j=0}^7 c_j L_j(2s)$, and
+$q(s)=\sum_{j=0}^7(-1)^j c_j L_j(2s)$ for the ordinary Laguerre polynomials.
+In increasing index order the integers $10^{14}c_j$ are
+\[
+\begin{array}{rrrr}
+-4080626127877,&-4807062187222,&112132939882,&930799766070,\\
+-6293816353,&-119106999294,&496265770,&22027272266 .
+\end{array}
+\]
+I use $h(x)=e^{-s}p(s)$. To test the exponential integral with rational
+arithmetic write $D(s)=6!L_6(-s)=\sum d_k s^k$ and set
+\[
+ A(s)=\sum_{k=1}^6 d_k\sum_{j=0}^{k-1}(-1)^j j!\,s^{k-1-j}.
+\]
+Then $D(s)>0$ and $A(s)/D(s)\leqslant e^s E_1(s)$ for $s>0$.
+Indeed integrate $(D(s)-D(-t))/(s+t)$ against $e^{-t}\,dt$ on the
+positive half-line to get $A(s)$. This divided difference has degree five
+in $t$, so its product with $D(-t)$ integrates to zero by Laguerre
+orthogonality. Consequently the error times $D(s)^2$ is precisely
+$\int_0^\infty e^{-t}D(-t)^2/(s+t)\,dt$.
 
-What happens when we turn on a small temperature $T = 1/\beta > 0$? Expand
+For reproducibility these are the Sturm signs for $P=A-Dp$ and $P=1+sq$.
+Start with $P,P'$ and append the negative polynomial remainder of the
+preceding two terms until the remainder vanishes. Each row gives the signs
+of these polynomials at zero and of their leading coefficients, respectively:
+\[
+\begin{array}{c|c|c}
+ P & 0 & +\infty\\ \hline
+ A-Dp & ++--++----++++ & ++++++---+---+\\
+ 1+sq & +--+--+++ & +++--++-+
+\end{array}
+\]
+Both variation counts are four at each endpoint. Thus each polynomial is
+positive throughout $[0,\infty)$, proving the two Ewald inequalities.
+The exact bound in \eqref{eq:lp-theorem} is
+$-\frac12\sum_{j\ {\rm odd}}c_j-(1+\gamma+\log\pi)/4
+=-0.6606196769468\ldots$.
+\end{proof}
+
+\section{Experiment 4. Harmonic phonons on \texorpdfstring{$A_2$}{A2} and finite-temperature melting}\label{sec:phonons}
+
+At temperature $T=1/\beta$, I expand
 $H_N$ to second order around $A_2$ for a plane-wave displacement
 $u(v) = \varepsilon e^{2\pi i q\cdot v}$ ($q \in \text{Brillouin zone}$).
-Computing the $2\times 2$ dynamical matrix $D(q)$ via Ewald summation confirms
-three physical and mathematical facts to $10^{-10}$:
+The Ewald dynamical matrix $D(q)$ gives the following predictions and checks.
 \begin{enumerate}
   \item \emph{Exact Kohn sum rule:} $\tr D(q) = \lambda_L(q) + \lambda_T(q) = 2\pi$
   identically for all $q \neq 0$.
@@ -358,33 +387,32 @@ transverse branch,
 \[
   \E\bigl[|u(x) - u(0)|^2\bigr]
   \approx \frac{1}{\beta}\int_{\rm BZ} \frac{2(1 - \cos(2\pi q\cdot x))}{\lambda_T(q)}\,dq
-  \sim \frac{4}{\pi\beta}\,\log|x| \longrightarrow \infty \qquad (|x| \to \infty).
+  \sim \frac{8}{\pi\beta}\,\log|x| \longrightarrow \infty \qquad (|x| \to \infty).
 \]
-Thus, unlike 3D crystals, the 2DOCP cannot possess true positional long-range
-order (Bragg peaks) at any finite $\beta < \infty$! On the other hand, the
+This predicts the loss of positional long-range order in the harmonic model. The
 KTHNY dislocation-unbinding criterion for an incompressible 2D solid
 ($\lambda_L(0) > 0$, $\mu = \mu_{\rm shear} = 1/8$, lattice spacing
 $a_0^2 = 2/\sqrt 3$) predicts melting at
 \[
-  \beta_{\rm KTHNY}^{\rm bare} = \frac{16\pi}{2\,\mu_{\rm shear}\,a_0^2}
-  = 32\pi\sqrt 3 \approx 174.12.
+  \beta_{\rm KTHNY}^{\rm bare} = \frac{16\pi}{4\,\mu_{\rm shear}\,a_0^2}
+  = 16\pi\sqrt 3 \approx 87.06.
 \]
-Thermal softening reduces the effective shear modulus by roughly $20\%$,
-bringing this bare estimate directly into line with the classic Monte Carlo
-melting point $\beta_c \approx 140$.
+The incompressible Young modulus is $4\mu_{\rm shear}$. Thermal softening
+would increase this inverse-temperature benchmark. The computation gives
+no transition temperature for the full Gibbs measure.
 
 \section{A prioritized research plan}
 
-Our experiments separate dead ends from genuine opportunities and suggest four
-concrete research targets, ordered from most tractable to most ambitious:
+The original plan had four targets. The results below complete the first two,
+resolve the smooth incompressible sector of the third, and treat pinned
+circular interfaces for the fourth.
 
 \begin{target}[Rigorous low-degree LP certificate beating $W_{\rm disk}$]
 Turn the $D = 8$ solution in Table~\ref{tab:lp} into a rigorous lower bound
-$W_{\rm per}(X) \geq -0.66062$ (using exact rational coefficients and
-Sturm/interval certification of $P_8(r^2)e^{-\pi r^2} \leq E_1(\pi r^2)$ and
-its dual). This beats the disk bound by an order of magnitude and gives a
-short, elementary, unconditional proof that $\Z^2$, honeycomb, and kagome
-cannot minimize $W_{\rm per}$.
+$W_{\rm per}(X) \geqslant -0.66062$ (using exact rational coefficients and
+Sturm/interval certification of $P_8(r^2)e^{-\pi r^2} \leqslant E_1(\pi r^2)$ and
+its dual). Proposition~\ref{prop:finite} completes this target independently
+of the atomic Gaussian minorant.
 \end{target}
 
 \begin{target}[Exact magic function for the single Ewald--Coulomb pair]
@@ -415,14 +443,790 @@ from zero as $|x| \to \infty$ for $\beta \gg 1$ (or that rotational symmetry
 breaks in infinite-volume DLR states).
 \end{target}
 
-\begin{thebibliography}{6}
-\small
-\bibitem{SS} E. Sandier and S. Serfaty, \emph{From the Ginzburg--Landau model to vortex lattice problems}, Comm. Math. Phys. \textbf{313} (2012), 635--743.
-\bibitem{LS-LDP} T. Lebl\'e and S. Serfaty, \emph{Large deviation principle for empirical fields of log and Riesz gases}, Invent. Math. \textbf{210} (2017), 645--757.
-\bibitem{Mont} H. L. Montgomery, \emph{Minimal theta functions}, Glasgow Math. J. \textbf{30} (1988), 75--85.
-\bibitem{CK} H. Cohn and A. Kumar, \emph{Universally optimal distribution of points on spheres}, J. Amer. Math. Soc. \textbf{20} (2007), 99--148.
-\bibitem{CKMRV} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko, and M. Viazovska, \emph{Universal optimality of the $E_8$ and Leech lattices and interpolation formulas}, Ann. of Math. \textbf{196} (2022), 983--1082.
-\bibitem{PS} M. Petrache and S. Serfaty, \emph{Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture}, Proc. Amer. Math. Soc. \textbf{148} (2020), 3047--3057.
-\end{thebibliography}
+\section{A sharp certificate for the single Ewald pair}\label{sec:certificate}
+
+Write $g_t(x)=e^{-\pi t|x|^2}$ and choose the particular Gaussian minorant
+$f_t$ of the atomic construction in~\cite{OpenAI-atomic}, for $t\geqslant1$.
+The measure in the second term below is Lebesgue measure in $t$.
+
+\begin{proposition}\label{prop:certificate}
+The real radial Schwartz function
+\[
+ h=\int_1^\infty\left(t^{-1}f_t-\widehat f_t\right)\,dt
+\]
+solves Hypothesis~\ref{hyp:lp}. Both Ewald inequalities are equalities
+on every nonzero triangular shell.
+\end{proposition}
+\begin{proof}
+I first justify integration in the Schwartz space. In Sections 3--5 of
+\cite{OpenAI-atomic}, write $b=\sqrt3/2$, $h_0=17/50$ and
+$z^{-1}=\pi(t/b-h_0)$. Before division by $Q_1 z e^{1/z}$ the two Fourier
+partners are uniformly bounded in each Schwartz seminorm.
+Indeed their Gaussian waves and Fourier transforms range over compact
+families of complex Gaussians with strictly positive real decay rates.
+The finite coefficient lists and the $\ell^1$ norms of the tail lists are
+uniformly bounded, and each tail column has uniformly bounded spectral
+variation. The coefficients depend continuously on $t$ by the fixed bounded
+inverse of the node system applied to continuous data (the tail data decay
+geometrically, locally uniformly in $t$). Thus each seminorm of $f_t$
+and $\widehat f_t$ is $O((1+t)e^{-\pi t/b})$. This uses the construction
+of the minorants as well as their signs.
+
+For $x\ne0$ put $K(x)=E_1(\pi|x|^2)$ and
+$L(x)=e^{-\pi|x|^2}/(\pi|x|^2)$. Integrating $g_t$ against $dt/t$ and
+$dt$ gives $K$ and $L$, respectively. Fourier inversion now gives
+\begin{align*}
+ K-h &= \int_1^\infty \bigl[(g_t-f_t)/t+\widehat f_t\bigr]\,dt,\\
+ L+\widehat h &= \int_1^\infty \bigl[g_t-f_t+\widehat f_t/t\bigr]\,dt .
+\end{align*}
+Both integrands are nonnegative. Self-duality up to rotation makes both
+integrands vanish on every nonzero shell. Substitution into
+\eqref{eq:lp-theorem} gives exactly $W_{\rm per}(A_2)$.
+\end{proof}
+
+For clarity, equality for a periodic configuration forces each real-space
+pair distance $r$ to satisfy $g_t(r)=f_t(r)$ for all $t\geqslant1$.
+The large-$t$ bound in the proof excludes $r<b^{-1/2}$. Disks of radius
+$b^{-1/2}/2$ about the particles then attain equality in planar lattice-density
+disk packing. Equivalently, each periodic Voronoi $k$-gon of inradius at least
+$b^{-1/2}/2$ has area at least $(4b)^{-1}k\tan(\pi/k)$, by splitting at its
+center and moving its sides in to tangency. The average number of sides is at
+most six by Euler's formula. Strict convexity and decrease of
+$s\tan(\pi/s)$ for $s\geqslant3$ force every cell to be a regular hexagon,
+since the lower bound at six is exactly one. Propagating across edges
+identifies the lattice.
+
+\section{Energy of a slowly deformed crystal}\label{sec:elastic}
+
+Let $\Gamma=A_2$, let $Q=\R^2/\Gamma$ have area one, and let $\Phi$ be a
+smooth orientation- and area-preserving diffeomorphism with
+$\Phi(y)-y$ periodic on $\Gamma$. I prescribe the $n^2$ sites
+$X_n=\{n\Phi(v/n):v\in\Gamma/n\Gamma\}$ on $\R^2/n\Gamma$. For
+$F\in{\rm SL}(2,\R)$ write $w(F)=W_{\rm per}(F\Gamma)$. The local affine
+energy, often called the Cauchy--Born energy, uses the \emph{actual} strain
+$F=D\Phi$; it allows rotations and finite shears.
+
+\begin{proposition}\label{prop:cb}
+For each fixed $\Phi$ as above,
+\begin{equation}\label{eq:cb}
+ W_{\rm per}(X_n)=\int_Q w(D\Phi)\,dy
+      +n^{-2}\mathscr B(\Phi)+O_\Phi(n^{-4}).
+\end{equation}
+Here is an absolutely convergent expression for the correction.
+Choose a smooth radial cutoff $\chi$ supported in $|\xi|<\kappa$ and
+equal to one near zero, with $2\kappa\|D\Phi\|_\infty$ smaller than
+the shortest nonzero reciprocal length. Use the Euclidean operator norm.
+With $K,L$ as in Proposition~\ref{prop:certificate}, put
+$U=K+[(1-\chi)L]^\vee$, where $\vee$ denotes inverse Fourier transform.
+Writing $\partial_v=v\cdot\nabla$, I obtain
+\[
+ \mathscr B(\Phi)=-\frac1{96}\sum_{0\ne v\in\Gamma}\int_Q
+ D^2 U(D\Phi(y)v)[\partial_v^2\Phi(y),\partial_v^2\Phi(y)]\,dy .
+\]
+In particular the integral and sum together are independent of the cutoff.
+\end{proposition}
+\begin{proof}
+The only long-range contribution in the Ewald splitting is the multiplier
+$\chi L$. For $k\in n^{-1}\Gamma^*$, $0<|k|<\kappa$, write the normalized
+structure amplitude by Poisson summation on the reference torus as
+\[
+ n^{-2}\sum_{v\in\Gamma/n\Gamma}e^{-2\pi i n k\cdot\Phi(v/n)}
+ =\sum_{G\in\Gamma^*}\int_Q e^{2\pi i n(G\cdot y-k\cdot\Phi(y))}\,dy .
+\]
+Area preservation kills the term $G=0$ exactly. For $G\ne0$ the phase
+gradient has length at least $|G|/2$. Repeated integration by parts
+with the phase gradient divided by its squared length bounds the integral
+by $C_{\Phi,M}(n|G|)^{-M}$ for each positive integer $M$; the exponential
+and all coefficients used in integration by parts are periodic.
+For $M>2$ the sum is $O_{\Phi,M}(n^{-M})$. Since
+$\sum_{0<|k|<\kappa}|k|^{-2}=O(n^2\log(2n))$, the entire discarded energy
+decays faster than every inverse power of $n$. For a frozen lattice
+$D\Phi(y)\Gamma$, the cutoff contains no nonzero reciprocal point.
+
+The function $[(1-\chi)L]^\vee$ is Schwartz. Applying Poisson summation
+to the high frequencies in \eqref{eq:ewald} now gives, up to the preceding
+error, a constant plus
+\[
+ \frac14\sum_{v\ne0}\frac1{n^2}\sum_{x\in n^{-1}\Gamma/\Gamma}
+ U\bigl(n[\Phi(x+v/n)-\Phi(x)]\bigr),\qquad v\in\Gamma .
+\]
+The constant contains the reciprocal self term $[(1-\chi)L]^\vee(0)/4$
+and both Ewald constants. The identical constant plus
+$\frac14\sum_{v\ne0}U(Fv)$ is $w(F)$ for $F=D\Phi(y)$.
+
+Put $y=x+v/(2n)$. The bond vector at its midpoint is
+\[
+ D\Phi(y)v+\frac{\partial_v^3\Phi(y)}{24n^2}
+       +O_\Phi(|v|^5/n^4).
+\]
+For $|v|\leqslant c_\Phi n$, the segment from the affine bond to the exact
+bond stays at distance at least $c'_\Phi|v|$ from zero, by the inverse
+Lipschitz bound and Taylor's theorem. Every derivative of $U$ decays
+rapidly there as $|v|\to\infty$. The summed Taylor remainders are therefore
+$O_\Phi(n^{-4})$. For $|v|>c_\Phi n$ both endpoint lengths are bounded
+below by a constant times $|v|$ since the lifted map is bi-Lipschitz;
+the discarded tails have arbitrary inverse-power decay. For each of the
+two Taylor coefficients, Poisson summation replaces its shifted grid
+average by its integral with such decay as well. Indeed, all its fixed-order
+derivatives in $y$ have summable bounds in $v$, and the shift contributes
+only unit-modulus Fourier factors. Finally integrate
+$\nabla U(D\Phi\,v)\cdot\partial_v^3\Phi$ once by parts in direction $v$.
+The factor $1/96$ is the product of the Ewald factor $1/4$ and the midpoint
+coefficient $1/24$.
+\end{proof}
+
+For a smooth periodic divergence-free vector field $u$, take its time-$t$
+flow $\Phi_t$. At the triangular shape, frame indifference and sixfold
+symmetry make the quadratic strain energy a multiple of
+$|\operatorname{sym} Du|^2$ (Frobenius norm). Indeed rotation by $\pi/3$
+rotates the two traceless symmetric components by $2\pi/3$, and the polar
+decomposition removes the skew component. Simple shear fixes the multiple
+to $1/8$ by Proposition~\ref{prop:shear}. Periodic integration by parts gives
+$\int_Q 2|\operatorname{sym}Du|^2=\int_Q |Du|^2$. Hence
+\[
+ \lim_{t\to0}t^{-2}\lim_{n\to\infty}
+ [W_{\rm per}(X_n(\Phi_t))-w(I)]=\frac1{16}\int_Q |Du|^2\,dy .
+\]
+This proves the sharp shear law for every prescribed smooth incompressible
+mode in the indicated order of limits.
+
+\section{The exact cost of twisting a circular grain}\label{sec:twist}
+
+\begin{proposition}\label{prop:twist}
+For every $F\in{\rm SL}(2,\R)$ and the rotation $R_\theta$ through $\theta$,
+\[
+ \frac1{2\pi}\int_0^{2\pi} w(FR_\theta)\,d\theta-w(I)
+ =\frac14\log\frac{|F|^2+2}{4},
+\]
+where $|F|$ is the Frobenius norm. In an embedded disk of $Q$, let
+$\Phi(r,\theta)=(r,\theta+\omega(r))$ in polar coordinates, with $\omega$
+constant near zero and smoothly cut off before the boundary. Extend by the
+identity. Then its limiting excess energy per particle is
+\begin{equation}\label{eq:twist}
+ \lim_{n\to\infty}\bigl(W_{\rm per}(X_n)-w(I)\bigr)
+ =\frac\pi2\int_0^\infty r\,\log\left(1+\frac{r^2\omega'(r)^2}{4}\right)\,dr .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Identify the plane with $\mathbb C$ and write $Fz=pz+q\bar z$. Then
+$|p|^2-|q|^2=1$. If $\tau_0=e^{i\pi/3}$, the ratio of the two basis vectors
+of $FR_\theta\Gamma$ is $\tau(u)=(\tau_0+u\bar\tau_0)/(1+u)$ with
+$u=(q/p)e^{-2i\theta}$. Its imaginary part is
+$\operatorname{Im}(\tau_0)(1-|u|^2)/|1+u|^2$. The functions
+$\log|\eta(\tau(u))|$ and $\log|1+u|$ are harmonic on the unit disk, since
+both analytic factors are zero-free there. Averaging the Kronecker formula
+\eqref{eq:chowla} therefore leaves precisely $-\frac14\log(1-|q/p|^2)$.
+Use $|p|^2=(|F|^2+2)/4$.
+
+In the polar orthonormal frame the twist differential, up to a left
+rotation, is a simple shear of size $r\omega'(r)$ followed by
+$R_{-\theta}$. The Jacobian is one, and a shear of size $s$ has squared
+Frobenius norm $2+s^2$. Angular integration in \eqref{eq:cb} proves
+\eqref{eq:twist}.
+\end{proof}
+
+This gives two different costs for accommodating a prescribed grain angle
+$\Theta$ across an annulus $R<r<S$. In the small-strain expansion the
+energy is $(\pi/8)\int_R^S r^3\omega'(r)^2\,dr$ to leading order. Its
+minimum for the two boundary values is
+$\pi\Theta^2/[4(R^{-2}-S^{-2})]$ by Cauchy--Schwarz, attained for
+$\omega'(r)$ proportional to $r^{-3}$ (smooth endpoint layers give the
+same infimum). Conversely, concentrating the entire rotation in a smooth
+layer of width $\delta$ next to $R$ gives a limiting energy at most
+\[
+ C(R+\delta)\delta\log\!\left(1+C(R+\delta)^2\Theta^2/\delta^2\right).
+\]
+Thus the infimum of the \emph{nonlinear} macroscopic twist cost is zero
+for every fixed angle. For each fixed profile I first take $n\to\infty$.
+This constructs crystals with a rotated macroscopic disk and excess
+$o(n^2)$ along a diagonal sequence. The constants in \eqref{eq:cb} depend
+on the profile. A microscopic wall tension, which is an energy per unit
+length, requires control uniform in the thinning layer.
+
+\section{A microscopic wall around a rotated grain}\label{sec:wall}
+
+I now use microscopic units. Put $a=b^{-1/2}$, $N=n^2$ and
+$H(X)=N W_{\rm per}(X)$ on $\R^2/n\Gamma$. Fix a disk of radius $R$
+and a collar of half-width $\ell$. In $B_{R-\ell}$ prescribe an exact copy of
+$R_\Theta\Gamma$ and outside $B_{R+\ell}$ prescribe the reference lattice.
+Both registries (translations) are arbitrary. Inside the collar all
+positions are free subject to the total count $N$.
+
+\begin{proposition}\label{prop:wall}
+There exist absolute $\ell_0,C>0$ such that for fixed $\ell\geqslant \ell_0$,
+$C(\ell+1)<R<na/4$ and angle $0\leqslant\Theta\leqslant\pi/6$,
+\[
+ c_\ell R\,\Theta^2
+ \ \leqslant\ \inf_X\bigl(H(X)-Nw(I)\bigr)
+ \ \leqslant\ C R .
+\]
+Here $c_\ell>0$ may depend on the collar half-width. The upper constant is independent of the
+angle and the registries.
+\end{proposition}
+\begin{proof}
+\emph{Two bonds.} Write $S=K-h$ for the first slack on
+page~\pageref{prop:certificate}. For each finite $D$,
+\begin{equation}\label{eq:integer-slack}
+ S(x)\geqslant c_D\,\operatorname{dist}(b|x|^2,\Z)^2
+ \qquad(0<|x|\leqslant D).
+\end{equation}
+Here the strict margins of the atomic certificate matter. In the squared
+radius $s=b|x|^2$, the ordinary and exceptional deleted-jet tests in
+\cite[Proposition 6.4 and its proof]{OpenAI-atomic} bound the dual side $\widehat f_t$
+below by a positive multiple of $(s-m)^2$ on each compact half-cell
+about its node $m$. More explicitly, on $[0,14.5]$ the ordinary dual
+Bernstein margins exceed the corresponding Taylor errors; on the remaining
+cells the lower bound before normalization is
+$0.006P(s)-K_m(s-m)^2$ with $K_m$ strictly below the sine-product
+lower bound divided by $(s-m)^2$ and multiplied by $0.006$.
+These estimates are also given in the global-sign proof in
+\emph{minorant.tex}. On $1\leqslant t\leqslant2$ and bounded $s$ the
+discarded positive normalization and damping factors are bounded away
+from zero. All the nodes are integers. Integrating the dual side over
+this unit interval in $S$ proves \eqref{eq:integer-slack}.
+
+Take a bond $x_0,x_1$ of the exterior lattice and a bond $y_0,y_1$ of the
+interior lattice. Both have length $a$. Choose their directions to differ
+by $\Theta-\pi/3$. Put $s_{ij}=b|x_i-y_j|^2$. The mixed difference gives
+\[
+ s_{11}-s_{10}-s_{01}+s_{00}=-2\cos(\Theta-\pi/3).
+\]
+For $0\leqslant\Theta\leqslant\pi/6$ the distance of the right side to
+$\Z$ is at least $c\Theta$: $2\cos(\Theta-\pi/3)$ increases from $1$
+to $\sqrt3$ with derivative at least one. Thus one cross-distance
+satisfies $\operatorname{dist}(s_{ij},\Z)\geqslant c\Theta/4$.
+Moving around the circle, mark points at a sufficiently large fixed arc
+spacing. On either side, choose bond origins nearest the points at radii
+$R\pm(\ell+3a)$ on the same ray. The lattice covering radius is less than $a$.
+Both bonds lie in the prescribed regions, the four cross-distances are at
+most $2\ell+10a$, and the spacing can be chosen so all these bonds have
+distinct endpoints across the marked rays. There are at least $cR$ marks.
+Subtract the equality at $\Gamma$ from the Ewald and Poisson formulas.
+The total excess is the sum of the real slacks with weight $1/4$ per
+ordered pair and a nonnegative reciprocal term. Keeping one pair per mark
+proves the lower bound independently of the state of the collar.
+
+\emph{Filling the collar.} On each side keep the full hexagonal Voronoi
+cells contained respectively in $B_{R-3a}$ and in the complement of
+$B_{R+3a}$. Their uncovered complement $V$ contains the annulus
+$R-3a<r<R+3a$ and is contained in $R-5a<r<R+5a$, up to null sets.
+It has integer area $M=N-\#\{\text{kept cells}\}=O(R)$. Divide it by rays
+into consecutive patches of area exactly one. The area per unit angle is
+between $cR$ and $CR$, so each patch is contained in a box of bounded
+diameter around the point at radius $R$ on its middle ray. Place one charge
+there. These points have uniform separation, and the boxes have bounded
+overlap, even after enlargement by a fixed amount. Taking $\ell_0>6a$
+respects both prescribed crystals.
+
+For the field upper bound use the periodic crystal field on every retained
+hexagon. Reflection in a face exchanges the adjacent lattice sites and
+preserves the potential; hence the normal flux vanishes. The field extended
+by zero has exactly the divergence of that cell's point and background,
+and its renormalized energy is $w(I)$. On each collar box I construct a
+field of the same divergence for its point and its patch. First use the
+radial field of the point minus a smooth radial probability supported
+in a small disk about it. This field vanishes outside the disk and has
+bounded renormalized energy. It remains to solve a divergence equation
+for a bounded mean-zero density $g$ supported on the box (including
+the factor $2\pi$ and the appropriate sign). On a square $[0,L]^2$
+enclosing the box let $\bar g(y)=L^{-1}\int_0^L g(x,y)\,dx$. The field
+\[
+ \left(\int_0^x [g(t,y)-\bar g(y)]\,dt,\quad
+       \int_0^y \bar g(t)\,dt\right)
+\]
+has divergence $g$, bounded size, and zero normal flux. Extend it by
+zero. The construction allows disconnected patches.
+
+The sum is an admissible trial flux. I can take the radial disks disjoint
+from each other and from the retained cells. The bounded box fields then
+cost $O(M)$ in squared norm and in cross terms: only $O(M)$ hexagons meet
+their support, each crystal cell field has bounded $L^1$ norm, and the
+radial fields also have bounded $L^1$ norm. The Coulomb gradient field
+minimizes energy for prescribed divergence by orthogonal projection
+(equivalently smooth the charges first and pass to the renormalized limit).
+This yields $H(X)\leqslant (N-M)w(I)+O(M)$.
+\end{proof}
+
+\begin{proposition}[Accumulated mismatch on a circular wall]\label{prop:moire}
+Under the assumptions of Proposition~\ref{prop:wall}, there are absolute
+$C_0,R_0$ such that, for $R\geqslant R_0$ and $R\Theta\geqslant C_0$,
+\[
+                 c_\ell R\ \leqslant\ \inf_X(H(X)-Nw(I))\ \leqslant\ C R .
+\]
+In particular the lower constant is uniform along sequences
+$\Theta\downarrow0$ with $R\Theta\to\infty$, for each fixed collar width.
+\end{proposition}
+\begin{proof}
+Let $t$ be the translation of the exterior crystal and $e$ a shortest
+horizontal lattice vector. The vector $k=2b e$ is reciprocal, since
+$2b e$ pairs to $2$ and $1$ on the standard lattice basis.
+For any interior site $y$ in the band $||y|-(R-\ell-3a)|<a$ (use the disk
+center as origin), pick an exterior bond $x,x+e$ near the same ray
+as in the preceding proof. The difference of the two squared radii in
+units of $a^2$ is $1+k\cdot(x-y)$, with $k\cdot(x-t)$ integral.
+By \eqref{eq:integer-slack} the two slacks pay at least
+$c_\ell\sin^2(\pi k\cdot(y-t))$. The two pairs assigned to each $y$ are
+distinct from the pairs assigned to every other $y$.
+
+Let $r=R-\ell-3a$, choose a fixed smooth nonnegative probability density
+$\eta_0$ supported in $B_a$, and convolve it with uniform probability on
+the circle of radius $r$. The resulting density $p_r$ is supported in
+this band and is bounded by $C/r$, by the length of the arc in a fixed
+ball. Its Fourier transform is
+$\widehat\eta_0(\xi)J_0(2\pi r|\xi|)$. The circular mean satisfies
+$|J_0(s)|\leqslant C(1+s)^{-1/2}$: in its angular integral, remove arcs of
+length $s^{-1/2}$ about the stationary directions and integrate by parts
+once on the remaining arcs. Let $Y=t'+R_\Theta\Gamma$ be the interior
+lattice, and put $d_k=\operatorname{dist}(k,R_\Theta\Gamma^*)$. Poisson
+summation, with all translation phases of modulus one, gives
+\[
+ \sum_{y\in Y}p_r(y)=1+O(r^{-1/2}),\qquad
+ \left|\sum_{y\in Y}p_r(y)e^{2\pi i k\cdot y}\right|
+ \leqslant C(1+r d_k)^{-1/2}.
+\]
+For the second estimate take absolute values in the shifted reciprocal
+sum and use rapid decay of $\widehat\eta_0$; the resulting sum of its
+absolute values is uniformly bounded for every rotation. For the first,
+all nonzero reciprocal lengths are bounded below.
+
+I have $d_k\geqslant c\Theta$ throughout $[0,\pi/6]$. Indeed $|k|^2=3a^2$,
+and the shell of that radius in $\Gamma^*$ has precisely the six rotations
+of $k$ through multiples of $\pi/3$ (the norm equation is
+$m^2+mn+n^2=3$). Other shells have a fixed radial gap from $|k|$.
+It follows that $\sum_{y\in Y}p_r(y)\sin^2(\pi k\cdot(y-t))\geqslant1/4$
+once $r$ and $r\Theta$ exceed absolute constants. Removing the weight by
+$p_r\leqslant C/r$ gives a total slack at least $c_\ell r$. Since $r$ is
+comparable to $R$, the stated bound follows. More quantitatively one can
+use $c_\ell=c\exp[-C(1+\ell)^2]$. Indeed, above $s=23$ the strictly positive
+deleted-jet margin in the dual atomic estimate is uniform over the nodes
+($0.006\cdot0.054-0.000084>0$). Restoring its damping costs
+$e^{-\pi h_0 s}$, and its normalization stays bounded on $1\leqslant t\leqslant2$.
+The compact half-cells have a fixed margin. In the cross-bond estimate
+$s\leqslant C(1+\ell)^2$.
+\end{proof}
+
+\subsection{Free energy with both crystalline interiors pinned}
+
+Pin every prescribed particle inside and outside the collar. Integrate
+the $M$ remaining particles freely over the collar $V_\ell$ with Lebesgue
+measure divided by $M!$. Denote the integral of
+$\exp[-\beta(H-Nw(I))]$ by $Z_\Theta$. For $Z_0$ use the same reference
+lattice and translation on both sides. The free-particle counts in the
+two integrals may differ. This convention gives a pinned interfacial
+free energy for identical particles.
+
+\begin{proposition}\label{prop:pinned}
+In the regime of Proposition~\ref{prop:moire}, for $\beta\geqslant1$,
+\begin{equation}\label{eq:pinned}
+ \beta c e^{-C(1+\ell)^2}R-C(1+\ell)R\log(2+\beta)
+ \ \leqslant\ -\log(Z_\Theta/Z_0)
+ \ \leqslant\ C\beta R+C(1+\ell)R\log(2+\beta).
+\end{equation}
+In particular at each fixed collar width and all sufficiently large fixed
+$\beta$ the pinned excess free energy $-\beta^{-1}\log(Z_\Theta/Z_0)$ is
+bounded above and below by positive multiples of $R$, uniformly in $R$
+and the two registries under $R\Theta\geqslant C_0$.
+\end{proposition}
+\begin{proof}
+For either pinning $M\leqslant C(1+\ell)R$: the count in a disk differs
+from its area by $O(R+1)$ uniformly over translated and rotated unit
+hexagonal tilings, by counting cells meeting the circle.
+Also $|V_\ell|^M/M!\leqslant e^{|V_\ell|}$ and $|V_\ell|=4\pi R\ell$.
+Proposition~\ref{prop:moire} thus bounds $Z_\Theta$ from above, and
+global triangular minimality gives the corresponding upper bound for $Z_0$.
+
+For a lower bound on $Z_0$, let each free point move within $\eta$ of its
+reference site, restricting to $V_\ell$, where
+$\eta=c(1+\beta)^{-1/2}$ with a small absolute $c$. These disjoint
+neighborhoods each have area at least $c'\eta^2$, including those meeting
+a collar edge, by the interior disk condition for the annulus.
+In each hexagon use the zero-normal-flux Neumann field of its displaced
+point and uniform background. Its renormalized energy is at most
+$w(I)+C\eta^2$. Indeed the mean-zero Neumann Green function of the fixed
+unit hexagon is $-\log|x-y|$ plus a jointly smooth function near the
+central diagonal (subtract the fundamental solution and use interior
+elliptic regularity in the two variables). Half its diagonal regular part
+is the cell energy by integration by parts; central symmetry kills its
+first derivative and the field at the center is the crystal field.
+Thus $H-Nw(I)\leqslant CM\eta^2$ throughout this trial set. Permuting
+the disjoint neighborhoods cancels $M!$, giving
+$Z_0\geqslant\exp[-C(1+\ell)R\log(2+\beta)]$.
+
+For $Z_\Theta$ use the trial configuration of Proposition~\ref{prop:wall}
+and the same disjoint perturbation neighborhoods for its free sites.
+The occupied hexagon fields have the same uniform $L^1$ bound when the
+source ranges over a small central disk: subtract the translated logarithm;
+the remaining Neumann solution has bounded energy uniformly there, by the
+Neumann variational estimate with smooth boundary data. In a collar box
+recenter the radial field and its compensating smooth density on the
+displaced site. Separation, bounded overlap and the box field bound all
+persist. The energy is at most $Nw(I)+CR+CM\eta^2$, and the same volume
+estimate applies. Combining the four bounds proves \eqref{eq:pinned}.
+\end{proof}
+
+The lower bound also retains its positive energy term for growing widths
+$\ell=o(\sqrt{\log\beta})$, since the entropy cost divided by that term tends
+to zero. The two crystalline regions here are fixed boundary data. In a
+Gibbs grain their interior vibrations also enter both partition functions;
+their entropy is of area order.
+
+\section{Releasing the bulk particles}\label{sec:vibrations}
+
+The wall proof leaves a surface energy of order $R$, while there are of
+order $R^2$ particles inside the grain alone. I want their partition
+function to cancel \emph{before} making an estimate. I first describe an
+open set of vibrations for which this cancellation holds. The restrictions
+are on the electric moments transported over long distances. Each mobile
+particle has two real degrees of freedom and the integral uses ordinary
+Lebesgue measure.
+
+\subsection{Two moment coordinates per pair}
+Write $e_1,e_2$ for a triangular basis, take $n$ even, and pair the
+sites $2j e_1+k e_2$ and $(2j+1)e_1+k e_2$, including their lattice
+translation. The centers form a sublattice of index two with steps
+$2e_1,e_2$. Use its translates and rotations in the respective grains.
+Choose a connected collection of pairs in each grain, at least two lattice
+spacings from the free collar, that covers the grain except within a
+constant distance of the collar. Use the same outer collection in both
+ensembles, and transport the entire inner collection by the rotation and
+a translation of length at most $a$ to obtain the tilted one. These
+collections exist for the radii of Proposition~\ref{prop:wall}: take the
+grid component inside a slightly smaller disk and outside a slightly
+larger disk, respectively. Every center an additional fixed distance from
+the boundary belongs to that component. Indeed a curve in the smaller
+disk or in the connected complement of the larger disk can be followed
+through grid parallelograms by an edge path within two cell diameters of
+the curve. A fixed extra inner margin allows for the translation.
+All remaining prescribed sites stay pinned; there are $O(R)$ in these
+two layers. The original collar remains entirely free.
+
+Identify the plane with $\mathbb C$. Relative to a pair center $c_i$ the
+two reference positions are $d,-d$, where $|d|=a/2$. If the new relative
+positions are $z_+,z_-$, use the moment changes
+\[
+ P_i=z_++z_-,\qquad Q_i=z_+^2+z_-^2-2d^2 .
+\]
+Near $(P_i,Q_i)=(0,0)$ the ordered positions are exactly
+\[
+ z_\pm=P_i/2\ \pm\sqrt{d^2+Q_i/2-P_i^2/4},
+\]
+with the square root chosen near $d$. Both the map and its inverse have
+uniformly bounded derivatives there.
+
+Choose an oriented spanning tree of grid edges in each collection and
+a root. Give an edge from $i$ to $j$ two independent complex coordinates
+$A,B$. Its contributions to $(P_i,Q_i)$ and $(P_j,Q_j)$ are
+\begin{equation}\label{eq:moment-transfer}
+ (A,B+2(c_j-c_i)A),\qquad (-A,-B).
+\end{equation}
+Use the short lift of a grid edge on the torus. The root receives an
+additional pair of complex coordinates. Add all contributions at each
+vertex. The two prescriptions in \eqref{eq:moment-transfer} have zero
+total first moment and zero total second moment about any \emph{common}
+origin: shifting a second moment of mass zero from $c$ to the origin
+adds $2cP$.
+
+Let each coordinate range over the open complex disk of radius $\eta$,
+in microscopic units. The degree is at most four, so every particle
+moves by at most $C\eta$. For $m$ pairs this construction uses $2m$
+complex coordinates. The incidence matrix with the root column appended
+has determinant $\pm1$ by deleting leaves. The linear map to all the
+$P_i,Q_i$ is block triangular with this same matrix on both diagonals.
+It follows that the vibrational domain is open and has volume between
+$(c\eta)^{4m}$ and $(C\eta)^{4m}$, uniformly in the tree. Rotation
+through $\Theta$ acts by $e^{i\Theta}$ on the first coordinates and by
+$e^{2i\Theta}$ on the second. It transports both the domain and physical
+Lebesgue measure exactly.
+
+\begin{proposition}[Surface free energy with mobile grains]\label{prop:vib}
+Let $Z_s^{\rm mov}(\eta)$, $s=0,\Theta$, integrate the same Gibbs weight
+as $Z_s$ over the free collar and over the open domains just constructed
+in both grains. Use common exterior trees and transport the inner tree.
+For $0<\eta<\eta_0$ with $\eta_0$ absolute,
+\begin{equation}\label{eq:mobile-ratio}
+ \left|\log\frac{Z_\Theta^{\rm mov}(\eta)}{Z_0^{\rm mov}(\eta)}
+       -\log\frac{Z_\Theta}{Z_0}\right|
+ \leqslant C\beta(1+\ell)\eta R .
+\end{equation}
+The constant is independent of $n,R,\Theta$, the translations and the
+trees. In particular at fixed width and sufficiently small fixed
+$\eta>0$ the interfacial free energy stays between positive multiples of
+$R$ for all sufficiently large $\beta$ and $R\Theta\geqslant C_0$.
+At displacement scale $\eta=\kappa/\sqrt\beta$ the comparison error in
+free-energy units is $O_\ell(\kappa R/\sqrt\beta)$.
+\end{proposition}
+
+\begin{proof}
+Let $Y$ denote any collar configuration of the prescribed count. At fixed
+bulk displacements $u$ I compare the energy with the energy at $u=0$
+for the \emph{same} $Y$. Denote by $\sigma_i$ the two reference charges of
+pair $i$ minus the uniform background of their two full Voronoi hexagons.
+It has mass and dipole zero. Denote by $\delta_i$ the signed change in the
+two point charges. The remaining charge and background form a neutral
+measure $\nu_b$ of total variation at most $C(1+\ell)R$: its background
+is in a strip of this area, and neutrality fixes its positive mass.
+Its support stays a fixed distance from every mobile site, even for
+arbitrarily crowded $Y$, by the guard layers and the inradius of the
+retained hexagons.
+
+\emph{Localized changes of charge.}
+Use a fixed smooth radial probability density of small support about
+zero. Its first and second derivatives supply smooth signed densities
+$T(P,Q)$ with mass zero and first two complex moments $P,Q$, linearly
+over the reals and with norms $O(|P|+|Q|)$. For example derivatives
+in the $x,y$ directions have first moments $-1,-i$ and zero second
+moments; $\partial_{xx},\partial_{xy}$ have zero first moments and
+second moments $2,2i$. Translate these densities to the pair centers.
+Subtract $T_i(P_i,Q_i)$ from $\delta_i$. The remainder at each vertex
+annihilates $1,z,z^2$. Regroup the subtracted densities according to
+\eqref{eq:moment-transfer}. Each edge then supplies another signed
+measure annihilating $1,z,z^2$, supported at its two endpoints. There
+is one remaining smooth root density of size $O(\eta)$ in each grain.
+
+Call a vertex or edge remainder $\lambda$. It has bounded support diameter
+and acts on a smooth test function with bound $C\eta$ times its local
+$\mathscr C^1$ norm, by the mean-value theorem for displaced atoms.
+If $V_\lambda=(-\log|\cdot|)*\lambda$, then at distance $t$ larger
+than twice this diameter,
+\begin{equation}\label{eq:packet-decay}
+ |D^j V_\lambda|\leqslant C_j\eta(1+t)^{-3-j},\qquad j\geqslant0 .
+\end{equation}
+Indeed the first three terms of the logarithmic multipole expansion
+integrate to zero, and the same Taylor bound holds in $\mathscr C^1$
+on the source support. The planar potential is integrable. Its periodic
+sum is the torus potential up to an additive constant, by the Poisson
+equation. All target measures here are neutral. The potential of a root
+density on the torus is uniformly $O(\eta)$ after choosing the mean-zero
+Green function: near the source subtract the common logarithmic scale
+constant using mass zero; away from it use the bound $C/t$ on the
+gradient of the Green function. The local logarithm is integrable against
+the smooth root density.
+
+\emph{Cutting along the collar.}
+Write $\sigma_I,\delta_I$ and $\sigma_O,\delta_O$ for the respective
+inner and outer sums. In the plane let $F_I(u)$ be the difference of
+the Coulomb self energies of $\sigma_I+\delta_I$ and $\sigma_I$.
+On the torus define $F_O(u)$ by the same rule for the outer group.
+Use the same logarithmic subtraction per atom in each difference.
+I claim, uniformly in $Y$, that
+\begin{equation}\label{eq:mobile-localize}
+ \left|H_s(Y,u)-H_s(Y,0)-F_I(u)-F_O(u)\right|
+ \leqslant C(1+\ell)\eta R .
+\end{equation}
+To see this, expand the quadratic electrostatic energy, or first smear
+each charge in a small circle and then pass to the limit. The only
+remaining terms are interactions with $\nu_b$, interactions between the
+two groups with at least one change of charge, and the periodic image
+correction to the inner energy difference.
+
+For $\nu_b$, the sum of the absolute potentials of the ordinary
+remainders is at most $C\eta$ on its support. At distance $O(1)$ this
+uses separation from the mobile sites and smoothness of the compensators;
+at larger distances sum \eqref{eq:packet-decay} over all lifted vertices
+and edges, of uniformly bounded density. Include the two roots using their
+torus bound. This gives $C(1+\ell)\eta R$.
+
+Across the interface, an ordinary remainder at distance $t$ from a
+neutral pair measure $\sigma_j$ or $\delta_j$ has interaction at most
+$C\eta(1+t)^{-4}$ by the gradient bound in \eqref{eq:packet-decay} and
+bounded diameter and total variation of the target. The fixed guard
+distance controls the first few layers. Sum over lifted outer centers
+for each inner center at depth $h$ from the circle; this costs at most
+$C\eta(1+h)^{-2}$, allowing a fixed change of $h$ for a translated
+center. There are $O(R)$ inner centers per unit depth, giving $C\eta R$.
+The same counting applies with ordinary remainders on the outer side.
+For a root against unchanged pairs use their zero dipole, giving
+$C\eta(1+t)^{-3}$ by the third derivative of the torus Green function.
+This is summable on either side. Against changes in the opposite group
+use that group's ordinary remainders and its smooth root. These terms
+are $O(\eta)$ in total.
+
+Finally, the inner set has diameter at most $2R+O(1)$, less than
+$na/2+O(1)$. For ordinary remainders against neutral pairs the nonzero
+period images contribute at most $C\eta R^4n^{-4}$ by the same
+fourth-power bound. For a root against $\sigma_j$, the third derivative
+of the difference between the torus and plane Green functions is
+$O(n^{-3})$ throughout the inner difference set. This follows by scaling
+to the unit torus and removing the logarithmic singularity. The total is
+$O(\eta R^2 n^{-3})$. For a root against ordinary changes use the
+period-image estimate in the other order, and for its self interaction
+use mass zero twice and the corresponding $O(n^{-2})$ second derivative
+bound. This proves \eqref{eq:mobile-localize}.
+
+The plane term $F_I$ is exactly invariant under the rigid motion and the
+outer term $F_O$ is identical for the two ensembles. Integrating
+\eqref{eq:mobile-localize} against physical Lebesgue measure bounds each
+$Z_s^{\rm mov}$ above and below by $Z_s$ times the \emph{same} integral
+of $\exp[-\beta(F_I+F_O)]$ times $\exp[\pm C\beta(1+\ell)\eta R]$.
+The site neighborhoods are disjoint; the identical-particle factor for
+the remaining collar positions is the original $1/M!$. Taking the ratio
+proves \eqref{eq:mobile-ratio}, and \eqref{eq:pinned} supplies the positive
+lower bound.
+\end{proof}
+
+\subsection{Coherent dipoles and the effect of averaging}
+
+There is a reason for the restrictions on moment transport. In a plain
+product of displacement disks, even an aligned crystal admits a mixed
+inner--outer energy of order $\eta^2 R^2$. For example take $n/R\to\infty$,
+put two disks of radius $R/20$ on the same horizontal radius, centered at
+$R/2$ and $3R/2$, and shift all their sites independently as groups by
+either zero or $\eta$ horizontally. Subtract the two single-group energy
+increments from the simultaneous increment. Only pairs across the disks
+remain. The mixed difference for each is minus the integral of
+$\partial_{11}G_n$ over a parameter square of side $\eta$, evaluated at
+the corresponding displaced separations. Throughout these separations
+$\partial_{11}(-\log|z|)=(z_1^2-z_2^2)/|z|^4\geqslant c/R^2$ and the
+torus correction is $O(n^{-2})$. There are at least $cR^4$ pairs.
+Thus an estimate by separate bulk functions with pointwise surface
+error cannot hold throughout two ordinary product cages at fixed $\eta$.
+
+The mixed term behaves differently after integration. The next estimate
+isolates its fluctuation part for the plane logarithm. Let the two reference
+sets be finite, uniformly separated, with inner sites in $B_{R-\ell}$
+and outer sites outside $B_{R+\ell}$. Take $R>2\ell$ and $\ell$ larger
+than a fixed microscopic constant. Let $\delta_I,\delta_O$ denote changes
+of point measures, all displacements bounded by $\eta$ smaller than a
+fixed fraction of the separation. Put $r_\pm=R\pm\ell/2$ and
+$\rho=r_-/r_+$. In complex coordinates introduce the moments
+\[
+ U_m=\frac1{\sqrt m}\int(z/r_-)^m\,d\delta_I(z),\qquad
+ V_m=\frac1{\sqrt m}\int(r_+/z)^m\,d\delta_O(z),\qquad m\geqslant1 .
+\]
+The exact mixed interaction is
+\begin{equation}\label{eq:wall-channels}
+ J=\iint -\log|x-y|\,d\delta_I(x)d\delta_O(y)
+       =\operatorname{Re}\sum_{m\geqslant1}\rho^m U_m V_m .
+\end{equation}
+Indeed the constant in the expansion of $-\log|1-x/y|-\log|y|$
+integrates to zero. The radial gap gives absolute convergence.
+
+\begin{proposition}[Fluctuations across the annulus]\label{prop:wall-mgf}
+Suppose each particle moves independently with a rotationally invariant
+law about its own site, supported in its $\eta$-disk. For absolute
+$|t|\eta^2\leqslant c$ (with constants depending only on the microscopic
+separation),
+\[
+ 0\leqslant\log\mathbb E e^{tJ}
+       \leqslant C t^2\eta^4\frac{\rho^2}{1-\rho^2}
+       \leqslant C t^2\eta^4 R/\ell .
+\]
+More generally the estimate holds for two independent grain laws when
+both moment vectors obey the centered exponential bound
+\eqref{eq:subgaussian-wall} below, allowing dependence within either grain.
+\end{proposition}
+\begin{proof}
+For a finite complex coefficient list $\alpha$ put
+$f(z)=\sum_{m\geqslant1}\alpha_m(z/r_-)^m/\sqrt m$. Orthogonality gives
+$\int_{B_{r_-}}|f'(z)|^2\,dz=\pi\sum_m|\alpha_m|^2$. On disjoint
+microscopic disks about the inner sites, subharmonicity of $|f'|^2$
+bounds the squared supremum on the concentric half-disk by a constant
+times the integral on the disk. The disks fit inside $B_{r_-}$. The real
+increment per site has range at most $2\eta$ times that supremum of
+$|f'|$, and its mean is zero by the circular mean formula. Multiplication
+of the one-site Hoeffding bounds now gives
+\begin{equation}\label{eq:subgaussian-wall}
+ \log\mathbb E\exp\!\left(\operatorname{Re}\sum_m\alpha_m U_m\right)
+       \leqslant C\eta^2\sum_m|\alpha_m|^2 .
+\end{equation}
+The same proof on the exterior of $B_{r_+}$ gives the bound for $V$,
+since the negative powers have the same Dirichlet norms.
+
+Truncate \eqref{eq:wall-channels} at $M$. Given $V$, the first bound
+controls the exponential moment by
+$\exp(Ct^2\eta^2\sum_{m\leqslant M}\rho^{2m}|V_m|^2)$.
+Represent this exponential as the expectation of the exponential of a
+linear form in $V$ using independent standard real Gaussian variables for
+its two components per mode. Apply \eqref{eq:subgaussian-wall} on the
+outer side and integrate the Gaussians. The result is at most
+$\prod_{m\leqslant M}(1-C' t^2\eta^4\rho^{2m})^{-1}$. Taking logarithms,
+using $|t|\eta^2\leqslant c$, and then Fatou's lemma proves the upper
+bound. The exponential bound for both signs implies zero means, so
+independence and Jensen give the lower bound as well (the finite clouds
+and radial gap justify taking expectations termwise).
+\end{proof}
+
+At $t=\beta$ and $\eta=\kappa/\sqrt\beta$ with $\kappa$ small, the
+logarithmic fluctuation cost in this comparison is $O(\kappa^4 R/\ell)$.
+Equation~\eqref{eq:wall-channels} concerns the mixed changes of charge.
+For actual grain Gibbs laws there are also mean charge fields, a collar
+field, and correlations within each grain. A bound on a centered
+variance alone does not control this exponential moment.
+
+\section{Research checkpoint}\label{sec:checkpoint}
+
+\paragraph{Continuation in progress.}
+I couple inner vibrations by a rigid motion and use the same exterior
+variables. Pair adjacent sites into dimers. Prescribe their first two
+complex moment changes by exchanges along the edges of a bounded-degree
+tree, with two free complex coordinates at its root. Leaf elimination
+makes the moment map invertible, so this sector has full dimension.
+Each edge exchange has zero moments through order two after shifting the
+quadrupole to the correct origin. I will compare the common planar inner
+energy and the common periodic outer energy, keeping only errors supported
+near the collar. A root with nonzero dipole requires a separate estimate.
+
+\paragraph{Results to retain.}
+Proposition~\ref{prop:finite} is independent of the sharp atomic theorem.
+That theorem and its strict dual margins enter Propositions~\ref{prop:certificate}
+and~\ref{prop:wall}. The elastic expansion and exact circular twist law on
+page~\pageref{prop:twist} use only Ewald summation and the Bravais formula.
+Equation~\eqref{eq:pinned} gives surface-order free energy with both grains
+pinned, including the whole collar entropy.
+
+\paragraph{Independent numerical checks.}
+For a row shear put $u(t)=0.07a\sin(2\pi t)$ and translate row $j$ by
+$nu(j/n)$ horizontally, keeping row heights fixed. Summing the logarithm
+along a horizontal row gives the increment in energy per particle as the
+average over $j$ of
+\[
+ \sum_{m,h\geqslant1}\frac{(-1)^{mh}e^{-\pi\sqrt3 mh}}{h}
+ \left[\cos\!\left(\frac{2\pi h}{a}n[u((j+m)/n)-u(j/n)]\right)-1\right].
+\]
+This follows by expanding $-\log|1-z|$ on the horizontal cylinder;
+the horizontal zero mode cancels because the heights agree. Replacing
+the displacement difference by $mu'(t)$ and averaging in $t$ gives
+the affine excess $0.00504148350$. The midpoint correction predicted by
+expanding the row sum is $-0.00856971231$. The measured values of $n^2$
+times the per-particle deviation from the affine value at $n=16,32,64,128$
+are $-0.00860990,-0.00858001,-0.00857230,-0.00857036$. I also averaged
+\eqref{eq:chowla} at 4096 equally spaced angles for shear sizes
+$0.3,1,2,4$; the largest absolute discrepancy from
+$\frac14\log(1+s^2/4)$ was below $10^{-15}$ in double precision.
+
+\paragraph{Where I would resume.}
+\begin{enumerate}
+\item Release the particles on the two sides of a circular collar in
+finite boxes, first confining each to a small neighborhood of its lattice
+site. A positional error $\eta$ changes each of the four cross squared
+distances by $O((1+\ell)\eta+\eta^2)$. Thus the bond test survives on a
+positive fraction of the marked pairs for sufficiently small perturbations
+at fixed $\ell$. A precise next test is to denote by $B_\Theta(X)$ the
+sum of the selected cross-pair slacks, with their Ewald factor $1/4$,
+for the fixed reference labels. In the small neighborhoods just described
+the angular-average proof gives $B_\Theta\geqslant c_\ell R$, after shrinking
+$\eta$ depending on $\ell$. Write $\widetilde Z_\Theta$ for the partition
+function in these neighborhoods with Hamiltonian $H-B_\Theta$ and
+$Z_0^{\rm vib}$ for the corresponding aligned vibrating crystal with
+Hamiltonian $H$. An upper bound
+$\log(\widetilde Z_\Theta/Z_0^{\rm vib})\leqslant o(\beta)R$, uniform in
+the radii and box sizes, would transfer the wall cost to this sector.
+This is where the two bulk fluctuation entropies must cancel. A volume-order
+free-energy expansion gives an error larger than the signal as $R\to\infty$.
+\item Then allow the width to grow with $R$ at fixed $\beta$.
+The explicit $e^{-C(1+\ell)^2}$ loss explains why counting pairs all the way
+across a diffuse wall is insufficient. The next comparison must follow
+the signed registry changes through intermediate scales. A concrete test
+is a dilute wall with a spacing of order $a/\Theta$ between dislocations.
+\item The conjecture for the unrestricted model is that at all sufficiently
+large fixed $\beta$ there exists a translation-ergodic equilibrium law
+with nonzero mean sixfold bond orientation. In the notation of
+\emph{melting.tex} this means a positive right derivative of the pressure
+at zero aligning field. Neither the pinned partition function nor a
+zero-temperature density gap supplies that derivative.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}
