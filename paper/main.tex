@@ -17,6 +17,9 @@ urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+%\usepackage{newpxtext}
+%\usepackage{eulervm}
+%\usepackage{mathptmx}
 
 \newcommand{\E}{\mathbb E}
 \newcommand{\Pp}{\mathbb P}
@@ -173,7 +176,7 @@ transport expansions, and multi-scale bootstrap machineries spread across many
 papers. We make no priority claim for the main theorems below. Our goal is
 instead to build a short, completely self-contained, conceptual theory from
 first principles---including a self-contained proof of OpenAI's sharp Gaussian
-minorant in Appendix~\ref{app:minorant} and its heat-flow conversion to
+minorant in Appendix~\ref{app:minorant} and its application to
 zero-temperature crystallization---driven by five elementary ideas:
 \begin{enumerate}
   \item \emph{Local radial resampling.} Newton's circle identity turns
@@ -195,6 +198,8 @@ zero-temperature crystallization---driven by five elementary ideas:
   annuli proves bulk stationarity and finite-volume hyperuniformity without ever
   constructing conditional Gibbs measures.
 \end{enumerate}
+
+
 
 \section{Main results}\label{sec:results}
 
@@ -227,10 +232,7 @@ $\theta_z \mathscr{X} = \mathscr{X}(\,\cdot + z)$.
 Throughout the paper, $c$ and $C$ denote positive constants depending only on $\beta$ and $\delta$. They may change from line to line, but they will never depend on $N$ or on the center $z$. Also, we use the convention $\inf \varnothing = \infty$.
 
 \subsection{Microscopic local laws and short-range repulsion}
-Formally, integrating by parts expresses the Coulomb energy as the squared
-$L^2$-norm of the electric field $E_0 = \nabla(g*\nu_N)$, divided by $4\pi$.
-Near every particle $x_i$, however, the electric field diverges like
-$1/|x - x_i|$, making its raw $L^2$-norm infinite.
+Formally, integrating by parts expresses the Coulomb energy as $\nabla(g*\nu_N)/4\pi$, the squared $L^2$-norm of the electric field. Near every particle $x_i$, however, the electric field diverges like $|x - x_i|^{-1}$, which is not square-integrable. 
 
 Two-dimensional potential theory removes these singularities cleanly without
 losing any exterior information. Around each particle $x_i$, draw a disk of
@@ -240,11 +242,7 @@ losing any exterior information. Around each particle $x_i$, draw a disk of
 \]
 so that even the doubled disks $B(x_i, 2r_i)$ are pairwise disjoint. Replace each point mass $\delta_{x_i}$ by the
 uniform probability measure $\sigma_{r_i,i}$ on the circle $\partial B(x_i, r_i)$.
-Newton's shell theorem says that smearing a charge onto a concentric circle leaves its
-electric field completely unchanged outside the circle, while canceling the
-singular self-field inside. Writing $f_r(x) = \max(\log(r/|x|), 0)$, we have
-$g * \sigma_r = g - f_r$, which defines the \emph{truncated electric field} and
-\emph{local energy} of any region $A \subset \R^2$:
+Newton's identity \eqref{eq:newton-shell} says that smearing a charge onto a concentric circle leaves its electric field completely unchanged outside the circle, while canceling the singular self-field inside. Writing $f_r(x) = \max(\log(r/|x|), 0)$, we have $g * \sigma_r = g - f_r$, which defines the \emph{truncated electric field} and \emph{local energy} of any region $A \subset \R^2$:
 \[
   E^{\rm tr} = \nabla(g*\nu_N) - \sum_{i=1}^N \nabla f_{r_i}(\,\cdot - x_i),
   \qquad
@@ -256,8 +254,7 @@ gas, including distant ones.
 
 Call a square $Q_R$ \emph{admissible} when $R \geqslant 1$ and the enlarged
 square $Q_{4R}$ lies inside the bulk $\Omega_N^\delta$. We also denote by
-$\rho_{N,k}$ the $k$-point correlation density of $X_N$ (equal to zero for
-$k > N$).
+$\rho_{N,k}$ the $k$-point correlation density of $X_N$.
 
 \begin{maintheorem}[Planar local laws]\label{thm:local-laws}
 Fix $\beta, \delta > 0$. There exist constants $c, C > 0$, independent of $N$
@@ -438,7 +435,6 @@ for any bounded family of open sets $\Omega_N \subset B(0, A\sqrt N)$ of integer
 area $N$ whose boundary strip satisfies $|(\partial\Omega_N)^{+4}| = o(N)$,
 the free energy per particle is independent of the domain shape:
 \begin{equation}\label{eq:shape-indep}
-  
   \lim_{N\to\infty}\frac{1}{N}\log K_\beta(\Omega_N) = -f_1(\beta),
   \qquad
   \log Z_{N,\beta}(\Omega_N) = N\log N - \bigl(1 + f_1(\beta)\bigr)N + o(N).
@@ -453,16 +449,15 @@ $\Pi_\Omega$ for its restriction to $\Omega$. In the $n$-point sector,
 $\Pi_\Omega$ has density $e^{-n}\,dx_1\cdots dx_n / n!$.
 For probability densities $q$ and $p$ on the same support, I write
 $\dKL(q\mid p)=\int q\log(q/p)$ for their relative entropy.
-Minimizing over all $n$-point laws $q$ gives
+The Gibbs form of Donsker--Varadhan duality \eqref{eq:dv-gibbs}
+(page~\pageref{eq:dv-gibbs}) gives
 \begin{equation}\label{eq:finite-gibbs-var}
  -\log\bigl(e^{-n}K_\beta(\Omega)\bigr)
  = \min_q\Bigl\{\beta\,\E_q H_\Omega + \dKL(q \mid \Pi_\Omega)\Bigr\}.
 \end{equation}
-Indeed, on this sector the Gibbs law $G$ has density
-$e^{-\beta H_\Omega}/(e^{-n}K_\beta(\Omega))$ with respect to $\Pi_\Omega$.
-Substituting this density into $\dKL(q\mid G)$ gives the expression in
-braces minus the left-hand side. Relative entropy is nonnegative and vanishes
-exactly when $q=G$, which proves the identity and identifies the unique minimizer.
+Here the weight is $e^{-\beta H_\Omega}$ on the $n$-point sector and zero
+elsewhere. Its integral under $\Pi_\Omega$ is $e^{-n}K_\beta(\Omega)$,
+and normalizing it gives the unique minimizer, the Gibbs law.
 
 I now want to pass the variational principle \eqref{eq:finite-gibbs-var} to the
 infinite plane as $N \to \infty$. Given a finite configuration
@@ -491,78 +486,39 @@ This nonnegative quantity measures how much statistical order $P$ carries per
 unit area compared to a completely independent Poisson cloud; it vanishes if
 and only if $P = \Pi$.
 
-Defining the electrostatic energy per unit area---the \emph{expected Coulombian
-renormalized energy} $\mathbb W(P)$---is much more subtle, because one cannot
-simply sum $-\log|x - y|$ over all pairs of an infinite point configuration:
-the logarithmic potential grows at infinity and the sum fails to converge even
-conditionally. The way around this is the electric-field viewpoint already
-introduced in Section~2.2. Formally, the Coulomb energy of a charge
-distribution equals $\frac{1}{4\pi}\int |E|^2$, where $E$ is its electric
-field. Unlike a double sum over pairs, $|E|^2$ is a \emph{local}, nonnegative
-density, so its average over the unit square $Q = [0,1)^2$, namely
-$\frac{1}{4\pi}\E\int_Q |E|^2$, makes immediate sense for a stationary process.
+To measure the energy I look out from a typical particle. Suppose $P$ has
+intensity one and finite second moments for the number of particles in bounded
+sets. Under its \emph{reduced Palm law} $P^!$, I place the chosen particle at
+the origin and erase it. Write $Y$ for the configuration of its neighbors and
+$D(f)=\E^{!}\sum_{y\in Y}f(y)$. Campbell's formula
+\cite[Theorem~9.1]{LP} says that $D(f)$ is the expected sum of $f(x_j-x_i)$
+over $x_i$ in the unit square and all $j\ne i$. For a uniformly translated
+lattice, $Y$ is simply the lattice with its origin removed.
 
-Two difficulties still stand in the way of this field formula, and each one
-explains a piece of the definition below:
-\begin{enumerate}
-  \item \emph{Short-distance singularities (why I smear by $\eta$).} Near every
-  point charge $x_i$, the raw electric field diverges like $1/|x - x_i|$, so
-  $\int_Q |E|^2$ is always infinite. Just as in Section~2.2, I remove this
-  singularity by replacing each point mass $\delta_{x_i}$ with the uniform
-  measure $\sigma_\eta$ on the small circle of radius $\eta > 0$ centered at
-  $x_i$. By Newton's shell theorem, this smearing leaves the electric field
-  completely unchanged outside the $\eta$-circles while cutting off the
-  infinite self-field inside, lowering the energy by an explicit self-energy
-  $\frac12\log(1/\eta)$ per particle. Adding back $-\frac12\log(1/\eta)$
-  cancels this artificial cutoff, and letting $\eta \downarrow 0$ shrinks the
-  circles back to point charges.
-  \item \emph{Non-uniqueness in the whole plane (why I use an $\eta$-smeared
-  extension).} On a bounded domain, the charges determine the electric field
-  uniquely. On all of $\R^2$, however, Gauss's law
-  $-\operatorname{div} E = 2\pi(\mathscr{X} * \sigma_\eta - 1)$ and the
-  electrostatic condition $\operatorname{curl} E = 0$ do \emph{not} pin down
-  $E$ uniquely: one could always add an arbitrary constant vector field without
-  changing the charges, and there is no convergent explicit integral formula
-  defining $E$ from an arbitrary infinite configuration $\mathscr{X}$. Rather
-  than trying to construct $E$ as a function of $\mathscr{X}$, I simply pair
-  the point process $\mathscr{X}$ with a compatible random electric field $E$
-  in a single translation-invariant law $\overline P_\eta$. Such a pairing is
-  what I call an \emph{$\eta$-smeared extension} of $P$. Taking the infimum
-  over all $\eta$-smeared extensions then automatically selects the most
-  economical electric field compatible with $P$ (in particular, it rules out
-  wasteful constant shifts).
-\end{enumerate}
-
-In precise terms, call a jointly stationary probability law $\overline P_\eta$
-on $\Conf(\R^2) \times L^2_{\rm loc}(\R^2;\R^2)$ an \emph{$\eta$-smeared
-extension} of $P$ if its point marginal is $P$, its local field energy
-$\E_{\overline P_\eta}\int_Q |E|^2$ is finite (where $Q = [0,1)^2$), and both
-\[
-  -\operatorname{div} E = 2\pi(\mathscr{X} * \sigma_\eta - 1)
-  \qquad\text{and}\qquad
-  \operatorname{curl} E = 0
-\]
-hold in the sense of distributions $\overline P_\eta$-almost surely. With the
-convention $\inf\varnothing = +\infty$, I define the smeared energy at scale
-$\eta$ and the \emph{expected Coulombian renormalized energy} by
+Let $p_s(z)=(4\pi s)^{-1}\exp(-|z|^2/(4s))$ be the planar heat kernel.
+Then $D(p_s)-1$ measures the excess density of neighbors over the uniform
+background at scale $\sqrt{s}$. I define the \emph{expected Coulombian
+renormalized energy} by
 \begin{equation}\label{eq:W-def}
-  \mathbb W_\eta(P)
-  := \inf_{\overline P_\eta}\biggl(\frac{1}{4\pi}\E_{\overline P_\eta}\int_Q |E|^2
-     - \frac12\log\frac1\eta\biggr),
-  \qquad
-  \mathbb W(P) := \lim_{\eta \downarrow 0}\biggl(\mathbb W_\eta(P) - \frac{\pi}{2}\eta^2\biggr).
+ \mathbb W(P)=\lim_{T\to\infty}
+ \left\{\pi\int_0^T \bigl[D(p_s)-1\bigr]\,ds
+                 +\frac{\log(4T)-\gamma}{4}\right\},
 \end{equation}
-(Because of the factor $\frac12$ in my convention for $H_N$, the quantities
-in~\cite{LS-LDP} satisfy $H_N^{\rm LS} = 2 H_N$ and
-$\mathbb W^{\rm LS} = 2\mathbb W$.) Why subtract the vanishing term
-$\frac{\pi}{2}\eta^2$ inside the limit? Smearing a point charge onto a circle
-of radius $\eta$ changes its interaction with the uniform unit background by
-precisely $\frac{\pi}{2}\eta^2$; removing that exact amount makes
-$\mathbb W_\eta(P) - \frac{\pi}{2}\eta^2$ \emph{monotonically increasing} as
-$\eta \downarrow 0$, as proved in Lemma~\ref{lem:W-props} on
-page~\pageref{lem:W-props}. Consequently, the limit $\mathbb W(P)$ always
-exists (possibly $+\infty$) and equals a supremum over $\eta > 0$, which makes
-$\mathbb W$ lower semicontinuous.
+where $\gamma$ is Euler's constant. I set $\mathbb W(P)=+\infty$ outside the
+stated domain. To see why the limit exists, smooth the configuration at a
+uniform spatial origin and expand the square. The equal indices contribute
+$p_s(0)$ and the distinct indices contribute $D(p_s)$, since
+$p_{s/2}*p_{s/2}=p_s$. Thus
+\[
+ V(s):=\Var\bigl((p_{s/2}*\mathscr X)(0)\bigr)=p_s(0)+D(p_s)-1 .
+\]
+Between times $a$ and $T>a$, the expression in braces increases by
+$\pi\int_a^T V(s)\,ds$, since $\pi p_s(0)=1/(4s)$.
+Close pairs determine the cost at small scales. Density fluctuations determine
+the additional cost at large scales. Appendix~\ref{app:palm}, page~\pageref{eq:palm-field},
+derives the constant in \eqref{eq:W-def} by matching the circle self-energy
+of Section~\ref{sec:screening}. In the convention of~\cite{LS-LDP},
+$H_N^{\rm LS}=2H_N$ and $\mathbb W^{\rm LS}=2\mathbb W$.
 
 Combining energy and entropy gives Lebl\'e and Serfaty's \emph{microscopic
 free-energy functional} on $\mathscr{P}_s(\Conf(\R^2))$:
@@ -597,7 +553,7 @@ alone. To describe these ground states, let
 \[
   A_2 = d\Bigl(\Z(1,0) \oplus \Z\bigl(\tfrac12, \tfrac{\sqrt 3}{2}\bigr)\Bigr)
 \]
-be the planar triangular (Abrikosov) lattice of covolume one and spacing
+be the planar triangular lattice\footnote{Also known as the \emph{Abrikosov lattice}.} of covolume one and spacing
 $d = (2/\sqrt 3)^{1/2}$. For each orientation $\theta \in \R/(\pi/3)\Z$, write
 $P_\theta \in \mathscr{P}_s(\Conf(\R^2))$ for the rotated lattice $R_\theta A_2$
 translated uniformly over a fundamental cell.
@@ -625,8 +581,7 @@ disjoint from $\mathscr{M}_\infty$ satisfies
 \end{maintheorem}
 
 The explicit crystallization identity \eqref{eq:M-infty} is proved in
-Proposition~\ref{prop:cryst} on page~\pageref{prop:cryst} via heat-flow
-dissipation and the sharp planar Gaussian minorant for $A_2$ proved in
+Proposition~\ref{prop:cryst} on page~\pageref{prop:cryst} by integrating the sharp planar Gaussian minorant for $A_2$ proved in
 Appendix~\ref{app:minorant} on page~\pageref{thm:minorant}
 (following~\cite[Theorem~1.2]{OpenAI-atomic}). In particular, \eqref{eq:sim-zero-T}
 shows that a finite-$N$ Coulomb gas cooled jointly with $N \to \infty$
@@ -637,7 +592,7 @@ The proof architecture splits into three parts: a common microscopic foundation
 (Sections~\ref{sec:averaging}--\ref{sec:iteration}), followed by two completely
 independent branches---global thermodynamics and zero-temperature
 crystallization (Sections~\ref{sec:free-energy}--\ref{sec:variational} and
-Appendix~\ref{app:minorant}), and bulk fluctuations from variations and
+Appendices~\ref{app:palm}--\ref{app:minorant}), and bulk fluctuations from variations and
 translations (Sections~\ref{sec:variations}--\ref{sec:gff} and
 Appendix~\ref{app:spectral}). Each section opens with the geometric idea behind
 its main step.
@@ -662,7 +617,7 @@ Section~\ref{sec:iteration} iterates this alternative at a fixed exponential
 parameter. Testing the divergence against cutoffs gives the discrepancy bounds.
 
 \emph{Thermodynamics and zero-temperature crystallization
-(Sections~\ref{sec:free-energy}--\ref{sec:variational} and Appendix~\ref{app:minorant}).}
+(Sections~\ref{sec:free-energy}--\ref{sec:variational} and Appendices~\ref{app:palm}--\ref{app:minorant}).}
 Section~\ref{sec:free-energy} proves Theorem~\ref{thm:free-energy} with no
 electrostatic screening: on any integer-area disk, rotational symmetry and
 Newton's circle identity force the expected exterior potential to vanish
@@ -676,11 +631,12 @@ and~\ref{thm:crystallization}. First,
 Lemma~\ref{lem:W-props} shows that $\mathbb W_\eta - \frac{\pi}{2}\eta^2$
 increases monotonically as $\eta \downarrow 0$, making $\mathbb W$ lower
 semicontinuous. Next, Proposition~\ref{prop:cryst} characterizes the
-ground-state set $\mathscr{M}_\infty$: heat-flow dissipation converts the sharp
-planar Gaussian minorant for $A_2$ (proved self-containedly in
-Appendix~\ref{app:minorant} on page~\pageref{thm:minorant}) into an integral
-energy-gap bound whose vanishing forces every point to have exactly six
-neighbors at spacing $d = (2/\sqrt{3})^{1/2}$. For the variational principle (Theorem~\ref{thm:variational}),
+ground-state set $\mathscr{M}_\infty$. The Gaussian minorant from
+Appendix~\ref{app:minorant} bounds the Palm sum at each scale.
+Integrating gives the exact Coulomb energy gap, and equality forces six
+neighbors at spacing $d=(2/\sqrt{3})^{1/2}$ around every particle.
+
+For the variational principle (Theorem~\ref{thm:variational}),
 subgrid Poisson shift averaging and weak $L^2_{\rm loc}$-compactness of
 empirical fields yield $\mathscr{F}_\beta(P^*) \leqslant 1 + f_1(\beta)$ along
 every subsequential limit $P^*$ of $\E_{\Pp_{N,\beta}}[P_N(X)]$. For the matching lower bound
@@ -747,8 +703,7 @@ OpenAI~\cite{OpenAI-atomic,OpenAI-heat}.
 Assembling all of these results from the original papers, however, requires
 several hundred pages of technical machinery. By reorganizing the logical
 dependencies and introducing a handful of structural simplifications, I reduced
-the entire main theory to roughly thirty pages (excluding the two self-contained
-appendices). Six specific choices account for this compression:
+the entire main theory to roughly thirty pages (before the appendices). Six specific choices account for this compression:
 \begin{enumerate}
   \item \emph{Focusing on the uniform background.} Restricting the main text to
   the canonical background $\mathbf{1}_{\Sigma_N}$ removes background-regularity
@@ -796,7 +751,7 @@ Write $b = g * \mathbf{1}_{\Sigma_N}$ for the background potential and
 $M_r = X_N(B(z,r))$ for the particle count inside a disk.
 
 Everything in this section flows from one classical identity of two-dimensional
-potential theory, \emph{Newton's circle identity}:
+potential theory, \emph{Newton's circle identity}\footnote{See Appendix \ref{app:tools} on page \pageref{eq:newton-shell} for an elementary proof.}:
 \begin{equation}\label{eq:newton}
   \frac1{2\pi} \int_0^{2\pi} -\log|y - s e^{it}|\,dt = -\log\max(|y|, s).
 \end{equation}
@@ -814,14 +769,7 @@ charges at most
 \end{equation}
 per moved particle.
 
-Let us package this into a general resampling lemma. Given a Borel set
-$U \subset \Sigma_N$ and a radial probability density $\kappa$ supported on
-$\{s_0 < |u| < s_1\}$ with $U^{+s_1} \subset \Sigma_N$, let $T$ denote the
-Markov kernel that independently displaces every particle in $U$ according to
-$\kappa$ and leaves all particles outside $U$ fixed. Call an event
-$\mathscr{E} \subset \Sigma_N^N$ \emph{$T$-invariant} if
-$\mathbf{1}_{\mathscr{E}}(Y)$ is equal to $\mathbf{1}_{\mathscr{E}}(X)$ for
-$T(X, dY)$-almost every $Y$.
+Let us interpret this in a general resampling lemma. Given a Borel set $U \subset \Sigma_N$ and a radial probability density $\kappa$ supported on $\{s_0 < |u| < s_1\}$ with $U^{+s_1} \subset \Sigma_N$, let $T$ denote the Markov kernel that independently moves every particle in $U$ according to $\kappa$ and then leaves all other particles outside $U$ fixed. An event $\mathscr{E} \subset \Sigma_N^N$ is called \emph{$T$-invariant} if $\mathbf{1}_{\mathscr{E}}(Y)$ is equal to $\mathbf{1}_{\mathscr{E}}(X)$ for $T(X, dY)$-almost every $Y$.
 
 \begin{lemma}[Local radial resampling]\label{lem:resampling}
 For every configuration $X \in \Sigma_N^N$ with distinct coordinates,
@@ -861,9 +809,8 @@ each factor in the product equals $1$ outside $U^{+s_1}$ and is at most
 $1 + \lambda$ inside $U^{+s_1}$.
 \end{proof}
 
-The following count estimate supplies the moment needed for the radial
-comparison. I deduce it from the field bound \eqref{eq:areaV} on
-page~\pageref{eq:areaV}.
+The following count estimate gives the moment control needed for the radial
+comparison. It is deduced from the field bound \eqref{eq:areaV}. 
 
 \begin{lemma}[Overcrowding]\label{lem:counts}
 There exist constants $A, b_0, C > 0$ such that for every $z \in \Omega_N^\delta$,
@@ -877,9 +824,7 @@ Consequently, for every fixed $t > 0$ and all $r > 0$ and $z \in \Omega_N^\delta
 \end{equation}
 \end{lemma}
 
-Radial resampling also gives an exponential moment at the full exponent
-$\beta$ for the logarithmic energy of close pairs. I split each pair
-equally between its endpoints and write
+Radial resampling also gives an exponential moment at the full exponent $\beta$ for the logarithmic energy of close pairs. We split each pair equally between its endpoints and write
 \begin{equation}\label{eq:additivedefect}
   \Xi = \sum_{i=1}^N \biggl[
     1 + \frac12 \sum_{\substack{j \neq i \\ |x_i - x_j| < 1}}
@@ -1045,25 +990,19 @@ $\sqrt2\,2^k$. Summing these bounds over $k\geqslant0$ gives the claim.
 \begin{lemma}[Mass-one cell sampling and global starting bound]\label{lem:cells-global}
 \leavevmode
 \begin{enumerate}
-  \item Let a bounded measurable set $U$ carry a bounded density $\rho$,
-  partitioned into $n$ cells $C_j$ of $\rho$-mass one. Draw one independent
-  point of density $\rho\mathbf{1}_{C_j}$ in each and permute the labels
-  uniformly. The resulting density $q\leqslant \norm{\rho}_\infty^n/n!$ satisfies
+  \item Let $U$ be a bounded measurable set with a bounded density $\rho$ on it. Partition $U$ into $n$ cells $C_j$ of $\rho$-mass one. Draw one independent point of density $\rho\mathbf{1}_{C_j}$ in each and permute the labels
+  uniformly. The resulting density $q\leqslant \norm{\rho}_\infty^n/n!$ satisfies $\int q\log q = \int_U \rho\log\rho - \log n!$, and if we note $H_Y$ the energy of the system with any fixed exterior configuration $Y$ outside $U$, and $H_Y(\rho)$ the energy with the $n$ interior point charges replaced by $\rho\,dx$, then
   \begin{equation}\label{eq:celltrial}
   \begin{aligned}
-    \E_q H_Y &= H_Y(\rho) - \frac12\sum_{j=1}^n \iint_{C_j^2} g(x-y)\rho(x)\rho(y)\,dx\,dy
-             \leqslant H_Y(\rho) + \frac12\sum_j\log_+(\diam C_j),\\
-    \int q\log q &= \int_U \rho\log\rho - \log n!,
+    \E_q H_Y &= H_Y(\rho) - \frac12\sum_{j=1}^n \iint_{C_j^2} g(x-y)\rho(x)\rho(y) dx dy \\
+             &\leqslant H_Y(\rho) + \frac12\sum_j\log_+(\diam C_j).
   \end{aligned}
-  \end{equation}
-  where $H_Y$ denotes $H_N$ with any fixed exterior configuration $Y$ outside
-  $U$, and $H_Y(\rho)$ replaces the $n$ interior point charges by $\rho\,dx$.
+  \end{equation}  
   \item For each $0<\tau<\beta$, $\log\E e^{\tau V(\R^2)}\leqslant C_{\beta,\tau}N$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(1) On the event of one particle per cell, $q(x_1,\ldots,x_n)$ is equal to
-$(n!)^{-1}\prod_{i=1}^n \rho(x_i) \leqslant M^n/n!$, and it vanishes elsewhere.
+(1) $q(x_1,\ldots,x_n)$ is equal to $(n!)^{-1}\prod_{i=1}^n \rho(x_i) \leqslant M^n/n!$.
 Integrating $\log q$ gives the entropy formula. The mean counting measure is
 $\rho\,dx$, and independence gives the continuum interaction between distinct
 cells. The missing within-cell interaction is at least
@@ -1074,7 +1013,8 @@ $0\leqslant V(\R^2)\leqslant H_N+CN$. Put
 $Z_\gamma=N^{-N}\int_{\Sigma_N^N} e^{-\gamma H_N}\,dX$.
 Lemma~\ref{lem:dyadic-cells} partitions the disk at total logarithmic
 diameter cost $O(N)$. Use part~(1) with density one on the disk.
-Its continuum energy is zero, so Jensen gives
+Its continuum energy is zero, so the trial bound in \eqref{eq:dv-gibbs}
+with reference law $N^{-N}\,dX$ gives
 $\log Z_\beta\geqslant-\beta\E_q H_N+\log N!-N\log N\geqslant-C_\beta N$.
 Stability gives $\log Z_{\beta-\tau}\leqslant C_\beta N$.
 Taking the ratio bounds $\E e^{\tau V(\R^2)}$ as claimed.
@@ -1151,9 +1091,9 @@ the center cuts it into unit masses of angular width $O(1/R)$ and hence
 bounded diameter.
 \end{proof}
 
-Before proving the replacement lemma, note that testing the divergence equation
-$-\operatorname{div} E = 2\pi(\sum_{i=1}^N \sigma_{\alpha,i} - \mathbf{1}_{\Sigma_N})$ against
-any compactly supported Lipschitz function $\phi$ gives
+For the smeared charges $\sum_{i=1}^N\sigma_{\alpha,i}$ against the unit background on
+$\Sigma_N$, the weak form of Gauss's law \eqref{eq:gauss-weak} on
+page~\pageref{eq:gauss-weak} gives, for every compactly supported Lipschitz function $\phi$,
 \begin{equation}\label{eq:divtest}
   \sum_{i=1}^N \int \phi\,d\sigma_{\alpha,i} - \int_{\Sigma_N} \phi
   = \frac1{2\pi}\int \nabla\phi \cdot E.
@@ -1410,289 +1350,178 @@ Sample independent configurations $X^{(*)}$ from the Gibbs law on $\Omega_*$,
 $X^{(a)}$ from the Gibbs law on each disk $B_a$, and $X^{(0)}$ on $\Omega_0$ via
 the cell-sampling law $q_0$ of Lemma~\ref{lem:cells-global}(1) with
 $\rho = \mathbf{1}_{\Omega_0}$, then uniformly permute all $N$ labels to form
-$q$ on $\Omega^N$. By \eqref{eq:multinomial}, Jensen's inequality
+$q$ on $\Omega^N$. With the exterior particles $Y$ fixed, $H_Y$ is the total energy as a function
+of the cell points. In \eqref{eq:celltrial}, $\E_{q_0}[H_Y]$ averages over one independent uniform point per cell,
+while $H_Y(\rho)$ replaces those points by $\rho\,dx$.
+By \eqref{eq:multinomial}, the Gibbs trial bound \eqref{eq:dv-gibbs}
 $\log K_\beta(\Omega) \geqslant \E_q[\log\frac{e^{-\beta H_\Omega}}{N!\,q}]$,
-and \eqref{eq:celltrial} (noting $\frac12\iint_{C_j^2} (-\log|x-y|)\,dx\,dy \geqslant -\frac12\log_+(\diam C_j)$),
-inequality \eqref{eq:swiss} follows once every cross interaction
+and \eqref{eq:celltrial}, inequality \eqref{eq:swiss} follows once every cross interaction
 $\iint_{\Omega_\alpha \times \Omega_\gamma} g(x-y)\,d\nu_\alpha(x)\,d\nu_\gamma(y)$
 between distinct pieces $\alpha \neq \gamma$ in $\{*,0,1,\ldots,k\}$ has mean
 zero. When $\gamma \in \{1,\ldots,k\}$ and $\alpha \in \{*,1,\ldots,k\}\setminus\{\gamma\}$,
 positive separation makes $g$ bounded, justifying Fubini's theorem, and radial
 symmetry of $\E[\nu_\gamma]$ with total mass zero forces $g * \E[\nu_\gamma]$ to
-vanish outside $B_\gamma$ by \eqref{eq:newton}. When $\alpha = 0$, the uniform
-bound $\E_{q_0}\int_{\Omega_0}|g(x-y)|\,d|\nu_0|(x) \leqslant 2\int_{\Omega_0}|\log|x-y||\,dx \leqslant C_\Omega$
-justifies Fubini's theorem, and $\E_{q_0}[\nu_0] = 0$ kills the integral.
+vanish outside $B_\gamma$ by \eqref{eq:newton}. When $\alpha =0$, the uniform
+bound $\E_{q_0}\int_{\Omega_0}|g(x-y)|\,d|\nu_0|(x) \leqslant 2 \int_{\Omega_0}|\log|x-y||\,dx \leqslant C_\Omega$ justifies Fubini's theorem, and $ \E_{q_0}[\nu_0] = 0$ kills the integral.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:free-energy}]
-Write $s(\Omega)=|\Omega|^{-1}\log K_\beta(\Omega)$ and $s_m=s(\Sigma_m)$.
-The partition bounds in the proof of Lemma~\ref{lem:cells-global} and
-Stirling's formula bound $s_m$ on both sides. Put $s^*=\limsup_m s_m$.
-Fix $\varepsilon\in(0,1/2)$. I pack disks with integer areas $m_1<\cdots<m_J$
-such that $s_{m_j}\geqslant s^*-\varepsilon$. Their radii
-$r_j=\sqrt{m_j/\pi}$ may be chosen arbitrarily far apart.
+To prove Theorem~\ref{thm:free-energy}, we define $s(\Omega)=|\Omega|^{-1}\log K_\beta(\Omega)$ and take as candidate limit the quantity $s^*=\limsup_{m\to\infty} s(\Sigma_m) $. This number is finite by the partition bounds in the proof of
+Lemma \ref{lem:cells-global} and Stirling's formula. Our goal is to show that $s(\Omega_N)\to s^*$ for every family in the theorem. For the lower bound we fill $\Omega_N$ with disks whose densities $s(\Sigma_m)$
+are close to $s^*$. For the upper bound, we see $\Omega_N$ as part of a larger disk and then we fill the space around it. %The disk limit then bounds the contribution from $\Omega_N$.
 
-At radius $r_j$, starting with $j=J$, take grid squares of side $3r_j$
-whose closures lie in the available open region. The central disk in each
-occupies the fraction $\pi/9>1/3$. Blocks lost along the original boundary
-lie in its $O(r_j)$-strip, of area $o(N)$ at fixed $r_j$ by covering the
-given width-four strip with unit squares and enlarging them. Along previously
-packed disks of radii $r'\geqslant r_{j+1}$ the lost area is at most
-$C\sum r_jr'\leqslant CNr_j/r_{j+1}$. Thus each step leaves at most
-two thirds of the previous area plus these errors. Choose $J$ with
-$(2/3)^J<\varepsilon/3$, then the ratios sufficiently large, then $N$
-sufficiently large. The uncovered area $m$ is at most $\varepsilon N$.
+\begin{proof}[Lower bound for Theorem~\ref{thm:free-energy}]
+Fix $0<\varepsilon<1/2$. We seek a packing that covers all but
+$\varepsilon N$ of $\Omega_N$ and in which every disk contributes at least
+$s^*-\varepsilon$ per unit area to \eqref{eq:swiss}. By the definition of
+$s^*$, arbitrarily large integer areas $m$ (say, larger than some $m_0$) satisfy $s(\Sigma_m)\geqslant s^*-\varepsilon$. 
+Consequently we can choose $J$ fixed with $(2/3)^J < \varepsilon/3$ and then select $J$ radii larger than $m_0$, say $m_0 < r_1 < \cdots < r_J$, with successive ratios as large as needed below, and such that disks of radius $r_j$ have integer area.
 
-Apply Lemma~\ref{lem:dyadic-cells} to the entire remainder in a square of
-area $O_A(N)$, omitting this step if $m=0$. Its cost in \eqref{eq:swiss} is
-at most $C_{\beta,A}\varepsilon(1+|\log\varepsilon|)N$. The disks cover
-the rest, so letting $N\to\infty$ and then $\varepsilon\downarrow0$ gives
-$\liminf_N s(\Omega_N)\geqslant s^*$. Taking $\Omega_N=\Sigma_N$ proves
-$s_N\to s^*=:-f_1(\beta)$.
+We start with the largest radius. At step $j$, the radius is $r_j$. We keep every grid square of side $3r_j$ whose closure lies in the remaining open region, and place a disk at its center. The disks cover altogether a fraction $\pi/9>1/3$ of the squares. 
+The area missed by the grid at step $j$ lies in at least one of two strips: the first is the region within $O(r_j)$ distance of the original boundary, the second is the region within $O(r_j)$ distance of one of the earlier disks at a preceding step in $j’>j$.
+\begin{itemize}\item The first strip has area $o(N)$ for fixed $r_j$, since enlarging the unit grid squares that meet $\partial\Omega_N$ covers any fixed-width strip. Note that at the first stage $J$, the missed area is only contained in this strip.
+  \item The second strip has area smaller than $CNr_j/r_{j+1}$ at step $j$. Indeed, for an earlier disk of radius $r'$, the outer strip has area at most $Cr_jr'$. Summing over those disks at step $j’>j$ gives at most $C N r_j / r_{j+1}$, because the total area is at most $N$ and $r’\geqslant r_{j+1}$.
+\end{itemize} 
 
-For the reverse bound enclose $\overline{\Omega_N}$ in the disk
-$\Sigma_M$, $M=\lceil\pi(A+1)^2N\rceil$. Keep $\Omega_*=\Omega_N$
-in Lemma~\ref{lem:swiss} and pack the open complement of its closure by
-the same construction. Both boundaries have fixed-width strips of area
-$o(N)$, including any positive-area part of $\partial\Omega_N$ itself.
-The measurable remainder in the lemma includes this part. Its cost and the
-disk errors give
+
+Thus each stage $j$ leaves uncovered three zones: the part inside the squares but not in the disks (at most $(9-\pi)/9$ of the area), the first strip (at most $o(N)<\varepsilon N/J$ if $N$ is large enough), and the second strip (at most $CNr_j/r_{j+1}$). Choosing the successive ratios large enough so that $CNr_j/r_{j+1} < \varepsilon N/J$ makes the sum of the successive strip errors less than $2\varepsilon N/3$, while the uncovered area is at most $(2/3)^J N < \varepsilon N / 3$ thanks to the choice of $J$, hence finally the uncovered area is at most $\varepsilon N$.
+
+This uncovered area lies in a square of area $O_A(N)$. 
+Lemma \ref{lem:dyadic-cells} partitions it into unit-area cells at a cost
+of at most $C_{\beta,A}\varepsilon(1+|\log\varepsilon|)N$ in \eqref{eq:swiss}.
+The disks have unit area and cover an area of at least $N-\varepsilon N$, so their number is at most $N - \varepsilon N$, and
+\[
+  \log K_\beta(\Omega_N)\geqslant (N-\varepsilon N)(s^*-\varepsilon)-C_{\beta,A}\varepsilon(1+|\log\varepsilon|)N .
+\]
+Divide by $N$, take the lower limit, and send $ \varepsilon$ to zero: we get $\liminf_N s(\Omega_N) \geqslant s^*$. In particular this holds for $\Sigma_N$, whose limsup is $s^*$ by definition, and thus $s(\Sigma_N)\to s^*$.
+\end{proof}
+
+\begin{proof}[Upper bound for Theorem~\ref{thm:free-energy}]
+Enclose $\overline{\Omega_N}$ in $\Sigma_M$ with
+$M=\lceil\pi(A+1)^2N\rceil$. In Lemma~\ref{lem:swiss} we keep
+$\Omega_*=\Omega_N$ as one piece and apply the preceding packing to
+$\Sigma_M\setminus\overline{\Omega_N}$. Its boundary lies in
+$\partial\Omega_N\cup\partial\Sigma_M$, whose fixed-width strips have area
+$o(N)$. Any part of $\partial\Omega_N$ of positive area is included in the
+remainder and also has area $o(N)$. Since $M=O_A(N)$, the same estimates
+for the disks and the remaining cells give, for all sufficiently large $N$,
 \[
  \log K_\beta(\Sigma_M)\geqslant\log K_\beta(\Omega_N)
  +(M-N)s^*-C_{\beta,A}\varepsilon(1+|\log\varepsilon|)N
 \]
-for large $N$, adjusting the uncovered fraction by the fixed ratio $M/N$.
-The disk limit yields $\limsup_N s(\Omega_N)\leqslant s^*$.
-Stirling's formula gives the second assertion of \eqref{eq:shape-indep}.
+Since $s(\Sigma_M)\to s^*$, the left-hand side is $Ms^*+o(N)$.
+Subtracting $(M-N)s^*$, dividing by $N$, and letting first $N\to\infty$
+and then $\varepsilon\downarrow0$ gives $\limsup_N s(\Omega_N)\leqslant s^*$.
+Together the two bounds prove the first limit in \eqref{eq:shape-indep}
+with $f_1(\beta)=-s^*$. The expansion for $\log Z_{N,\beta}$ follows from $Z_{N,\beta}=N!\,K_\beta(\Omega_N)$ and Stirling's formula.
 \end{proof}
 
-\section{Variational principle and zero-temperature crystallization}\label{sec:variational}
+\section{Variational principle and zero-temperature crystallization }\label{sec:variational}
 
-This section proves Theorems~\ref{thm:variational} and~\ref{thm:crystallization}
-in three stages. First, Lemma~\ref{lem:W-props} establishes the basic
-regularity of the renormalized energy $\mathbb W$: finite-energy processes have
-unit density, and $\mathbb W_\eta - \frac\pi2\eta^2$ increases monotonically as
-$\eta \downarrow 0$, making $\mathbb W$ lower semicontinuous and controlling
-the pair defect needed to unsmear charges. Second, Proposition~\ref{prop:cryst}
-identifies the ground-state set $\mathscr{M}_\infty$ of $\mathbb W$ by passing
-the electric field through the heat flow and comparing with the sharp triangular
-Gaussian minorant of Appendix~\ref{app:minorant}. Finally, I prove
-Theorem~\ref{thm:variational} by matching a direct lower bound from finite-$N$
-averages with an upper bound built by screening $P$ inside a square collar, and
-deduce Theorem~\ref{thm:crystallization} from a simple hexagonal trial law.
+\subsection{Characterization of the minimizers of the energy function}
 
-Throughout the section, for any stationary process with finite local second
-moments, I encode its two-point correlations through the \emph{pair-displacement
-measure} $D$, defined by
+We first relate the energy seen from a particle to the electric field used for screening. Write $Q=[0,1)^2$. An \emph{$\eta$-smeared extension} of $P$ is a jointly stationary pair $(\mathscr{X},E)$ with $\mathscr{X}$ of distribution $P$, $\E\int_Q|E|^2<\infty$, and, in distribution,
 \[
-  D(\phi) = \E\sum_{x_i \in Q}\sum_{j \neq i} \phi(x_j - x_i),
+ -\operatorname{div}E=2\pi(\mathscr X*\sigma_\eta-1),\qquad
+ \operatorname{curl}E=0 .
 \]
-where $Q = [0,1)^2$ and indices distinguish coincident points. By stationarity,
-the joint intensity of ordered pairs in coordinates $(x_i, x_j - x_i)$ is
-$dx\,D(dz)$. Recall also from \eqref{eq:local-V} the nonnegative smearing
-defect $d_\eta = g - g * \sigma_\eta * \sigma_\eta$, which measures the
-interaction energy lost when two point charges are smeared onto circles of
-radius $\eta$.
+Write $\mathbb W_\eta(P)$ for the infimum of $(4\pi)^{-1} \E\int_Q|E|^2 - \frac12\log(1/\eta)$ over these extensions. The cost of restoring the point charges involves only neighbors within $2\eta$ of a typical particle.
 
-\begin{lemma}[Monotonicity and lower semicontinuity of $\mathbb W$]\label{lem:W-props}
-Let $P \in \mathscr{P}_s(\Conf(\R^2))$.
-\begin{enumerate}
-  \item Whenever $\mathbb W_1(P) < \infty$, the process $P$ has intensity one and
-  satisfies $\E_P[\mathscr{X}(B_1)^2] \leqslant C(1 + \mathbb W_1(P)) < \infty$.
-  \item For $0 < r < \eta$, we have
-  $\mathbb W_r(P) - \frac\pi2 r^2 \geqslant \mathbb W_\eta(P) - \frac\pi2\eta^2$.
-  Hence $\mathbb W(P)$ equals $\sup_{\eta > 0}(\mathbb W_\eta(P) - \frac\pi2\eta^2)$,
-  is lower semicontinuous on $\mathscr{P}_s(\Conf(\R^2))$, and is bounded below
-  by $-\frac12\log 2-\frac\pi8$. For $\mathbb W(P)<\infty$ one has in addition
-  \begin{equation}\label{eq:recover-pairs}
-   \mathbb W_\eta(P)+\tfrac12 D(d_\eta)\leqslant\mathbb W(P)+\tfrac\pi2\eta^2.
-  \end{equation}
-\end{enumerate}
+\begin{lemma}[Recovery of the point charges]\label{lem:W-props}
+Finite $\mathbb W_1(P)$ implies intensity one and
+$\E[\mathscr X(B_1)^2]\leqslant C(1+\mathbb W_1(P))$.
+For $d_\eta=g-g*\sigma_\eta*\sigma_\eta$ and $\mathbb W_\eta(P)<\infty$,
+\begin{equation}\label{eq:recover-pairs}
+ \mathbb W(P)=\mathbb W_\eta(P)-\tfrac\pi2\eta^2+\tfrac12 D(d_\eta).
+\end{equation}
+The corrected field energies $\mathbb W_\eta(P)-\frac\pi2\eta^2$ increase to
+$\mathbb W(P)$ as $\eta\downarrow0$. The limit is lower semicontinuous and
+bounded below by $-\frac12\log 2-\frac\pi8$.
 \end{lemma}
 \begin{proof}
-(1) Given a $1$-smeared extension $\overline P_1$, stationarity gives
-$\E\int_A |E|^2 = \bar e\,|A|$ with $\bar e = \E\int_Q |E|^2$. Testing Gauss's
-law $-\operatorname{div} E = 2\pi(\mathscr{X}*\sigma_1 - 1)$ against a smooth
-bump $R^{-2}\phi(x/R)$ ($\int\phi = 1$) bounds $|\lambda - 1|$ by
-$C R^{-1}\bar e^{1/2} \to 0$, so the intensity $\lambda$ must be equal to one.
-Testing against a smooth cutoff $\chi \in \mathscr{C}_c^\infty(B_3)$ equal to
-one on $B_2$ bounds $\mathscr{X}(B_1)$ by $C + C\norm{E}_{L^2(B_3)}$, giving
-the second-moment bound.
+With smearing radius one, test Gauss's law \eqref{eq:gauss-weak} against a nonnegative smooth cutoff supported
+in $B_3$ and equal to one on $B_2$. This bounds $\mathscr X(B_1)$ by
+$C(1+\|E\|_{L^2(B_3)})$. Taking expectations in Gauss's law gives intensity
+one, since the mean of a stationary field is constant. The same argument
+at any fixed radius gives finite local second moments.
 
-(2) The idea behind monotonicity is simple: any $r$-smeared field $E_r$ can be
-coarsened into an $\eta$-smeared field $E_\eta$ by smearing each $r$-circle out
-to radius $\eta$, and the resulting drop in field energy equals the self-energy
-$\frac12\log(\eta/r)$, the background shift $\frac\pi2(\eta^2 - r^2)$, and a
-positive pairwise defect.
+Appendix~\ref{app:palm} compares the energies at radii $0\leqslant r<\eta$.
+Its formula \eqref{eq:palm-change} gives \eqref{eq:recover-pairs} at $r=0$.
+For $r>0$ the pair kernel increases to $d_\eta$ as $r\downarrow0$
+by the circle identity, so monotone convergence gives the asserted supremum.
 
-Concretely, suppose $\mathbb W_r(P) < \infty$ ($0 < r < \eta$) and let
-$\overline P_r$ be an $r$-smeared extension; rescaling part~(1) gives
-$\E[\mathscr{X}(B_1)^2] < \infty$. Set
-$\psi = f_\eta - f_r = g*\sigma_r - g*\sigma_\eta$, which is supported on
-$\overline{B_\eta}$ with integral $\frac\pi2(\eta^2 - r^2)$ and solves
-$-\Delta\psi = 2\pi(\sigma_r - \sigma_\eta)$. Subtracting the local potential
-$u = \sum_{x \in \mathscr{X}}\psi(\,\cdot - x)$ turns $E_r$ into a valid
-stationary curl-free $\eta$-smeared extension $E_\eta = E_r - \nabla u$.
-
-To compute $\E\int_Q(|E_r|^2 - |E_\eta|^2) = \E\int_Q(2 E_r\cdot\nabla u - |\nabla u|^2)$,
-average against $\chi_R(z) = R^{-2}\chi(z/R)$ ($\chi \in \mathscr{C}_c^\infty$
-with $\int\chi = 1$) and integrate by parts. The boundary term from $\nabla\chi_R$
-is $O(R^{-1})$, while the divergences of $E_r$ and $\nabla u$ give
-\[
-  \frac{1}{4\pi}\E\int_Q\bigl(|E_r|^2 - |E_\eta|^2\bigr)
-  = \frac12\E\int_{\R^2}\chi_R u\,d\bigl(\mathscr{X}*(\sigma_r + \sigma_\eta)\bigr)
-    - \E\int_{\R^2}\chi_R u\,dz + O(R^{-1}).
-\]
-Sending $R \to \infty$ and using stationarity (together with $\E[u(0)] = \frac\pi2(\eta^2 - r^2)$
-by unit intensity and $\psi*(\sigma_r+\sigma_\eta) = g*\sigma_r*\sigma_r - g*\sigma_\eta*\sigma_\eta$)
-splits the right-hand side into three terms: the diagonal self-energy
-$\frac12\log(\eta/r)$, the background shift $-\frac\pi2(\eta^2 - r^2)$, and the
-off-diagonal pair contribution
-$\frac12 D(g*\sigma_r*\sigma_r - g*\sigma_\eta*\sigma_\eta)$. Taking the
-infimum over all $r$-extensions yields
-\[
- \mathbb W_r(P) - \tfrac\pi2 r^2
- \geqslant \mathbb W_\eta(P) - \tfrac\pi2\eta^2
- + \tfrac12 D(g*\sigma_r*\sigma_r - g*\sigma_\eta*\sigma_\eta).
-\]
-By Newton's circle identity, the kernel in the last term is nonnegative and
-increases monotonically to $d_\eta$ as $r \downarrow 0$, proving both
-monotonicity and \eqref{eq:recover-pairs}.
-
-Finally, Gauss's law and $\operatorname{curl} E = 0$ are preserved under weak
-limits in $\Conf(\R^2) \times L^2_{\rm weak,loc}(\R^2;\R^2)$, so each
-$\mathbb W_\eta$ is lower semicontinuous, and hence so is their supremum
-$\mathbb W$. Taking $\eta = 1/2$ gives the uniform lower bound
-$-\frac12\log 2 - \frac\pi8$.
+At fixed radius, a uniform mean field-energy bound gives tightness of the
+joint laws in the local weak $L^2$ topology for fields whenever their point marginals converge. Stationarity and the two distributional equations pass to a joint limit, and the squared norm is lower semicontinuous. Thus each
+$\mathbb W_\eta$ is lower semicontinuous, as is their corrected supremum.
+Taking $\eta=1/2$ gives the stated lower bound.
 \end{proof}
 
-Next I characterize all stationary minimizers of $\mathbb W$. The guiding idea
-is to smooth the electric field $E$ by the heat flow $p_t * E$: as $t$ grows,
-the squared field energy dissipates at a rate proportional to
-$|\operatorname{div}(p_t * E)|^2$, which is just the variance of the
-Gaussian-smoothed particle density. Comparing that variance against the
-triangular lattice $A_2$ via the sharp planar Gaussian minorant of
-Appendix~\ref{app:minorant} (Theorem~\ref{thm:minorant} on
-page~\pageref{thm:minorant}, following~\cite[Theorem~1.2]{OpenAI-atomic})
-bounds the Coulomb energy excess from below by a time integral of nonnegative
-Gaussian excesses. At equality, the shortest Gaussian scales force every point
-to have precisely six nearest neighbors at spacing $d = (2/\sqrt 3)^{1/2}$.
+We now compare the neighbors of a typical particle with those of the
+triangular lattice, at various Gaussian scales. We recall that $d = (2/\sqrt 3)^{1/2}$ and $A_2 = d(\Z(1,0) \oplus \Z(\frac12, \frac{\sqrt 3}{2}))$ is the triangular lattice and $R_\theta$ is the rotation of angle $\theta$. 
 
 \begin{proposition}[Stationary crystallization at zero temperature]\label{prop:cryst}
-Let $d = (2/\sqrt 3)^{1/2}$, let
-$A_2 = d\bigl(\Z(1,0) \oplus \Z(\frac12, \frac{\sqrt 3}{2})\bigr)$, and write
-$P_\theta$ for $R_\theta A_2$ translated uniformly over a fundamental cell. Then
-for the expected renormalized energy \eqref{eq:W-def} on page~\pageref{eq:W-def},
+Write $P_\theta$ for $R_\theta A_2$ translated uniformly over a fundamental cell.
+On the unit-area torus $\R^2/A_2$, let $h$ be the mean-zero solution of
+$-\Delta h=2\pi(\delta_0-1)$. Near the origin write $h(z)=-\log|z|+H(z)$,
+where $H$ is smooth. Then the minimum of \eqref{eq:W-def} is
+$W_{\min}=w_\triangle:=\mathbb W(P_0)=H(0)/2$, and its minimizers are
 \[
-  W_{\min} = \mathbb W(P_0), \qquad
   \mathscr{M}_\infty = \biggl\{\int P_\theta\,d\mu(\theta) :
   \mu\text{ a probability measure on }\R/(\pi/3)\Z\biggr\}.
 \]
 \end{proposition}
-\begin{proof}
-\emph{Step 1: Every Gaussian energy is minimized by $A_2$.}
-Fix $P \in \mathscr{P}_s(\Conf(\R^2))$ with $\mathbb W(P) < \infty$. By
-Lemma~\ref{lem:W-props}, $P$ has unit intensity and square-integrable counts in
-bounded sets, which implies the uniform unit-square bound
-$\sup_{u \in \R^2} D(u + Q) < \infty$ by Cauchy--Schwarz. For the shifted
-triangular lattice $P_0$, the pair-displacement measure is
-$D_\triangle = \sum_{a \in A_2 \setminus \{0\}} \delta_a$.
 
-Let $p_s(z) = (4\pi s)^{-1}\exp(-|z|^2/(4s))$ be the planar heat kernel. I
-claim that the Gaussian excess of $P$ over $A_2$ is nonnegative at every scale:
+\begin{proof}[Proof of the minimum value]
+Fix $P$ of finite energy. Seen from one of its particles, the lattice has
+a neighbor at each $a\in A_2\setminus\{0\}$, so
+$D_\triangle(f)=\sum_{a\in A_2\setminus\{0\}}f(a)$. We first show that
+the lattice minimizes the Gaussian sum at every scale $s>0$:
 \begin{equation}\label{eq:gauss-excess}
-  b(s) := D(p_s) - D_\triangle(p_s) \geqslant 0 \qquad\text{for all } s > 0.
+  b(s) := D(p_s) - D_\triangle(p_s) \geqslant 0.
 \end{equation}
-Indeed, Theorem~\ref{thm:minorant} in Appendix~\ref{app:minorant} (with
-$\alpha = 1/(4\pi s)$, rescaled by $(4\pi s)^{-1}$) gives a real even Schwartz
-function $f \leqslant p_s$ with nonnegative Fourier transform
-$\widehat f \geqslant 0$, matching $f = p_s$ on $A_2 \setminus \{0\}$ and
-$\widehat f = 0$ on $A_2^* \setminus \{0\}$. Testing the positive-definite
-kernel $f$ against the neutral fluctuation $\nu = \mathbf{1}_{[-R,R]^2}(\mathscr{X} - dx)$
-gives $\E_P\iint f(x - y)\,d\nu(x)\,d\nu(y) \geqslant 0$. Dividing by the area
-$(2R)^2$ and letting $R \to \infty$ yields $f(0) + D(f) \geqslant \widehat f(0)$.
-By Poisson summation on $A_2$, $\widehat f(0) - f(0) = D_\triangle(p_s)$, and
-since $D(p_s) \geqslant D(f)$ this proves \eqref{eq:gauss-excess}.
+Theorem~\ref{thm:minorant}, with $\alpha=1/(4\pi s)$ and prefactor
+$(4\pi s)^{-1}$, gives a Schwartz minorant $f\leqslant p_s$ that agrees
+with $p_s$ at every nonzero lattice point. Its Fourier transform is
+nonnegative, so \eqref{eq:palm-cov} gives $D(f)\geqslant\int f-f(0)$.
+It also vanishes at every nonzero dual lattice point, so Poisson summation
+gives $\int f-f(0)=D_\triangle(f)$. Hence
+$D(p_s)\geqslant D(f)\geqslant D_\triangle(f)=D_\triangle(p_s)$.
 
-\emph{Step 2: Heat flow turns Gaussian excesses into a Coulomb energy gap.}
-Let $h$ be the mean-zero periodic solution of $-\Delta h = 2\pi(\delta_0 - 1)$
-on the torus $\R^2 / A_2$, so that $h(z) = -\log|z| + H(z)$ near the origin
-with $H$ smooth, and set $w_\triangle := H(0)/2$. Translating
-$\nabla h * \sigma_\eta$ uniformly over $\R^2 / A_2$ produces an admissible
-$\eta$-smeared extension of $P_0$ whose energy density is
-$\frac12(h * \sigma_\eta * \sigma_\eta)(0)$; subtracting $\frac12\log(1/\eta)$
-and sending $\eta \downarrow 0$ shows $\mathbb W(P_0) \leqslant w_\triangle$.
-
-I now show that every finite-energy stationary process $P$ satisfies
+At each cutoff $T$, the background and logarithmic terms in
+\eqref{eq:W-def} cancel on subtraction. The cutoff energies therefore
+differ by $\pi\int_0^T b(s)\,ds$. Letting $T\to\infty$ gives
 \begin{equation}\label{eq:heat-gap}
-  \mathbb W(P) - w_\triangle \geqslant \pi \int_0^\infty b(s)\,ds.
+ \mathbb W(P)-\mathbb W(P_0)=\pi\int_0^\infty b(s)\,ds\geqslant0 .
 \end{equation}
-Let $(\mathscr{X}, E)$ be any stationary curl-free $\eta$-smeared extension of
-$P$, and track its heat-smoothed field energy $e(t) := \E|(p_t * E)(0)|^2$ for
-$t > 0$, with $e(0) := \E\int_Q |E|^2$. Since $\partial_t(p_t * E) = \Delta(p_t * E)$
-and $\operatorname{curl} E = 0$, stationary integration by parts gives
+Thus $W_{\min}=w_\triangle$. We finally compute this value. To do so,  we spread the charge at the origin uniformly on the circle of radius $\eta$. Its periodic potential is $h_\eta=h*\sigma_\eta$. By \eqref{eq:palm-field}, the minimizing field is its gradient. Integration by parts on the torus gives the energy per cell:
 \[
-  e'(t) = -2\E|\nabla(p_t * E)(0)|^2 = -2\E|\operatorname{div}(p_t * E)(0)|^2
-  = -2(2\pi)^2\,\E\bigl|(p_t * \sigma_\eta * \mathscr{X})(0) - 1\bigr|^2.
+ \frac{1}{4\pi}\int_{\R^2/A_2}|\nabla h_\eta|^2
+ =\frac12\int h_\eta\,d\sigma_\eta
+ =\frac12(h*\sigma_\eta*\sigma_\eta)(0).
 \]
-Integrating from $0$ to $T > 0$ expresses $e(0) - e(T)$ as an integral of
-$\E|(p_t * \sigma_\eta * \mathscr{X})(0) - 1|^2 = k_{2t,\eta}(0) + D(k_{2t,\eta}) - 1$,
-where $k_{s,\eta} := p_s * \sigma_\eta * \sigma_\eta$. Subtracting the same
-identity for the triangular trial field (mean square $e_\triangle$) cancels
-both $k_{2t,\eta}(0)$ and $-1$, as well as the $-\frac12\log(1/\eta)$
-renormalization in \eqref{eq:W-def}. Dropping $e(T) \geqslant 0$ and setting
-$s = 2t$ gives
-\[
-  \frac{e(0) - e_\triangle(0)}{4\pi}
-  \geqslant \pi \int_0^{2T} (D - D_\triangle)(k_{s,\eta})\,ds
-            - \frac{e_\triangle(T)}{4\pi}.
-\]
-Taking the infimum over extensions of $P$ and sending $\eta \downarrow 0$
-(using Fatou's lemma for $D$ and dominated convergence for $D_\triangle$, since
-every $a \in A_2 \setminus \{0\}$ has $|a| \geqslant d$) yields
-$\mathbb W(P) - w_\triangle \geqslant \pi \int_0^{2T} b(s)\,ds - e_\triangle(T)/(4\pi)$.
-As $T \to \infty$, $e_\triangle(T) \to 0$ exponentially because $\nabla h$ is
-periodic with mean zero; monotone convergence with \eqref{eq:gauss-excess}
-then proves \eqref{eq:heat-gap} and $\mathbb W(P_0) = w_\triangle = W_{\min}$.
-
-\emph{Step 3: Zero excess forces a rigid triangular lattice.}
-Suppose $P \in \mathscr{M}_\infty$. By \eqref{eq:gauss-excess} and
-\eqref{eq:heat-gap}, the continuous function $b(s)$ vanishes for every $s > 0$.
-Setting $u = 1/(4s) > 0$ gives the Laplace-transform identity
-\begin{equation}\label{eq:shell-id}
-  \int_{\R^2} e^{-u|z|^2}\,D(dz) = \sum_{a \in A_2 \setminus \{0\}} e^{-u|a|^2}
-  \qquad\text{for all } u > 0.
-\end{equation}
-Multiplying both sides by $e^{u d^2}$ and letting $u \to \infty$ isolates the
-shortest nonzero distance: the right-hand side tends to $6$, so $D$ cannot put
-any mass inside $\{|z| < d\}$ (otherwise the left-hand side would blow up
-exponentially), and dominated convergence yields $D(\{|z| = d\}) = 6$.
-
-Thus $P$-almost surely no two points lie closer than $d$. Around any point of
-$\mathscr{X}$, two neighbors at distance $d$ must therefore subtend an angle of
-at least $\pi/3$, allowing at most six such neighbors. Comparing $D(\{|z| = d\}) = 6$
-with unit intensity gives
-\[
-  \E_P \sum_{x \in \mathscr{X} \cap Q}
-    \bigl(6 - \#\{y \in \mathscr{X} : |x - y| = d\}\bigr) = 0,
-\]
-so $P$-almost surely every point of $\mathscr{X}$ has \emph{precisely} six
-neighbors at distance $d$, spaced by angles of $\pi/3$.
-
-Starting from any point of a nonempty realization, one nearest-neighbor edge
-fixes the six directions of its star, and propagating along edges builds an
-entire rigid copy of $A_2$. Because the equilateral triangles of $A_2$ have
-circumradius $d/\sqrt 3 < d$, no extra point can be inserted without creating a
-pair closer than $d$. Hence every realization is either empty or a rigid copy
-of $A_2$; unit intensity rules out the empty realization. Finally, the lattice
-orientation $\theta \in \R/(\pi/3)\Z$ is translation-invariant, and given
-$\theta$ stationarity forces the translation phase on $\R^2/(R_\theta A_2)$ to
-be uniform, giving $P = \int P_\theta\,d\mu(\theta)$. Conversely, every such
-mixture attains $\mathbb W(P) = w_\triangle$ by rotating the periodic trial
-field.
+The uniform background contributes zero because $h_\eta$ has mean zero.
+The logarithmic part of $h$ contributes exactly the circle self-energy
+$\frac12\log(1/\eta)$ by \eqref{eq:newton-shell}. Subtracting it leaves
+$\frac12(H*\sigma_\eta*\sigma_\eta)(0)$, which tends to $H(0)/2$. By
+Lemma~\ref{lem:W-props} this limit is $\mathbb W(P_0)$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:variational}]
+\begin{proof}[Proof of the characterization of the minimizers]
+Suppose $P \in \mathscr{M}_\infty$. By \eqref{eq:gauss-excess} and
+\eqref{eq:heat-gap}, the continuous function $b(s)$ vanishes for every $s > 0$. For all $u>0$ (and in particular for $u=1/4s$), we have $\int_{\R^2} e^{-u|z|^2} D(dz) = \sum_{a \in A_2 \setminus \{0\}} e^{-u|a|^2}$. 
+Multiplying by $e^{u d^2}$ and let $u \to \infty$: in the RHS only the $a$ at distance exactly $d$ from $0$ contribute, hence it converges to $6$. Consequently, the LHS also converges, and thus $D$ cannot put any mass inside $\{|z| < d\}$. Dominated convergence yields $D(\{|z| = d\}) = 6$. This means that, under the reduced Palm distribution $P^!$, the expected number of neighbors closer than $d$ is zero. Campbell's formula therefore gives almost surely no such pair in
+the entire configuration. From there, it is almost immediate to show that only triangular lattices can have such properties. Indeed, the neighbors at distance $d$ from a typical particle must be separated by angles of at least $\pi/3$, so there are at
+most six. Their mean is six, hence there are exactly six, equally spaced. By Campbell again the expected number of particles violating this property in any bounded window is zero.
+
+Starting from any point of a nonempty realization, one nearest-neighbor edge fixes the six directions of its star, and propagating along edges builds a copy of $A_2$. Because the equilateral triangles of $A_2$ have
+circumradius $d/\sqrt 3 < d$, no extra point can be inserted. Hence every realization is either empty (which is impossible because the intensity is $>0$), or a rigid copy
+of $A_2$. Finally, the lattice orientation $\theta \in \R/(\pi/3)\Z$ is translation-invariant, and given $\theta$ stationarity forces the translation phase on $\R^2/(R_\theta A_2)$ to be uniform, giving $P = \int P_\theta\,d\mu(\theta)$. 
+\end{proof}
+
+
+
+\subsection{Proof of Theorem \ref{thm:variational}}The proof has two steps, an upper bound and a lower bound.
+
+
 \emph{Step 1: Lower bound $\mathscr{F}_\beta(P^*) \leqslant 1 + f_1(\beta)$.}
 Every configuration $X \in \Sigma_N^N$ satisfies
 $\int\mathscr{X}(B_k)\,dP_N(X) = \frac1N\sum_{i=1}^N |\Sigma_N \cap B(x_i,k)| \leqslant \pi k^2$
@@ -1713,9 +1542,8 @@ exact finite-volume Gibbs identity \eqref{eq:finite-gibbs-var} on $\Sigma_N$:
   = \frac{\beta}{N}\E_{\Pp_{N,\beta}}[H_N]
     + \frac{1}{N}\dKL(\Pp_{N,\beta} \mid \Pi_{\Sigma_N}).
 \]
-The left-hand side converges to $1 + f_1(\beta)$ by Theorem~\ref{thm:free-energy};
-it therefore suffices to bound the entropy and energy terms from below
-separately.
+The left side converges to $1+f_1(\beta)$ by Theorem~\ref{thm:free-energy}.
+I bound the two terms on the right separately.
 
 \emph{Entropy lower bound.} Take $R > 0$ and a bounded continuous local
 observable $V(\mathscr{X})$ depending only on the points in $Q_R$. Averaging
@@ -1737,14 +1565,16 @@ gives the cumulant bound
   \E_{\Pi_{\Sigma_N}}\biggl[\exp\biggl(\frac{N}{|Q_R|}\int V\,dP_N(X)\biggr)\biggr]
   \leqslant \exp\biggl(\frac{N}{|Q_R|}\log\E_\Pi[e^V] + O_R(\sqrt N)\biggr).
 \end{equation}
-By Donsker--Varadhan duality, $\dKL(\Pp_{N,\beta} \mid \Pi_{\Sigma_N}) \geqslant \E_{\Pp_{N,\beta}}[F] - \log\E_{\Pi_{\Sigma_N}}[e^F]$;
-plugging in $F = \frac{N}{|Q_R|}\int V\,dP_N(X)$, dividing by $N$, and sending
+Applying Donsker--Varadhan duality \eqref{eq:dv-entropy} with
+$F = \frac{N}{|Q_R|}\int V\,dP_N(X)$, using \eqref{eq:poisson-cgf}, dividing by $N$, and sending
 $N \to \infty$ along $\E_{\Pp_{N,\beta}}[P_N(X)] \to P^*$ yields
 \[
   \liminf_{N\to\infty}\frac{1}{N}\dKL(\Pp_{N,\beta} \mid \Pi_{\Sigma_N})
   \geqslant \frac{1}{|Q_R|}\biggl(\int V\,dP^* - \log\E_\Pi[e^V]\biggr).
 \]
-Taking the supremum over $V$ and $R > 0$ recovers $\ent(P^* \mid \Pi)$ on the
+By \eqref{eq:dv-entropy} on $Q_R$, the supremum over $V$ gives the relative
+entropy of the two restrictions divided by $|Q_R|$. Taking the supremum
+over $R > 0$ recovers $\ent(P^* \mid \Pi)$ on the
 right-hand side (which also proves that $\ent(\,\cdot \mid \Pi)$ is lower
 semicontinuous and that $\mathscr{F}_\beta$ has compact sublevel sets, since
 any $P$ with $\mathbb W(P) < \infty$ has unit intensity and lies in $K_0$).
@@ -1756,19 +1586,20 @@ circle-smearing expansion \eqref{eq:smearexpand} and \eqref{eq:bg-avg} give
   \geqslant \frac{1}{4\pi N}\int_{\Sigma_N^{-2}}\biggl(\int_Q |\theta_z E_\eta(X)|^2\biggr)dz
        - \frac12\log\frac1\eta - \frac{\pi}{2}\eta^2.
 \end{equation}
-Because $E_\eta(X)$ is an exact gradient on $\R^2$, every shifted field
-$\theta_z E_\eta(X)$ is curl-free. Passing to weak $L^2_{\rm loc}$-limits of
-the shifted empirical joint laws
-$|\Sigma_N^{-2}|^{-1}\int_{\Sigma_N^{-2}}\delta_{(\theta_z X_N, \theta_z E_\eta(X))}\,dz$
-produces a valid $\eta$-smeared extension of $P$; taking the supremum over
-$\eta > 0$ gives the deterministic lower bound
+Average the joint law of the configuration and its shifted gradient field
+over $z\in\Sigma_N^{-2}$. The discarded boundary strip has relative area
+$o(1)$. Along a subsequence of bounded energy per particle, the global
+smearing bound gives uniform mean field energy on each fixed box after
+averaging. Local weak compactness, as in Lemma~\ref{lem:W-props}, gives a
+stationary limit with point marginal $P$. Gauss's law and zero curl pass
+to this limit. Taking the supremum over $\eta>0$ gives
 \begin{equation}\label{eq:energy-liminf}
   \liminf_{N\to\infty}\frac{1}{N}H_N(X^{(N)}) \geqslant \mathbb W(P)
   \qquad\text{whenever } P_N(X^{(N)}) \to P.
 \end{equation}
-Applying the exact same argument to the averaged joint laws under $\Pp_{N,\beta}$
-gives $\liminf_{N\to\infty} N^{-1}\E_{\Pp_{N,\beta}}[H_N] \geqslant \mathbb W(P^*)$.
-Combining the energy and entropy bounds yields
+Averaging the joint laws under $\Pp_{N,\beta}$ before passing to the limit
+likewise bounds the limiting mean energy per particle from below by
+$\mathbb W(P^*)$. Together with the entropy bound this gives
 \begin{equation}\label{eq:var-upper}
   \mathscr{F}_\beta(P^*) = \beta\,\mathbb W(P^*) + \ent(P^* \mid \Pi)
   \leqslant 1 + f_1(\beta).
@@ -1788,9 +1619,9 @@ charge imbalance and absorb the electric flux exiting $\partial Q_s$, so that
 the glued electric field vanishes outside $Q_R$.
 
 Specifically, set $L = \sqrt R$ and $\eta = R^{-4}$, and pick a stationary
-$\eta$-smeared extension $(\mathscr{X}, E_\eta)$ of $P$ whose energy density
-$\bar e_\eta = \E\int_Q |E_\eta|^2$ comes within $1/R$ of the infimum in
-$\mathbb W_\eta(P)$. By \eqref{eq:recover-pairs}, $\bar e_\eta \leqslant C_P\log R$.
+minimizing $\eta$-smeared extension from \eqref{eq:palm-field}. Its field satisfies
+$\bar e_\eta/(4\pi)=\mathbb W_\eta(P)+\frac12\log(1/\eta)$, where
+$\bar e_\eta=\E\int_Q|E_\eta|^2$. By \eqref{eq:recover-pairs}, $\bar e_\eta \leqslant C_P\log R$.
 By the coarea formula, there is a deterministic radius $s \in (R - 3L, R - 2L)$
 for which $\E\int_{\partial Q_s}|E_\eta|^2 \leqslant C_P R\log R$ and $E_\eta$
 has a well-defined normal trace on $\partial Q_s$. I condition the joint law on
@@ -1801,7 +1632,8 @@ satisfying $1 - p \leqslant C_P(R\eta + (\log R)^{-3})$, so $p \to 1$ fast
 enough that $(1 - p)\log(1/\eta) \to 0$.
 
 On this event, all interior $\eta$-circles lie strictly inside $Q_s$. Let
-$n = \mathscr{X}(Q_s)$ be the interior point count. By Gauss's law on $Q_s$ and
+$n = \mathscr{X}(Q_s)$ be the interior point count. By the flux formula
+\eqref{eq:gauss-flux} on $Q_s$ and
 Cauchy--Schwarz on the boundary trace, the remaining number of points to place
 in the collar is $M - n = |U| + O(R(\log R)^2)$, which is positive for large
 $R$ since $|U| \asymp R^{3/2}$. Because the boundary trace energy is
@@ -1847,10 +1679,12 @@ $P \in \mathscr{P}_s(\Conf(\R^2))$. Combined with \eqref{eq:var-upper} and
 compactness of $K_0$, this proves \eqref{eq:var-eq}, nonemptiness and
 compactness of $\mathscr{M}_\beta$, and that every subsequential weak limit
 $P^*$ of $\E_{\Pp_{N,\beta}}[P_N(X)]$ belongs to $\mathscr{M}_\beta$.
-\end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:crystallization}]
-Proposition~\ref{prop:cryst} already establishes the ground-state
+
+\subsection{Proof of Theorem \ref{thm:crystallization}}
+
+
+Proposition \ref{prop:cryst} already establishes the ground-state
 characterization \eqref{eq:M-infty}. To pass from $\beta < \infty$ and finite
 $N$ to zero temperature, I build an explicit triangular-lattice trial law on
 $\Sigma_N$ with no screening collar needed: the reflection symmetry of $A_2$
@@ -1866,8 +1700,8 @@ point per hexagon with uniform density
 $\kappa_\varepsilon = \mathbf{1}_{B_\varepsilon}/(\pi\varepsilon^2)$ around its
 center, and one uniform point per remainder cell.
 
-Let $h(z) = -\log|z| + H(z)$ be the periodic potential from the proof of
-Proposition~\ref{prop:cryst}. By reflection symmetry across every hexagon face
+Use the periodic potential $h$ of Proposition~\ref{prop:cryst}.
+By reflection symmetry across every hexagon face
 and radiality of $\kappa_\varepsilon$, the normal component of
 $\nabla(h*\kappa_\varepsilon)$ vanishes on every face. Using this field on the
 retained hexagons and zero elsewhere gives a trial field whose divergence
@@ -1881,7 +1715,8 @@ most
  = w_\triangle + O(\varepsilon^2),
 \]
 where the first term is the field energy divided by $4\pi$, the second removes
-the within-cell self-interaction, and $H(0)/2 = w_\triangle = W_{\min}$. Each
+the within-cell self-interaction, and the last equality uses the smoothness
+of $H$ and the symmetry of $\kappa_\varepsilon$. Each
 remainder cell costs at most $\frac12\log_+\diam\Sigma_N$, and since the
 sampling supports are disjoint, \eqref{eq:celltrial} bounds the entropy per
 particle relative to $\Pi_{\Sigma_N}$ by
@@ -1898,21 +1733,20 @@ $\limsup_{\beta\to\infty} \beta^{-1}(1 + f_1(\beta)) \leqslant W_{\min}$; the
 reverse inequality holds by \eqref{eq:var-eq} and nonnegativity of entropy, so
 $\beta^{-1}(1 + f_1(\beta)) \to W_{\min}$. Since
 $\mathbb W(P_\beta^*) \leqslant \beta^{-1}(1 + f_1(\beta))$, compactness of
-energy sublevels and lower semicontinuity force every family of minimizers
-$P_\beta^* \in \mathscr{M}_\beta$ to cluster on $\mathscr{M}_\infty$.
+energy sublevels and lower semicontinuity force every family of minimizers $P_\beta^* \in \mathscr{M}_\beta$ to cluster on $\mathscr{M}_\infty$.
 
 Second, along any joint limit $N \to \infty$ and $\beta_N \to \infty$, let
 $F \subset \mathscr{P}(\Conf(\R^2))$ be closed and disjoint from
-$\mathscr{M}_\infty$. Compactness of $K_0$ and the energy lower bound
-\eqref{eq:energy-liminf} give
-$\liminf_{N\to\infty}\inf_{P_N(X)\in F} N^{-1} H_N(X) \geqslant \inf_{P\in F}\mathbb W(P)$
-(extending $\mathbb W$ by $+\infty$ outside $\mathscr{P}_s(\Conf(\R^2))$).
+$\mathscr{M}_\infty$. By compactness of $K_0$, configurations approaching the constrained energy
+infimum have a subsequence whose empirical laws converge in $F$. Applying
+\eqref{eq:energy-liminf} gives a limiting lower bound of
+$\inf_{P\in F}\mathbb W(P)$ per particle, with infinite energy assigned to nonstationary laws.
 Because the Poisson reference mass of $\{P_N(X) \in F\}$ is at most one,
 dividing the upper bound on $\int_{\{P_N\in F\}} e^{-\beta_N H_N}\,d\Pi_{\Sigma_N}$
 by the partition-function lower bound \eqref{eq:hex-trial} yields
-\eqref{eq:sim-zero-T}, with a strictly positive gap by compactness of energy
-sublevels and \eqref{eq:M-infty}.
-\end{proof}
+\eqref{eq:sim-zero-T}, with a strictly positive gap by compactness of energy sublevels and \eqref{eq:M-infty}.
+
+
 
 \section{Exact stress, constant repair, and Gibbs identities}\label{sec:variations}
 
@@ -2635,124 +2469,158 @@ finite-volume fluctuations, global thermodynamics, and crystallization.
 
 \newpage
 \bibliographystyle{amsplain}
-\bibliography{references}
+\bibliography{references,palm_references}
 
 \newpage
 \appendix
 \section{Spectral transfer from one smooth statistic}\label{app:spectral}
 
-In this appendix we state and prove the general point-process variance-transfer
-theorem~\cite{GP,LR,LRrig} invoked in Section~\ref{sec:translations} to deduce
-perimeter-order disk variance and number rigidity from the single smooth bound
-\eqref{eq:boundeddilations} on page~\pageref{eq:boundeddilations}. For any
-stationary point process $X$ on $\R^2$ with finite local second moments, the
-covariance of $X$ is a positive-definite distribution, so Bochner's theorem
-yields a nonnegative locally finite measure $S$ on $\R^2$---the \emph{covariance
-spectral measure} or \emph{structure factor}---satisfying
+For a stationary point process $X$ with finite local second moments, write
+$S$ for its covariance spectral measure. The Fourier representation of the
+covariance (Bochner's theorem) reads
 \begin{equation}\label{eq:spectralrep}
-  \Var X(f) = \int_{\R^2} |\widehat f(k)|^2\,dS(k),\qquad
-  \widehat f(k) = \int_{\R^2} e^{-ik\cdot y} f(y)\,dy
+ \Var(X(f))=\int |\widehat f(k)|^2\,dS(k),\qquad
+ \widehat f(k)=\int e^{-ik\cdot x}f(x)\,dx .
 \end{equation}
-for every $f \in \mathscr{C}_c^\infty(\R^2)$.
+Here $f$ may be any Schwartz function. Two facts will also serve
+Section~\ref{sec:variational} and Appendix~\ref{app:palm}.
+First, $S$ has uniformly bounded mass on unit balls. Indeed, for a
+nonnegative smooth bump $\varphi$ of positive integral, applying
+\eqref{eq:spectralrep} to $e^{iz\cdot x}\varphi(x)$ bounds
+$\int|\widehat\varphi(k-z)|^2\,dS(k)$ by $\E[X(\varphi)^2]$, uniformly
+in $z$. Since $|\widehat\varphi|$ is bounded below near zero, a finite
+cover gives the claim. Second, at unit intensity the same covariance in
+displacement coordinates is $\delta_0+D-dx$. In particular, for real even
+Schwartz $f$,
+\begin{equation}\label{eq:palm-cov}
+ f(0)+D(f)-\int f=\int\widehat f(k)\,dS(k).
+\end{equation}
+Indeed, for $f=h*\widetilde h$, $\widetilde h(x)=\overline{h(-x)}$,
+Campbell's formula and \eqref{eq:spectralrep} give the two expressions for
+$\Var(X(h))$. Polarization and convolution with a smooth approximate identity
+give the formula for general real even $f$. The pair measure is also bounded
+on translates of $Q=[0,1)^2$, by Cauchy--Schwarz and
+$D(z+Q)\leqslant\E[X(Q)X(z+Q+Q)]$.
 
 \begin{theorem}[Transfer from one smooth statistic]\label{thm:spectral}
-Let $X$ be a stationary point process on $\R^2$ with $\E[X(K)^2] < \infty$ for
-every bounded Borel set $K$. If one real function $\psi \in \mathscr{C}_c^\infty(\R^2)$
-with $\int \psi \neq 0$ satisfies
-\begin{equation}\label{eq:stationarysmooth}
-  \sup_{s \geqslant 1} \Var X\bigl(\psi(\,\cdot/s)\bigr) < \infty,
-\end{equation}
-then the spectral measure $S$ obeys the quartic low-frequency bound
-\begin{equation}\label{eq:lowmass}
-  S(B_u) \leqslant C u^4 \qquad\text{for all } 0 < u \leqslant 1.
-\end{equation}
-This bound implies both $\Var X(B(x,R)) \leqslant C R$ ($R \geqslant 1$) and
-number rigidity. More precisely, for any real cutoff $\chi \in \mathscr{C}_c^\infty(\R^2)$
-equal to $1$ on $B_1$, the dyadic averages
-\begin{equation}\label{eq:dyadiccutoff}
-  f_m(y) = \frac1m \sum_{j=0}^{m-1} \chi\Bigl(\frac{y}{a 2^j}\Bigr),
-  \qquad a \geqslant 1,
-\end{equation}
-satisfy $f_m = 1$ on $B_a$ and $\Var X(f_m) \leqslant C_\chi / m$ uniformly in
-$a$ and $m$.
+Suppose $\psi\in\mathscr C_c^\infty(\R^2)$ has nonzero integral and
+$\sup_{s\geqslant1}\Var(X(\psi(\cdot/s)))<\infty$. Then $S(B_u)\leqslant Cu^4$
+for $u\leqslant1$, $\Var(X(B(x,R)))\leqslant CR$ for $R\geqslant1$, and $X$
+is number rigid.
 \end{theorem}
 \begin{proof}
-\emph{Spectral bounds.}
-By stationarity and finite local second moments, Bochner's theorem for
-positive-definite distributions gives \eqref{eq:spectralrep} together with its
-polarized covariance form. Since $\widehat\psi(0) = \int\psi \neq 0$, we can fix
-$0 < r \leqslant 1$ such that $|\widehat\psi| \geqslant c > 0$ on $B_r$. Because
-$\widehat{\psi(\,\cdot/s)}(k) = s^2\widehat\psi(sk)$, assumption
-\eqref{eq:stationarysmooth} implies
-\[
-  c^2 s^4 S(B_{r/s}) \leqslant \int_{\R^2} s^4 |\widehat\psi(sk)|^2\,dS(k)
-                     = \Var X\bigl(\psi(\,\cdot/s)\bigr) \leqslant C
-  \qquad\text{for all } s \geqslant 1,
-\]
-proving \eqref{eq:lowmass} for $u \leqslant r$; local finiteness of $S$ extends
-it to $u \leqslant 1$.
+Choose $r\in(0,1]$ such that $|\widehat\psi|\geqslant c>0$ on $B_r$.
+Dilation in \eqref{eq:spectralrep} gives $c^2s^4 S(B_{r/s})\leqslant
+\Var(X(\psi(\cdot/s)))$. At large radii the unit-ball bound gives quadratic
+growth, so altogether $S(B_u)\leqslant C\min(u^4,u^2)$.
 
-For high frequencies, pick any nonzero nonnegative $\varphi \in \mathscr{C}_c^\infty(\R^2)$.
-For every $z \in \R^2$,
-\[
-  \int_{\R^2} |\widehat\varphi(k - z)|^2\,dS(k)
-  = \E\bigl|X(e^{iz\cdot y}\varphi) - \E X(e^{iz\cdot y}\varphi)\bigr|^2
-  \leqslant \E X(\varphi)^2.
-\]
-Since $|\widehat\varphi|$ is bounded away from zero near the origin, covering
-$B(z,1)$ by finitely many small shifts gives $\sup_z S(B(z,1)) < \infty$, whence
-$S(B_u) \leqslant C u^2$ for all $u \geqslant 1$. In particular,
-$S(B_u) \leqslant C u^4$ holds for every $u > 0$.
+For disk counts I use the bound
+$|\widehat{\mathbf{1}_{B_R}}(k)|^2\leqslant CR|k|^{-3}$.
+Indeed the divergence theorem gives $|\widehat{\mathbf{1}_{B_R}}(k)|=
+R|k|^{-1}|\int_0^{2\pi}\cos\theta\,e^{-it\cos\theta}\,d\theta|$,
+where $t=R|k|$. For $t\geqslant4$ the arcs within $t^{-1/2}$ of $0$ and
+$\pi$ contribute $O(t^{-1/2})$, and one integration by parts on the
+complement gives the same bound. For $t<4$ use the disk area.
+Dyadic annuli of radii $2^{-j}$ and $2^j$ each contribute $O(2^{-j})$ to
+$\int |k|^{-3}\,dS(k)$ for $j\geqslant0$, and $S(\{0\})=0$.
+Equation~\eqref{eq:spectralrep} now gives the disk bound by smooth
+approximation, since $\E X(\partial B_R)=0$ and local counts are square integrable.
 
-\emph{Perimeter-order disk variance.}
-By the divergence theorem, for $k \neq 0$,
+For rigidity take a smooth compactly supported $\chi$ equal to one on $B_1$
+and write $\chi_b=\chi(\cdot/b)$. For $1\leqslant a\leqslant b$, polarization,
+rapid Fourier decay and $S(B_u)\leqslant Cu^4$ give
 \[
-  |\widehat{\mathbf{1}_{B_R}}(k)|
-  = \frac{R}{|k|}\biggl|\int_0^{2\pi} \cos\theta\,e^{-i R|k|\cos\theta}\,d\theta\biggr|.
+ |\Cov(X(\chi_a),X(\chi_b))|
+ \leqslant C a^2b^2\int(1+b|k|)^{-6}\,dS(k)\leqslant C(a/b)^2,
 \]
-When $t = R|k| \geqslant 4$, excise arcs of half-width $t^{-1/2} \leqslant 1/2$
-around the two stationary points $0$ and $\pi$ (contributing $O(t^{-1/2})$) and
-integrate by parts on the complement via
-$e^{-it\cos\theta} = (it\sin\theta)^{-1}\partial_\theta(e^{-it\cos\theta})$ to
-obtain the same $O(t^{-1/2})$ bound. Combined with $|B_R| = \pi R^2$, this gives
-$|\widehat{\mathbf{1}_{B_R}}(k)|^2 \leqslant C\min\{R^4, R|k|^{-3}\}$. Summing
-over dyadic annuli using $S(B_u) \leqslant C\min\{u^4, u^2\}$ yields
-\[
-  \int_{0 < |k| \leqslant 1} |k|^{-3}\,dS(k) + \int_{|k| > 1} |k|^{-3}\,dS(k)
-  \leqslant C \sum_{j \geqslant 0} 2^{-j} < \infty.
-\]
-Thus the integral of $|\widehat{\mathbf{1}_{B_R}}|^2$ over $B_{1/R}$ is at most
-$C R^4 S(B_{1/R}) = O(1)$, while its integral over $B_{1/R}^c$ is $O(R)$.
-Passing from smooth mollifications to $\mathbf{1}_{B_R}$ (justified by
-$\E X(\partial B_R) = 0$ and dominated convergence on both physical and Fourier
-sides) proves $\Var X(B(x,R)) \leqslant C R$.
-
-\emph{Vanishing-variance cutoffs and number rigidity.}
-Write $\chi_b = \chi(\,\cdot/b)$. Rapid decay of $\widehat\chi$ together with
-$S(B_u) \leqslant C u^4$ ($u > 0$) gives, for $1 \leqslant a \leqslant b$
-(splitting into $B_{1/b}$ and dyadic annuli $2^j/b < |k| \leqslant 2^{j+1}/b$),
-\[
-  \bigl|\Cov\bigl(X(\chi_a), X(\chi_b)\bigr)\bigr|
-  \leqslant C a^2 b^2 \int_{\R^2} (1 + b|k|)^{-6}\,dS(k)
-  \leqslant C (a/b)^2.
-\]
-The dyadic scales in \eqref{eq:dyadiccutoff} therefore decorrelate
-geometrically:
-\[
-  \Var X(f_m) \leqslant \frac{C}{m^2} \sum_{i,j=0}^{m-1} 4^{-|i-j|} \leqslant \frac{C}{m}.
-\]
-Finally, given any bounded Borel set $A \subset B_a$ ($a \geqslant 1$), put
-$m_n = 2^n$. Chebyshev's inequality and the Borel--Cantelli lemma give
-$X(f_{m_n}) - \E X(f_{m_n}) \to 0$ almost surely. Since $f_{m_n}$ equals $1$ on
-$A$ and $\E X(dy) = \lambda\,dy$, we reconstruct $X(A)$ from the exterior alone:
-\[
-  X(A) = \lim_{n\to\infty}\biggl\{
-    \lambda \int_{\R^2} f_{m_n}(y)\,dy - \int_{A^c} f_{m_n}(y)\,dX(y)
-  \biggr\} \qquad\text{almost surely}.
-\]
-Every quantity on the right-hand side depends solely on $X|_{A^c}$, establishing
-number rigidity.
+by summing over dyadic annuli outside $B_{1/b}$. Thus
+$f_m=m^{-1}\sum_{j=0}^{m-1}\chi_{a2^j}$ equals one on $B_a$ and
+$\Var(X(f_m))\leqslant C/m$, by summing $4^{-|i-j|}$ over the pairs of scales.
+Along $m=2^n$, Chebyshev and Borel--Cantelli give $X(f_m)-\E X(f_m)\to0$
+almost surely. Hence for every bounded Borel $A\subset B_a$, the exterior
+quantity $\E X(f_m)-\int_{A^c} f_m\,dX$ converges to $X(A)$.
 \end{proof}
+
+\newpage
+\section{Electric normalization of the Palm energy}\label{app:palm}
+
+I compare a point charge with a circle of positive radius using the same
+heat cutoff in both energies. Take a stationary process of intensity one
+with finite local second moments. Write $m_r=\sigma_r*\sigma_r$,
+$g_r=g*m_r$, and set $m_0=\delta_0$, $g_0=g$, $\mathbb W_0=\mathbb W$.
+
+\emph{The field at positive radius.}
+With the spectral measure of \eqref{eq:spectralrep}, put
+$V_r(s)=\Var((p_{s/2}*\sigma_r*\mathscr X)(0))$ for $r>0$ and $V_0=V$.
+Then
+\begin{equation}\label{eq:palm-field}
+ \mathbb W_r(P)+\tfrac12\log(1/r)=\pi\int_0^\infty V_r(s)\,ds
+ =\pi\int\frac{|\widehat\sigma_r(k)|^2}{|k|^2}\,dS(k).
+\end{equation}
+The time integral evaluates $\int_0^\infty e^{-s|k|^2}\,ds$.
+For the field infimum, Gauss's law and zero curl prescribe the multiplier
+$2\pi i k\,\widehat\sigma_r(k)/|k|^2$ on nonzero frequencies. Parseval on
+annuli gives the lower bound. When the integral is finite, smooth annular
+cutoffs of this multiplier applied to $\mathscr X-dx$ converge in mean
+square on every bounded box. The limit satisfies both field equations by
+testing against smooth functions and attains the bound. A zero-frequency
+atom gives infinite cost: testing Gauss's law against $R^{-2}\phi(\cdot/R)$
+with $\int\phi=1$ gives variance $O(R^{-2})$ for any finite-energy field,
+whereas an atom survives the dilation. See also~\cite{HL,Leble}.
+
+\emph{The change of radius.}
+For $0\leqslant r<\eta$ I claim that, whenever $\mathbb W_\eta(P)<\infty$,
+\begin{equation}\label{eq:palm-change}
+ \mathbb W_r(P)-\tfrac\pi2 r^2
+ =\mathbb W_\eta(P)-\tfrac\pi2\eta^2+\tfrac12D(g_r-g_\eta).
+\end{equation}
+Put $K_T=2\pi\int_0^T p_s\,ds$. At positive radius, Campbell's formula
+expands the time integral in \eqref{eq:palm-field} up to $T$ as
+\[
+ \pi\int_0^T V_r(s)\,ds
+ =\tfrac12(K_T*m_r)(0)+\tfrac12D(K_T*m_r)-\pi T .
+\]
+The substitution $v=|z|^2/(4s)$ gives
+$K_T(z)=\frac12\int_{|z|^2/(4T)}^\infty e^{-v}\,dv/v
+=g(z)+c_T+O(|z|^2/T)$ on bounded sets as $T\to\infty$, with
+$c_T=(\log(4T)-\gamma)/2$. Since $g_r(0)=\log(1/r)$, the self-energy
+subtraction leaves $c_T/2+o(1)$ from the first term. At $r=0$ the definition
+\eqref{eq:W-def} gives exactly the same expression
+$\frac12D(K_T*m_0)-\pi T+c_T/2$ before taking the limit.
+
+It remains to compare the pair terms. Put $J=g_r-g_\eta$. Radial averaging
+gives $g_r(z)=\int-\log\max(|z|,r|y|)\,dm_1(y)$, so $J$ is nonnegative
+and supported in $B_{2\eta}$ up to its boundary.
+The identity $K_T=g-p_T*g$ follows by integrating the heat equation
+and using $-\Delta g=2\pi\delta_0$. Consequently
+\[
+ K_T*m_r-K_T*m_\eta=J-p_T*J,\qquad
+ \int J=\pi(\eta^2-r^2).
+\]
+For the integral, the loss from averaging $g$ on one circle of radius $a$
+is $\int_{B_a}\log(a/|z|)\,dz=\pi a^2/2$; applying the averaging twice
+adds the two losses. By \eqref{eq:palm-cov},
+\[
+ D(p_T*J)-\int J
+ =\int e^{-T|k|^2}\widehat J(k)\,dS(k)-(p_T*J)(0)\longrightarrow0 .
+\]
+Indeed $J$ is integrable with compact support, so $p_T*J$ is a Schwartz function,
+$|\widehat J|\leqslant\int J$, and \eqref{eq:palm-field} excludes an atom
+at zero. Dominated convergence follows from the unit-ball bound on $S$.
+This proves \eqref{eq:palm-change}, including $D(J)=+\infty$ at $r=0$.
+
+Finally, failure of $\int_{|k|\leqslant1}|k|^{-2}\,dS(k)<\infty$ makes all
+the energies infinite: every $\widehat\sigma_r$ equals one at zero, and the
+large-time part of \eqref{eq:W-def} is $\pi\int_1^\infty V(s)\,ds$ up to
+a constant whenever the short-time term is finite. Conversely this spectral
+condition makes the large-time integral finite at every radius. For $r>0$ the
+short-time integral is finite as well, since $K_1*m_r$ is bounded by the
+circle identity and has Gaussian decay at infinity. Thus positive radii have
+the same finiteness domain. The Gauss-law count estimate in
+Lemma~\ref{lem:W-props} covers laws outside the intensity and moment
+assumptions above.
+
+\newpage
 
 \section{Sharp planar Gaussian minorants for the triangular lattice}\label{app:minorant}
 
@@ -3307,6 +3175,7 @@ seconds):
   across $E \times [0, 1]$.
 \end{enumerate}
 
+\newpage
 \section{Analytical tools}\label{app:tools}
 
 \noindent\textbf{(A) Minkowski's inequality.} For $1\leqslant p<\infty$ and
@@ -3337,5 +3206,73 @@ linear combination $\sum_j a_j f_j$.
 \noindent\textbf{(E) Polarization.} For real square-integrable variables $U,V$,
 $4\E[UV]=\E[(U+V)^2]-\E[(U-V)^2]$. Applied to $f+k$ and $f-k$, this recovers
 the mixed covariance in \eqref{eq:gff-cov}.
+
+\noindent\textbf{(F) Gauss's law.} Let $\nu$ be the signed charge measure
+(particle charge minus background charge). With the convention $g(x)=-\log|x|$
+and $E=\nabla(g*\nu)$, the identity $-\Delta g=2\pi\delta_0$ gives
+$-\operatorname{div}E=2\pi\nu$. In weak form this reads
+\begin{equation}\label{eq:gauss-weak}
+  2\pi\int \phi\,d\nu=\int E\cdot\nabla\phi,
+  \qquad \phi\in\mathscr{C}_c^\infty(\R^2).
+\end{equation}
+This formulation uses only the divergence of $E$, so it also applies to the
+stationary fields of Section~\ref{sec:variational}. For $E\in L^2_{\rm loc}$
+it extends to compactly supported Lipschitz tests by smoothing.
+On a bounded Lipschitz domain $U$ with $|\nu|(\partial U)=0$, the divergence
+theorem gives the equivalent flux formula whenever $E$ has an integrable
+normal trace. With $n$ the outward unit normal, it reads
+\begin{equation}\label{eq:gauss-flux}
+  2\pi\nu(U)=-\int_{\partial U} E\cdot n\,ds .
+\end{equation}
+
+\noindent\textbf{(G) Newton's circle identity.} Let $\sigma_s$ be uniform
+probability measure on the circle of radius $s>0$ centered at the origin.
+Its potential at $y$, with $r=|y|$, is
+\begin{equation}\label{eq:newton-shell}
+  (g*\sigma_s)(y)=-\log\max(r,s).
+\end{equation}
+Indeed, for $r>s$ the function $z\mapsto g(y-z)$ is harmonic on a
+neighborhood of the closed disk of radius $s$. Its circle average is
+therefore its value at the center, $-\log r$. Inside the circle the
+potential is itself harmonic and radial, so its value at radius $r<s$
+equals its circle average there, hence its value $-\log s$ at the origin.
+The exterior formula extends to $r=s$ by dominated convergence:
+for $s<r<2s$ and $|t|\leqslant\pi$, the distance $|r-se^{it}|$ lies
+between $2s|\sin(t/2)|$ and $3s$, and the logarithmic singularity is integrable.
+
+The same mean-value argument gives Newton's shell theorem in dimension
+$d\geqslant3$. For the kernel $|x|^{2-d}$, uniform probability on the
+sphere of radius $s$ has potential $\max(r,s)^{2-d}$.
+
+\noindent\textbf{(H) Donsker--Varadhan duality.} For probability laws $P,Q$
+on a measurable space,
+\begin{equation}\label{eq:dv-entropy}
+ \dKL(P\mid Q)=\sup_F\bigl\{\E_P F-\log\E_Q[e^F]\bigr\},
+\end{equation}
+where $F$ ranges over bounded measurable functions. For Borel laws on a
+Polish space, bounded continuous functions suffice. The Gibbs form uses a
+bounded measurable weight $w\geqslant0$ with $Z=\E_Q w>0$:
+\begin{equation}\label{eq:dv-gibbs}
+ -\log Z=\min_P\bigl\{\dKL(P\mid Q)-\E_P[\log w]\bigr\},
+ \qquad dP_{\min}= (w/Z)\,dQ .
+\end{equation}
+
+\begin{proof}
+Write $G=(w/Z)Q$ and set $\log 0=-\infty$. The expression in braces in
+\eqref{eq:dv-gibbs} equals $\dKL(P\mid G)-\log Z$ by the density formula.
+Relative entropy is nonnegative by convexity of $t\log t$, with equality
+only for $P=G$. Taking $w=e^F$ now gives the upper bound in
+\eqref{eq:dv-entropy}.
+
+If $P\ll Q$, take $F$ to be $\log(dP/dQ)$ clipped to $[-m,m]$.
+Then $\E_P F\to\dKL(P\mid Q)$ since the negative part is integrable,
+and $\E_Q[e^F]\to1$ by domination by $1+dP/dQ$. If $P\not\ll Q$, take
+$F=m\mathbf{1}_A$ with $Q(A)=0<P(A)$ and let $m\to\infty$.
+Finally, on a Polish space, regularity gives continuous approximations to
+each bounded test in $L^1(P+Q)$ with the same uniform bound. Both terms
+in \eqref{eq:dv-entropy} converge along these approximations.
+\end{proof}
+
+\noindent\hrulefill
 
 \end{document}

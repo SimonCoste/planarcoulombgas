@@ -23,3 +23,6 @@
 
 *~
 .DS_Store
+
+# Franklin build output
+site/__site/
