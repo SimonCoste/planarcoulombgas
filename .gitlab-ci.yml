@@ -1,0 +1,15 @@
+# Publishes the project page. The paper is copied as-is; this job does not build it.
+
+pages:
+  stage: deploy
+  image: busybox
+  script:
+    - mkdir -p public
+    - cp site/index.html site/style.css public/
+    - cp paper/main.pdf public/main.pdf
+  pages: true
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
