@@ -339,6 +339,101 @@ microscopic defects occur. Sending $n$ to infinity at a fixed
 temperature requires a probabilistic cost for each surviving cluster
 localized near that cluster. A global first moment of the energy
 supplies the factor $n^2$ in the bound above.
+\section{A local thermal bound for rotational defects}
+The total-energy argument above loses the area of the whole torus.
+For a circuit whose lattice frame returns rotated, I can replace this
+loss by a tail bound in the box containing the circuit. The annulus may
+contain dislocations, including arbitrarily many neutral cores.
+
+Let $A=\{r<|x-z|<2r\}$ and assume $r>10a$. Excise finitely many disjoint
+closed disks compactly contained in $A$, of total area $U$. Assume the
+remaining triangles meeting the exterior in $A$ are good and admit
+local equilateral reference charts there. This includes degree six at
+exterior vertices. Each disk has translational holonomy, with Burgers
+vector $b_i$ in a local reference frame. Around the central hole let
+the rotational part of the holonomy be $S\in C_6$. Write $I$ for the
+integral of squared distance of the inverse coframe $G$ from
+$\mathrm{SO}(2)$ over the exterior in $A$. This integrand is independent
+of the choice of chart. Then
+\begin{equation}\label{eq:screening-rotation}
+ r|S-I_2|\leqslant C\left(\sqrt I+\sqrt U+\sum_i|b_i|\right).
+\end{equation}
+There is a signed version. On each of the two overlapping
+$3\pi/2$ sectors $A_j$ choose a consistent angular frame. Extend $G$
+through the cores as below and call its row-wise curl $\nu_j$. In
+\eqref{eq:screening-rotation} one may replace the sum by
+\[
+ \sum_{j=1}^2\inf_{V_j}
+ \left(\|V_j\|_{L^2(A_j)}+
+       |\nu_j-\operatorname{Curl}V_j|(A_j)\right),
+\]
+where the residual is a vector measure. This allows close opposite
+dislocations to cancel before estimating the residual. Each sector
+uses the Euclidean norm in its chosen frame.
+
+\begin{proof}
+On a lift of a disk boundary choose a primitive $u(\theta)$ of the
+tangential coframe, so $u(2\pi)-u(0)=b_i$. For radius $d_i$ the
+angular derivative is bounded by $Cd_i$. Extend
+$u(\theta)-u(0)-\theta b_i/(2\pi)$ by the cone from zero and take
+its gradient. Add the field $b_i\otimes(x-x_i)^\perp/(2\pi d_i^2)$
+inside the disk centered at $x_i$. This bounded extension matches the
+tangential trace and has row-wise curl
+$b_i\mathbf{1}_{B_i}/(\pi d_i^2)$. The formula is equivariant under
+reference rotations and changes of primitive origin, with a fixed
+physical starting ray on each disk. Thus it defines a coframe on the
+angular cover of the filled annulus, including for disks that cross
+a sector edge. Its strain norm on each sector is at most
+$\sqrt I+C\sqrt U$.
+
+Apply the incompatible rigidity estimate of M\"uller, Scardia and
+Zeppieri~\cite[Theorem 3.3]{msz} to $G-V_j$ on $A_j$. Each sector is a
+simply connected Lipschitz domain. The constant is invariant under
+dilation since the $L^2$ norm of a matrix field and the mass of its
+curl have the same scaling in two dimensions. There are rotations
+$Q_j$ with
+\[
+ \|G-Q_j\|_{L^2(A_j)}
+ \leqslant C(\sqrt I+\sqrt U+\|V_j\|_2+
+                 |\nu_j-\operatorname{Curl}V_j|(A_j)).
+\]
+On one overlap choose the frames to coincide. On the other they differ
+by $S$ or its inverse. Each overlap has area comparable to $r^2$,
+so comparing the constants controls both $r|Q_1-Q_2|$ and
+$r|Q_1-S^{\pm1}Q_2|$ by the sum of the two right sides. This gives
+the signed estimate. Choosing $V_j=0$ gives the unsigned one:
+restriction of a disk to a sector contributes at most $|b_i|$ in curl
+mass, even if its pieces have different frame choices.
+\end{proof}
+
+\paragraph{Unrestricted bulk gas.}
+Fix a sufficiently small absolute $\kappa>0$. Consider the event that
+there exists such a core covering in $A$ with $S\ne I_2$, $U\leqslant
+\kappa^2 r^2$, and the signed correction cost at most $\kappa r$.
+The probability in the full bulk Gibbs ensemble is at most
+$\exp(-c\beta r^2)$ for large $r,\beta$, with the bulk margin required
+by the energetic-box theorem of \emph{melting.tex}. Indeed the rotation
+gap is at least one, so \eqref{eq:screening-rotation} in its signed
+version forces $I\geqslant c_1r^2$. The good-triangle strain estimate
+bounds $I$ by the real pair sum in $D_{3r}(z)$ times an absolute
+constant: each contributing triangle has bounded area and diameter,
+and each edge is counted at most twice. All its endpoints lie in
+$Q_{3r}(z)$. The unconditional energetic-box tail at a fixed positive
+area density gives the claim, even as an outer probability. For $m$
+prescribed centers separated by $27r$ in supremum norm, with admissible
+bulk collars, the same inclusion and joint box bound give
+$\exp(-c\beta m r^2)$. No counting of the possible disk coverings
+enters this estimate.
+
+Along the dyadic scales $r=2^j r_0$ about a given bulk center the union
+over all admissible scales $j\geqslant0$ therefore costs at most
+$2\exp(-c\beta r_0^2)$ after increasing $r_0$. This localization
+covers nonidentity rotational holonomy modulo $\pi/3$ in the sense
+$S\in C_6\setminus\{I_2\}$ (the frame itself changes by a nonzero
+multiple of $\pi/3$ modulo $2\pi$). Purely translational holonomy
+can persist at logarithmic energy. The remaining probabilistic issue
+is the abundance of configurations carrying enough signed Burgers
+charge to screen the rotation, or carrying translational slip alone.
 \bibliographystyle{plain}
 \bibliography{tilt_boundary}
 \end{document}

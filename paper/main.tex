@@ -48,10 +48,8 @@ Universit\'e Paris Cit\'e, Paris, France}
 \date{\today}
 
 \begin{abstract}
-In this work, I present a self-contained theory of the planar Coulomb gas at every positive temperature
-and at zero temperature: local laws, hyperuniformity, stationary bulk limits,
-perimeter-order variance, number rigidity, Gaussian free field fluctuations, the
-free-energy expansion, the Lebl\'e--Serfaty principle, and crystallization on
+In this work, I present a self-contained theory of the planar Coulomb gas at every positive temperature: local laws, hyperuniformity, stationary bulk limits,
+perimeter-order variance, number rigidity, Gaussian free field fluctuations, the free-energy expansion, the Lebl\'e--Serfaty principle, and crystallization on
 rotated triangular lattices for $\beta=\infty$, recently proved by OpenAI. The arguments are mostly elementary, except for the proof of the triangular
 Gaussian minorant, which is presented in Appendix~\ref{app:minorant}. 
 \end{abstract}
@@ -74,27 +72,15 @@ Gaussian minorant, which is presented in Appendix~\ref{app:minorant}.
 \section{Introduction}\label{sec:intro}
 
 \subsection{What is a planar Coulomb gas?}
-Place $N$ points $x_1,\ldots,x_N$ inside the planar disk
-$\Sigma_N = B(0,\sqrt{N/\pi}) \subset \R^2$. Because the area of $\Sigma_N$ is
-equal to $N$, the typical spacing between neighboring points is of order one. If
-the points were drawn independently and uniformly in $\Sigma_N$, we would see a
-familiar Poisson cloud: particles would clump and leave empty pockets at random,
-and the number of points inside a large disk $B(x,R) \subset \Sigma_N$ would
-have both mean and variance equal to $\pi R^2$, proportional to the \emph{area}.
+Place $N$ points $x_1,\ldots,x_N$ inside the planar disk $\Sigma_N = B(0,\sqrt{N/\pi}) \subset \R^2$. Because the area of $\Sigma_N$ is $N$, the typical spacing between neighboring points is of order one. If the points had been drawn independently and uniformly in $\Sigma_N$, we would see a Poisson cloud, which is totally disorganized, and in which thenumber of points inside a large disk $B(x,R) \subset \Sigma_N$ would have both mean and variance proportional to the area $\pi R^2$. 
 
-Suppose instead that every pair of particles repels through the two-dimensional
-logarithmic potential $g(x) = -\log|x|$. This is the fundamental solution of the
-Laplacian in the plane, satisfying $-\Delta g = 2\pi\delta_0$ in the sense of
-distributions, so it describes genuine two-dimensional electrostatics rather
-than three-dimensional charges confined to a sheet. Left to themselves, the $N$
-charges would immediately flee to the boundary $\partial\Sigma_N$. To hold them
-across $\Sigma_N$ at unit density, I immerse them in a uniform neutralizing
-background of density one on $\Sigma_N$, of total charge $N$.
+Suppose instead that every pair of particles repels through the two-dimensional logarithmic potential $g(x) = -\log|x|$. This is the fundamental solution of the Laplacian in the plane, satisfying $-\Delta g = 2\pi\delta_0$ in the sense of distributions, so it describes genuine two-dimensional electrostatics\footnote{Rather
+than three-dimensional charges confined to a sheet.}. Left free to move, the $N$ charges would immediately flee to the boundary $\partial\Sigma_N$. To keep them
+inside $\Sigma_N$ and ensure that the intensity is 1, we immerse them in a uniform neutralizing background of density one on $\Sigma_N$, of total charge $N$.
 
 Write the empirical point measure and the neutral signed charge fluctuation as
 \[
-  X_N = \sum_{i=1}^N \delta_{x_i},
-  \qquad \nu_N = X_N - \mathbf{1}_{\Sigma_N}\,dx.
+  X_N = \sum_{i=1}^N \delta_{x_i}, \qquad \nu_N = X_N - \mathbf{1}_{\Sigma_N}dx.
 \]
 The \emph{Coulomb energy} of a configuration $X = (x_1,\ldots,x_N) \in \Sigma_N^N$
 is the electrostatic interaction energy of $\nu_N$ with the infinite diagonal
@@ -105,55 +91,38 @@ self-energies removed:
             - \sum_{i=1}^N (g * \mathbf{1}_{\Sigma_N})(x_i)
             + \frac12 \iint_{\Sigma_N^2} g(x-y)\,dx\,dy.
 \end{align*}
-By Newton's shell theorem, $(g * \mathbf{1}_{\Sigma_N})(x)$ equals
-$-\frac{\pi}{2}|x|^2$ plus an additive constant inside $\Sigma_N$, so the
-neutralizing background acts as a quadratic confining well
-$\frac{\pi}{2}\sum_{i=1}^N |x_i|^2$.
+Newton's circle theorem (see Appendix \ref{app:tools}) says that $(g * \mathbf{1}_{\Sigma_N })(x)=-\frac{\pi}{2}|x|^2 + \mathrm{constant}$ inside $\Sigma_N$, so the
+neutralizing background acts as a quadratic confining well $\frac{\pi}{2} \sum_{i=1}^N |x_i|^2$.
 
-At a fixed inverse temperature $\beta > 0$, the \emph{planar Coulomb gas} (often
-called the two-dimensional one-component plasma, or jellium) is the random
-configuration $X = (x_1,\ldots,x_N)$ on $\Sigma_N^N$ with Gibbs density
+At a fixed inverse temperature $\beta > 0$, the \emph{planar Coulomb gas} (also called the two-dimensional one-component plasma, or jellium) is the random
+configuration $X = (x_1,\ldots,x_N)$ on $\Sigma_N^N$ whose Gibbs density inside $\Sigma_N^N$ is given by
 \[
   p_N(X) = \frac{1}{Z_{N,\beta}}\,e^{-\beta H_N(X)}
          \propto \biggl(\prod_{1 \leqslant i < j \leqslant N} |x_i - x_j|^\beta\biggr)
          \exp\biggl(-\frac{\pi\beta}{2}\sum_{i=1}^N |x_i|^2\biggr),
 \]
-extended by zero outside $\Sigma_N^N$, where $Z_{N,\beta} = \int_{\Sigma_N^N} e^{-\beta H_N(X)}\,dX$
+where $Z_{N,\beta} = \int_{\Sigma_N^N} e^{-\beta H_N(X)}\,dX$
 is the canonical partition function. Particle coincidences carry zero
-probability. At the special inverse temperature $\beta = 2$, this law coincides
-(up to the hard wall at $\partial\Sigma_N$) with
-the complex Ginibre ensemble of eigenvalues of non-Hermitian Gaussian random
-matrices, where determinantal formulas make exact computations possible. For
-general $\beta > 0$, every algebraic miracle disappears.
+probability. At the special inverse temperature $\beta = 2$, this law coincides with
+the complex Ginibre ensemble of eigenvalues of non-Hermitian Gaussian random matrices, where we have access to exact determinantal formulas (see \cite{mehta} or \cite{djalil_post} for an accessible introduction). However, for general $\beta > 0$, there seem to be no known algebraic miracle.
 
-\subsection{Multiscale order and aim of the paper}
-Despite the absence of integrable structure away from $\beta = 2$, the
-long-range logarithmic repulsion forces the gas into a remarkably rigid
-multiscale hierarchy across every positive temperature:
+
+Despite the absence of integrable structure away from $\beta = 2$, the long-range logarithmic repulsion forces the gas into a remarkably rigid multiscale hierarchy across positive temperatures:
 \begin{itemize}
   \item \emph{Under a microscope}, particles repel algebraically at short
   distances, empty pockets of radius $R$ are suppressed like $e^{-c R^4}$
-  rather than the Poissonian $e^{-c R^2}$, and the local electrostatic energy
-  inside any bulk square of side $2R$ stays proportional to its area $R^2$.
+  rather than $e^{-c R^2}$ (the rate in the Poisson case), and the local electrostatic energy inside any bulk square of side $2R$ stays proportional to its area $R^2$.
   \item \emph{On large windows}, positive and negative charge fluctuations
   screen one another so effectively that the variance of the particle count in a
-  disk $B(x,R)$ drops strictly below the area (\emph{hyperuniformity}), reaches
-  the optimal \emph{perimeter} scaling $O(R)$ in every infinite-volume bulk
-  limit, and allows the exterior configuration outside any bounded region to
-  determine the exact integer number of hidden particles inside (\emph{number
-  rigidity}).
+  disk $B(x,R)$ drops strictly below the area (\emph{hyperuniformity}), reaches the optimal \emph{perimeter} scaling $O(R)$ in every infinite-volume bulk limit, and allows the exterior configuration outside any bounded region to  determine the exact number of particles inside (this is called \emph{number rigidity}).
   \item \emph{Against smooth test profiles}, blurring the sharp boundary of a
   window cancels even the perimeter fluctuations, leaving a scale-invariant
   $O(1)$ variance whose limit law is governed by the massless planar
   \emph{Gaussian Free Field}.
   \item \emph{At the global thermodynamic scale}, the partition function and
-  empirical point process obey an exact microscopic variational principle
-  balancing expected renormalized Coulomb energy against specific relative
-  entropy. Sending $\beta \to \infty$ erases thermal entropy and concentrates
-  the gas onto global minimizers of the renormalized energy---the exact
-  statistical-mechanical bridge to \emph{crystallization} onto the Abrikosov
-  triangular lattice.
+  empirical point process obey an exact variational principle: the equilibria need to balance the ``infinite Coulomb energy’’ (which asks for rigid configurations) and    usual entropy (which asks for more disorder). Sending $\beta \to \infty$ erases the entropy term and concentrates the gas onto global minimizers of the energy: this is what we call the \emph{crystallization phenomenon} onto the triangular lattice.
 \end{itemize}
+
 
 Over the past five decades, and especially since 2015, these features were
 established in landmark works of Lieb--Narnhofer~\cite{LN} and
@@ -168,16 +137,27 @@ stationarity, and rigidity), Ghosh--Peres~\cite{GP} and
 Lachi\`eze-Rey~\cite{LR,LRrig} (exterior reconstruction and spectral variance
 transfer), and most recently OpenAI~\cite{OpenAI-atomic,OpenAI-coul,OpenAI-heat}
 (universal optimality of the triangular lattice and the Sandier--Serfaty
-conjecture).
+conjecture). We refer to \cite{lewin} for an early survey on the crystallization conjecture, and \cite{PS} for the link with the Cohn-Kumar conjecture. 
 
-In the existing literature, however, assembling this picture requires navigating
-hundreds of pages of technical PDE screening constructions, anisotropic
-transport expansions, and multi-scale bootstrap machineries spread across many
-papers. We make no priority claim for the main theorems below. Our goal is
-instead to build a short, completely self-contained, conceptual theory from
-first principles---including a self-contained proof of OpenAI's sharp Gaussian
-minorant in Appendix~\ref{app:minorant} and its application to
-zero-temperature crystallization---driven by five elementary ideas:
+\subsection{Aim of this work and personnal comments}
+
+
+In this existing literature, I was always discouraged by the fact that assembling the global picture required navigating hundreds of pages of technical constructions like PDE screening, anisotropic expansions, multi-scale bootstrap machineries… all of which are spread across many long papers\footnote{This is not something specificly tied with the Coulomb gas litterature, but rather a general side effect of the ancient way of doing mathematics.}.  In this project, my goal was thus to build a short, completely self-contained and readable theory from first principles. Shall I have started such a project a few years (or months!) earlier, I would have read a lot of the papers mentioned above. But times have changed. \textbf{I must confess that in the preparation of this work, I did not read a single published paper on the Coulomb gas}. 
+
+That was also some kind of an experimental self-imposed constraint\footnote{And I usually love reading good papers as much as I hate reading badly written ones. }: I wanted to rely on AI systems only, to see how much comprehension I could squeeze out of them. AI helped me navigate onto the existing results, exposed the proofs for me, helped me simplify everything. It was incredible. I would never have been able to grasp (or at least, believe to grasp) so many deep results alone. The help of fellow human researchers would have been more enjoyable in conveying the ideas and the proofs, but in the end, diving into some level of technical detail would have been necessary, and almost impossible for me without spending hours and hours on complicated papers.  This survey work would not have been possible in reasonable time, as it is now, without AI.  
+
+However, I also do not think that this work would have been possible ``in a single prompt'' and without too much human interactions, at least not at the level of detail and quality of writing which I aimed for. I spent a few weeks reading and reworking the parts, reorganizing the exposition, polishing the writing\footnote{I must say that the Gemini models, especially Neon and Carbon, are notably better at writing than Claude or Astra. }, cutting some stuff and expanding others. 
+
+
+This document also includes a self-contained proof of OpenAI's sharp Gaussian minorant in Appendix~\ref{app:minorant}, with its breakthrough consequence regarding zero-temperature crystallization. Again, I did not read the three OpenAI papers on this topic. I did not read a single line from them. They look complicated. I suspect that the models I work with, after several rounds of edits and questions, were able to somehow simplify the proof, but I cannot compare with the original proof---and as you can notice at a glance on Appendix \ref{app:minorant}, the ``Fourier'' part of the proof is still very intricate. I am 100\% sure that I currently\footnote{\today} do \emph{NOT} have fully understood it, but I am working on it. 
+
+Anyways, the results presented here are not new, but some proofs might marginally be. Everybody knows that the proofs of many results in the litterature, written by humans in the preceding decades, are inefficient and contain a lot of undetected redundancies. AI is superhuman in solving these inefficiencies. It seems that some arguments in this work are simpler than their published counterparts, or better exposed, and I hope that the (agentic) readers of this document will enjoy them. 
+
+I asked the agents to write a comparison section with the original proofs, in Section \ref{sec:comparison} at page \pageref{sec:comparison}. I cannot guarantee that everything written here is sound, because I did not read the papers. However, I have even more confidence in Claude, Astra and Gemini, than in the authors of these original papers who, in spite of their vast experience and creativity, are only humans, after all. 
+
+
+
+The proof of the main theorems is driven by five elementary ideas:
 \begin{enumerate}
   \item \emph{Local radial resampling.} Newton's circle identity turns
   independent radial displacements into energy gains for close pairs.
@@ -682,7 +662,7 @@ Hessian vanishes at the origin. Plancherel's theorem then bounds the sum of
 the squared Gaussian approximation errors over every finite sequence of
 doubling scales. Section~\ref{sec:further} discusses the remaining open problems.
 
-\subsection{Comparison with the literature and sources of compression}
+\subsection{Comparison with the literature and sources of compression}\label{sec:comparison}
 I make no priority claim for the main theorems of this paper. Every major result
 here builds on landmark ideas from the literature: Swiss-cheese disk
 superadditivity for the thermodynamic limit goes back to
