@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper,oneside]{amsart}
 \usepackage[left=2.3cm,right=2.3cm,top=2.15cm,bottom=2.1cm]{geometry}
-\usepackage{setspace,amssymb,mathrsfs,microtype,graphicx}
+\usepackage{setspace,amssymb,mathrsfs,microtype,graphicx, soul}
 \setstretch{1.01}
 \usepackage{xcolor}
 \definecolor{LinkBlue}{RGB}{0,92,170}
@@ -48,16 +48,13 @@ Universit\'e Paris Cit\'e, Paris, France}
 \date{\today}
 
 \begin{abstract}
-In this work, I present a self-contained theory of the planar Coulomb gas at every positive temperature: local laws, hyperuniformity, stationary bulk limits,
-perimeter-order variance, number rigidity, Gaussian free field fluctuations, the free-energy expansion, the Lebl\'e--Serfaty principle, and crystallization on
-rotated triangular lattices for $\beta=\infty$, recently proved by OpenAI. The arguments are mostly elementary, except for the proof of the triangular
-Gaussian minorant, which is presented in Appendix~\ref{app:minorant}. 
+In this work, I present a self-contained theory of the planar Coulomb gas at every positive temperature: local laws, hyperuniformity, stationary bulk limits, perimeter-order variance, number rigidity, Gaussian free field fluctuations, the free-energy expansion, the Lebl\'e--Serfaty principle, and crystallization on rotated triangular lattices for $\beta=\infty$, recently proved by OpenAI. The arguments are mostly elementary, except for the proof of the triangular Gaussian minorant, which is presented in Appendix~\ref{app:minorant}. 
 \end{abstract}
 \maketitle
 
 \vspace{-1.5em}
 \begin{center}
-\includegraphics[width=0.84\textwidth]{couv.png}
+\includegraphics[width=\textwidth]{../illustrations/out/coulomb50-levels.pdf}
 \end{center}
 
 \vspace{-1.1em}
@@ -142,9 +139,9 @@ conjecture). We refer to \cite{lewin} for an early survey on the crystallization
 \subsection{Aim of this work and personnal comments}
 
 
-In this existing literature, I was always discouraged by the fact that assembling the global picture required navigating hundreds of pages of technical constructions like PDE screening, anisotropic expansions, multi-scale bootstrap machineries… all of which are spread across many long papers\footnote{This is not something specificly tied with the Coulomb gas litterature, but rather a general side effect of the ancient way of doing mathematics.}.  In this project, my goal was thus to build a short, completely self-contained and readable theory from first principles. Shall I have started such a project a few years (or months!) earlier, I would have read a lot of the papers mentioned above. But times have changed. \textbf{I must confess that in the preparation of this work, I did not read a single published paper on the Coulomb gas}. 
+In this existing literature, I was always discouraged by the fact that assembling the global picture required navigating hundreds of pages of technical constructions like PDE screening, anisotropic expansions, multi-scale bootstrap machineries… all of which are spread across many long papers\footnote{This is not something specificly tied with the Coulomb gas litterature, but rather a general side effect of the ancient way of doing mathematics.}.  In this project, my goal was thus to build a short, completely self-contained and readable theory from first principles. Shall I have started such a project a few years (or months!) earlier, I would have read a lot of the papers mentioned above. But times have changed. \ul{I must confess that in the preparation of this work, I did not read a single published paper on the Coulomb gas}. 
 
-That was also some kind of an experimental self-imposed constraint\footnote{And I usually love reading good papers as much as I hate reading badly written ones. }: I wanted to rely on AI systems only, to see how much comprehension I could squeeze out of them. AI helped me navigate onto the existing results, exposed the proofs for me, helped me simplify everything. It was incredible. I would never have been able to grasp (or at least, believe to grasp) so many deep results alone. The help of fellow human researchers would have been more enjoyable in conveying the ideas and the proofs, but in the end, diving into some level of technical detail would have been necessary, and almost impossible for me without spending hours and hours on complicated papers.  This survey work would not have been possible in reasonable time, as it is now, without AI.  
+That was also some kind of an experimental self-imposed constraint: I wanted to rely on AI systems only, to see how much comprehension I could squeeze out of them. AI helped me navigate onto the existing results, exposed the proofs for me, helped me simplify everything. It was incredible. I would never have been able to grasp (or at least, believe to grasp) so many deep results alone. The help of fellow human researchers would have been more enjoyable in conveying the ideas and the proofs, but in the end, diving into some level of technical detail would have been necessary, and almost impossible for me without spending hours and hours on complicated papers.  This survey work would not have been possible in reasonable time, as it is now, without AI.  
 
 However, I also do not think that this work would have been possible ``in a single prompt'' and without too much human interactions, at least not at the level of detail and quality of writing which I aimed for. I spent a few weeks reading and reworking the parts, reorganizing the exposition, polishing the writing\footnote{I must say that the Gemini models, especially Neon and Carbon, are notably better at writing than Claude or Astra. }, cutting some stuff and expanding others. 
 
@@ -156,7 +153,7 @@ Anyways, the results presented here are not new, but some proofs might marginall
 I asked the agents to write a comparison section with the original proofs, in Section \ref{sec:comparison} at page \pageref{sec:comparison}. I cannot guarantee that everything written here is sound, because I did not read the papers. However, I have even more confidence in Claude, Astra and Gemini, than in the authors of these original papers who, in spite of their vast experience and creativity, are only humans, after all. 
 
 
-
+\subsection{A bird’s eye view on the proofs}
 The proof of the main theorems is driven by five elementary ideas:
 \begin{enumerate}
   \item \emph{Local radial resampling.} Newton's circle identity turns
@@ -173,13 +170,12 @@ The proof of the main theorems is driven by five elementary ideas:
   measure $\mathscr{S}_N$ and flattening stream functions on nearest-neighbor
   disks reduce all variational estimates to local energy bounds and yield
   Gaussian Free Field convergence by summing the stress estimate over separated scales.
-  \item \emph{Flow differentiation without conditioning:} Differentiating scalar
-  expectations directly along volume-preserving flows localized on logarithmic
-  annuli proves bulk stationarity and finite-volume hyperuniformity without ever
-  constructing conditional Gibbs measures.
+  \item \emph{Flow differentiation without conditioning:} Differentiating scalar expectations directly along volume-preserving flows localized on logarithmic annuli proves bulk stationarity and finite-volume hyperuniformity without ever constructing conditional Gibbs measures.
 \end{enumerate}
 
+%\subsection{AI disclosure}All the available frontier AI models on the consumer market in November 2026 were used in this work: Fable, Astra, Gemini, Grok. Blame the human author for the opinions and the intention, but the mathematics contained in this project owes allegiance to no one.
 
+%\subsection{Acknowledgements}This work was carried out while its human author was visiting the Centre de Mathématiques Appliquées at École Polytechnique. 
 
 \section{Main results}\label{sec:results}
 
@@ -2455,23 +2451,18 @@ finite-volume fluctuations, global thermodynamics, and crystallization.
 \appendix
 \section{Spectral transfer from one smooth statistic}\label{app:spectral}
 
-For a stationary point process $X$ with finite local second moments, write
-$S$ for its covariance spectral measure. The Fourier representation of the
-covariance (Bochner's theorem) reads
+
+In this appendix, we extract some facts on the spectral statistics of stationary point processes. The presentation is inspired by \cite{LRsurvey}. Let $X$ be a stationary point process $X$ with finite local second moments; write $S$ for its covariance spectral measure. The Fourier representation of the covariance of the linear statistic $X(f) = \sum_{x\in X}f(x)$ for a Schwartz function $f$ is
 \begin{equation}\label{eq:spectralrep}
  \Var(X(f))=\int |\widehat f(k)|^2\,dS(k),\qquad
  \widehat f(k)=\int e^{-ik\cdot x}f(x)\,dx .
 \end{equation}
-Here $f$ may be any Schwartz function. Two facts will also serve
-Section~\ref{sec:variational} and Appendix~\ref{app:palm}.
-First, $S$ has uniformly bounded mass on unit balls. Indeed, for a
-nonnegative smooth bump $\varphi$ of positive integral, applying
-\eqref{eq:spectralrep} to $e^{iz\cdot x}\varphi(x)$ bounds
-$\int|\widehat\varphi(k-z)|^2\,dS(k)$ by $\E[X(\varphi)^2]$, uniformly
+This is known as Bochner's theorem. Two facts will be used in Section \ref{sec:variational} and Appendix \ref{app:palm}.
+First, $S$ has uniformly bounded mass on unit balls. Indeed, for a nonnegative smooth bump $\varphi$ of positive integral, applying
+\eqref{eq:spectralrep} to $e^{iz\cdot x}\varphi(x)$ bounds $\int|\widehat\varphi(k-z)|^2\,dS(k)$ by $\E[X(\varphi)^2]$, uniformly
 in $z$. Since $|\widehat\varphi|$ is bounded below near zero, a finite
 cover gives the claim. Second, at unit intensity the same covariance in
-displacement coordinates is $\delta_0+D-dx$. In particular, for real even
-Schwartz $f$,
+displacement coordinates is $\delta_0+D-dx$. In particular, for real even Schwartz $f$,
 \begin{equation}\label{eq:palm-cov}
  f(0)+D(f)-\int f=\int\widehat f(k)\,dS(k).
 \end{equation}

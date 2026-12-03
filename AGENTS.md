@@ -29,11 +29,11 @@ x = todo
 - [o] microscopic local laws
 - [o] hyperuniformity
 - [o] number rigidity
-- [-] GFF
-- [-] free energy expansion and Leblé-Serfaty
+- [o] GFF
+- [o] free energy and Leblé-Serfaty
 - [x] DLR and existence / uniqueness of bulk limits
 - [x] finite-volume perimeter-order variance
-- [x] crystallization as beta = infty
+- [o] crystallization as beta = infty
 - [x] crystallization phase transition
 
 ## WRITING
