@@ -7,6 +7,9 @@ pages:
     - mkdir -p public
     - cp site/index.html site/simulation.html site/style.css public/
     - cp paper/main.pdf public/main.pdf
+    - cp docs/OpenAI-Universal-optimality-of-the-triangular-lattice-September-23-2026.pdf public/openai-universal.pdf
+    - cp docs/OpenAI-Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026.pdf public/openai-coulomb.pdf
+    - cp docs/OpenAI-An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026.pdf public/openai-atomic.pdf
   pages: true
   artifacts:
     paths:
