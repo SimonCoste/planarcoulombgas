@@ -5,7 +5,7 @@ pages:
   image: busybox
   script:
     - mkdir -p public
-    - cp site/index.html site/style.css public/
+    - cp site/index.html site/simulation.html site/style.css public/
     - cp paper/main.pdf public/main.pdf
   pages: true
   artifacts:

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>the coulomb gas</title>
+  <title>the planar coulomb gas</title>
   <meta name="description" content="A self-contained theory of the planar Coulomb gas.">
   <meta name="author" content="Simon Coste">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,44 +14,36 @@
 </head>
 <body>
   <main>
-    <h1>the coulomb gas</h1>
+    <h1>the planar coulomb gas</h1>
 
     <p>
-      I am writing a self-contained theory of the planar Coulomb gas.
-      The properties of the gas have been proved, most of them since 2015,
-      but the papers are long and the arguments sit under several layers of
-      technical machinery. The aim is one text, short enough to read, in which
-      every feature is derived from a few elementary ideas.
+      I am writing a self-contained theory of the planar Coulomb gas, the « 2DOCP ».
+      Many properties of the 2DOCP have been proved in a long line of research which started around 2015, by researchers like Sylvia Serfaty, Thomas Leblé, Scott Armstrong, Jeanne Boursier, Eric Thoma, Roland Bauerschmidt, Subhro Ghosh, Raphaël Lachièze-Rey, Mircea Petrache, and many others, but not me. </p>
+
+      <p>
+      The papers are long, arduous, and the arguments often sit under incremental layers of
+      technical machinery which was not efficiently accessible. 
+      
+      <p>With the unapologetic help of my herd of AI agents, I am currently working on unifying, simplifying, and streamlining the arguments for the 2DOCP.</p>
+      
+      <p>I think I managed to make good progresses. First, from a purely personal point of view, I understandood things that I only knew vaguely before without having had the courage to read the true proofs. Second, I am refining this final « overview paper » which is about 40 pages long, and which proves from first principles, in a self-contained and (hopefully) readable presentation, nearly all the important results on the 2DOCP:
+      <ul>
+        <li>Local laws, </li>
+        <li>Hyperuniformity and 
+          Number rigidity</li>
+        <li>Fluctuations governed by the Gaussian free field</li>
+        <li>The free-energy expansion,</li>
+        <li>The Leblé–Serfaty principle,</li>
+        <li>Crystallization on the triangular lattice at zero temperature.</li>
+      </ul>
+      This last result, in particular, was a major breakthough done by the internal OpenAI model and revealed in the « 6/10 dump ». The other ones can be found in at least 5 different papers, each of them more than 50 pages long. My agents found many ways to reorganize all the technical bricks needed for the proofs, and in many cases, found simpler and more elegant proofs than the original ones. The good proof of a mathematical result is not often the shortest one, but I think I managed to find a good compromise between human readability, formal completeness, and significance. 
     </p>
 
-    <p>
-      Place \(N\) points in the disk of area \(N\), so that the typical spacing
-      is of order one. Each pair repels through the logarithmic potential
-      \(-\log|x|\), and a uniform background of opposite charge holds the cloud
-      at density one. At inverse temperature \(\beta > 0\), a configuration
-      \(X\) is drawn from the Gibbs measure
-    </p>
+    <p>The overall goal of this project is to pave the way to the full proof of the crystallization conjecture in two dimensions. I think that, for the AI agents too, having a complete and principled presentation of the whole litterature will prove useful. </p>
 
-    \[
-      p_N(X) = \frac{1}{Z_{N,\beta}} \exp\bigl(-\beta H_N(X)\bigr),
-    \]
+    <p> The Lean formalization is being done and will soon be available. </p>
 
-    <p>
-      where \(H_N\) is the Coulomb energy of the points against that background.
-      At \(\beta = 2\) this law is the Ginibre ensemble. For every other
-      temperature the exact formulas disappear, and the repulsion alone has to
-      account for the order.
-    </p>
-
-    <p>
-      The paper follows that order across scales: microscopic local laws,
-      hyperuniformity, number rigidity, fluctuations governed by the Gaussian
-      free field, the free-energy expansion and the Leblé–Serfaty principle,
-      and crystallization on the triangular lattice at zero temperature,
-      \(\beta = \infty\).
-    </p>
-
-    <p class="paper"><a href="main.pdf">the paper</a></p>
+    <p class="paper"><a href="main.pdf">the paper</a><a href="simulation.html">simulation</a></p>
 
     <footer>
       <p>

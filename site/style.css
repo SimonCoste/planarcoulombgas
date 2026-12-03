@@ -1,9 +1,10 @@
 :root {
-  --bg: #f3f0e8;
-  --ink: #1c1916;
-  --muted: #6a635b;
-  --link: #243c4f;
-  --rule: #d4cdc2;
+  --bg: #ffffff;
+  --ink: #4e1010;
+  --link: #4e1010;
+  --rule: #ead8d8;
+  --dot: #eeebeb;
+  --lattice: 34px;
 }
 
 * {
@@ -21,31 +22,61 @@ body {
   font-family: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   font-optical-sizing: auto;
   font-weight: 400;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: 180vmax;
+  height: 180vmax;
+  transform: translate(-50%, -50%) rotate(11deg);
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--dot) 3.8px, transparent 4.05px),
+    radial-gradient(circle, var(--dot) 3.8px, transparent 4.05px);
+  background-size: var(--lattice) calc(var(--lattice) * 1.7320508);
+  background-position: 0 0, calc(var(--lattice) / 2) calc(var(--lattice) * 0.8660254);
+}
+
 ::selection {
-  background: #e3d9c6;
+  background: #f0d4d4;
+  color: var(--ink);
 }
 
 main {
-  max-width: 38rem;
+  position: relative;
+  z-index: 1;
+  max-width: 98.8rem;
   margin: 0 auto;
-  padding: 14vh 1.5rem 5rem;
+  padding: 3.25rem 1.5rem 5rem;
 }
 
 h1 {
   margin: 0 0 2.4rem;
   font-weight: 560;
-  font-size: 2.05rem;
+  font-size: 2.25rem;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  color: var(--ink);
 }
 
 p {
   margin: 0 0 1.15rem;
+}
+
+ul {
+  margin: 0.35rem 0 1.15rem;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin: 0.15rem 0;
 }
 
 a {
@@ -58,6 +89,11 @@ a:hover {
   text-decoration-thickness: 1.5px;
 }
 
+.katex,
+.katex-display {
+  color: var(--ink);
+}
+
 .katex-display {
   margin: 1.35rem 0 1.45rem;
   overflow-x: auto;
@@ -66,7 +102,7 @@ a:hover {
 
 .paper {
   margin: 2.6rem 0 0;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
 }
 
 .paper a {
@@ -75,12 +111,66 @@ a:hover {
   padding-bottom: 0.08em;
 }
 
+.paper a + a {
+  margin-left: 1.75rem;
+}
+
+.stage {
+  max-width: 42rem;
+  margin: 1.6rem auto 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #fff;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+
+button.text {
+  font: inherit;
+  font-size: 1.15rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--link);
+  padding: 0 0 0.08em;
+  cursor: pointer;
+}
+
+.readout {
+  margin: 0.75rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
 footer {
   margin-top: 3.4rem;
   padding-top: 1.3rem;
   border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.95rem;
+  color: var(--ink);
+  font-size: 1.05rem;
   line-height: 1.5;
 }
 
@@ -94,10 +184,10 @@ footer a {
 
 @media (max-width: 40rem) {
   main {
-    padding-top: 4.5rem;
+    padding-top: 2.25rem;
   }
 
   h1 {
-    font-size: 1.75rem;
+    font-size: 1.9rem;
   }
 }
