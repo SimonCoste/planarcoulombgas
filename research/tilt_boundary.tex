@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Charge transport at a small-angle Coulomb grain boundary}
+\author{Research log for the Coulomb m\'enagerie}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+I test a straight junction of two reflected triangular grains. Two
+explicit Fourier coefficients detect a charge imbalance of order the
+period length for every tangential registry. The infrared energy bound
+in the melting manuscript then gives an area-order excess. Approaching
+surface order in this family requires total particle transport of order
+at least the area.
+An enlargement of disks around defects gives a logarithmic lower bound
+when the collar width grows. Comparing relative lattice translations
+gives a second lower bound proportional to the length divided by the width.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{A commensurate pair of walls}
+Let $a=(2/\sqrt3)^{1/2}$ and let $u,v$ be primitive triangular
+basis vectors of length $a$ at angle $\pi/3$. For integer $n\geqslant2$
+take $nu+v$ horizontal, and orient the vertical coordinate so that
+$u$ has positive height. Set
+\[
+ D=n^2+n+1,\quad L=a\sqrt D,\quad s=(n+1/2)/D,\quad K=2D.
+\]
+The two generators $nu+v,u$ are a lattice basis. In our coordinates
+they equal $(L,0)$ and $(Ls,1/L)$, since their parallelogram has area
+one. On a rectangular torus of periods $L,2K/L$ put $K$ points
+\[
+ x_j=(Lsj,(j+1/2)/L),\qquad 0\leqslant j<K,
+\]
+in the upper half. In the lower half put their reflections in the
+horizontal axis translated by $(L\tau,0)$, with $\tau$ arbitrary.
+Write $X$ for the union. There are $M=2K$ points in area $M$.
+The grain angle is $2\arctan(\sqrt3/(2n+1))$ modulo triangular
+symmetries. Each of the two straight interfaces has length $L$.
+
+\begin{proposition}
+Write $A_Y(k)=\sum_{y\in Y}\exp(2\pi i k\cdot y)$, and set
+$k_h=(h/L,L/(2K))$ for $h=1,2$. There is an absolute $c>0$ such
+that for all sufficiently large $n$ and every $\tau$,
+\[
+ \max_{h=1,2}|A_X(k_h)|\geqslant c n.
+\]
+Consequently, under the infrared minorant of the companion manuscript
+\emph{melting.tex}, the excess $H_T(X)-Mw_\triangle$ is at least $c' n^2$.
+\end{proposition}
+\begin{proof}
+Put $e(t)=\exp(2\pi i t)$. Summing first over the upper rows and then
+over the lower ones gives
+\[
+ A_X(k_h)=
+ \frac{2e(1/(4K))}{1-e(hs+1/(2K))}
+ + e(h\tau)\frac{2e(-1/(4K))}{1-e(hs-1/(2K))}.
+\]
+Indeed $K s=2n+1$, so both geometric numerators equal two.
+For each of our two values of $h$, $hs=h/n+O(n^{-2})$.
+Expansion of the two denominators gives, uniformly in the registry,
+\[
+ n^{-1} A_X(k_h)=\frac{i}{\pi h}\big(1+e(h\tau)\big)+O(n^{-1}).
+\]
+For $|z|=1$ either $|1+z|\geqslant1$ or
+$\operatorname{Re}z<-1/2$, in which case $|1+z^2|=2|\operatorname{Re}z|>1$.
+This proves the first assertion. The Fourier decomposition in the
+proof of the universal pointwise minorant in \emph{melting.tex} bounds
+the excess below by $M^{-1}m(k)|A_X(k)|^2$ for each nonzero reciprocal
+vector, with $m(k)=1/(4\pi |k|^2)+O(1)$ as $k\to0$. Here
+$M|k_h|^2$ is bounded above and below by absolute positive constants.
+\end{proof}
+
+\section{How far the screening charge must travel}
+Let $Y$ have the same number of particles, and write $B(X,Y)$ for
+the minimum, over bijections between particles, of the sum of torus
+distances. The Lipschitz bound for each exponential gives
+\[
+ |A_X(k)-A_Y(k)|\leqslant 2\pi |k| B(X,Y).
+\]
+Thus any sequence with $H_T(Y)-Mw_\triangle=o(n^2)$ requires
+$B(X,Y)\geqslant c''n^2$ eventually. Indeed, the same infrared
+bound gives $|A_Y(k_h)|=o(n)$ for both modes. In particular a collar
+repair moving $O(n)$ particles requires average travel of order $n$
+among those particles. The statement concerns the distance between
+the specified configurations and allows arbitrary relabeling.
+
+\section{Optimal energy after reconstruction in a fixed strip}
+Allow all particles within distance $w$ of the two seams to be
+rearranged there, preserving their total count. For fixed $w>10a$ and
+sufficiently large $n$, the infimum of the reconstructed excess lies
+between $c_w L$ and $CL$. Here the lower estimate uses the squared-radius
+slack in the companion \emph{crystallization-exploration.tex},
+equation (integer-slack), namely a positive lower bound by
+$c_d\operatorname{dist}(|x|^2/a^2,\mathbb Z)^2$ for bounded
+separations $0<|x|\leqslant d$. I give the details because in this cell
+the misorientation tends to zero as the inverse interface length.
+
+\begin{proof}
+For the lower bound mark the lower sites $y$ with depths between
+$w+2a$ and $w+3a$ at the seam of height zero. They are consecutive
+reflected row indices, one per row, numbering $aL+O(1)$. For each
+choose an upper lattice site $x$ nearest the point directly above $y$
+at height $w+3a$, using periodic horizontal lifts. Both $x$ and $x+v$
+are fixed, and their distances to $y$ are bounded in terms of $w$.
+Set $q=2v/a^2$. Subtracting the squared distances in units of $a^2$
+gives $1+q\cdot(x-y)$. The value of $q\cdot x$ modulo one is constant
+throughout the upper crystal. Thus the sum of the two pair slacks
+is at least $c_w\sin^2(\pi q\cdot(x-y))$, by the triangle inequality
+for distance modulo one. Distinct marked sites give disjoint lists of
+ordered pairs.
+
+As the lower row index increases, this phase in cycles advances modulo
+one by $2q_y/L$ since $q\cdot u$ is integral. From
+$nu+v=(L,0)$ one has $q_y=-2n/(a^2L)$. Over $aL+O(1)$ indices the
+absolute phase advance tends to $4/a^2=2\sqrt3$.
+The mesh tends to zero. The average of the squared sine is therefore
+bounded below uniformly in the initial phase, by Riemann summation on
+an interval of length tending to $2\sqrt3$. Summing the real slacks
+in the Ewald decomposition proves the lower bound.
+
+For the upper bound keep all full hexagonal lattice cells in each
+grain whose distance from both seams is at least $3a$. At either
+seam the uncovered strip contains the strip of half-width $3a$
+and is contained in the strip of half-width $5a$. Its area is an
+integer. Indeed central inversion about the midpoint of the first
+and last row sites in the upper slab interchanges its two ends and
+preserves its kept cells. The lower slab has the same end areas by
+reflection and translation. Each seam thus receives uncovered area
+equal to the area lost from one whole slab, its integer area $K$
+minus the number of its retained unit cells.
+
+Slice each uncovered strip vertically into consecutive patches of area
+one. Their widths are bounded above and below by positive constants,
+by the two strip inclusions. Place a particle on the seam at the middle
+abscissa of each patch. Each lies inside its patch with a fixed
+clearance from the kept cells and the other new particles. All deleted
+and inserted points lie within the allowed collars. The kept cells
+carry the triangular field of energy $w_\triangle$ per cell with zero
+normal flux on their faces. On each patch use the box divergence
+construction in the proof of the microscopic wall proposition in
+\emph{crystallization-exploration.tex}. The bounded widths give boxes
+of bounded diameter and overlap. The regular parts of the added fields
+are bounded, and the singular radial parts have disjoint supporting
+disks and bounded integral of their magnitude. Thus the trial energy
+is at most the kept-cell energy plus $O(L)$, including its cross terms
+with the $O(L)$ cells touched by boxes. Minimizing over fields proves
+the upper bound.
+\end{proof}
+
+\paragraph{Checkpoint.}
+Along this sequence the unrestricted collar transport needed to reach
+surface order has matching order $L^2$: the construction moves $O(L)$
+particles on a torus of diameter $O(L)$, and the two Fourier modes
+give the reverse inequality. The fixed-width lower bound shows that
+an energy per period of order $\log L$, as suggested by a dilute
+dislocation wall of angle of order $1/L$, requires a growing
+reconstruction width if the exterior grains stay pinned. Controlling
+that regime and its finite-temperature entropy remains open here.
+\section{A logarithmic lower bound uniform in the collar width}
+The logarithmic scale is suggested by the Read--Shockley law in the
+semidiscrete elasticity model of Fortuna, Garroni and Spadaro~\cite{fortuna}.
+Here the microscopic degrees of freedom are the Coulomb particles.
+There is a second way to detect the mismatch. It uses both components
+of the lattice translation acquired by following one horizontal period.
+I use the local crystallinity lemma, single-triangle rigidity estimate,
+and additive local energy $\widetilde{\mathscr E}$ of \emph{melting.tex}.
+In particular $\widetilde{\mathscr E}(T)\leqslant C(H_T-Mw_\triangle)$.
+
+\begin{proposition}
+For the same torus and pinned grains, allow $w\leqslant K/(4L)$.
+Then every reconstruction satisfies
+$H_T(Y)-Mw_\triangle\geqslant c\log L$ for large $n$, uniformly in $w$
+and the registry.
+\end{proposition}
+\begin{proof}
+Call a center hot if its local energy on the disk of radius $R_1$ is
+at least the threshold in the local crystallinity lemma, with fixed
+small goodness tolerance. Choose a maximal disjoint family of such
+disks. If there are $m$ disks and $E=\widetilde{\mathscr E}(T)$, then
+$m\leqslant CE$. Every hot center is within $2R_1$ of a chosen center.
+Outside the disks enlarged to radius $4R_1+10a$, triangles intersecting
+this region are good and incident vertices there have degree six.
+This follows by applying the local lemma at each cold center.
+In particular there are local reference coordinates on the complement:
+develop each physical triangle affinely onto a positively oriented
+equilateral triangle of the reference lattice and continue across
+edges. Around a degree-six vertex continuation closes. On the universal
+cover this gives a continuous piecewise affine map $u$, with transitions
+in $\Gamma\rtimes C_6$, the orientation-preserving lattice symmetry
+group. A closed curve acts on the reference coordinates by such a
+symmetry, its holonomy, defined up to conjugation by the initial chart.
+On an injective region the squared distances of $\nabla u$ from
+$\mathrm{SO}(2)$ integrate to at most $CE$ by the triangle estimate
+and the quadratic bond wells. The same bound holds on a region with a
+bounded number of sheets, since the distances are unchanged by chart
+rotations and each projected triangle occurs with bounded multiplicity.
+
+Here is the local cost needed below. On a defect-free circular annulus
+$r<|x-z|<2r$, $r\geqslant 1$, nonidentity holonomy costs at least a
+constant in the integral of $\operatorname{dist}^2(\nabla u,\mathrm{SO}(2))$.
+Cut the annulus into overlapping angular sectors, using two sectors of
+angle $3\pi/2$ covering it. Choose the branches to agree on one overlap.
+On each sector geometric rigidity~\cite{fjm} and Poincar\'e give a rigid motion
+$A_i(x)=Q_i x+t_i$ with gradient error in $L^2$ at most $C\sqrt I$
+and displacement error at most $Cr\sqrt I$, where $I$ is the integral
+over the annulus. The constants are scale independent by dilation.
+On the first overlap this implies $|Q_1-Q_2|\leqslant C\sqrt I/r$
+and $|A_1-A_2|\leqslant C\sqrt I$ everywhere on the annulus, by
+equivalence of norms on affine functions on the rescaled overlap.
+On the other overlap the branches differ by $g=(S,b)\in\Gamma\rtimes C_6$
+(writing $g(x)=Sx+b$). The gradient comparison gives
+$|Q_1-SQ_2|\leqslant C\sqrt I/r$. If $S\neq I_2$, the discrete
+rotation gap gives $I\geqslant c r^2$. If $S=I_2$, comparison of
+the displacements on this overlap gives $|b|\leqslant C\sqrt I$.
+A nonzero lattice vector has length at least $a$. This proves the
+annular cost in both cases.
+
+Merge the enlarged disks until disjoint, enclosing each touching or
+intersecting pair by one disk of radius the sum of their radii.
+Start with total radius $S_0=(4R_1+10a)m$. If $S_0$ exceeds a small
+fixed multiple of $L$, the core count already proves the claim.
+Otherwise grow all radii at unit logarithmic speed, merging at each
+contact by the same rule, until the total is $\delta L$ for fixed
+sufficiently small $\delta$. All disks and mergers lift isometrically
+to the plane. At the final time there is a horizontal circuit in the
+middle of each pinned slab missing every closed disk: the vertical
+projections have total length at most $2\delta L$, and each pinned
+slab has height at least $K/(2L)$. Choose the circuits with microscopic
+clearance from the free collars, so their crossed triangles belong
+to the exact crystals.
+
+In the upper and lower slabs these circuits have translation
+holonomies which are not conjugate in $\Gamma\rtimes C_6$. Indeed
+their reference vectors, in a frame with first primitive vector
+horizontal, have length $L$ and directions $\pm\arctan(\sqrt3/(2n+1))$
+up to multiples of $\pi/3$. Conjugation of a translation only rotates
+its vector by a multiple of $\pi/3$. If every disk holonomy were
+trivial, the two circuits would have conjugate holonomies: the cylinder
+between them with its disks removed has boundary relation equating
+the two circuits up to conjugacy and products of conjugates of disk
+boundaries. This also excludes $m=0$. One may use arbitrarily close
+outer contours around disks and take a one-sided limit at contact times.
+
+Trace a disk with nonidentity holonomy back through the mergers.
+At each merger at least one child has nonidentity holonomy by the
+same punctured-domain relation, and holonomy persists between mergers.
+On a growth segment of logarithmic duration $t$ we can fit
+$\lfloor t/\log 2\rfloor$ disjoint doubling annuli with that holonomy.
+The counted annuli along the chosen ancestry are mutually disjoint:
+the next parent contains the entire child at merger. Their total
+strain integral is bounded by $CE$, since they lie in the good region
+and the integral over their union counts each triangle by at most
+its area. There are at most $m$ segments (growth of other disks
+does not interrupt the chosen segment). Consequently
+\[
+ CE\ \geqslant\ c\log(\delta L/S_0)-Cm.
+\]
+Combining $1\leqslant m\leqslant CE$ and $\log m\leqslant m$ gives
+the stated lower bound.
+\end{proof}
+
+\section{A width constraint from relative translation}
+In the preceding proposition the bound can be strengthened to
+$c\max\{\log L,L/(1+w)\}$. It suffices to treat $d=w+10a+2R_1$
+smaller than a sufficiently small multiple of $L$, since otherwise
+the logarithmic bound dominates. Use a square centered at $(t,0)$ of
+half-side $5d$ and denote by $E_t$ the additive local energy there.
+If $E_t$ is below a small absolute threshold, the concentric square
+of half-side $4d$ admits a single reference chart by the local lemma
+and simple connectivity. Its strain integral is at most $CE_t$,
+since all relevant edges have endpoints inside the larger square.
+Geometric rigidity and Poincar\'e again give a rigid motion $A$
+with $L^2$ displacement error at most $Cd\sqrt{E_t}$.
+
+Write the two pinned lattices as $R_{\pm\phi}\Gamma+b_\pm$ with
+$\phi=\arctan(\sqrt3/(2n+1))$ in a reference frame with a horizontal
+shortest vector. On squares of side $d$ centered at $(t,\pm 2.5d)$
+the chart is exactly affine, of the form
+$A_\pm(x)=S_\pm R_{\mp\phi}(x-b_\pm)+v_\pm$,
+where $S_\pm\in C_6$ and $v_\pm\in\Gamma$. Each follows by continuing
+along the exact crystalline triangles there. Affine norm equivalence,
+extrapolating from each small square to its parent, gives
+\[
+ |A_+(t,0)-A_-(t,0)|\leqslant C\sqrt{E_t},\qquad
+ |\nabla A_+-\nabla A_-|\leqslant C\sqrt{E_t}/d .
+\]
+The rotation gap forces $S_+=S_-$ for large $n$ and small threshold.
+Consequently, putting $p=(t,0)$, we have
+\[
+ \operatorname{dist}\big(R_{-\phi}(p-b_+)-R_\phi(p-b_-),\Gamma\big)
+ \leqslant C\sqrt{E_t}.
+\]
+The vector on the left before taking the distance runs along a vertical
+segment of length $2L\sin\phi=2/a=\sqrt3 a$ as $t$ runs through one
+period. For the vertical reciprocal vector $q=(0,2/(\sqrt3 a))$
+its scalar product runs through two full cycles. Thus on a fixed
+fraction of the period its scalar product has distance at least $1/4$
+from the integers, independently of $b_\pm$. On that set $E_t\geqslant c$,
+including the squares above the local threshold. Integrating in $t$
+counts each energy contribution with multiplicity at most $10d$,
+which gives $E\geqslant cL/d$. In particular any reconstruction
+of energy excess $O(\log L)$ must have width at least $cL/\log L$
+in this geometry.
+
+\section{A consequence for unpinned thermal configurations}
+The ancestry estimate has a consequence for the full periodic Gibbs law
+on the standard triangular torus $T_n=\mathbb R^2/n\Gamma$. Fix
+$0<\alpha<1$ and stop the construction when the total radius reaches
+$n^\alpha$. With probability at least
+\[
+ 1-\frac{C_\alpha n^2}{\beta\log n}
+             (1+n^{-1}\log\beta)
+\]
+there is a family of disks of total radius at most $n^\alpha$ outside
+which local reference coordinates exist and every disk has identity
+holonomy. Indeed, if the initial disks already exceed this radius the
+energy is at least $c n^\alpha$. Otherwise a surviving disk with
+nonidentity holonomy costs $c_\alpha\log n$ by the ancestry estimate,
+which used the pinned strips only to force such a disk to exist.
+Empty initial families need no growth. The probability bound follows
+by Markov's inequality and the finite-torus thermal energy theorem in
+\emph{global\_orientation.tex}. One can choose centers on a fixed
+microscopic grid using a slightly larger local test radius, to make
+the construction measurable: every hot disk lies inside an enlarged
+test disk of a nearest grid center, and disjoint selected enlarged
+test disks have the same energy count bound. A fixed grid order resolves
+all choices in the initial covering.
+
+On this event the discarded area is at most $\pi n^{2\alpha}$. Every
+contractible torus loop avoiding the disks has identity holonomy,
+because filling the punctures kills only boundary loops and their
+conjugates. For instance the probability bound tends to one for its
+success event when $n=\lfloor\sqrt{\beta}(\log\beta)^{1/4}\rfloor$.
+This controls lattice transport on mesoscopic circuits even when
+microscopic defects occur. Sending $n$ to infinity at a fixed
+temperature requires a probabilistic cost for each surviving cluster
+localized near that cluster. A global first moment of the energy
+supplies the factor $n^2$ in the bound above.
+\bibliographystyle{plain}
+\bibliography{tilt_boundary}
+\end{document}
