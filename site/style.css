@@ -3,7 +3,7 @@
   --ink: #4e1010;
   --link: #4e1010;
   --rule: #ead8d8;
-  --dot: #eeebeb;
+  --dot: rgb(240, 240, 240);
   --lattice: 34px;
 }
 
