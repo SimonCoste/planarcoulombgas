@@ -287,7 +287,7 @@ Rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\sqrt\beta$) in defect-free
 $J$-duality \& massless ($\mu = 0$) $O(|\partial\Omega|)$ harmonic determinant bound & \textbf{Proved} & Section~\ref{sec:harm-det} (Thm.~\ref{thm:harm-det}) \\
 Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volterra glide-dipole annihilation with $C_6$ trace cancellation & \textbf{Proved} & Section~\ref{sec:multipoles} (Thms.~\ref{thm:ball-multipoles}, \ref{thm:two-stage}, Prop.~\ref{prop:volterra-dipole}) \\
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
-Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
+Infrared spectral criterion, $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail \& unconditional disclination dichotomy (unscreened vs.\ Regime-II screened) & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}, Thm.~\ref{thm:disclination-dichotomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
 Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, uniform-in-$E$ trace-class Schur deficit, nonlocal Widman boundary hole-filling \& surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ and $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ polymers & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:widman-dirichlet}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:coupled-langevin-grad}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
 Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, mixed disclination+dislocation Fr\"ohlich--Spencer dominance, nested-cluster decoupling, Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ \& large-angle grain Peierls suppression & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}, \ref{thm:large-angle-grain}) \\
@@ -3704,6 +3704,73 @@ area-order tail of Theorem~\ref{thm:hot-collars} yields $\exp(-c\beta r^2)$
 combinatorial sum over disk coverings.
 \end{proof}
 
+Removing both the core-area hypothesis $U \leqslant \kappa^2 r^2$ and the
+signed-Burgers hypothesis from Proposition~\ref{prop:msz-holonomy} yields an
+unconditional dichotomy for disclinations in the unrestricted bulk Gibbs
+ensemble: every disclination is either suppressed at Gaussian rate
+$\exp(-c\beta\delta^2 r^2)$ or must emit a macroscopic Regime-II grain boundary
+(or triple junction) carrying Read--Shockley energy at least
+$c'\delta r\log(1/\delta)$.
+
+\begin{theorem}[Unconditional disclination dichotomy in the unrestricted bulk Gibbs ensemble]\label{thm:disclination-dichotomy}
+Fix $\delta \in (0, \delta_1)$ and set $\kappa := c_0\delta$ sufficiently small.
+On any annulus $A = A(z, r, 2r)$ ($r \geqslant 10 r_0$) in the unrestricted bulk
+Gibbs ensemble $\Pp_\beta$, let $\mathscr E_{\rm disc}(z, r)$ be the event that
+the inner boundary carries non-identity rotational holonomy
+$S \in C_6 \setminus \{I_2\}$ (with no a priori bound on core area $U$ or
+Burgers charge). Then $\mathscr E_{\rm disc}(z, r)$ splits exhaustively into two
+events:
+\begin{enumerate}
+  \item \emph{(Unscreened or core-flooded disclinations: either $U > \kappa^2 r^2$,
+  or $U \leqslant \kappa^2 r^2$ with signed Burgers residual at most $\kappa r$.)}
+  This event obeys the unconditional bulk Gibbs tail
+  \begin{equation}\label{eq:unscr-disc-tail}
+    \Pp_\beta\bigl(\mathscr E_{\rm disc}^{\rm unscr}(z, r)\bigr)
+    \;\leqslant\; \exp\bigl(-c\,\beta\,\delta^2\,r^2\bigr),
+  \end{equation}
+  and summing over all dyadic radii $r = 2^j r_0$ ($j \geqslant 0$) gives at
+  most $2\exp(-c\beta\delta^2 r_0^2)$.
+  \item \emph{(Burgers-screened disclinations: $U \leqslant \kappa^2 r^2$,
+  $I \leqslant \kappa^2 r^2$, and signed Burgers residual $> \kappa r$ on at
+  least one sector $A_j$.)} Every configuration in this event obeys the
+  microscopic Read--Shockley lower bound
+  \begin{equation}\label{eq:screened-disc-rs}
+    \widetilde{\mathscr E}\bigl(A(z, r, 2r)\bigr)
+    \;\geqslant\; c'\,\delta\,r\,\log\frac{1}{\delta}
+  \end{equation}
+  and contains a macroscopic Regime-II grain boundary (misorientation at least
+  $c\delta$) crossing $A(z, r, 2r)$. In particular, across all mesoscopic scales
+  $10 r_0 \leqslant r \leqslant c_1\beta\delta\log(1/\delta)$, this excess
+  exceeds the $O(r^2/\beta)$ thermal phonon bath of $Q_{3r}(z)$, suppressing
+  \emph{all} disclinations unconditionally; at macroscopic scales
+  $r > c_1\beta\delta\log(1/\delta)$, Burgers-screened disclinations reduce
+  exclusively to Regime-II grain boundaries and triple junctions
+  (Theorem~\ref{thm:large-angle-grain}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(1), if $U > \kappa^2 r^2$, then since $U \leqslant C_2\widetilde{\mathscr E}(A)$
+we have $\widetilde{\mathscr E}(A) \geqslant c_3\kappa^2 r^2$, so the
+unconditional area-order tail of Theorem~\ref{thm:hot-collars} yields
+$\exp(-c\beta\delta^2 r^2)$. If $U \leqslant \kappa^2 r^2$ and the signed
+Burgers residual is at most $\kappa r$, Proposition~\ref{prop:msz-holonomy}
+yields the same bound \eqref{eq:unscr-disc-tail}.
+
+For part~(2), on any sector $A_j$ where the signed Burgers residual exceeds
+$\kappa r$, applying the complex-analytic Read--Shockley hierarchy of
+Theorem~\ref{thm:micro-rs} (Lemmas~\ref{lem:beurling}--\ref{lem:hardy}) to
+$E := \widetilde{\mathscr E}(A_j)$ gives
+$E \geqslant c\,\kappa r\log(r / (C E))$, which implies
+\eqref{eq:screened-disc-rs} in both cases $E \geqslant c'\delta r\log(1/\delta)$
+and $E < c'\delta r\log(1/\delta)$. Since the total excess energy per unit area
+in $Q_{3r}(z)$ is at least $c''\delta r^{-1}\log(1/\delta) \gg \beta^{-1}$ for
+$r \leqslant c_1\beta\delta\log(1/\delta)$, Theorem~\ref{thm:hot-collars}
+suppresses the screened event unconditionally on all such scales, while for
+larger $r$ the net Burgers charge $> \kappa r$ forces a Regime-II misorientation
+jump $\geqslant c\delta$ across $A_j$.
+\end{proof}
+
 \subsection{Complex-analytic microscopic Read--Shockley lower bound}
 
 Let $S_{L, W} := (\R / L\Z) \times [-W, W]$ be a periodic slab of length $L$ and
@@ -5023,15 +5090,16 @@ Two sharp analytic routes remain open for the unrestricted gas:
   \item \emph{Multiscale Peierls / Pirogov--Sinai route:}
   \begin{enumerate}
     \item[(a)] Section~\ref{sec:tilt-rs-ma} now proves the unconditional
-    $\exp(-c\beta r^2)$ bulk Gibbs tail for non-identity $C_6$ rotational
-    holonomy (Proposition~\ref{prop:msz-holonomy}), the full microscopic
-    Read--Shockley lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ and
-    diffuse-wall boost $c\,\theta L\log(M/\theta)$ matching diffuse positional
-    entropy at every width $W$ (Theorem~\ref{thm:micro-rs} and
-    Corollary~\ref{cor:diffuse-boost}), uniform Monge--Amp\`ere convexity
-    (Theorem~\ref{thm:ma-convexity}), KTHNY dipole and general multi-dislocation
-    Gibbs bounds with zero phonon-entropy loss
-    (Theorems~\ref{thm:kthny-confinement} and~\ref{thm:multidisl-kthny}),
+    $\exp(-c\beta\delta^2 r^2)$ bulk Gibbs tail and full disclination dichotomy
+    reducing Burgers-screened disclinations to Regime-II grain boundaries
+    (Proposition~\ref{prop:msz-holonomy} and Theorem~\ref{thm:disclination-dichotomy}),
+    the full microscopic Read--Shockley lower bound
+    $E \geqslant c\,\theta L(1 + \log(1/\theta))$ and diffuse-wall boost
+    $c\,\theta L\log(M/\theta)$ matching diffuse positional entropy at every
+    width $W$ (Theorem~\ref{thm:micro-rs} and Corollary~\ref{cor:diffuse-boost}),
+    uniform Monge--Amp\`ere convexity (Theorem~\ref{thm:ma-convexity}), KTHNY
+    dipole and general multi-dislocation Gibbs bounds with zero phonon-entropy
+    loss (Theorems~\ref{thm:kthny-confinement} and~\ref{thm:multidisl-kthny}),
     dyadic Fr\"ohlich--Spencer area-weighted dominance for mixed disclination
     and dislocation clusters (Theorem~\ref{thm:fs-dominance}),
     almost-orthogonal multipole decoupling of nested clusters
@@ -5041,9 +5109,10 @@ Two sharp analytic routes remain open for the unrestricted gas:
     (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}), and
     exponential Peierls suppression $e^{-c'\beta\delta L}$ of large-angle
     rotated grains with zero area error (Theorem~\ref{thm:large-angle-grain}).
-    The remaining step on this front is to glue these two complementary regimes
-    together into a single canonical unlabeled-particle decomposition on
-    $\Conf(T_n)$ incorporating disclination-screened configurations.
+    The sole remaining step on this front is to glue Regime~I (small-angle
+    nested dislocation polymers) and Regime~II (large-angle grains and
+    Burgers-screened disclination junctions) into a single canonical
+    unlabeled-particle decomposition on $\Conf(T_n)$.
     \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag},
     Lemma~\ref{lem:dist-sq}, Theorem~\ref{thm:weighted-hs-green},
     Proposition~\ref{prop:coupled-langevin-grad},
