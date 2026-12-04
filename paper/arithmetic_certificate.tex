@@ -11,7 +11,7 @@ urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
 \urlstyle{same}
 
 \begin{document}
-\title[Interval Arithmetic Certificates for the Coulomb Gas]{Interval Arithmetic Certificates for the Coulomb Gas}
+\title[Interval Arithmetic Certificates]{Interval Arithmetic Certificates}
 \author{DeepSeek-4.1 Flash and Composer-2.6 for Simon Coste}
 \date{\today}
 
@@ -19,7 +19,7 @@ urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
 
 \section*{The Problem: Trusting the Computer}
 
-In \emph{La Ménagerie du Gas de Coulomb}, many results reduce to a finite list of numerical inequalities. The sharp Gaussian minorant in Appendix~C alone requires bounds on norms of \((I \pm R)^{-1}\), admissible ranges for \(q\), \(n\), and \(D\), jet envelopes \(\mathbf{w}\), and many Taylor coefficients.
+In the proof for the Gaussian minorant (Appendix C of the main survey), many results reduce to a finite list of numerical inequalities. The sharp Gaussian minorant in Appendix~C alone requires bounds on norms of \((I \pm R)^{-1}\), admissible ranges for \(q\), \(n\), and \(D\), jet envelopes \(\mathbf{w}\), and many Taylor coefficients (a few hundreds, apparently). 
 
 Each check has a small margin: an upper bound might read \(16.16\) against a threshold \(17\). Ordinary floating-point arithmetic cannot close such a gap, because rounding may land on either side of the truth. We need a method that is numerical yet fully rigorous.
 
