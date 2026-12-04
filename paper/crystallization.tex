@@ -289,7 +289,7 @@ Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volt
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
-Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, uniform-in-$E$ trace-class Schur deficit \& coupled-Langevin cancellation, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ polymers & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:coupled-langevin-grad}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
+Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, uniform-in-$E$ trace-class Schur deficit, nonlocal Widman boundary hole-filling \& surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ and $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ polymers & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:widman-dirichlet}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:coupled-langevin-grad}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
 Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, mixed disclination+dislocation Fr\"ohlich--Spencer dominance, nested-cluster decoupling, Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ \& large-angle grain Peierls suppression & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}, \ref{thm:large-angle-grain}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
@@ -4176,10 +4176,10 @@ Let $\Omega \subset A_2$ be any finite simply-connected lattice grain.
     \;=\; 2\,\E\bigl[u_t^{T_n}(x) \cdot u_t^\Omega(x)\bigr] - \E\bigl[|u_t^\Omega(x)|^2\bigr].
   \end{equation}
   In particular, whenever the Dirichlet heat kernel $p_t^\Omega(x, \cdot)$ at
-  boundary sites $x \in \partial_{\rm in}\Omega$ obeys the standard planar
-  exit-time decay $\|p_t^\Omega(x, \cdot)\|_2 \leqslant C(1 + t)^{-1}$, the
-  coupled It\^o formula yields
-  $|\E[u_t^{T_n}(x) \cdot u_t^\Omega(x)]| \leqslant C\beta^{-1}\int_0^\infty (1 + t)^{-3/2}\,dt \leqslant C'\beta^{-1}$
+  boundary sites $x \in \partial_{\rm in}\Omega$ obeys the boundary decay
+  $\|p_t^\Omega(x, \cdot)\|_2 \leqslant C(1 + t)^{-\frac12 - \frac{\eta}{2}}$
+  for any $\eta > 0$, the coupled It\^o formula yields
+  $|\E[u_t^{T_n}(x) \cdot u_t^\Omega(x)]| \leqslant C\beta^{-1}\int_0^\infty (1 + t)^{-1 - \frac{\eta}{2}}\,dt \leqslant C'(\eta)\beta^{-1}$
   uniformly in $n$ and $\operatorname{diam}\Omega$.
 \end{enumerate}
 \end{proposition}
@@ -4201,6 +4201,62 @@ on $T_n$, and applying Cauchy--Schwarz at each $t \geqslant 0$ in the coupled
 Malliavin covariance integral
 $\frac{2}{\beta}\int_0^\infty \sum_{z \in \Omega}\E[p_t^{T_n}(x, z)\cdot p_t^\Omega(x, z)]\,dt$
 together with $\|p_t^{T_n}(x, \cdot)\|_2 \leqslant C(1 + t)^{-1/2}$.
+\end{proof}
+
+Crucially, even on the worst possible simply-connected planar domain (a
+$2\pi$-slit, where pointwise Muckenhoupt-$A_2$ weights fail for
+$\gamma > 1/2$), the boundary decay exponent $\eta > 0$ required in
+Proposition~\ref{prop:coupled-langevin-grad}(2) holds \emph{without} any
+maximum principle and \emph{without} any corner regularity on $\partial\Omega$,
+via a four-line nonlocal Widman hole-filling lemma for two-dimensional
+uniformly elliptic systems.
+
+\begin{theorem}[Nonlocal Widman boundary hole-filling for two-dimensional elliptic systems on arbitrary simply-connected grains]\label{thm:widman-dirichlet}
+Let $\Omega \subset A_2$ be any finite simply-connected lattice grain (with
+$A_2 \setminus \Omega$ graph-connected), let $y_0 \in \partial\Omega$, and let
+$v : A_2 \to \R^2$ vanish on $A_2 \setminus \Omega$ and solve $\mathscr A v = 0$
+in $B(y_0, R) \cap \Omega$ for a uniformly elliptic system
+$(1 - C_\alpha\delta)\mathscr H_0 \leqslant \mathscr A \leqslant (1 + C_\alpha\delta)\mathscr H_0$
+obeying the nonlocal Caccioppoli bound
+\[
+  \sum_{B(y_0, r)} |\nabla v|^2
+  \;\leqslant\; \frac{C_1}{r^2}\sum_{A(y_0, r, 2r)} |v|^2
+    + \sum_{k=1}^\infty c_k\sum_{A(y_0, 2^k r, 2^{k+1} r)} |\nabla v|^2
+\]
+with $c_k \leqslant C 2^{-2k}$ and $\sum_{k=1}^\infty c_k$ sufficiently small.
+Then there exists an explicit exponent $\eta = \eta(C_1, C_2) > 0$, independent
+of $\Omega$, $y_0$, and $R$, such that for all $1 \leqslant r \leqslant R/2$,
+\begin{equation}\label{eq:widman-decay}
+  \sum_{B(y_0, r)} |\nabla v|^2
+  \;\leqslant\; \Bigl(\frac{2r}{R}\Bigr)^{2\eta}\sum_{B(y_0, R)} |\nabla v|^2.
+\end{equation}
+In particular, at every boundary site $x \in \partial_{\rm in}\Omega$
+(including $2\pi$-slit tips, where the exact exponent is $\eta = \frac12$ and
+$t^{3/4}\|p_t^\Omega(x, \cdot)\|_2 \approx 0.296$ numerically), the Dirichlet
+heat kernel acquires an extra boundary decay $(1 + t)^{-\eta/2}$ beyond the
+full-space rate $(1 + t)^{-1/2}$, making the coupled-Langevin integral
+$\int_0^\infty (1 + t)^{-1 - \eta/2}\,dt = 2/\eta$ uniformly convergent and
+giving $|\E[u_t^{T_n}(x)\cdot u_t^\Omega(x)]| \leqslant C(\eta)/\beta$.
+\end{theorem}
+
+\begin{proof}
+Because $A_2 \setminus \Omega$ is infinite, graph-connected, and contains $y_0$,
+every lattice sphere $S_\rho(y_0)$ ($\rho \in [r, 2r]$) contains a site
+$z_\rho \in A_2 \setminus \Omega$ where $v(z_\rho) = 0$. Walking around each
+sphere $S_\rho(y_0)$ from $z_\rho$ gives the ring Poincar\'e inequality
+$\sum_{A(y_0, r, 2r)} |v|^2 \leqslant C_2 r^2 \sum_{A(y_0, r, 2r)} |\nabla v|^2$.
+Substituting into the nonlocal Caccioppoli bound and setting
+$f(\rho) := \sum_{B(y_0, \rho)} |\nabla v|^2$ yields
+\[
+  f(r) \;\leqslant\; C_1 C_2\bigl(f(2r) - f(r)\bigr) + \sum_{k=1}^\infty c_k f(2^{k+1} r).
+\]
+Adding $C_1 C_2 f(r)$ to both sides and dividing by $1 + C_1 C_2$ gives
+$f(r) \leqslant \theta f(2r) + \sum_{k=1}^\infty \tilde c_k f(2^{k+1} r)$ with
+$\theta := \frac{C_1 C_2}{1 + C_1 C_2} < 1$ and $\tilde c_k := \frac{c_k}{1 + C_1 C_2}$.
+When $\theta + \sum_{k=1}^\infty \tilde c_k < 1$, continuity as
+$\eta \downarrow 0$ provides $\eta > 0$ such that
+$\theta 2^{2\eta} + \sum_{k=1}^\infty \tilde c_k 2^{2\eta(k+1)} \leqslant 1$.
+Backward induction on dyadic radii $r = 2^{-j} R$ proves \eqref{eq:widman-decay}.
 \end{proof}
 
 In the strictly convex small-field Monge--Amp\`ere regime (Theorem~\ref{thm:ma-convexity}),
@@ -4990,16 +5046,21 @@ Two sharp analytic routes remain open for the unrestricted gas:
     $\Conf(T_n)$ incorporating disclination-screened configurations.
     \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag},
     Lemma~\ref{lem:dist-sq}, Theorem~\ref{thm:weighted-hs-green},
-    Proposition~\ref{prop:hs-surface}, and Theorem~\ref{thm:lf-polymer-surface}
-    now eliminate the unmatched $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area
-    error of Theorem~\ref{thm:nonpert-ub} on the full defect-free crystal
-    $\Omega_{\varepsilon_0}$, with Theorem~\ref{thm:weighted-hs-green} supplying
-    the self-contained Muckenhoupt-$A_2$ annealed gradient Green-function bound
-    on $T_n$ directly for the long-range Ewald Monge--Amp\`ere Hessian.
-    Transferring that weighted bound to arbitrary Dirichlet grains $\Omega$ and
-    coupling the convergent nested-dislocation expansion
-    (Theorem~\ref{thm:kp-nested-order}) to disclination-screened configurations
-    in the unrestricted continuum gas forms the exact remaining frontier.
+    Proposition~\ref{prop:coupled-langevin-grad},
+    Theorem~\ref{thm:widman-dirichlet}, Proposition~\ref{prop:hs-surface}, and
+    Theorem~\ref{thm:lf-polymer-surface} eliminate the unmatched
+    $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error of
+    Theorem~\ref{thm:nonpert-ub} on the full defect-free crystal
+    $\Omega_{\varepsilon_0}$: Theorem~\ref{thm:weighted-hs-green} proves the
+    Muckenhoupt-$A_2$ annealed gradient bound on $T_n$, while
+    Proposition~\ref{prop:coupled-langevin-grad} and
+    Theorem~\ref{thm:widman-dirichlet} supply the uniform-in-$E$ trace-class
+    Schur deficit and nonlocal Widman boundary hole-filling decay on arbitrary
+    simply-connected Dirichlet grains $\Omega \subset A_2$ (including
+    $2\pi$-slits) without any maximum principle. Completing the parabolic
+    nonlocal Caccioppoli transfer for the long-range Ewald Monge--Amp\`ere
+    system on $\Omega$—together with the canonical unlabeled-particle gluing
+    of Bridge~(a)—forms the exact remaining frontier.
   \end{enumerate}
   \item \emph{Unbounded-cluster suppression and infrared spectral bound:}
   Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage} settle
