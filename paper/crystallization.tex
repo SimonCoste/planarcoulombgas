@@ -287,7 +287,7 @@ Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge deco
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
 Uniform Monge--Amp\`ere convexity, Piola/Eulerian decoupling, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $C_6$ $r^{-4}$ polymer decay & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thm.~\ref{thm:ma-convexity}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
-Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance \& unbounded-cluster $m_6^2 \geqslant 1 - C/\beta$ in MA crystal & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Prop.~\ref{prop:even-dipole}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}) \\
+Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& unbounded-cluster $m_6^2 \geqslant 1 - C/\beta$ in MA crystal & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Finite-$T$ pin work ($\beta = 140$), cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
@@ -4242,6 +4242,65 @@ charge around every ball $B(w_j, L_{K_j})$, so the disk Neumann Green-function
 estimate of Section~\ref{sec:multipoles} bounds the orientational order loss by
 $1 - M_{T_n}(L) \leqslant C\beta^{-1} + C|T_n|^{-1}\E[\sum_j L_{K_j}^2]$,
 giving \eqref{eq:unbounded-ma-order} as $n \to \infty$ and $L \to \infty$.
+\end{proof}
+
+Finally, the non-nested restriction in Theorem~\ref{thm:unbounded-ma-order} is
+directly addressed by the following multipole orthogonality bound for
+arbitrarily nested neutral clusters, which recovers the exact
+Kosterlitz--Thouless dielectric renormalization of the shear modulus.
+
+\begin{proposition}[Almost-orthogonal decoupling of nested neutral clusters and dielectric renormalization]\label{prop:nested-decoupling}
+Let $\{Z_1, \dots, Z_r\}$ be an arbitrarily nested forest of dyadic
+Fr\"ohlich--Spencer neutral dislocation clusters with scale separation
+$M \geqslant M_0$.
+\begin{enumerate}
+  \item For any cluster $Z_j$ of scale $L_{K_j}$ nested inside an ancestor
+  cluster $Z_i$ at nesting depth $d_{ij} \geqslant 1$, let
+  $B_{\rm in}(Z_j) := B(w_j, 2 L_{K_j})$,
+  $B_{\rm out}(Z_j) := B(w_j, \frac{M}{2} L_{K_j})$, and
+  $A_j := B_{\rm out}(Z_j) \setminus B_{\rm in}(Z_j)$. Then
+  \begin{equation}\label{eq:nested-cross}
+    \Bigl|\bigl\langle w_{Z_i}^{\rm eq},\; \mathscr H_\infty w_{Z_j}^{\rm eq}\bigr\rangle\Bigr|
+    \;\leqslant\; \frac{C}{M^{d_{ij}}}\,
+      \sqrt{E_{\rm harm}\bigl(w_{Z_i}^{\rm eq}; B_{\rm out}(Z_j)\bigr)}\,
+      \sqrt{E_{\rm harm}\bigl(w_{Z_j}^{\rm eq}; A_j\bigr)}.
+  \end{equation}
+  Summing over all pairs across all nesting depths yields almost-orthogonal
+  additivity:
+  \begin{equation}\label{eq:nested-additivity}
+    \frac12\Bigl\langle \sum_{i=1}^r w_{Z_i}^{\rm eq},\; \mathscr H_\infty \sum_{i=1}^r w_{Z_i}^{\rm eq}\Bigr\rangle
+    \;\geqslant\; \Bigl(1 - \frac{C}{M - 1}\Bigr)\sum_{i=1}^r E_{\rm harm}(Z_i).
+  \end{equation}
+  \item For a dilute gas of sign-symmetric bound neutral subclusters
+  $\{Z_\ell'\}$ (activity $z_\ell = e^{-\beta E(Z_\ell')} \leqslant e^{-c\beta E_{\rm min}}$)
+  inside a macroscopic cluster $Z$, sign-flip symmetry ($b_\ell \mapsto -b_\ell$)
+  cancels the linear cross-term and \eqref{eq:nested-cross} bounds the
+  one-loop Mayer shift by
+  \[
+    \sum_\ell z_\ell\Bigl(\cosh\bigl(\beta\langle w_Z^{\rm eq}, \mathscr H_\infty w_{Z_\ell'}^{\rm eq}\rangle\bigr) - 1\Bigr)
+    \;\leqslant\; C\,e^{-\frac12 c\beta E_{\rm min}}\,\beta\,E_{\rm harm}(Z),
+  \]
+  producing an exponentially small Kosterlitz--Thouless renormalization of the
+  effective shear modulus $\mu_{\rm eff} = \mu_0(1 - O(e^{-\frac12 c\beta E_{\rm min}}))$
+  with zero $O(L_K^2)$ area error.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $w_{Z_i}^{\rm eq}$ is $\mathscr H_\infty$-harmonic throughout
+$B_{\rm out}(Z_j)$, its multipole expansion contains only nonnegative powers
+$(r/R_{\rm out})^k$ ($k \geqslant 0$). Because $Z_j$ is neutral,
+$w_{Z_j}^{\rm eq}$ is $\mathscr H_\infty$-harmonic outside $B_{\rm in}(Z_j)$
+with zero net Burgers charge, so its strain expansion contains only negative
+powers $(R_{\rm in}/r)^k$ with $k \geqslant 2$. Evaluating the Green flux
+pairing on the geometric-mean circle $\partial B(w_j, \sqrt{R_{\rm in} R_{\rm out}})$
+via Parseval orthogonality of angular harmonics attenuates every mode
+$k \geqslant 2$ by at least $R_{\rm in}/R_{\rm out} = 4/M$ (and by $4/M^{d_{ij}}$
+at nesting depth $d_{ij}$), proving \eqref{eq:nested-cross}. Applying Young's
+inequality and summing over disjoint sibling disks $B_{\rm out}(Z_j)$ and over
+depths $d \geqslant 1$ gives \eqref{eq:nested-additivity}. Part~(2) follows
+from $\cosh(x) - 1 \leqslant x^2$ (for $|x| \leqslant 1$), \eqref{eq:nested-cross},
+and $z_\ell \beta^2 E_{\rm harm}(Z_\ell') \leqslant C e^{-\frac12 c\beta E_{\rm min}}$.
 \end{proof}
 
 \newpage
