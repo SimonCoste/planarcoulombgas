@@ -264,6 +264,47 @@ Then:
 Since $\det D\Phi_{u_T} \equiv 1$, the change of variables $y = \Phi_{u_T}(x)$ preserves Lebesgue measure $dx = dy$, which yields both the $L^2$-isometry $\|\tilde u_L \circ \Phi_{u_T}\|_{L^2} = \|\tilde u_L\|_{L^2}$ and the pushforward identity $(\Phi_{u_T})_\#(dx) = dx$.
 \end{proof}
 
+\begin{proposition}[Piola-divergence elimination of macroscopic potentials in Lagrangian MA gauge]\label{prop:piola-lag}
+For the Lagrangian Monge--Amp\`ere map $X(x) = \Phi_{u_T}(x) + \tilde u_L(x)$ with $\det D\Phi_{u_T} \equiv 1$ and cofactor matrix $C_{u_T} := \operatorname{cof}(D\Phi_{u_T})$:
+\begin{enumerate}
+  \item The Jacobian determinant obeys the exact Piola-divergence identity
+  \[
+    \det\bigl(D\Phi_{u_T} + D\tilde u_L\bigr) - 1 \;=\; \operatorname{div}\bigl(C_{u_T}^T \tilde u_L\bigr) + \det(D\tilde u_L).
+  \]
+  \item In the dual variational representation of the macroscopic electrostatic energy,
+  \[
+    \frac12\|X_\#(dx) - dx\|_{\dot H^{-1}}^2
+    \;=\; \sup_{\eta}\left\{\int \Bigl[\eta\bigl(\Phi_{u_T}(x) + \tilde u_L(x)\bigr) - \eta\bigl(\Phi_{u_T}(x)\bigr)\Bigr]\,dx - \frac12\int |\nabla\eta|^2\,dy\right\},
+  \]
+  the potential $\eta$ enters exclusively through its gradient $\nabla\eta$ via $\int_0^1 \nabla\eta(\Phi_{u_T} + s\tilde u_L) \cdot \tilde u_L\,ds$. Consequently, all variations in $u_T$ are controlled by $\|\nabla\varphi\|_\infty$ rather than $\|\varphi\|_\infty$, explaining why the exact discrete Jacobian-$1$ Lagrangian MA gauge cancels both the $-N$ shear instability and the $-A$ macroscopic plasmon-potential instability (confirmed numerically even for combined shear $\|Du_T\|_\infty = 0.08$ and plasmon potential $A \propto N$: across $N = 8, 12, 16$, $d^2 E / Q_0$ drops from $+0.4765$ to $+0.0636$ in linear coordinates while remaining in $[+0.886, +0.925]$ in Lagrangian MA and $[+0.880, +0.932]$ in Eulerian MA).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from expanding $\det(D\Phi_{u_T} + D\tilde u_L) = \det(D\Phi_{u_T}) + \operatorname{tr}(C_{u_T}^T D\tilde u_L) + \det(D\tilde u_L)$, using $\det D\Phi_{u_T} \equiv 1$ and the Piola identity $\operatorname{div} C_{u_T} \equiv 0$. Part~(2) follows from substituting $\int \eta(y)\,dy = \int \eta(\Phi_{u_T}(x))\,dx$ (since $\det D\Phi_{u_T} \equiv 1$) into the dual $\dot H^{-1}$ representation.
+\end{proof}
+
+\section{Surface-order boundary sensitivity on simply-connected grains}\label{sec:boundary-sensitivity}
+
+To eliminate the $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ unmatched area error in Theorem~9.7 of \emph{melting.tex} via Helffer--Sj\"ostrand boundary sensitivity in the Monge--Amp\`ere plasmon gauge, one needs a uniform perimeter bound on $\sum_{x \in \Omega} \dist(x, \partial\Omega)^{-2}$ for arbitrary simply-connected lattice grains. I record a self-contained three-line proof.
+
+\begin{lemma}[Inverse-distance-squared sum on simply-connected lattice grains]\label{lem:dist-sq}
+There exists an absolute constant $C > 0$ such that for every finite simply-connected subset $\Omega \subset A_2$ (with both $\Omega$ and $A_2 \setminus \Omega$ connected in the nearest-neighbor graph of $A_2$), letting $\partial\Omega := \{y \in A_2 \setminus \Omega : \dist(y, \Omega) = a\}$ and $d_x := \dist(x, \partial\Omega)$,
+\begin{equation}\label{eq:dist-sq}
+  \sum_{x \in \Omega} \frac{1}{d_x^2} \;\leqslant\; C\,|\partial\Omega|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $x \in \Omega$ and choose $y_0 \in \partial\Omega$ with $|x - y_0| = d_x \geqslant a$. Because $\Omega$ is finite, the ray from $x$ in direction $x - y_0$ exits $\Omega$ at some $y_1 \in \partial\Omega$ with $(y_1 - x) \cdot (x - y_0) \geqslant 0$ and $|y_1 - x| \geqslant d_x$, whence $|y_1 - y_0| \geqslant \sqrt{2}\,d_x$. Since $\Omega$ is simply connected in the planar triangulation $A_2$, the boundary $\partial\Omega$ is connected in $A_2$, so a nearest-neighbor path in $\partial\Omega$ from $y_0$ to $y_1$ contains at least $\lfloor d_x / a \rfloor \geqslant c_1 d_x$ distinct sites $y \in \partial\Omega \cap B(y_0, d_x)$. Each such site obeys $|x - y| \leqslant 2 d_x$, giving
+\[
+  \sum_{y \in \partial\Omega} \frac{1}{|x - y|^3} \;\geqslant\; \frac{c_1 d_x}{(2 d_x)^3} \;=\; \frac{c_1}{8}\,\frac{1}{d_x^2}.
+\]
+Summing over $x \in \Omega$ and interchanging the sums yields \eqref{eq:dist-sq} with $C = \frac{8}{c_1}\sum_{z \in A_2 \setminus \{0\}} |z|^{-3} < \infty$.
+\end{proof}
+
+In the strictly convex small-field Monge--Amp\`ere regime ($c_0\mathscr{H}_\Omega \leqslant D^2 H_{\Omega, \lambda} \leqslant C_0\mathscr{H}_\Omega$), interpolating $H_{\Omega, \lambda} = H_{\rm harm} + \lambda V_{\rm anh}$ with $V_{\rm anh} = \sum_{x \in \Omega} v_x(u)$ and conditioning $\mu_{\infty, \lambda}$ on its boundary trace $\varphi = u|_{\Omega^c}$ gives $\mathbb{E}_\varphi[g'(0)] = 0$ by translation invariance, so the sitewise difference $|\E_{\mu_{\Omega, \lambda}}[v_x] - \E_{\mu_{\infty, \lambda}}[v_x]|$ is controlled by the second boundary variation $g''(t)$ via the Helffer--Sj\"ostrand Green function $|\nabla_x\nabla_y\mathscr{G}(x, y)| \leqslant C |x - y|^{-2}$. Summing $d_x^{-2}$ over $x \in \Omega$ by Lemma~\ref{lem:dist-sq} (at page~\pageref{lem:dist-sq}) then yields surface-order cancellation $|\log Z_\beta^{\rm MA}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\,\phi_{\rm anh}(\beta)| \leqslant C\beta^{-1}|\partial\Omega|$ with zero unmatched area error, isolating the sparse large-field polymer expansion in the thermodynamic limit $|\Omega| \to \infty$ as the sole remaining analytic input for Open Step~1(b).
+
 \section{Remaining frontier for Conjecture~1}
 
 Combining Theorem~\ref{thm:micro-rs}, Corollary~\ref{cor:diffuse-boost}, Proposition~\ref{prop:even-dipole}, and Proposition~\ref{prop:eulerian-decoupling} sharpens the remaining gap to Conjecture~1 to two concrete problems:
