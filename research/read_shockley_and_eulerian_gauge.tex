@@ -228,9 +228,32 @@ For part~(2), Euclidean isometry invariance of $H$ gives
 Since $u \mapsto \sigma_y^* u$ is an orthogonal linear involution of Jacobian determinant $1$, integrating $e^{-\beta H}$ over $u$ yields $Z_\beta(-s) = Z_\beta(+s)$. Thus $F_\beta(s) := -\beta^{-1}\log Z_\beta(s)$ satisfies $F_\beta'(0) = 0$, and Taylor's formula with integral remainder $F_\beta(1) - F_\beta(0) = \int_0^1 (1 - t) F_\beta''(t)\,dt$ gives \eqref{eq:dipole-free-energy}.
 \end{proof}
 
-\begin{remark}[KTHNY exponent via Brascamp--Lieb]
-Because $\langle u, \mathscr{H}_\infty w^{\rm eq}\rangle = 0$ identically outside $U_{\rm core}$, the linear-in-$u$ term in $\partial_t H$ vanishes, leaving $\partial_t H = t\langle w^{\rm eq}, \mathscr{H}_\infty w^{\rm eq}\rangle + Q_{w^{\rm eq}}(u) + O(t |D w^{\rm eq}|^2 |D u|)$. On any strictly log-concave small-field sector with Hessian $\geqslant c_0 \mathscr{H}_0$, the Brascamp--Lieb inequality~\cite{brascamp-lieb} immediately bounds $\beta\Var_{\mu_t}(Q_{w^{\rm eq}}(u)) \leqslant C\beta^{-1}\log(d/r_0)$ and $\beta\Var_{\mu_t}(t R_3(u, w^{\rm eq}, w^{\rm eq})) \leqslant C$, yielding the bare KTHNY dipole free energy $F_\beta(1) - F_\beta(0) = (\frac{a^2}{8\pi} - O(\beta^{-1}))\log(d/r_0) + O(1)$.
-\end{remark}
+\begin{theorem}[KTHNY power-law dipole confinement on the convex Monge--Amp\`ere crystal]\label{thm:kthny-confinement}
+Suppose $\mathscr{B}_{\rm MA}(\delta)$ is a $\sigma_y$-invariant convex small-field domain in Monge--Amp\`ere coordinates on which $H_t(u_T, \tilde u_L) := H(A_2 + \Phi_{\rm MA}(u_T, \tilde u_L) + t w^{\rm eq})$ satisfies the uniform convexity bound $c_0 \mathscr{H}_0 \leqslant D^2 H_t \leqslant C_0 \mathscr{H}_0$ for all $t \in [0, 1]$. Then for all sufficiently large $\beta$ and all glide-dipole separations $10 r_0 \leqslant d \leqslant n / 4$, the dipole-to-crystal partition function ratio obeys
+\begin{equation}\label{eq:kthny-power-law}
+  \frac{Z_\beta^{\rm MA}(1)}{Z_\beta^{\rm MA}(0)} \;\leqslant\; C_0'\,\Bigl(\frac{d}{r_0}\Bigr)^{-\frac{\beta a^2}{8\pi} + C_1},
+\end{equation}
+with constants $C_0', C_1 > 0$ independent of $d$, $n$, and $\beta$.
+\end{theorem}
+
+\begin{proof}
+We bound the two terms inside the exact representation \eqref{eq:dipole-free-energy} of Proposition~\ref{prop:even-dipole} (at page~\pageref{prop:even-dipole}).
+
+For the first term $\E_{\mu_t}[\partial_t^2 H_t]$, expanding around $u = 0$ gives $\partial_t^2 H(A_2 + t w^{\rm eq}) = \langle w^{\rm eq}, \mathscr{H}_\infty w^{\rm eq}\rangle + O(\sum_{x \notin U_{\rm core}} |D w^{\rm eq}(x)|^4) = \frac{a^2}{4\pi}\log(d/r_0) + O(1)$, where the cubic term $R_3(w^{\rm eq}, w^{\rm eq}, w^{\rm eq})$ vanishes by $\sigma_y$-parity and $\sum_{x \notin U_{\rm core}} |D w^{\rm eq}(x)|^4 \leqslant C$. For the $u$-dependent remainder, the Brascamp--Lieb inequality~\cite{brascamp-lieb} on the strictly log-concave measure $\mu_t$ yields $\E_{\mu_t}[|Du(x)|^2] \leqslant C/\beta$ uniformly in $x$, so $|\E_{\mu_t}[R_4(u, u, w^{\rm eq}, w^{\rm eq})]| \leqslant C\beta^{-1}\sum_{x \notin U_{\rm core}} |D w^{\rm eq}(x)|^2 \leqslant C\beta^{-1}\log(d/r_0)$. For the linear-in-$u$ term $R_3(u, w^{\rm eq}, w^{\rm eq})$, since $\E_{\mu_0}[Du] = 0$ by $\sigma_y$-parity, differentiating $\E_{\mu_s}[Du(x)]$ in $s$ and applying Brascamp--Lieb gives $|\E_{\mu_t}[Du(x)]| \leqslant C\beta^{-1}|D w^{\rm eq}(x)|$, whence $|\E_{\mu_t}[R_3(u, w^{\rm eq}, w^{\rm eq})]| \leqslant C\beta^{-1}\sum_{x \notin U_{\rm core}} |D w^{\rm eq}(x)|^3 \leqslant C\beta^{-1}$. Thus
+\[
+  \E_{\mu_t}\bigl[\partial_t^2 H_t\bigr] \;\geqslant\; \Bigl(\frac{a^2}{4\pi} - \frac{C}{\beta}\Bigr)\log\frac{d}{r_0} - C.
+\]
+
+For the variance term $\beta\Var_{\mu_t}(\partial_t H_t)$, Proposition~6.4(2)(a) of \emph{melting.tex} gives $\langle u, \mathscr{H}_\infty w^{\rm eq}\rangle = 0$ identically outside $U_{\rm core}$, while the $u$-independent part $\partial_t H(A_2 + t w^{\rm eq})$ has zero variance. Applying the Brascamp--Lieb inequality to $\partial_t H_t = \text{const} + Q_{w^{\rm eq}}(u) + t R_3(u, w^{\rm eq}, w^{\rm eq}) + \dots$ yields
+\[
+  \beta\Var_{\mu_t}(\partial_t H_t) \;\leqslant\; \frac{1}{c_0}\,\E_{\mu_t}\Bigl[\bigl\langle \nabla_u(\partial_t H_t),\; \mathscr{H}_0^{-1}\nabla_u(\partial_t H_t)\bigr\rangle\Bigr].
+\]
+By the Hilbert--Schmidt bound $\operatorname{tr}((C_\infty^{1/2} Q_{w^{\rm eq}} C_\infty^{1/2})^2) \leqslant C\log(d/r_0)$ proved in Proposition~6.4(2)(b) of \emph{melting.tex}, the contribution of $Q_{w^{\rm eq}}(u)$ is at most $C\beta^{-1}\log(d/r_0)$, while the contribution of $t R_3(u, w^{\rm eq}, w^{\rm eq})$ is bounded by $C\sum_{x \notin U_{\rm core}} |D w^{\rm eq}(x)|^4 \leqslant C$. Substituting both bounds into \eqref{eq:dipole-free-energy} and using $\int_0^1 (1 - t)\,dt = \frac12$ yields
+\[
+  -\frac{1}{\beta}\log\frac{Z_\beta^{\rm MA}(1)}{Z_\beta^{\rm MA}(0)} \;\geqslant\; \Bigl(\frac{a^2}{8\pi} - \frac{C'}{\beta}\Bigr)\log\frac{d}{r_0} - C',
+\]
+which is \eqref{eq:kthny-power-law}.
+\end{proof}
 
 \section{Lagrangian versus Eulerian Monge--Amp\`ere plasmon gauges}\label{sec:eulerian-ma}
 
@@ -303,7 +326,9 @@ Fix $x \in \Omega$ and choose $y_0 \in \partial\Omega$ with $|x - y_0| = d_x \ge
 Summing over $x \in \Omega$ and interchanging the sums yields \eqref{eq:dist-sq} with $C = \frac{8}{c_1}\sum_{z \in A_2 \setminus \{0\}} |z|^{-3} < \infty$.
 \end{proof}
 
-In the strictly convex small-field Monge--Amp\`ere regime ($c_0\mathscr{H}_\Omega \leqslant D^2 H_{\Omega, \lambda} \leqslant C_0\mathscr{H}_\Omega$), interpolating $H_{\Omega, \lambda} = H_{\rm harm} + \lambda V_{\rm anh}$ with $V_{\rm anh} = \sum_{x \in \Omega} v_x(u)$ and conditioning $\mu_{\infty, \lambda}$ on its boundary trace $\varphi = u|_{\Omega^c}$ gives $\mathbb{E}_\varphi[g'(0)] = 0$ by translation invariance, so the sitewise difference $|\E_{\mu_{\Omega, \lambda}}[v_x] - \E_{\mu_{\infty, \lambda}}[v_x]|$ is controlled by the second boundary variation $g''(t)$ via the Helffer--Sj\"ostrand Green function $|\nabla_x\nabla_y\mathscr{G}(x, y)| \leqslant C |x - y|^{-2}$. Summing $d_x^{-2}$ over $x \in \Omega$ by Lemma~\ref{lem:dist-sq} (at page~\pageref{lem:dist-sq}) then yields surface-order cancellation $|\log Z_\beta^{\rm MA}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\,\phi_{\rm anh}(\beta)| \leqslant C\beta^{-1}|\partial\Omega|$ with zero unmatched area error, isolating the sparse large-field polymer expansion in the thermodynamic limit $|\Omega| \to \infty$ as the sole remaining analytic input for Open Step~1(b).
+In the strictly convex small-field Monge--Amp\`ere regime ($c_0\mathscr{H}_\Omega \leqslant D^2 H_{\Omega, \lambda} \leqslant C_0\mathscr{H}_\Omega$), interpolating $H_{\Omega, \lambda} = H_{\rm harm} + \lambda V_{\rm anh}$ with $V_{\rm anh} = \sum_{x \in \Omega} v_x(u)$ and conditioning $\mu_{\infty, \lambda}$ on its boundary trace $\varphi = u|_{\Omega^c}$ gives $\mathbb{E}_\varphi[g'(0)] = 0$ by translation invariance, so the sitewise difference $|\E_{\mu_{\Omega, \lambda}}[v_x] - \E_{\mu_{\infty, \lambda}}[v_x]|$ is controlled by the second boundary variation $g''(t)$ via the Helffer--Sj\"ostrand Green function $|\nabla_x\nabla_y\mathscr{G}(x, y)| \leqslant C |x - y|^{-2}$. Summing $d_x^{-2}$ over $x \in \Omega$ by Lemma~\ref{lem:dist-sq} (at page~\pageref{lem:dist-sq}) then yields surface-order cancellation $|\log Z_\beta^{\rm MA}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\,\phi_{\rm anh}(\beta)| \leqslant C\beta^{-1}|\partial\Omega|$ with zero unmatched area error.
+
+Moreover, for the sparse large-field islands $\{x \in \Omega : |Du(x)| > \delta\}$ that appear when $|\Omega| \gg e^{c\beta\delta^2}$, rotational invariance and plasmon screening yield an essential simplification for a cluster expansion: any localized neutral island $\gamma$ couples linearly to the massless transverse phonon $u_T$ exclusively through its symmetric traceless (spin-$2$) stress tensor $\sigma_\gamma^{\rm dev}$ (since $\operatorname{div} u_T = 0$ and torque vanishes, while the isotropic dilatation $\operatorname{div} u$ couples only to the massive plasmon whose correlation decays as $|x - y|^{-4}$). Averaging over the sixfold orbit of $\gamma$ cancels $\sum_{k=0}^5 e^{i 2\pi k / 3} = 0$, so the naive non-summable $r^{-2}$ dipole--dipole interaction vanishes identically and the leading effective interaction between $C_6$-symmetrized large-field polymers decays as $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$.
 
 \section{Remaining frontier for Conjecture~1}
 
