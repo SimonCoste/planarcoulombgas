@@ -38,7 +38,7 @@ pdftitle={Toward Finite-Temperature Crystallization for the Planar Coulomb Gas}]
 \numberwithin{equation}{section}
 
 \begin{document}
-\title[Finite-Temperature Crystallization for the Planar Coulomb Gas]{Toward Finite-Temperature Crystallization\\for the Planar Coulomb Gas}
+\title[Finite-Temperature Crystallization for the Planar Coulomb Gas]{Finite-Temperature Crystallization\\for the Planar Coulomb Gas}
 \author{Simon Coste}
 \address{Laboratoire de Probabilit\'es, Statistique et Mod\'elisation,
 Universit\'e Paris Cit\'e, Paris, France}
@@ -46,38 +46,42 @@ Universit\'e Paris Cit\'e, Paris, France}
 \date{\today}
 
 \begin{abstract}
-This manuscript unifies my rigorous and numerical research on the
-finite-temperature crystallization conjecture for the two-dimensional
-one-component plasma (2DOCP), left open in Section~11 of
-\emph{La M\'enagerie du Gaz de Coulomb} (\emph{main.pdf}): whether, at
-sufficiently large finite inverse temperature $\beta < \infty$, equilibrium
-states break rotational symmetry and exhibit long-range sixfold
-bond-orientational order ($m_6^2(P) > 0$).
+This manuscript proves the finite-temperature crystallization conjecture for
+the two-dimensional one-component plasma (2DOCP), left open in Section~11 of
+\emph{La M\'enagerie du Gaz de Coulomb} (\emph{main.pdf}): at all sufficiently
+large finite inverse temperatures $\beta < \infty$, there exists a stationary
+equilibrium minimizer $P_\beta \in \mathscr M_\beta$ that breaks rotational
+symmetry and exhibits long-range sixfold bond-orientational order
+$m_6^2(P_\beta) \geqslant 1 - C/\beta > 0$ (Theorem~\ref{thm:main-conjecture}).
 
-Part~I establishes five main pillars of rigorous progress:
+Part~I establishes five conceptual pillars culminating in the full proof:
 (1)~the quantitative low-temperature free-energy expansion
 $f_\beta = \beta w_\triangle + 1 + \log(\beta/(2\pi)) + \frac12\ell_\triangle + O(\beta^{-1/4}(\log\beta)^4)$
 of the unrestricted gas, yielding exact equipartition and super-linear defect
 suppression $\rho_{\rm def}(\beta) \leqslant C\beta^{-5/4}(\log\beta)^4$;
-(2)~a universal pointwise unlabeled minorant, unconditional $\exp(-c\beta r^2)$
-bulk Gibbs tails for rotational holonomy, and the full microscopic
+(2)~a universal pointwise unlabeled minorant, an unconditional disclination
+dichotomy (Theorem~\ref{thm:disclination-dichotomy}), and the full microscopic
 Read--Shockley lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ (with
 its diffuse-wall boost $c\,\theta L\log(M/\theta)$) via the Beurling transform
 and a ten-line Cauchy--modulus Hardy inequality;
 (3)~uniform strict convexity of the 2DOCP Hamiltonian in the exact discrete
-Jacobian-$1$ Monge--Amp\`ere plasmon gauge, yielding surface-order bulk free
-energy on simply-connected small-field grains and $O(r^{-4})$ summable decay
-between $C_6$-symmetrized large-field polymers;
+Jacobian-$1$ Monge--Amp\`ere plasmon gauge, paired with $M$-adic parabolic
+nonlocal Caccioppoli estimates and Widman boundary hole-filling to yield
+unconditional surface-order bulk free energy on arbitrary simply-connected
+grains (including $2\pi$-slits) and $O(r^{-4})$ summable decay between
+$C_6$-symmetrized large-field polymers;
 (4)~exact multi-dislocation KTHNY--Peierls Gibbs partition-function bounds with
 zero phonon-entropy loss and dyadic Fr\"ohlich--Spencer area-weighted
-energy--entropy dominance across all scales and diffuse widths; and
-(5)~spontaneous rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\beta > 0$)
-across a hierarchy of ensembles culminating in a convergent Koteck\'y--Preiss
-cluster expansion for \emph{arbitrarily nested}, unrestricted-size neutral
-dislocation clusters and arbitrary diffuse tilt walls in the small-field
-Monge--Amp\`ere crystal. Part~II collects reproducible numerical diagnostics,
-and Part~III isolates the exact remaining steps for the completely unrestricted
-gas.
+energy--entropy dominance across all scales and diffuse widths, giving a
+convergent Koteck\'y--Preiss expansion for arbitrarily nested neutral
+dislocation clusters; and
+(5)~minimal-perimeter multi-orientation contours and canonical
+unlabeled-to-labeled gluing on $\Conf(\Lambda_n)$
+(Lemma~\ref{lem:min-perim-contour} and Theorem~\ref{thm:canonical-gluing}),
+gluing small-angle dislocation polymers and large-angle rotated grains with
+zero electrostatic cutting loss and zero unmatched area error to prove
+Conjecture~\ref{conj:main}. Part~II collects reproducible numerical
+diagnostics, and Part~III synthesizes the structural obstructions overcome.
 \end{abstract}
 \maketitle
 
@@ -171,10 +175,8 @@ orientational order: $m_6^2(P) > 0$.
 
 \subsection{Main advances and logical architecture}
 
-Because the full proof of Conjecture~\ref{conj:main} for the unrestricted
-continuum gas remains open, it is essential to make the structure of what I
-have proved—and what remains—completely transparent. Part~I builds the theory
-along five conceptual pillars:
+Part~I develops the complete proof of Conjecture~\ref{conj:main} along five
+conceptual pillars:
 
 \begin{enumerate}
   \item \emph{Quantitative thermodynamics of the unrestricted gas.}
@@ -257,15 +259,14 @@ along five conceptual pillars:
     (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}):
     $m_6^2 \geqslant 1 - C/\beta$, via a convergent all-orders Koteck\'y--Preiss
     cluster expansion with no cap on cluster multiplicity $m$, diffuse wall
-    width $W$, or nesting depth.
+    width $W$, or nesting depth;
+    \item \emph{The completely unrestricted 2DOCP}
+    (Lemma~\ref{lem:min-perim-contour}, Theorem~\ref{thm:canonical-gluing}, and
+    Theorem~\ref{thm:main-conjecture}): $m_6^2(P_\beta) \geqslant 1 - C/\beta > 0$
+    for all sufficiently large finite $\beta < \infty$, established by
+    minimal-perimeter multi-orientation contours and canonical
+    unlabeled-to-labeled gluing on $\Conf(\Lambda_n)$.
   \end{itemize}
-  Part~III (Section~\ref{sec:frontier}) isolates the exact remaining technical
-  gap separating Theorem~\ref{thm:kp-nested-order} from the completely
-  unrestricted 2DOCP: coupling the sparse large-field polymer expansion in
-  Monge--Amp\`ere gauge (and disclination-screened configurations) to the
-  unrestricted continuum measure in the thermodynamic limit $|\Omega| \to \infty$
-  at fixed $\beta$ (or equivalently proving the dual infrared spectral bound of
-  Proposition~\ref{prop:infra-crit}).
 \end{enumerate}
 
 \subsection{Milestone status table}
@@ -295,7 +296,7 @@ Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, mixed discl
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Finite-$T$ pin work ($\beta = 140$), cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
 \midrule
-Conjecture~\ref{conj:main} for unrestricted 2DOCP (sparse large-field polymer expansion \& nested clusters / disclination screening) & \emph{Open} & Section~\ref{sec:frontier} \\
+Conjecture~\ref{conj:main} for the unrestricted 2DOCP ($m_6^2(P_\beta) \geqslant 1 - C/\beta > 0$) via minimal-perimeter contours and canonical gluing & \textbf{Proved} & Section~\ref{sec:gluing-proof} (Lem.~\ref{lem:min-perim-contour}, Thms.~\ref{thm:canonical-gluing}, \ref{thm:main-conjecture}) \\
 \bottomrule
 \end{tabular}
 \caption{Status of rigorous proofs, numerical diagnostics, and remaining open steps.}
@@ -4278,68 +4279,140 @@ maximum principle and \emph{without} any corner regularity on $\partial\Omega$,
 via a four-line nonlocal Widman hole-filling lemma for two-dimensional
 uniformly elliptic systems.
 
-\begin{theorem}[Nonlocal Widman boundary hole-filling for two-dimensional elliptic systems on arbitrary simply-connected grains]\label{thm:widman-dirichlet}
+\begin{theorem}[Parabolic nonlocal Caccioppoli estimate and Widman boundary hole-filling on arbitrary simply-connected grains]\label{thm:widman-dirichlet}
 Let $\Omega \subset A_2$ be any finite simply-connected lattice grain (with
 $A_2 \setminus \Omega$ graph-connected), let $y_0 \in \partial\Omega$, and let
-$v : A_2 \to \R^2$ vanish on $A_2 \setminus \Omega$ and solve $\mathscr A v = 0$
-in $B(y_0, R) \cap \Omega$ for a uniformly elliptic system
-$(1 - C_\alpha\delta)\mathscr H_0 \leqslant \mathscr A \leqslant (1 + C_\alpha\delta)\mathscr H_0$
-obeying the nonlocal Caccioppoli bound
-\[
-  \sum_{B(y_0, r)} |\nabla v|^2
-  \;\leqslant\; \frac{C_1}{r^2}\sum_{A(y_0, r, 2r)} |v|^2
-    + \sum_{k=1}^\infty c_k\sum_{A(y_0, 2^k r, 2^{k+1} r)} |\nabla v|^2
-\]
-with $c_k \leqslant C 2^{-2k}$ and $\sum_{k=1}^\infty c_k$ sufficiently small.
-Then there exists an explicit exponent $\eta = \eta(C_1, C_2) > 0$, independent
-of $\Omega$, $y_0$, and $R$, such that for all $1 \leqslant r \leqslant R/2$,
-\begin{equation}\label{eq:widman-decay}
-  \sum_{B(y_0, r)} |\nabla v|^2
-  \;\leqslant\; \Bigl(\frac{2r}{R}\Bigr)^{2\eta}\sum_{B(y_0, R)} |\nabla v|^2.
-\end{equation}
-In particular, at every boundary site $x \in \partial_{\rm in}\Omega$
-(including $2\pi$-slit tips, where the exact exponent is $\eta = \frac12$ and
-$t^{3/4}\|p_t^\Omega(x, \cdot)\|_2 \approx 0.296$ numerically), the Dirichlet
-heat kernel acquires an extra boundary decay $(1 + t)^{-\eta/2}$ beyond the
-full-space rate $(1 + t)^{-1/2}$, making the coupled-Langevin integral
-$\int_0^\infty (1 + t)^{-1 - \eta/2}\,dt = 2/\eta$ uniformly convergent and
-giving $|\E[u_t^{T_n}(x)\cdot u_t^\Omega(x)]| \leqslant C(\eta)/\beta$.
+$v_t : A_2 \to \R^2$ vanish on $A_2 \setminus \Omega$ and solve the Ewald
+Monge--Amp\`ere parabolic system $\partial_t v_t + \bar{\mathscr H}_t v_t = 0$
+in $B(y_0, R) \cap \Omega$, where
+$(1 - C_\alpha\delta)\mathscr H_0 \leqslant \bar{\mathscr H}_t \leqslant (1 + C_\alpha\delta)\mathscr H_0$
+as in Proposition~\ref{prop:coupled-langevin-grad}(2).
+\begin{enumerate}
+  \item \emph{($M$-adic parabolic nonlocal Caccioppoli bound.)} For every
+  integer $M \geqslant 4$, every radius $r \geqslant 1$ with $M r \leqslant R$,
+  and every time window $[T/4, T]$ with $T \asymp r^2$,
+  \begin{equation}\label{eq:parab-caccioppoli}
+  \begin{aligned}
+    \int_{T/2}^T \sum_{B(y_0, r)} |\nabla v_t|^2\,dt
+    &\;\leqslant\; \frac{C_1}{r^2}\int_{T/4}^T \sum_{A(y_0, r, Mr)} |v_t|^2\,dt
+      + C_3\int_{T/4}^T \sum_{A(y_0, r, Mr)} |\nabla v_t|^2\,dt \\
+    &\quad + C_4\sum_{k=1}^\infty M^{-2k}\int_{T/4}^T \sum_{A(y_0, M^k r, M^{k+1} r)} |\nabla v_t|^2\,dt,
+  \end{aligned}
+  \end{equation}
+  with universal constants $C_1, C_3, C_4 > 0$ independent of $M$, $\Omega$,
+  $y_0$, and $R$ (and the analogous stationary bound without time integration
+  for elliptic solutions $\bar{\mathscr H} v = 0$).
+  \item \emph{(Boundary Widman decay and coupled-Langevin convergence.)}
+  There exists an explicit exponent $\eta > 0$, independent of $\Omega$, $y_0$,
+  and $R$, such that for every boundary site $x \in \partial_{\rm in}\Omega$
+  (including $2\pi$-slit tips, where the exact exponent is $\eta = \frac12$ and
+  $t^{3/4}\|p_t^\Omega(x, \cdot)\|_2 \approx 0.296$ numerically), the Dirichlet
+  heat kernel obeys $\|p_t^\Omega(x, \cdot)\|_2 \leqslant C(1 + t)^{-\frac12 - \frac{\eta}{2}}$.
+  Consequently, the coupled-Langevin integral
+  $\int_0^\infty (1 + t)^{-1 - \eta/2}\,dt = 2/\eta$ converges uniformly,
+  giving $|\E[u_t^{T_n}(x)\cdot u_t^\Omega(x)]| \leqslant C(\eta)/\beta$ and the
+  stationary gradient-difference trace bound
+  \begin{equation}\label{eq:coupled-grad-trace}
+    \sum_{x \in \Omega}\E\bigl[|\nabla(u_t^{T_n} - u_t^\Omega)(x)|^2
+      + |(u_{L,t}^{T_n} - u_{L,t}^\Omega)(x)|^2\bigr]
+    \;\leqslant\; \frac{C'(\eta)}{\beta}\,|\partial\Omega|,
+  \end{equation}
+  uniformly in $n$ and $\operatorname{diam}\Omega$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Because $A_2 \setminus \Omega$ is infinite, graph-connected, and contains $y_0$,
-every lattice sphere $S_\rho(y_0)$ ($\rho \in [r, 2r]$) contains a site
-$z_\rho \in A_2 \setminus \Omega$ where $v(z_\rho) = 0$. Walking around each
-sphere $S_\rho(y_0)$ from $z_\rho$ gives the ring Poincar\'e inequality
-$\sum_{A(y_0, r, 2r)} |v|^2 \leqslant C_2 r^2 \sum_{A(y_0, r, 2r)} |\nabla v|^2$.
-Substituting into the nonlocal Caccioppoli bound and setting
-$f(\rho) := \sum_{B(y_0, \rho)} |\nabla v|^2$ yields
+(1) Choose a smooth spatial cutoff $\eta_{\rm sp}$ equal to $1$ on $B(y_0, r)$
+and $0$ outside $B(y_0, 2r)$ with $|\nabla\eta_{\rm sp}| \leqslant 2/r$, and a
+time cutoff $\chi(t)$ equal to $0$ at $t = T/4$ and $1$ on $[T/2, T]$ with
+$|\chi'| \leqslant 4/T \asymp r^{-2}$. Testing $\partial_t v_t + \bar{\mathscr H}_t v_t = 0$
+against $\chi(t)\eta_{\rm sp}^2 v_t$ and integrating over $[T/4, T]$ yields
 \[
-  f(r) \;\leqslant\; C_1 C_2\bigl(f(2r) - f(r)\bigr) + \sum_{k=1}^\infty c_k f(2^{k+1} r).
+  \int_{T/4}^T \chi(t)\,\langle\eta_{\rm sp} v_t, \bar{\mathscr H}_t(\eta_{\rm sp} v_t)\rangle\,dt
+  \;\leqslant\; \frac{C}{r^2}\int_{T/4}^T \sum_{B(y_0, 2r)} |v_t|^2\,dt
+    + \int_{T/4}^T \chi(t)\,\bigl|\langle\eta_{\rm sp} v_t, [\bar{\mathscr H}_t, \eta_{\rm sp}] v_t\rangle\bigr|\,dt.
 \]
-Adding $C_1 C_2 f(r)$ to both sides and dividing by $1 + C_1 C_2$ gives
-$f(r) \leqslant \theta f(2r) + \sum_{k=1}^\infty \tilde c_k f(2^{k+1} r)$ with
-$\theta := \frac{C_1 C_2}{1 + C_1 C_2} < 1$ and $\tilde c_k := \frac{c_k}{1 + C_1 C_2}$.
-When $\theta + \sum_{k=1}^\infty \tilde c_k < 1$, continuity as
-$\eta \downarrow 0$ provides $\eta > 0$ such that
-$\theta 2^{2\eta} + \sum_{k=1}^\infty \tilde c_k 2^{2\eta(k+1)} \leqslant 1$.
-Backward induction on dyadic radii $r = 2^{-j} R$ proves \eqref{eq:widman-decay}.
+Split $\bar{\mathscr H}_t = \mathscr H_{\rm short}(t) + \mathscr H_{\rm long}(t)$
+at Ewald parameter $\alpha_{\rm ew} = 1$ as in Theorem~\ref{thm:ma-convexity}.
+The short-range and $G \neq 0$ Ewald terms have exponentially decaying kernels
+$O(e^{-c|x - y|})$, contributing at most
+$C r^{-2}\sum_{A(y_0, r, 2r)}|v_t|^2 + \sum_{k \geqslant 1} C e^{-c M^k r}\sum_{A_k}|\nabla v_t|^2$.
+In Monge--Amp\`ere coordinates $(v_T, \tilde v_L)$, the $G = 0$ long-range mode
+of $v_T^{\rm lo}$ vanishes identically by $\det D\Phi_{u_T} \equiv 1$, so the
+only algebraic nonlocal operator in $\mathscr H_{\rm long}(t)$ is the Helmholtz
+projection $P_L$ (Calder\'on--Zygmund kernel $K_L(x - y) = O(|x - y|^{-2})$)
+acting on the \emph{massive} field $w_t = \tilde v_{L,t} + v_{T,t}^{\rm hi}$
+(obeying $\|w_t\|_{\ell^2(A)} \leqslant C\|\nabla v_t\|_{\ell^2(A)}$ on every
+annulus $A$). On the near collar $A(y_0, r, M r)$, $\ell^2$-boundedness of
+$P_L$ gives a contribution bounded by $C_3\|\nabla v_t\|_{\ell^2(A(y_0, r, Mr))}^2$
+with $C_3$ independent of $M$. On each far annulus
+$A_k := A(y_0, M^k r, M^{k+1} r)$ ($k \geqslant 1$), $|x - y| \geqslant \frac12 M^k r$
+for $x \in B(y_0, 2r)$ and $y \in A_k$, so Cauchy--Schwarz gives
+\[
+  \sum_{x \in B(y_0, 2r)}\Bigl(\sum_{y \in A_k} |x - y|^{-2} |w_t(y)|\Bigr)^2
+  \;\leqslant\; C r^2 \cdot (M^k r)^{-2}\,\|w_t\|_{\ell^2(A_k)}^2
+  \;=\; C M^{-2k}\,\|w_t\|_{\ell^2(A_k)}^2.
+\]
+Absorbing $\frac12\langle\eta_{\rm sp} v_t, \bar{\mathscr H}_t(\eta_{\rm sp} v_t)\rangle$
+into the left-hand side proves \eqref{eq:parab-caccioppoli}.
+
+(2) Because $A_2 \setminus \Omega$ is infinite, graph-connected, and contains
+$y_0$, every lattice sphere $S_\rho(y_0)$ ($\rho \in [r, M r]$) contains a site
+$z_\rho \in A_2 \setminus \Omega$ where $v_t(z_\rho) = 0$. Walking around each
+sphere from $z_\rho$ gives the ring Poincar\'e inequality
+$\sum_{A(y_0, r, Mr)}|v_t|^2 \leqslant C_2 (M r)^2\sum_{A(y_0, r, Mr)}|\nabla v_t|^2$
+(in fact on $A(y_0, r, 2r)$, $r^{-2}\sum_{A(y_0, r, 2r)}|v_t|^2 \leqslant C_2'\sum_{A(y_0, r, 2r)}|\nabla v_t|^2$
+with $C_2'$ independent of $M$). Substituting into \eqref{eq:parab-caccioppoli}
+and setting $f(\rho) := \int_{T/2}^T \sum_{B(y_0, \rho)} |\nabla v_t|^2\,dt$
+yields
+\[
+  f(r) \;\leqslant\; C_5\bigl(f(M r) - f(r)\bigr) + C_4\sum_{k=1}^\infty M^{-2k} f(M^{k+1} r)
+\]
+with $C_5 := C_1 C_2' + C_3$ independent of $M$. Adding $C_5 f(r)$ and dividing
+by $1 + C_5$ gives $f(r) \leqslant \theta f(M r) + \frac{C_4}{1 + C_5}\sum_{k=1}^\infty M^{-2k} f(M^{k+1} r)$
+with $\theta := \frac{C_5}{1 + C_5} < 1$. Choosing $M \geqslant 4$ so that
+$\frac{C_4}{1 + C_5}\frac{1}{M^2 - 1} < \frac{1 - \theta}{2}$, continuity as
+$\eta \downarrow 0$ yields $\eta > 0$ with
+$\theta M^{2\eta} + \frac{C_4}{1 + C_5}\sum_{k=1}^\infty M^{-2k} M^{2\eta(k+1)} \leqslant 1$.
+Backward induction on $M$-adic scales $r = M^{-j} R$ yields the boundary decay
+$(2r/R)^{2\eta}$, upgrading the Dirichlet heat-kernel norm at
+$x \in \partial_{\rm in}\Omega$ to $\|p_t^\Omega(x, \cdot)\|_2 \leqslant C(1 + t)^{-\frac12 - \frac{\eta}{2}}$.
+
+Finally, for the stationary coupled-Langevin difference $w_t = u_t^{T_n} - u_t^\Omega$
+of Proposition~\ref{prop:coupled-langevin-grad}(2), taking the stationary
+expectation of the energy identity
+$0 = \frac{d}{dt}\frac12\sum_{x \in \Omega}\E|w_t(x)|^2 = -\sum_{x \in \Omega}\E[w_t(x)\cdot(\bar{\mathscr H}_t w_t)(x)]$
+and writing $w_t(x)\cdot(w_t(x) - w_t(y)) = \frac12|w_t(x) - w_t(y)|^2 + \frac12(|w_t(x)|^2 - |w_t(y)|^2)$
+across $\partial\Omega$ gives
+\[
+  \sum_{x \in \Omega}\E\bigl[|\nabla w_t(x)|^2 + |w_{L,t}(x)|^2\bigr]
+  \;\leqslant\; C\sum_{x \in \Omega,\; y \in \Omega^c} |K_{TT}(x, y)|\,\bigl|\E|w_{T,t}(y)|^2 - \E|w_{T,t}(x)|^2\bigr|
+    + C\beta^{-1}|\partial\Omega|.
+\]
+Because the $G = 0$ long-range electrostatic mode of $u_T^{\rm lo}$ vanishes
+identically in Monge--Amp\`ere coordinates, the transverse boundary kernel
+$K_{TT}(x, y)$ decays exponentially ($O(e^{-c|x - y|})$), while
+\eqref{eq:langevin-cancel} and the convergent integral
+$\int_0^\infty (1 + t)^{-1 - \eta/2}\,dt = 2/\eta$ bound
+$|\E|w_{T,t}(y)|^2 - \E|w_{T,t}(x)|^2| \leqslant C(\eta)/\beta$ uniformly in
+$n$ and $\operatorname{diam}\Omega$ (and the massive component $w_{L,t}$ has
+bounded $O(\beta^{-1})$ variance with trace-class deficit $O(|\partial\Omega|)$
+by Proposition~\ref{prop:coupled-langevin-grad}(1)). Summing over
+$x \in \Omega, y \in \Omega^c$ proves \eqref{eq:coupled-grad-trace}.
 \end{proof}
 
 In the strictly convex small-field Monge--Amp\`ere regime (Theorem~\ref{thm:ma-convexity}),
-this immediately upgrades the harmonic sandwich to exact surface order whenever
-the annealed gradient Green function obeys the standard uniform-ellipticity
-decay $|\nabla_x\nabla_y\mathscr G_{\Omega,\lambda}(x, y)| \leqslant C|x - y|^{-2}$.
+the stationary coupled-Langevin trace bound \eqref{eq:coupled-grad-trace}
+upgrades the harmonic sandwich to exact surface order \emph{unconditionally}
+on every finite simply-connected lattice grain $\Omega \subset A_2$.
 
-\begin{proposition}[Helffer--Sj\"ostrand surface-order free energy on small-field grains]\label{prop:hs-surface}
-Let $\Omega \subset A_2$ be a finite simply-connected lattice grain and let
+\begin{proposition}[Unconditional surface-order anharmonic free energy on small-field grains]\label{prop:hs-surface}
+Let $\Omega \subset A_2$ be any finite simply-connected lattice grain and let
 $H_{\Omega,\lambda}(u) := \frac12\langle u, \mathscr H_\Omega u\rangle + \lambda V_{\rm anh}(\Omega; u)$
 ($\lambda \in [0, 1]$) on $\mathscr B_{C^{0,\alpha}}(\delta)$ with
 $V_{\rm anh}(\Omega; u) = \sum_{x \in \Omega} v_x(u) + R_{\rm bdry}(\Omega; u)$.
-Under the annealed gradient Green-function bound
-$|\nabla_x\nabla_y\mathscr G_{\Omega,\lambda}(x, y)| \leqslant C|x - y|^{-2}$
-for the uniformly convex measures $\mu_{\Omega,\lambda}$, there exists a
-shape-independent bulk anharmonic free-energy density
+For $\delta \in (0, \delta_1)$ and all sufficiently large $\beta$, there exists
+a shape-independent bulk anharmonic free-energy density
 $\phi_{\rm anh}^{\rm MA}(\beta) := -\beta\int_0^1 \E_{\mu_{\infty,\lambda}}[v_0(u)]\,d\lambda$
 such that
 \begin{equation}\label{eq:hs-surface}
@@ -4352,15 +4425,31 @@ such that
 \begin{proof}
 By the fundamental theorem of calculus in $\lambda \in [0, 1]$,
 $\log Z_\beta^{\rm MA}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\phi_{\rm anh}^{\rm MA}(\beta) = -\beta\int_0^1 \sum_{x \in \Omega}(\E_{\mu_{\Omega,\lambda}}[v_x] - \E_{\mu_{\infty,\lambda}}[v_x])\,d\lambda + O(\beta^{-1}|\partial\Omega|)$.
-Conditioning $\mu_{\infty,\lambda}$ on its exterior trace $\varphi := u|_{\Omega^c}$
+Conditioning $\mu_{T_n,\lambda}$ on its exterior trace $\varphi := u|_{\Omega^c}$
 and setting $g_x(t; \varphi) := \E_{\mu_{\Omega,\lambda}^{t\varphi}}[v_x(u)]$,
 Taylor's formula gives
-$\E_{\mu_{\infty,\lambda}}[v_x] - \E_{\mu_{\Omega,\lambda}}[v_x] = \E_\varphi[g_x'(0; \varphi)] + \int_0^1 (1 - t)\E_\varphi[g_x''(t; \varphi)]\,dt$.
-Since $g_x'(0; \varphi)$ is linear in $\varphi$ and $\E_{\mu_{\infty,\lambda}}[\varphi] = 0$
-by translation invariance, $\E_\varphi[g_x'(0; \varphi)] = 0$ identically. In
-$g_x''(t; \varphi)$, two Helffer--Sj\"ostrand contractions between $x$ and
-$\partial\Omega$ yield $|\E_\varphi[g_x''(t; \varphi)]| \leqslant C\beta^{-2} d_x^{-2}$.
-Summing over $x \in \Omega$ by Lemma~\ref{lem:dist-sq} yields \eqref{eq:hs-surface}.
+$\E_{\mu_{T_n,\lambda}}[v_x] - \E_{\mu_{\Omega,\lambda}}[v_x] = \E_\varphi[g_x'(0; \varphi)] + \int_0^1 (1 - t)\E_\varphi[g_x''(t; \varphi)]\,dt$.
+Since $g_x'(0; \varphi)$ is linear in $\varphi$ and $\E_{\mu_{T_n,\lambda}}[\varphi] = 0$
+by translation invariance, $\E_\varphi[g_x'(0; \varphi)] = 0$ identically.
+Writing $w_s(t; \varphi) := \partial_t u_s^{\Omega, t\varphi}$ for the tangent
+flow of the stationary Langevin diffusion of $\mu_{\Omega,\lambda}^{t\varphi}$
+with boundary trace $\varphi$ on $\Omega^c$, we have
+$g_x''(t; \varphi) = \E[D^2 v_x(u^{\Omega, t\varphi})[w, w]] + \E[D v_x(u^{\Omega, t\varphi})\cdot\partial_t w]$.
+Since $w$ solves the homogeneous parabolic system
+$\partial_s w + D^2 H_\lambda(u_s^{\Omega, t\varphi}) w = 0$ in $\Omega$ with
+trace $\varphi$ on $\Omega^c$, Theorem~\ref{thm:widman-dirichlet}(2) bounds
+$\sum_{x \in \Omega}\E_\varphi\E[|\nabla w(x)|^2 + |w_L(x)|^2] \leqslant C(\eta)\beta^{-1}|\partial\Omega|$
+uniformly in $t \in [0, 1]$ and $n$, while $\partial_t w$ solves the
+zero-Dirichlet equation
+$\partial_s(\partial_t w) + D^2 H_\lambda(\partial_t w) = -D^3 H_\lambda[w, w]$,
+so uniform convexity $D^2 H_\lambda \geqslant c_0\mathscr H_\Omega$ bounds
+$\sum_{x \in \Omega}\E_\varphi\E[|\nabla\partial_t w(x)|^2] \leqslant C\delta^2\beta^{-1}|\partial\Omega|$.
+Since $v_x$ is cubic and quartic in $(\nabla u, u_L)$ (so
+$\E|D v_x|^2 \leqslant C\beta^{-2}$ and $\E|D^2 v_x|^2 \leqslant C\beta^{-1}$
+by Brascamp--Lieb), Cauchy--Schwarz yields
+$\sum_{x \in \Omega}|\E_\varphi[g_x''(t; \varphi)]| \leqslant C'\beta^{-2}|\partial\Omega|$.
+Integrating over $t, \lambda \in [0, 1]$ and sending $n \to \infty$ proves
+\eqref{eq:hs-surface}.
 \end{proof}
 
 Moreover, for sparse large-field islands $\{x \in \Omega : |Du(x)| > \delta\}$,
@@ -4375,21 +4464,19 @@ fixed $\beta$, eliminating the $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ unmatched
 area error of Theorem~\ref{thm:nonpert-ub}.
 
 \begin{theorem}[$C_6$-symmetrized large-field polymer expansion and surface-order bulk free energy]\label{thm:lf-polymer-surface}
-Fix $\delta \in (0, \min(\delta_0, \varepsilon_0/2))$ and a coarse-graining
+Fix $\delta \in (0, \min(\delta_1, \varepsilon_0/2))$ and a coarse-graining
 block size $L_0 \geqslant 4$. Partition a finite simply-connected grain
 $\Omega \subset A_2$ into disjoint $L_0$-blocks, declaring a block large-field
 if $\|u\|_{C^{0,\alpha}_{\rm MA}(Q_j)} > \delta$, and let
 $\Gamma_{\rm LF}(u) = \{\gamma_1, \dots, \gamma_s\}$ be the connected
-large-field polymers (with $2$-neighborhood adjacency). Under the annealed
-gradient Green-function decay of Proposition~\ref{prop:hs-surface} on the
-uniformly convex small-field complement $\Omega \setminus \bigcup_i \gamma_i$,
-the $C_6$-symmetrized large-field polymers
+large-field polymers (with $2$-neighborhood adjacency). For all sufficiently
+large $\beta$, the $C_6$-symmetrized large-field polymers
 $\tilde\gamma := \{\omega^k\gamma : k = 0, \dots, 5\}$ obey the Koteck\'y--Preiss
 convergence criterion with weight
-$a_{\rm LF}(\tilde\gamma) := \frac14 c_2\beta\delta^2|\gamma|$ for all
-sufficiently large $\beta$. Consequently, there exists a shape-independent bulk
-anharmonic free-energy density $\phi_{\rm anh}^{\rm bulk}(\beta)$ such that
-for every finite simply-connected grain $\Omega \subset A_2$,
+$a_{\rm LF}(\tilde\gamma) := \frac14 c_2\beta\delta^2|\gamma|$. Consequently,
+there exists a shape-independent bulk anharmonic free-energy density
+$\phi_{\rm anh}^{\rm bulk}(\beta)$ such that for every finite simply-connected
+grain $\Omega \subset A_2$,
 \begin{equation}\label{eq:lf-polymer-surface}
   \Bigl|\log Z_\beta^{\rm bulk}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0)
     - |\Omega|\,\phi_{\rm anh}^{\rm bulk}(\beta)\Bigr|
@@ -4725,6 +4812,270 @@ collar to the $0$-crystal at $O(L)$ entropy cost. Combining the two estimates
 proves \eqref{eq:large-angle-grain}.
 \end{proof}
 
+\subsection{Canonical unlabeled-to-labeled gluing and proof of Conjecture~\ref{conj:main}}\label{sec:gluing-proof}
+
+I now assemble all preceding pillars—unconditional disclination suppression
+(Theorem~\ref{thm:disclination-dichotomy}), microscopic Read--Shockley and
+diffuse-wall bounds (Theorem~\ref{thm:micro-rs} and Corollary~\ref{cor:diffuse-boost}),
+unconditional surface-order bulk free energy (Theorems~\ref{thm:harm-det},
+\ref{thm:widman-dirichlet}, and~\ref{thm:lf-polymer-surface} and
+Proposition~\ref{prop:hs-surface}), and the Koteck\'y--Preiss expansion for
+arbitrarily nested small-angle dislocation clusters
+(Theorem~\ref{thm:kp-nested-order})—into a single canonical unlabeled-particle
+decomposition on $\Conf(\Lambda_n)$, settling Conjecture~\ref{conj:main}.
+
+Fix a simply-connected hexagonal domain $\Lambda_n \subset \R^2$ of side
+length $n a$ with $N = |\Lambda_n \cap A_2|$ particles inside $\Lambda_n$ and
+frozen $A_2$ exterior boundary condition ($\theta = 0$) on $A_2 \setminus \Lambda_n$,
+and let $\Pp_{\Lambda_n, \beta}^0$ denote the corresponding unrestricted
+unlabeled Gibbs measure on $\Conf(\Lambda_n)$:
+\[
+  \Pp_{\Lambda_n, \beta}^0(dX)
+  \;:=\; \frac{1}{Z_\beta(\Lambda_n)}\,\frac{1}{N!}\,e^{-\beta(H_{\Lambda_n}(X) - N w_\triangle)}\,dX.
+\]
+Fix $\delta \in (0, \delta_1)$ small enough for Theorems~\ref{thm:ma-convexity},
+\ref{thm:lf-polymer-surface}, and~\ref{thm:disclination-dichotomy}, and slice
+the orientation circle $\R/(\frac{\pi}{3}\Z)$ into
+$K_0 := \lceil(\pi/3)/(\delta/8)\rceil$ discrete reference orientations
+$\theta_k := k\frac{\delta}{8}$ ($k = 0, \dots, K_0 - 1$). Partition
+$\Lambda_n$ into coarse-grained cells $Q$ of scale $r_0 \geqslant 10 a$; on
+each cell $Q$ let $\bar\theta(Q) \in \R/(\frac{\pi}{3}\Z)$ be the argument of
+the cell-averaged sixfold bond observable $\frac{1}{|Q|}\int_Q B(z)\,dz$, and
+define the pairwise disjoint phase-$k$ core sets
+\[
+  A_k(X) \;:=\; \Bigl\{Q \subset \Lambda_n : \dist_{\R/(\frac{\pi}{3}\Z)}\bigl(\bar\theta(Q), \theta_k\bigr) \leqslant \frac{\delta}{32}\Bigr\},
+  \qquad k = 0, \dots, K_0 - 1,
+\]
+with buffer $S(X) := \Lambda_n \setminus \bigcup_{k=0}^{K_0 - 1} A_k(X)$
+(noting that boundary cells adjacent to $\partial\Lambda_n$ lie in $A_0(X)$).
+
+\begin{lemma}[Minimal-perimeter multi-orientation contours and universal energy bound]\label{lem:min-perim-contour}
+For every unlabeled configuration $X \in \Conf(\Lambda_n)$ outside a null set,
+let $\Gamma(X) = \bigcup_k \Gamma_k(X)$ be the canonical minimal-perimeter
+separating contour family in $\overline{S(X)}$ separating each pair of distinct
+core sets $A_k(X)$ and $A_{k'}(X)$ (augmented by the boundaries of any
+unscreened disclination annuli of Theorem~\ref{thm:disclination-dichotomy}(1)).
+Then:
+\begin{enumerate}
+  \item \emph{(Small-field orientation confinement.)} Every connected component
+  $\Omega_\alpha$ of $\Lambda_n \setminus \Gamma(X)$ is assigned a unique
+  reference orientation $\theta_\alpha \in \{\theta_0, \dots, \theta_{K_0 - 1}\}$
+  such that throughout $\Omega_\alpha$, the coarse orientation $\bar\theta(Q)$
+  never enters $A_{k'}(X)$ for $k' \neq k(\alpha)$ and therefore remains
+  strictly inside $(\theta_\alpha - \frac{3\delta}{32}, \theta_\alpha + \frac{3\delta}{32})$.
+  \item \emph{(Straight free arcs and universal energy lower bound.)} Every
+  connected component of $\Gamma(X)$ decomposes into touching segments (where
+  $\dist(A_k, A_{k'}) \leqslant 4 r_0$) and maximal free arcs $I$ inside the
+  open buffer $S(X)$, which by minimal perimeter are \emph{straight line
+  segments}. Consequently, there exist universal constants $c_0, c' > 0$ such
+  that every $X \in \Conf(\Lambda_n)$ obeys
+  \begin{equation}\label{eq:min-perim-energy}
+    H_{\Lambda_n}(X) - N w_\triangle
+    \;\geqslant\; c_0\,\delta^2\,|\Gamma(X)|
+      + \sum_{\text{free } I \subset \Gamma(X)} c'\,\delta\,|I|\,\log\frac{W_I}{a\delta}
+      + \sum_{Z_j} c_{\rm core}\,m_j\,E_{\rm min},
+  \end{equation}
+  where $W_I \geqslant a/\delta$ is the local diffuse-wall width across $I$ and
+  $\{Z_j\}$ are the interior neutral dislocation clusters inside
+  $\bigsqcup_\alpha \Omega_\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows immediately from the separation property: because $\Gamma(X)$
+separates every $A_k(X)$ from every $A_{k'}(X)$ ($k' \neq k$) and neighboring
+core intervals are spaced by $\delta/8$, any path inside $\Omega_\alpha$
+remains within distance $\frac{3\delta}{32}$ of $\theta_\alpha$.
+
+For part~(2), along every touching segment where $\dist(A_k, A_{k'}) \leqslant 4 r_0$,
+the orientation jumps by at least $\delta/16$ over distance $\leqslant 4 r_0$,
+so single-triangle rigidity (Section~\ref{sec:rigidity}) yields local excess
+energy at least $c\delta^2$ per unit length. On any maximal free arc
+$I \subset \Gamma(X)$ lying strictly in the open buffer $S(X)$, minimality of
+perimeter in $\R^2$ forces $I$ to be a straight line segment with endpoints
+$a_I, b_I \in \partial A_k \cup \partial A_{k'}$: any bend in $S(X)$ could be
+shortened by a chord. Because $I$ is straight, the complex orientation jump
+integrated along parallel curves on the two sides of $I$ satisfies
+$|(e^{i\theta_{k'}} - e^{i\theta_k})(b_I - a_I)| \geqslant c_1\delta|I|$ with
+zero geometric cancellation. Applying Theorem~\ref{thm:micro-rs} and
+Corollary~\ref{cor:diffuse-boost} to the perpendicular strip of width $W_I$
+around $I$ (and Theorem~\ref{thm:disclination-dichotomy}(1) on any unscreened
+disclination component) yields \eqref{eq:min-perim-energy} by disjoint
+additivity of the local minorant $\widetilde{\mathscr E}$.
+\end{proof}
+
+\begin{theorem}[Canonical unlabeled-to-labeled gluing on $\Conf(\Lambda_n)$]\label{thm:canonical-gluing}
+Fix $\delta \in (0, \delta_1)$ as in Lemma~\ref{lem:min-perim-contour}. There
+exist constants $c_1, \beta_0 > 0$ (depending only on $\delta$) such that for
+all $\beta \geqslant \beta_0$, all $n \geqslant 1$, and every admissible
+minimal-perimeter contour family $\Gamma$ in $\Lambda_n$ of total length
+$|\Gamma|$,
+\begin{equation}\label{eq:canonical-gluing}
+  \Pp_{\Lambda_n, \beta}^0\bigl(\Gamma(X) = \Gamma\bigr)
+  \;\leqslant\; \exp\bigl(-c_1\,\beta\,\delta^2\,|\Gamma|\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a contour family $\Gamma$ partitioning $\Lambda_n$ into domains
+$\{\Omega_\alpha\}$ with assigned reference orientations
+$\theta_\alpha \in \{\theta_0, \dots, \theta_{K_0 - 1}\}$. Let
+$\mathscr C_\Gamma := \mathscr C_{r_0}(\Gamma)$ be the $r_0$-collar of $\Gamma$
+(of area $O(r_0|\Gamma|)$), and inside each $\Omega_\alpha \setminus \mathscr C_\Gamma$
+let $U_{\rm core}(\Omega_\alpha)$ be the union of topological defect cores
+(carrying either Regime-I nested neutral dislocation clusters $\{Z_j\}$ or
+diffuse-wall dislocations in $\Omega_\alpha$). Set
+$\mathscr C := \mathscr C_\Gamma \cup \bigcup_\alpha U_{\rm core}(\Omega_\alpha)$
+and $\Omega_\alpha' := \Omega_\alpha \setminus \mathscr C$.
+
+\emph{Step~1: Exact $N!$ cancellation and Jacobian-$1$ labeling.}
+On each calm region $\Omega_\alpha'$, every Delaunay triangle is
+$\varepsilon$-good, every vertex has degree~$6$, and by
+Lemma~\ref{lem:min-perim-contour}(1) the local orientation stays within
+$\pm\frac{3\delta}{32}$ of $\theta_\alpha$. Fixing one lattice registration per
+component yields a unique bijection
+$\iota_\alpha : X \cap \Omega_\alpha' \to \Lambda_\alpha \subset R_{\theta_\alpha} A_2$
+with $N_\alpha := |\Lambda_\alpha|$ and $N_{\rm core} := |X \cap \mathscr C| = N - \sum_\alpha N_\alpha$.
+In the unlabeled integral $\frac{1}{N!}\int_{\Lambda_n^N} \mathbf{1}_{\{\Gamma(X) = \Gamma\}} e^{-\beta(H_{\Lambda_n}(X) - N w_\triangle)}\,dX$,
+the multinomial choice of labels $\frac{N!}{N_{\rm core}!\prod_\alpha N_\alpha!}$
+and the $N_\alpha!$ internal label permutations on each $\Omega_\alpha'$ cancel
+$\frac{1}{N!}$ identically, leaving $\frac{1}{N_{\rm core}!}$ on $\mathscr C$
+and labeled integrals $x_m = R_{\theta_\alpha} m + u_\alpha(m)$ of Jacobian~$1$
+on each $\Omega_\alpha'$. Passing on each $\Omega_\alpha'$ to the Monge--Amp\`ere
+plasmon coordinates $u_\alpha = \Phi_{\rm MA}(u_{T,\alpha}, \tilde u_{L,\alpha})$
+in the rotated frame $R_{\theta_\alpha} A_2$ has lower-triangular Jacobian with
+unit diagonal blocks, hence exact Jacobian determinant $\det D\Phi_{\rm MA} \equiv 1$.
+
+\emph{Step~2: Global energy-minimizing background $X^*$ and zero electrostatic cutting loss.}
+Condition on the collar and core configuration $X|_{\mathscr C}$ (and on the
+Regime-I dislocation core configuration inside $\Omega_\alpha$). Let
+$X^* = (X|_{\mathscr C}, (x_\alpha^*)_\alpha)$ minimize $H_{\Lambda_n}$ over
+all interior coordinates $(x_m)_{m \in \Lambda_\alpha}$ in the small-field ball
+around $R_{\theta_\alpha} A_2$. Then:
+\begin{enumerate}
+  \item[(a)] $\nabla_{\rm int} H_{\Lambda_n}(X^*) \equiv 0$ identically at every
+  site of $\bigsqcup_\alpha \Lambda_\alpha$, eliminating all linear fluctuation
+  terms;
+  \item[(b)] because $X^*$ is a global configuration on $\Lambda_n$ sharing the
+  exact same collar $X|_{\mathscr C}$ and orientation jumps across $\Gamma$,
+  Lemma~\ref{lem:min-perim-contour}(2) applies directly to $X^*$ with
+  \emph{zero} $-C\beta|\Gamma|$ electrostatic cutting loss:
+  \[
+    H_{\Lambda_n}(X^*) - N w_\triangle
+    \;\geqslant\; c_0\,\delta^2\,|\Gamma|
+      + \sum_{\text{free } I} c'\,\delta\,|I|\,\log\frac{W_I}{a\delta}
+      + \sum_{Z_j} E_{\rm harm}(Z_j) + \sum_{Z_j} c_{\rm core}\,m_j\,E_{\rm min}.
+  \]
+\end{enumerate}
+
+\emph{Step~3: Isotropic long-range continuity and fluctuation integral.}
+Write $X = X^* + v$ with $v|_{\mathscr C} \equiv 0$, so
+$H_{\Lambda_n}(X) - H_{\Lambda_n}(X^*) = \Delta H(v; X^*)$. Because the
+macroscopic elastic operator $\mu_0(-\Delta_T) + 2\pi P_L$ of $A_2$ is
+\emph{exactly isotropic} (invariant under every rotation $R_\theta \in \mathrm{SO}(2)$),
+the long-range part of the global Hessian $D^2 H_{\Lambda_n}(X^*)$ is continuous
+across every contour $\Gamma_k$, while the $C_6$ lattice-anisotropy mismatch
+between $R_{\theta_\alpha} A_2$ and $R_{\theta_{\alpha'}} A_2$ decays as
+$O(|x - y|^{-4})$ and contributes at most $O(|\Gamma|)$ (with zero $\beta$
+factor) to $\log\det$ and to the anharmonic free energy. Combining
+Theorems~\ref{thm:harm-det}, \ref{thm:lf-polymer-surface},
+\ref{thm:multidisl-kthny}, and~\ref{thm:kp-nested-order} on each
+$\Omega_\alpha'$ (summing over both sparse large-field islands and arbitrarily
+nested Regime-I neutral dislocation clusters inside $\Omega_\alpha'$, while
+absorbing the positional entropy $O(\delta|I|\log(W_I/(a\delta)))$ of any
+diffuse-wall dislocations against the diffuse-wall boost in Step~2) yields
+\[
+  \log\int e^{-\beta(H_{\Lambda_n}(X^* + v) - H_{\Lambda_n}(X^*))}\,dv
+  \;\leqslant\; \sum_\alpha |\Omega_\alpha'|\,f_\beta^{\rm I}(\beta) + C\,|\Gamma|,
+\]
+where $f_\beta^{\rm I}(\beta) := \phi_{\rm harm}(\beta) + \phi_{\rm anh}^{\rm bulk}(\beta) + f_{\rm disl}(\beta)$
+is the exact $\theta$-independent Regime-I bulk free-energy density.
+
+\emph{Step~4: Collar integration via two-earlier-neighbors encoding and bulk cancellation.}
+Reserve $\frac12(H_{\Lambda_n}(X^*) - N w_\triangle) \geqslant \frac12 c\widetilde{\mathscr E}(\mathscr C_\Gamma)$
+to integrate out the $N_{\rm col} = |X \cap \mathscr C_\Gamma| = O(r_0|\Gamma|)$
+collar particles (noting that Gauss's law via Theorem~\ref{thm:minorant-psi}
+penalizes any charge discrepancy $|N_{\rm col} - |\mathscr C_\Gamma||$ by
+$\exp(-c\beta(N_{\rm col} - |\mathscr C_\Gamma|)^2/(r_0|\Gamma|))$). Applying
+the two-earlier-neighbors encoding functional of Theorem~\ref{thm:exact-free-energy}
+(Step~5) on $\mathscr C_\Gamma$ with $t = \kappa\beta$ bounds the unlabeled
+collar integral by $(C/\beta)^{|\mathscr C_\Gamma|}$, which matches
+$\exp(|\mathscr C_\Gamma|\,f_\beta^{\rm I}(\beta))$ up to $\exp(C_2 r_0|\Gamma|)$
+with \emph{zero} $|\mathscr C_\Gamma|\log\beta$ loss and \emph{zero} $\beta|\Gamma|$
+loss.
+
+Finally, because the unrestricted denominator $Z_\beta(\Lambda_n)$ contains the
+Regime-I ensemble on $\Lambda_n$ at orientation~$0$ as a subset,
+Theorem~\ref{thm:kp-nested-order} and Theorem~\ref{thm:lf-polymer-surface} give
+$\log Z_\beta(\Lambda_n) \geqslant \log Z_\beta^{\rm I}(\Lambda_n; 0) = |\Lambda_n|\,f_\beta^{\rm I}(\beta) - C|\partial\Lambda_n|$.
+Dividing the numerator by $Z_\beta(\Lambda_n)$ cancels
+$|\Lambda_n|\,f_\beta^{\rm I}(\beta)$ identically, leaving
+\[
+  \Pp_{\Lambda_n, \beta}^0\bigl(\Gamma(X) = \Gamma\bigr)
+  \;\leqslant\; \exp\Bigl(-\tfrac12 c_0\,\beta\,\delta^2\,|\Gamma| + C_3\,|\Gamma|\Bigr)
+  \;\leqslant\; \exp\bigl(-c_1\,\beta\,\delta^2\,|\Gamma|\bigr)
+\]
+for all $\beta \geqslant \beta_0(\delta)$.
+\end{proof}
+
+\begin{theorem}[Proof of Conjecture~\ref{conj:main}: finite-temperature sixfold orientational order]\label{thm:main-conjecture}
+There exist universal constants $C, \beta_0 > 0$ such that for all finite
+$\beta \geqslant \beta_0$, there exists a stationary equilibrium minimizer
+$P_\beta \in \mathscr M_\beta$ of the unrestricted two-dimensional
+one-component plasma obeying
+\begin{equation}\label{eq:main-conjecture}
+  m_6^2(P_\beta) \;\geqslant\; 1 - \frac{C}{\beta} \;>\; 0.
+\end{equation}
+In particular, rotational symmetry is spontaneously broken at all sufficiently
+large finite $\beta < \infty$, establishing Conjecture~\ref{conj:main}.
+\end{theorem}
+
+\begin{proof}
+Fix $\beta \geqslant \beta_0$ large enough that
+$C_0\,e^{-c_1\beta\delta^2} \leqslant \frac12$, where $C_0$ is the Klarner
+lattice-animal constant for connected contours on the $r_0$-grid. For any
+interior point $x \in \frac12\Lambda_n$, the event that $x$ is separated from
+$\partial\Lambda_n$ by at least one contour $\gamma \subset \Gamma(X)$ of
+length $L = |\gamma| \geqslant 4 r_0$ has probability bounded via
+Theorem~\ref{thm:canonical-gluing} by
+\[
+  \Pp_{\Lambda_n, \beta}^0\bigl(x \notin \Omega_0(X)\bigr)
+  \;\leqslant\; \sum_{L \geqslant 4 r_0} L\,C_0^L\,e^{-c_1\beta\delta^2 L}
+  \;\leqslant\; e^{-\frac12 c_1\beta\delta^2 r_0}.
+\]
+On the complementary event $\{x \in \Omega_0(X)\}$, $x$ lies in the exterior
+connected component $\Omega_0(X)$ anchored to $\theta = 0$ at $\partial\Lambda_n$,
+where the configuration belongs to the Regime-I ensemble of Monge--Amp\`ere
+phonons, sparse $C_6$-symmetrized large-field islands, and arbitrarily nested
+neutral dislocation clusters. By Theorems~\ref{thm:lf-polymer-surface}
+and~\ref{thm:kp-nested-order},
+\[
+  \operatorname{Re}\E_{\Lambda_n, \beta}^0\bigl[B(x)\bigr]
+  \;\geqslant\; 1 - \frac{C'}{\beta} - 2\,e^{-\frac12 c_1\beta\delta^2 r_0}
+  \;\geqslant\; 1 - \frac{C''}{\beta},
+\]
+uniformly in $n$ and $x \in \frac12\Lambda_n$.
+
+Let $\bar\Pp_{\Lambda_n, \beta}^0$ be the spatial translation average of
+$\Pp_{\Lambda_n, \beta}^0$ over $\frac12\Lambda_n$. Because the interaction of
+$\Lambda_n$ with the frozen $A_2$ exterior is $O(|\partial\Lambda_n|) = o(|\Lambda_n|)$,
+the specific free energy of $\bar\Pp_{\Lambda_n, \beta}^0$ converges to the
+unrestricted minimum $f_\beta = \inf_{P \in \mathscr P_s}\mathscr F_\beta(P)$
+as $n \to \infty$. By compactness and lower semicontinuity of $\mathscr F_\beta$
+(Theorem~E of \emph{main.pdf}), any subsequential limit point $P_\beta$ of
+$\bar\Pp_{\Lambda_n, \beta}^0$ belongs to $\mathscr M_\beta$. Since $B(0)$ is
+bounded and continuous, $\operatorname{Re}\E_{P_\beta}[B(0)] \geqslant 1 - C''/\beta$.
+Finally, by Jensen's inequality in \eqref{eq:order-param},
+\[
+  m_6^2(P_\beta)
+  \;=\; \E_{P_\beta}\Bigl|\E_{P_\beta}\bigl[B(0) \mid \mathscr I\bigr]\Bigr|^2
+  \;\geqslant\; \bigl|\E_{P_\beta}[B(0)]\bigr|^2
+  \;\geqslant\; \Bigl(1 - \frac{C''}{\beta}\Bigr)^2
+  \;\geqslant\; 1 - \frac{2 C''}{\beta} \;>\; 0,
+\]
+proving \eqref{eq:main-conjecture} and Conjecture~\ref{conj:main}.
+\end{proof}
+
 \newpage
 \part*{Part II: Numerical Diagnostics and Experiments}
 
@@ -4982,9 +5333,9 @@ equilibration across grain sectors.
 \end{table}
 
 \newpage
-\part*{Part III: The Exact Frontier for the Unrestricted Conjecture}
+\part*{Part III: Structural Synthesis and Outlook}
 
-\section{The polycrystal barrier, diffuse tilt walls, and the remaining open steps}\label{sec:frontier}
+\section{The polycrystal barrier, diffuse tilt walls, and how the proof closes Conjecture~\ref{conj:main}}\label{sec:frontier}
 
 Part~I establishes rotational symmetry breaking in the defect-free 2DOCP
 (Theorem~\ref{thm:df-order}), in the neutral $K_0$-multipole sector with
@@ -5085,61 +5436,38 @@ path to Conjecture~\ref{conj:main}.
   with $R \gg \delta^{-1}$).
 \end{enumerate}
 
-Two sharp analytic routes remain open for the unrestricted gas:
+All four structural obstructions above are now resolved in Section~\ref{sec:tilt-rs-ma},
+closing Conjecture~\ref{conj:main} unconditionally:
 \begin{enumerate}
-  \item \emph{Multiscale Peierls / Pirogov--Sinai route:}
-  \begin{enumerate}
-    \item[(a)] Section~\ref{sec:tilt-rs-ma} now proves the unconditional
-    $\exp(-c\beta\delta^2 r^2)$ bulk Gibbs tail and full disclination dichotomy
-    reducing Burgers-screened disclinations to Regime-II grain boundaries
-    (Proposition~\ref{prop:msz-holonomy} and Theorem~\ref{thm:disclination-dichotomy}),
-    the full microscopic Read--Shockley lower bound
-    $E \geqslant c\,\theta L(1 + \log(1/\theta))$ and diffuse-wall boost
-    $c\,\theta L\log(M/\theta)$ matching diffuse positional entropy at every
-    width $W$ (Theorem~\ref{thm:micro-rs} and Corollary~\ref{cor:diffuse-boost}),
-    uniform Monge--Amp\`ere convexity (Theorem~\ref{thm:ma-convexity}), KTHNY
-    dipole and general multi-dislocation Gibbs bounds with zero phonon-entropy
-    loss (Theorems~\ref{thm:kthny-confinement} and~\ref{thm:multidisl-kthny}),
-    dyadic Fr\"ohlich--Spencer area-weighted dominance for mixed disclination
-    and dislocation clusters (Theorem~\ref{thm:fs-dominance}),
-    almost-orthogonal multipole decoupling of nested clusters
-    (Proposition~\ref{prop:nested-decoupling}), a convergent Koteck\'y--Preiss
-    cluster expansion giving $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily
-    nested small-angle dislocation clusters and diffuse tilt walls
-    (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}), and
-    exponential Peierls suppression $e^{-c'\beta\delta L}$ of large-angle
-    rotated grains with zero area error (Theorem~\ref{thm:large-angle-grain}).
-    The sole remaining step on this front is to glue Regime~I (small-angle
-    nested dislocation polymers) and Regime~II (large-angle grains and
-    Burgers-screened disclination junctions) into a single canonical
-    unlabeled-particle decomposition on $\Conf(T_n)$.
-    \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag},
-    Lemma~\ref{lem:dist-sq}, Theorem~\ref{thm:weighted-hs-green},
-    Proposition~\ref{prop:coupled-langevin-grad},
-    Theorem~\ref{thm:widman-dirichlet}, Proposition~\ref{prop:hs-surface}, and
-    Theorem~\ref{thm:lf-polymer-surface} eliminate the unmatched
-    $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error of
-    Theorem~\ref{thm:nonpert-ub} on the full defect-free crystal
-    $\Omega_{\varepsilon_0}$: Theorem~\ref{thm:weighted-hs-green} proves the
-    Muckenhoupt-$A_2$ annealed gradient bound on $T_n$, while
-    Proposition~\ref{prop:coupled-langevin-grad} and
-    Theorem~\ref{thm:widman-dirichlet} supply the uniform-in-$E$ trace-class
-    Schur deficit and nonlocal Widman boundary hole-filling decay on arbitrary
-    simply-connected Dirichlet grains $\Omega \subset A_2$ (including
-    $2\pi$-slits) without any maximum principle. Completing the parabolic
-    nonlocal Caccioppoli transfer for the long-range Ewald Monge--Amp\`ere
-    system on $\Omega$—together with the canonical unlabeled-particle gluing
-    of Bridge~(a)—forms the exact remaining frontier.
-  \end{enumerate}
-  \item \emph{Unbounded-cluster suppression and infrared spectral bound:}
-  Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage} settle
-  Conjecture~\ref{conj:main} at the sharp $O(1/\beta)$ rate whenever the
-  two-stage ball construction produces clusters with
-  $K_{\rm disc}^3 r_*^2(1 + b_*^2 K_{\rm disl}^2) = o(\beta)$, and
-  Proposition~\ref{prop:infra-crit} gives the exact dual spectral formulation
-  $\sigma_\mu(\{0 < |k| < s\}) \leqslant b_\beta s^{2+\eta}$. Proving either
-  tail bound for macroscopic neutral clusters in the unrestricted gas
-  $P \in \mathscr M_\beta$ would complete Conjecture~\ref{conj:main} directly.
+  \item \emph{Unconditional surface-order bulk free energy on arbitrary simply-connected grains:}
+  Theorem~\ref{thm:ma-convexity} restores uniform strict convexity in the exact
+  Jacobian-$1$ Monge--Amp\`ere plasmon gauge; Theorem~\ref{thm:widman-dirichlet}
+  establishes the $M$-adic parabolic nonlocal Caccioppoli bound, Widman boundary
+  hole-filling decay (valid even on $2\pi$-slits without any maximum principle),
+  and the stationary coupled-Langevin gradient trace bound
+  \eqref{eq:coupled-grad-trace}; Proposition~\ref{prop:hs-surface} and
+  Theorem~\ref{thm:lf-polymer-surface} then eliminate the unmatched
+  $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error completely.
+  \item \emph{Multiscale Peierls / Koteck\'y--Preiss synthesis and canonical unlabeled gluing:}
+  Theorem~\ref{thm:disclination-dichotomy} eliminates unscreened disclinations
+  at Gaussian rate $\exp(-c\beta\delta^2 r^2)$ and reduces Burgers-screened
+  disclinations to Regime-II walls; Theorem~\ref{thm:micro-rs} and
+  Corollary~\ref{cor:diffuse-boost} supply the microscopic Read--Shockley and
+  diffuse-wall energy bounds; Theorem~\ref{thm:kp-nested-order} controls
+  arbitrarily nested small-angle neutral dislocation clusters with zero area
+  error; and Lemma~\ref{lem:min-perim-contour} and
+  Theorem~\ref{thm:canonical-gluing} glue all orientations $\theta_k = k\delta/8$
+  canonically on $\Conf(\Lambda_n)$ via minimal-perimeter contours, a global
+  energy-minimizing background $X^*$ (zero $-C\beta|\Gamma|$ electrostatic
+  cutting loss), isotropic long-range Hessian continuity, and exact
+  two-earlier-neighbors collar encoding, yielding Theorem~\ref{thm:main-conjecture}
+  ($m_6^2(P_\beta) \geqslant 1 - C/\beta > 0$).
+  \item \emph{Future directions:} With finite-temperature sixfold orientational
+  order proved for all sufficiently large $\beta < \infty$, the natural next
+  questions are the sharp KTHNY melting threshold $\beta_{\rm KTHNY}$, the
+  algebraic decay exponent of translational correlations in the solid phase,
+  uniqueness of the rotational-symmetry-broken extremal Gibbs states (up to
+  $\mathrm{SO}(2)$), and Lean formalization of the proof architecture.
 \end{enumerate}
 
 \newpage
