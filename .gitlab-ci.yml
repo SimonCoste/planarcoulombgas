@@ -5,7 +5,8 @@ pages:
   image: busybox
   script:
     - mkdir -p public
-    - cp site/index.html site/simulation.html site/style.css public/
+    - cp site/index.html site/simulation.html site/crystallization.html site/style.css public/
+    - cp site/crystallization.pdf public/crystallization.pdf
     - cp paper/main.pdf public/main.pdf
     - cp docs/OpenAI-Universal-optimality-of-the-triangular-lattice-September-23-2026.pdf public/openai-universal.pdf
     - cp docs/OpenAI-Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026.pdf public/openai-coulomb.pdf
