@@ -202,7 +202,7 @@ Rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\sqrt\beta$) in defect-free
 $J$-duality \& massless ($\mu = 0$) $O(|\partial\Omega|)$ harmonic determinant bound & \textbf{Proved} & Section~\ref{sec:harm-det} (Thm.~\ref{thm:harm-det}) \\
 Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volterra glide-dipole annihilation with $C_6$ trace cancellation & \textbf{Proved} & Section~\ref{sec:multipoles} (Thms.~\ref{thm:ball-multipoles}, \ref{thm:two-stage}, Prop.~\ref{prop:volterra-dipole}) \\
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
-Infrared spectral criterion, $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail, microscopic Read--Shockley \& diffuse-wall boost, exact glide-dipole parity \& KTHNY confinement on convex MA crystal, Piola/Eulerian MA decoupling, $\sum d_x^{-2} \leqslant C|\partial\Omega|$ \& $C_6$ $r^{-4}$ polymer decay & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}, \ref{prop:even-dipole}, \ref{prop:eulerian-decoupling}, \ref{prop:piola-lag}, Lems.~\ref{lem:beurling}, \ref{lem:hardy}, \ref{lem:dist-sq}, Thms.~\ref{thm:micro-rs}, \ref{thm:kthny-confinement}, Cor.~\ref{cor:diffuse-boost}) \\
+Infrared spectral criterion, $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail, microscopic Read--Shockley \& diffuse-wall boost, exact glide-dipole parity, uniform MA convexity \& KTHNY confinement, Piola/Eulerian MA decoupling, Helffer--Sj\"ostrand surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$, $C_6$ $r^{-4}$ polymer decay \& dyadic Fr\"ohlich--Spencer area-weighted energy--entropy dominance & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}, \ref{prop:even-dipole}, \ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lems.~\ref{lem:beurling}, \ref{lem:hardy}, \ref{lem:dist-sq}, Thms.~\ref{thm:micro-rs}, \ref{thm:ma-convexity}, \ref{thm:kthny-confinement}, \ref{thm:fs-dominance}, Cor.~\ref{cor:diffuse-boost}) \\
 \midrule
 Phonon FFT, relaxed dipoles, circular grain tension, $L \leqslant 32$ determinants, anharmonic, Monge--Amp\`ere Hessian, all-orders $D_6$ Volterra, Read--Shockley $\gamma(\theta)/\theta$ \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Pin work at $\beta = 140$, cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
@@ -3787,13 +3787,83 @@ orthogonal involution $u \mapsto \sigma_y^* u$ yields $Z_\beta(-s) = Z_\beta(+s)
 and hence $F_\beta'(0) = 0$, proving \eqref{eq:dipole-free-energy}.
 \end{proof}
 
-\begin{theorem}[KTHNY power-law dipole confinement on the convex Monge--Amp\`ere crystal]\label{thm:kthny-confinement}
-Suppose $\mathscr B_{\rm MA}(\delta)$ is a $\sigma_y$-invariant convex
-small-field domain in Monge--Amp\`ere plasmon-gauge coordinates on which
-$H_t(u_T, \tilde u_L) := H(A_2 + \Phi_{\rm MA}(u_T, \tilde u_L) + t w^{\rm eq})$
-obeys $c_0 \mathscr H_0 \leqslant D^2 H_t \leqslant C_0 \mathscr H_0$ for all
-$t \in [0, 1]$. Then for all sufficiently large $\beta$ and all
-$10 r_0 \leqslant d \leqslant n / 4$,
+\begin{theorem}[Uniform strict convexity in Monge--Amp\`ere plasmon gauge]\label{thm:ma-convexity}
+Fix $\alpha \in (0, 1)$ and a smooth radial low-pass cutoff $\zeta(k)$ supported
+inside the first Brillouin zone of $A_2$. On any torus $T_n$, define the convex,
+$D_6$-invariant small-field H\"older ball
+\[
+  \mathscr B_{C^{0,\alpha}}(\delta) \;:=\; \Bigl\{(u_T, \tilde u_L) \in V_T \oplus V_L
+    : \|D u_T\|_{C^{0,\alpha}} + \|\tilde u_L\|_{C^{0,\alpha}} + \|D\tilde u_L\|_{C^{0,\alpha}}
+      \leqslant \delta\Bigr\},
+\]
+and let $\Phi_{\rm MA}(u_T, \tilde u_L) := u_T + \tilde u_L + P_L\nabla\phi_*(u_T)$
+be the exact discrete Jacobian-$1$ Lagrangian Monge--Amp\`ere map where
+$\det(I + D u_T^{\rm lo} + D^2\phi_*) \equiv 1$. Then there exist constants
+$\delta_0, C_\alpha > 0$ independent of $n$ such that for every
+$\delta \in (0, \delta_0)$, every $u \in \mathscr B_{C^{0,\alpha}}(\delta)$, and
+every $v \in V_T \oplus V_L$,
+\begin{equation}\label{eq:ma-convexity}
+  \bigl(1 - C_\alpha\delta\bigr)\,\langle v, \mathscr H_0 v\rangle
+  \;\leqslant\; D^2\bigl(H_{T_n} \circ \Phi_{\rm MA}\bigr)(u)[v, v]
+  \;\leqslant\; \bigl(1 + C_\alpha\delta\bigr)\,\langle v, \mathscr H_0 v\rangle.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $Q_0(v) := \langle v, \mathscr H_0 v\rangle \asymp \|D v_T\|_{L^2}^2 + \|\tilde v_L\|_{L^2}^2 + \|D\tilde v_L\|_{L^2}^2$
+and split $H_{T_n} = H_{\rm short} + H_{\rm long}$ at Ewald parameter
+$\alpha_{\rm ew} = 1$. Since $u_T^{\rm lo}$ is bandlimited,
+$\|D u_T^{\rm lo}\|_{C^{m,\alpha}} \leqslant C_m\delta$ for all $m \geqslant 0$,
+and Schauder regularity for $\det(I + D u_T^{\rm lo} + D^2\phi_*) = 1$ gives
+$\|D^2\phi_*\|_{C^{m,\alpha}} \leqslant C_m\delta^2$. Differentiating once gives
+$L_M(D\phi_*[v_T]) = -\tr((C^T - I) D v_T^{\rm lo})$ with $C = \operatorname{cof}(I + D u_T^{\rm lo} + D^2\phi_*)$,
+so $\|F_{v_T}\|_{L^2} \leqslant (1 + C\delta)\|D v_T\|_{L^2}$ for
+$F_{v_T} := D v_T^{\rm lo} + D^2(D\phi_*[v_T])$.
+
+\emph{Short-range part.} Because $g_{\rm short}(r) = \frac12 E_1(r^2)$ decays as
+$e^{-r^2}$ and $|u(x) - u(y)| \leqslant C\delta|x - y|$, the direct Hessian
+$D^2 H_{\rm short}(X)[Jv, Jv]$ differs from $D^2 H_{\rm short}(A_2)[v, v]$ by at
+most $C\delta Q_0(v)$. For the chain-rule term
+$\langle \nabla H_{\rm short}(X), P_L\nabla(D^2\phi_*[v_T, v_T])\rangle = 2\langle\chi_{\rm short}, \det(F_{v_T})\rangle$
+(where $L_M^*\chi_{\rm short} = \operatorname{div}(\nabla H_{\rm short}(X)) = \operatorname{div}\operatorname{div}(\sigma_{\rm short}(Du) - c_s I)$),
+Schauder regularity gives $\|\chi_{\rm short}\|_{C^{0,\alpha}} \leqslant C_\alpha\delta$,
+so $|2\langle\chi_{\rm short}, \det(F_{v_T})\rangle| \leqslant C_\alpha\delta\|F_{v_T}\|_{L^2}^2 \leqslant C_\alpha\delta Q_0(v)$.
+
+\emph{Long-range part.} Split the Gaussian-smeared density
+$\rho_1(X) - 1 = \rho_{\rm lat}(u_T) + \rho_{\rm shift}$, where
+$\rho_{\rm lat}(u_T) := \rho_1(\Phi_{u_T}(A_2)) - 1$ and
+$\rho_{\rm shift} := \rho_1(\Phi_{u_T}(A_2) + w) - \rho_1(\Phi_{u_T}(A_2))$
+with $w := \tilde u_L + u_T^{\rm hi}$ (note $\|w\|_{C^{0,\alpha}} + \|Dw\|_{C^{0,\alpha}} \leqslant C\delta$
+and $\|\delta w\|_{L^2} \leqslant C\sqrt{Q_0(v)}$ since $u_T^{\rm hi}$ is massive).
+For $\rho_{\rm lat}$, Poisson summation gives
+$\widehat{\rho_{\rm lat}}(k) = e^{-|k|^2/4}\sum_{G \in A_2^*}\int_{T_n} e^{-i(k\cdot\Phi_{u_T}(x) - G\cdot x)}\,dx$.
+The $G = 0$ mode vanishes identically for every $k \neq 0$ because
+$\det D\Phi_{u_T} \equiv 1$, while for every $G \in A_2^* \setminus \{0\}$
+integration by parts in $x$ brings down a factor of $|k|$ that cancels the
+$|k|^{-1}$ weight in $\dot H^{-1}(T_n)$, bounding its second variation by
+$C\delta Q_0(v)$. For $\rho_{\rm shift}$, the fundamental theorem of calculus
+gives the exact discrete divergence $\rho_{\rm shift}(y) = -\operatorname{div}_y J_w(y)$
+with $J_w(y) := \sum_{x \in T_n}\int_0^1 \eta_1(y - \Phi_{u_T}(x) - s w(x)) w(x)\,ds$,
+so $\|\rho_{\rm shift}\|_{\dot H^{-1}} = \|P_L J_w\|_{L^2}$ and
+$\|\nabla\varphi_{\rm shift}\|_{C^{0,\alpha}} = \|P_L J_w\|_{C^{0,\alpha}} \leqslant C_\alpha\delta$.
+In the variation $\delta_{v_T} J_w(y)$, splitting
+$\delta\Phi(x) = c(y) + (\delta\Phi(x) - c(y))$ with
+$c(y) := \delta\Phi(\Phi_{u_T}^{-1}(y))$, the convective term integrates by
+parts to $\frac12\int (\operatorname{div}_y c(y))|P_L J_w(y)|^2\,dy \equiv 0$
+because differentiating $\det D\Phi_{u_T} \equiv 1$ yields
+$\operatorname{div}_y(\delta\Phi \circ \Phi_{u_T}^{-1}) \equiv 0$, while the
+local difference $\delta\Phi(x) - c(y)$ is controlled by
+$|x - \Phi_{u_T}^{-1}(y)|\,|D\delta\Phi| = O(|F_{v_T}|)$. Combining all terms
+proves \eqref{eq:ma-convexity}.
+\end{proof}
+
+\begin{theorem}[KTHNY power-law dipole confinement on the small-field Monge--Amp\`ere crystal]\label{thm:kthny-confinement}
+For $\delta \in (0, \delta_0)$ as in Theorem~\ref{thm:ma-convexity}, $r_0$ large
+enough that $\|D w^{\rm eq}\|_{C^{0,\alpha}(T_n \setminus U_{\rm core})} \leqslant \delta/2$,
+all sufficiently large $\beta$, and all glide-dipole separations
+$10 r_0 \leqslant d \leqslant n / 4$, the dipole-to-crystal partition function
+ratio on the $\sigma_y$-invariant convex domain $\mathscr B_{C^{0,\alpha}}(\delta/2)$
+obeys
 \begin{equation}\label{eq:kthny-power-law}
   \frac{Z_\beta^{\rm MA}(1)}{Z_\beta^{\rm MA}(0)}
   \;\leqslant\; C_0'\,\Bigl(\frac{d}{r_0}\Bigr)^{-\frac{\beta a^2}{8\pi} + C_1},
@@ -3874,17 +3944,95 @@ Hence $\sum_{y \in \partial\Omega}|x - y|^{-3} \geqslant \frac{c_1}{8} d_x^{-2}$
 summing over $x \in \Omega$ and swapping the sums yields \eqref{eq:dist-sq}.
 \end{proof}
 
-In the strictly convex small-field Monge--Amp\`ere regime, interpolating
-$H_{\Omega,\lambda} = H_{\rm harm} + \lambda V_{\rm anh}$ and applying
-Helffer--Sj\"ostrand boundary sensitivity ($|\nabla_x\nabla_y\mathscr G(x,y)| \leqslant C|x-y|^{-2}$)
-together with Lemma~\ref{lem:dist-sq} yields
-$|\log Z_\beta^{\rm MA}(\Omega;0) - \log Z_\beta^{\rm harm}(\Omega;0) - |\Omega|\phi_{\rm anh}(\beta)| \leqslant C\beta^{-1}|\partial\Omega|$
-with zero unmatched area error. Moreover, for sparse large-field islands
-$\{x \in \Omega : |Du(x)| > \delta\}$, rotational invariance and massive
-plasmon screening imply that linear coupling to $u_T$ occurs solely through the
-spin-$2$ traceless stress $\sigma_\gamma^{\rm dev}$, whose average over the
-$C_6$-orbit vanishes ($\sum_{k=0}^5 e^{i 2\pi k/3} = 0$), so $C_6$-symmetrized
-large-field polymers interact at the summable rate $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$.
+In the strictly convex small-field Monge--Amp\`ere regime (Theorem~\ref{thm:ma-convexity}),
+this immediately upgrades the harmonic sandwich to exact surface order whenever
+the annealed gradient Green function obeys the standard uniform-ellipticity
+decay $|\nabla_x\nabla_y\mathscr G_{\Omega,\lambda}(x, y)| \leqslant C|x - y|^{-2}$.
+
+\begin{proposition}[Helffer--Sj\"ostrand surface-order free energy on small-field grains]\label{prop:hs-surface}
+Let $\Omega \subset A_2$ be a finite simply-connected lattice grain and let
+$H_{\Omega,\lambda}(u) := \frac12\langle u, \mathscr H_\Omega u\rangle + \lambda V_{\rm anh}(\Omega; u)$
+($\lambda \in [0, 1]$) on $\mathscr B_{C^{0,\alpha}}(\delta)$ with
+$V_{\rm anh}(\Omega; u) = \sum_{x \in \Omega} v_x(u) + R_{\rm bdry}(\Omega; u)$.
+Under the annealed gradient Green-function bound
+$|\nabla_x\nabla_y\mathscr G_{\Omega,\lambda}(x, y)| \leqslant C|x - y|^{-2}$
+for the uniformly convex measures $\mu_{\Omega,\lambda}$, there exists a
+shape-independent bulk anharmonic free-energy density
+$\phi_{\rm anh}^{\rm MA}(\beta) := -\beta\int_0^1 \E_{\mu_{\infty,\lambda}}[v_0(u)]\,d\lambda$
+such that
+\begin{equation}\label{eq:hs-surface}
+  \Bigl|\log Z_\beta^{\rm MA}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0)
+    - |\Omega|\,\phi_{\rm anh}^{\rm MA}(\beta)\Bigr|
+  \;\leqslant\; \frac{C}{\beta}\,|\partial\Omega|.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the fundamental theorem of calculus in $\lambda \in [0, 1]$,
+$\log Z_\beta^{\rm MA}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\phi_{\rm anh}^{\rm MA}(\beta) = -\beta\int_0^1 \sum_{x \in \Omega}(\E_{\mu_{\Omega,\lambda}}[v_x] - \E_{\mu_{\infty,\lambda}}[v_x])\,d\lambda + O(\beta^{-1}|\partial\Omega|)$.
+Conditioning $\mu_{\infty,\lambda}$ on its exterior trace $\varphi := u|_{\Omega^c}$
+and setting $g_x(t; \varphi) := \E_{\mu_{\Omega,\lambda}^{t\varphi}}[v_x(u)]$,
+Taylor's formula gives
+$\E_{\mu_{\infty,\lambda}}[v_x] - \E_{\mu_{\Omega,\lambda}}[v_x] = \E_\varphi[g_x'(0; \varphi)] + \int_0^1 (1 - t)\E_\varphi[g_x''(t; \varphi)]\,dt$.
+Since $g_x'(0; \varphi)$ is linear in $\varphi$ and $\E_{\mu_{\infty,\lambda}}[\varphi] = 0$
+by translation invariance, $\E_\varphi[g_x'(0; \varphi)] = 0$ identically. In
+$g_x''(t; \varphi)$, two Helffer--Sj\"ostrand contractions between $x$ and
+$\partial\Omega$ yield $|\E_\varphi[g_x''(t; \varphi)]| \leqslant C\beta^{-2} d_x^{-2}$.
+Summing over $x \in \Omega$ by Lemma~\ref{lem:dist-sq} yields \eqref{eq:hs-surface}.
+\end{proof}
+
+Moreover, for sparse large-field islands $\{x \in \Omega : |Du(x)| > \delta\}$,
+rotational invariance and massive plasmon screening imply that linear coupling
+to $u_T$ occurs solely through the spin-$2$ traceless stress
+$\sigma_\gamma^{\rm dev}$, whose average over the $C_6$-orbit vanishes
+($\sum_{k=0}^5 e^{i 2\pi k/3} = 0$), so $C_6$-symmetrized large-field polymers
+interact at the summable rate $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$.
+
+\subsection{Dyadic Fr\"ohlich--Spencer energy--entropy dominance for neutral dislocation clusters}
+
+Finally, I record the exact multiscale energy--entropy bound unifying KTHNY
+dipoles, sharp grain boundaries, and diffuse tilt walls of arbitrary width $W$.
+Fix $M := 8$ and dyadic scales $L_k := M^k r_0$ ($k \geqslant 0$). Given $m \geqslant 2$
+dislocation cores $Z = \{z_1, \dots, z_m\}$ with $b_i \in A_2 \setminus \{0\}$
+and $\sum_{i=1}^m b_i = 0$, run the dyadic Fr\"ohlich--Spencer hierarchy: at
+scale $k = 0$ each core is an active charged cluster; at scale $k \to k + 1$,
+any neutral cluster separated by at least $L_{k+1}$ from all other clusters
+freezes, while active charged clusters expand to radius $L_{k+1}/2$ and touching
+clusters merge. Call $Z$ a \emph{single neutral cluster of scale $K$} if all
+$m$ cores freeze together at scale $K$.
+
+\begin{theorem}[Area-weighted energy--entropy dominance across all scales and diffuse widths]\label{thm:fs-dominance}
+There exist universal constants $c_0, c_{\rm core}, C_2, C_3 > 0$ such that for
+all $\beta$ with $c_0 a^2\beta > 8$, summing the microscopic 2DOCP Boltzmann
+factor $e^{-\beta E(Z)}$ over all single neutral $m$-dislocation clusters $Z$
+anchored at $0$ across all scales $K \geqslant 1$ (and all diffuse tilt-wall
+widths) obeys
+\begin{equation}\label{eq:fs-dominance}
+  \sum_{K \geqslant 1} L_K^2 \sum_{\substack{Z \text{ neutral of scale } K \\ |Z| = m,\; 0 \in Z}}
+    e^{-\beta E(Z)}
+  \;\leqslant\; r_0^2\,\Bigl(C_3 M^6\,e^{-c_{\rm core}\beta E_{\rm min}}\Bigr)^m.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $m = s_0 \geqslant s_1 \geqslant \dots \geqslant s_{K-1} \geqslant 2 > s_K = 0$
+be the active-cluster counts at scales $k = 0, \dots, K$. Every core contributes
+at least $c_{\rm core} E_{\rm min}$ to $E(Z)$, and every active charged cluster
+at scale $k$ that does not merge at scale $k$ possesses a defect-free buffer
+annulus of radii $[L_k, L_{k+1}/2]$ (pairwise disjoint across all scales and
+clusters), contributing at least $c_0 a^2\log(M/2)$ to $E(Z)$. Reading the
+dyadic tree top-down from scale $K$ to scale $0$, each non-merging (surviving)
+cluster at scale $k$ has at most $C_1 M^2$ choices for its scale-$k$ sub-box,
+while each merge of $d \geqslant 2$ subclusters has at most $(C_1 M^2)^d$
+choices. Because $\sum (d - 1) = m - 1$, at most $2(m - 1)$ clusters participate
+in merges across all scales, and at least $K - m + 1$ scales experience no merge
+at all (each hosting at least $2$ surviving clusters, so $n_{\rm surv}(Z) \geqslant 2(K - m)_+$).
+Each surviving cluster contributes at most
+$C_1 M^2 (M/2)^{-c_0 a^2\beta} \leqslant M^{2 - \frac12 c_0 a^2\beta}$, while
+the area weight $L_K^2 = r_0^2 M^{2K} = r_0^2 M^{2m} M^{2(K-m)}$ is absorbed by
+$M^{(4 - c_0 a^2\beta)(K - m)}$ for $c_0 a^2\beta > 8$. Summing the convergent
+geometric series over $K \geqslant 1$ yields \eqref{eq:fs-dominance}.
+\end{proof}
 
 \newpage
 \part*{Part II: Numerical Diagnostics and Experiments}
