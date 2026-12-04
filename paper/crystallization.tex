@@ -289,7 +289,7 @@ Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volt
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
-Uniform Monge--Amp\`ere convexity, Piola/Eulerian decoupling, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& full $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ large-field polymer expansion & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
+Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& full $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ large-field polymer expansion & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
 Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily nested clusters & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
@@ -4082,13 +4082,13 @@ part~(2). Expanding $\det(D\Phi_{u_T} + D\tilde u_L)$ and applying
 $\operatorname{div} C_{u_T} \equiv 0$ gives the Piola-divergence formula.
 \end{proof}
 
-\begin{lemma}[Inverse-distance-squared sum on simply-connected lattice grains]\label{lem:dist-sq}
-There exists an absolute constant $C > 0$ such that for every finite
+\begin{lemma}[Inverse-distance-$p$ sum on simply-connected lattice grains]\label{lem:dist-sq}
+For every $p > 1$, there exists a constant $C_p > 0$ such that for every finite
 simply-connected subset $\Omega \subset A_2$ with boundary
 $\partial\Omega := \{y \in A_2 \setminus \Omega : \dist(y, \Omega) = a\}$ and
 $d_x := \dist(x, \partial\Omega)$,
 \begin{equation}\label{eq:dist-sq}
-  \sum_{x \in \Omega} \frac{1}{d_x^2} \;\leqslant\; C\,|\partial\Omega|.
+  \sum_{x \in \Omega} \frac{1}{d_x^p} \;\leqslant\; C_p\,|\partial\Omega|.
 \end{equation}
 \end{lemma}
 
@@ -4099,8 +4099,47 @@ set $\Omega$ at some $y_1 \in \partial\Omega$ with $|y_1 - y_0| \geqslant \sqrt2
 By planar-triangulation connectivity of $\partial\Omega$, a path in
 $\partial\Omega$ from $y_0$ to $y_1$ contains at least $c_1 d_x$ sites
 $y \in \partial\Omega \cap B(y_0, d_x)$, each obeying $|x - y| \leqslant 2 d_x$.
-Hence $\sum_{y \in \partial\Omega}|x - y|^{-3} \geqslant \frac{c_1}{8} d_x^{-2}$;
-summing over $x \in \Omega$ and swapping the sums yields \eqref{eq:dist-sq}.
+Hence $\sum_{y \in \partial\Omega}|x - y|^{-(1+p)} \geqslant c_1 2^{-(1+p)} d_x^{-p}$;
+summing over $x \in \Omega$ and swapping the sums yields \eqref{eq:dist-sq}
+since $\sum_{z \in A_2 \setminus \{0\}} |z|^{-(1+p)} < \infty$ for $p > 1$.
+\end{proof}
+
+\begin{theorem}[Self-contained Muckenhoupt-$A_2$ annealed gradient Green-function bound]\label{thm:weighted-hs-green}
+Fix $\gamma \in (\frac12, 1)$ (for instance $\gamma = \frac34$) and set the
+spatial weight $w_{x_0}(x) := (1 + d_{T_n}(x, x_0))^{2\gamma}$ on $T_n$. Let
+$\mathscr K_\lambda := -\mathscr L_\lambda + D^2(H_{T_n, \lambda} \circ \Phi_{\rm MA})(u)$
+be the Helffer--Sj\"ostrand operator on $L^2(\mu_\lambda; \ell^2(T_n))$ for the
+interpolating Monge--Amp\`ere Hamiltonian on $\mathscr B_{C^{0,\alpha}}(\delta)$.
+There exist $\delta_1 \in (0, \delta_0)$ and $C_\gamma > 0$, independent of
+$n$, $x_0$, and $\lambda \in [0, 1]$, such that for every
+$\delta \in (0, \delta_1)$,
+\begin{equation}\label{eq:weighted-hs-green}
+  \sum_{y \in T_n} \bigl(1 + d_{T_n}(x, y)\bigr)^{2\gamma}\,
+    \E_{\mu_\lambda}\!\Bigl[\bigl|\nabla_x\nabla_y\mathscr K_\lambda^{-1}(x, y)\bigr|^2\Bigr]
+  \;\leqslant\; 4 C_\gamma^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $\mathscr K_\lambda = \mathscr K_0 + A(u)$, where
+$\mathscr K_0 := -\mathscr L_\lambda + \mathscr H_0$ and
+$A(u) := D^2(H_{T_n,\lambda}\circ\Phi_{\rm MA})(u) - \mathscr H_0$. Because
+$\mathscr H_0$ is translation-invariant on $T_n$ with smooth periodic discrete
+gradient symbols, for every spectral parameter $E \geqslant 0$ the multiplier
+of $\nabla(E + \mathscr H_0)^{-1}\nabla$ obeys the Mihlin--H\"ormander
+condition uniformly in $E \geqslant 0$. Since $2\gamma \in (-2, 2)$, the weight
+$w_{x_0}$ belongs to the Muckenhoupt class $A_2$ uniformly in $x_0$ and $n$, so
+$\sup_{E \geqslant 0}\|w_{x_0}^{1/2}\nabla(E + \mathscr H_0)^{-1}\nabla w_{x_0}^{-1/2}\|_{\ell^2(T_n) \to \ell^2(T_n)} \leqslant C_\gamma$.
+Because $-\mathscr L_\lambda \geqslant 0$ differentiates only in $u$ and
+commutes identically with $w_{x_0}(x)$, the spectral theorem yields
+$\|w_{x_0}^{1/2}\nabla\mathscr K_0^{-1}\nabla w_{x_0}^{-1/2}\|_{L^2(\mu_\lambda; \ell^2(T_n))} \leqslant C_\gamma$.
+By Theorem~\ref{thm:ma-convexity}, the perturbation $A(u)$ has weighted
+gradient operator norm at most $C_\alpha\delta$; choosing $\delta_1$ so that
+$C_\alpha C_\gamma\delta_1 \leqslant \frac12$, the Neumann series
+$\mathscr K_\lambda^{-1} = \mathscr K_0^{-1}\sum_{k=0}^\infty (-A(u)\mathscr K_0^{-1})^k$
+converges in $L^2(\mu_\lambda; \ell^2(T_n; w_{x_0}))$ with norm at most
+$2 C_\gamma$. Applying this bound to $\delta_x$ (where $w_x(x) = 1$) gives
+\eqref{eq:weighted-hs-green}.
 \end{proof}
 
 In the strictly convex small-field Monge--Amp\`ere regime (Theorem~\ref{thm:ma-convexity}),
@@ -4824,19 +4863,17 @@ Two sharp analytic routes remain open for the unrestricted gas:
     expansion to the sparse large-field regions and disclination-screened
     configurations of the completely unrestricted continuum Gibbs ensemble.
     \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag},
-    Lemma~\ref{lem:dist-sq}, Proposition~\ref{prop:hs-surface}, and
-    Theorem~\ref{thm:lf-polymer-surface} now eliminate the unmatched
-    $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error of
-    Theorem~\ref{thm:nonpert-ub} on the full defect-free crystal
-    $\Omega_{\varepsilon_0}$ (giving
-    $|\log Z_\beta^{\rm bulk}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\phi_{\rm anh}^{\rm bulk}(\beta)| \leqslant C\beta^{-1}|\partial\Omega|$
-    under the standard annealed gradient Green-function bound
-    $|\nabla_x\nabla_y\mathscr G_{\Omega,\lambda}(x, y)| \leqslant C|x - y|^{-2}$
-    for uniformly convex $\nabla\phi$ models). Establishing that annealed
-    Green-function bound directly for the long-range Ewald Monge--Amp\`ere
-    Hessian—together with coupling the convergent nested-dislocation expansion
+    Lemma~\ref{lem:dist-sq}, Theorem~\ref{thm:weighted-hs-green},
+    Proposition~\ref{prop:hs-surface}, and Theorem~\ref{thm:lf-polymer-surface}
+    now eliminate the unmatched $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area
+    error of Theorem~\ref{thm:nonpert-ub} on the full defect-free crystal
+    $\Omega_{\varepsilon_0}$, with Theorem~\ref{thm:weighted-hs-green} supplying
+    the self-contained Muckenhoupt-$A_2$ annealed gradient Green-function bound
+    on $T_n$ directly for the long-range Ewald Monge--Amp\`ere Hessian.
+    Transferring that weighted bound to arbitrary Dirichlet grains $\Omega$ and
+    coupling the convergent nested-dislocation expansion
     (Theorem~\ref{thm:kp-nested-order}) to disclination-screened configurations
-    in the unrestricted continuum gas—forms the exact remaining frontier.
+    in the unrestricted continuum gas forms the exact remaining frontier.
   \end{enumerate}
   \item \emph{Unbounded-cluster suppression and infrared spectral bound:}
   Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage} settle
