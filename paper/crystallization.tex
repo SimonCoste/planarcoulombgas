@@ -202,7 +202,7 @@ Rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\sqrt\beta$) in defect-free
 $J$-duality \& massless ($\mu = 0$) $O(|\partial\Omega|)$ harmonic determinant bound & \textbf{Proved} & Section~\ref{sec:harm-det} (Thm.~\ref{thm:harm-det}) \\
 Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volterra glide-dipole annihilation with $C_6$ trace cancellation & \textbf{Proved} & Section~\ref{sec:multipoles} (Thms.~\ref{thm:ball-multipoles}, \ref{thm:two-stage}, Prop.~\ref{prop:volterra-dipole}) \\
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
-Infrared spectral criterion, $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail, microscopic Read--Shockley \& diffuse-wall boost, exact glide-dipole parity, uniform MA convexity \& KTHNY confinement, Piola/Eulerian MA decoupling, Helffer--Sj\"ostrand surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$, $C_6$ $r^{-4}$ polymer decay \& dyadic Fr\"ohlich--Spencer area-weighted energy--entropy dominance & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}, \ref{prop:even-dipole}, \ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lems.~\ref{lem:beurling}, \ref{lem:hardy}, \ref{lem:dist-sq}, Thms.~\ref{thm:micro-rs}, \ref{thm:ma-convexity}, \ref{thm:kthny-confinement}, \ref{thm:fs-dominance}, Cor.~\ref{cor:diffuse-boost}) \\
+Infrared spectral criterion, $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail, microscopic Read--Shockley \& diffuse-wall boost, exact glide-dipole parity, uniform MA convexity, KTHNY dipole \& multi-dislocation partition-function bounds, Piola/Eulerian MA decoupling, Helffer--Sj\"ostrand surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$, $C_6$ $r^{-4}$ polymer decay \& dyadic Fr\"ohlich--Spencer area-weighted energy--entropy dominance & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}, \ref{prop:even-dipole}, \ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lems.~\ref{lem:beurling}, \ref{lem:hardy}, \ref{lem:dist-sq}, Thms.~\ref{thm:micro-rs}, \ref{thm:ma-convexity}, \ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, Cor.~\ref{cor:diffuse-boost}) \\
 \midrule
 Phonon FFT, relaxed dipoles, circular grain tension, $L \leqslant 32$ determinants, anharmonic, Monge--Amp\`ere Hessian, all-orders $D_6$ Volterra, Read--Shockley $\gamma(\theta)/\theta$ \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Pin work at $\beta = 140$, cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
@@ -3884,6 +3884,77 @@ phonon coupling $\langle u, \mathscr H_\infty w^{\rm eq}\rangle = 0$, and
 Brascamp--Lieb together with the Hilbert--Schmidt bound \eqref{eq:volterra-trace}
 yields $\beta\Var_{\mu_t}(\partial_t H_t) \leqslant C\beta^{-1}\log(d/r_0) + C$.
 Integrating against $(1 - t)\,dt$ gives \eqref{eq:kthny-power-law}.
+\end{proof}
+
+In fact, the reflection symmetry $\sigma_y$ of Proposition~\ref{prop:even-dipole}
+is not needed at all to cancel the naive $O(d)$ linear shift $F_\beta'(0)$:
+because the \emph{defect-free} bulk measure $\mu_0$ at $s = 0$ is itself
+$D_6$-invariant and translation-invariant, the exact nonlinear $C_6$ shell
+cancellation works for \emph{arbitrary} asymmetric neutral multi-dislocation
+clusters $Z = \{(z_1, b_1), \dots, (z_m, b_m)\}$ ($\sum_{i=1}^m b_i = 0$) of any
+size $m \geqslant 2$ and any diffuse tilt-wall geometry.
+
+\begin{theorem}[Multi-dislocation KTHNY--Peierls partition-function bound on the small-field Monge--Amp\`ere crystal]\label{thm:multidisl-kthny}
+Let $Z = \{(z_1, b_1), \dots, (z_m, b_m)\}$ ($m \geqslant 2$, $b_i \in A_2 \setminus \{0\}$,
+$\sum_{i=1}^m b_i = 0$) be an arbitrary neutral dislocation cluster on $T_n$,
+let $U_{\rm core}(Z) \subset T_n$ be an enlarged core region outside which the
+slip-unwrapped $\mathscr H_\infty$-equilibrium field $w_Z^{\rm eq}$ obeys
+$\|D w_Z^{\rm eq}\|_{C^{0,\alpha}(T_n \setminus U_{\rm core}(Z))} \leqslant \delta / 2$
+(with $\delta \in (0, \delta_0)$ as in Theorem~\ref{thm:ma-convexity}), and let
+$E_{\rm harm}(Z) := \frac12\langle w_Z^{\rm eq}, \mathscr H_\infty w_Z^{\rm eq}\rangle$.
+Then for all sufficiently large $\beta$, the exterior small-field
+Monge--Amp\`ere partition-function ratio satisfies
+\begin{equation}\label{eq:multidisl-kthny}
+  \frac{Z_\beta^{\rm MA}(Z)}{Z_\beta^{\rm MA}(\mathrm{crystal})}
+  \;\leqslant\; \exp\Bigl(-\beta\bigl(1 - C\delta^2 - C\beta^{-1}\bigr)\,E_{\rm harm}(Z)
+    + C\delta\,|\partial U_{\rm core}(Z)|\Bigr),
+\end{equation}
+with zero $O(\operatorname{diam}(Z)^2)$ phonon-entropy loss and constants
+$C > 0$ independent of $m$, $Z$, $n$, and $\beta$.
+\end{theorem}
+
+\begin{proof}
+Interpolate via $H_t(u_T, \tilde u_L) := H(A_2 + \Phi_{\rm MA}(u_T, \tilde u_L) + t w_Z^{\rm eq})$
+on $\mathscr B_{C^{0,\alpha}}(\delta/2)$ for $t \in [0, 1]$, and write
+$F_\beta(1) - F_\beta(0) = F_\beta'(0) + \int_0^1 (1 - t) F_\beta''(t)\,dt$.
+
+\emph{Step~1 (First derivative $F_\beta'(0)$ via $C_6$ invariance of $\mu_0$).}
+By the Euler--Lagrange equation $(\mathscr H_\infty w_Z^{\rm eq})(x) = 0$ on
+$T_n \setminus U_{\rm core}(Z)$, the linear-in-$u$ term
+$\langle u, \mathscr H_\infty w_Z^{\rm eq}\rangle$ vanishes identically. Because
+the bulk crystal measure $\mu_0$ at $t = 0$ is $D_6$-invariant and
+translation-invariant, every odd-order correlation tensor $M_{2k+1}(r)$
+($k \geqslant 1$) transforms as $M_{2k+1}(\omega r) = \omega^{-1} M_{2k+1}(r)$
+under $\omega = e^{i\pi/3}$, killing the traceless part of $D w_Z^{\rm eq}(x)$
+identically on every sixfold shell and retaining only
+$\operatorname{div} w_Z^{\rm eq}(x)$. Since the plasmon mode is massive,
+$|\operatorname{div} w_Z^{\rm eq}(x)| \leqslant C\delta\,\dist(x, \partial U_{\rm core}(Z))^{-3}$,
+whose sum over $x \notin U_{\rm core}(Z)$ is at most $C\delta|\partial U_{\rm core}(Z)|$.
+Hence $|F_\beta'(0)| \leqslant C\delta\beta^{-1}|\partial U_{\rm core}(Z)|$.
+
+\emph{Step~2 (Second derivative $\E_{\mu_t}[\partial_t^2 H_t]$ and Hilbert--Schmidt variance bound).}
+On $T_n \setminus U_{\rm core}(Z)$, $|D w_Z^{\rm eq}(x)| \leqslant \delta/2$
+implies the pointwise bound $|D w_Z^{\rm eq}(x)|^4 \leqslant \frac{\delta^2}{4}|D w_Z^{\rm eq}(x)|^2$,
+so $\sum_{x \notin U_{\rm core}(Z)} |D w_Z^{\rm eq}(x)|^4 \leqslant C\delta^2 E_{\rm harm}(Z)$.
+Thus $\E_{\mu_t}[\partial_t^2 H_t] \geqslant (2 - C\delta^2 - C\beta^{-1})E_{\rm harm}(Z)$.
+For the variance $\beta\Var_{\mu_t}(\partial_t H_t)$, Theorem~\ref{thm:ma-convexity}
+supplies uniform strict convexity $D^2 H_t \geqslant c_0\mathscr H_0$, so the
+Brascamp--Lieb inequality~\cite{brascamp-lieb} bounds
+$\beta\Var_{\mu_t}(\partial_t H_t) \leqslant c_0^{-1}\E_{\mu_t}[\langle \nabla_u(\partial_t H_t), \mathscr H_0^{-1}\nabla_u(\partial_t H_t)\rangle]$.
+For the cubic operator $Q_{w_Z^{\rm eq}} = \nabla^* M_{D w_Z^{\rm eq}} \nabla$
+(plus $r^{-3}$ shells), because $\nabla C_\infty^{1/2}$ is bounded on $\ell^2(A_2)$
+($\|\nabla C_\infty^{1/2}\|_{\rm op} \leqslant C_0$), we have the two-line
+operator-norm bound
+\[
+  \tr\Bigl(\bigl(C_\infty^{1/2} Q_{w_Z^{\rm eq}} C_\infty^{1/2}\bigr)^2\Bigr)
+  \;\leqslant\; C\,\|D w_Z^{\rm eq}\|_{\ell^2(T_n \setminus U_{\rm core}(Z))}^2
+  \;\leqslant\; C'\,E_{\rm harm}(Z).
+\]
+Meanwhile the contribution of $t R_3(u, w_Z^{\rm eq}, w_Z^{\rm eq})$ is bounded
+by $C\sum_{x \notin U_{\rm core}(Z)} |D w_Z^{\rm eq}(x)|^4 \leqslant C\delta^2 E_{\rm harm}(Z)$.
+Hence $\beta\Var_{\mu_t}(\partial_t H_t) \leqslant (C\delta^2 + C\beta^{-1})E_{\rm harm}(Z)$.
+Integrating against $(1 - t)\,dt$ ($\int_0^1 (1 - t)\,dt = \frac12$) yields
+\eqref{eq:multidisl-kthny}.
 \end{proof}
 
 \subsection{Monge--Amp\`ere plasmon-gauge decoupling and surface-order boundary sensitivity}
