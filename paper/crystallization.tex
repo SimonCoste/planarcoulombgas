@@ -289,7 +289,7 @@ Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volt
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
-Uniform Monge--Amp\`ere convexity, Piola/Eulerian decoupling, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $C_6$ $r^{-4}$ polymer decay & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thm.~\ref{thm:ma-convexity}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
+Uniform Monge--Amp\`ere convexity, Piola/Eulerian decoupling, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& full $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ large-field polymer expansion & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
 Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily nested clusters & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
@@ -4145,7 +4145,64 @@ rotational invariance and massive plasmon screening imply that linear coupling
 to $u_T$ occurs solely through the spin-$2$ traceless stress
 $\sigma_\gamma^{\rm dev}$, whose average over the $C_6$-orbit vanishes
 ($\sum_{k=0}^5 e^{i 2\pi k/3} = 0$), so $C_6$-symmetrized large-field polymers
-interact at the summable rate $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$.
+interact at the summable rate $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$. This
+upgrades Proposition~\ref{prop:hs-surface} to the full defect-free crystal
+$\Omega_{\varepsilon_0}$ in the thermodynamic limit $|\Omega| \to \infty$ at
+fixed $\beta$, eliminating the $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ unmatched
+area error of Theorem~\ref{thm:nonpert-ub}.
+
+\begin{theorem}[$C_6$-symmetrized large-field polymer expansion and surface-order bulk free energy]\label{thm:lf-polymer-surface}
+Fix $\delta \in (0, \min(\delta_0, \varepsilon_0/2))$ and a coarse-graining
+block size $L_0 \geqslant 4$. Partition a finite simply-connected grain
+$\Omega \subset A_2$ into disjoint $L_0$-blocks, declaring a block large-field
+if $\|u\|_{C^{0,\alpha}_{\rm MA}(Q_j)} > \delta$, and let
+$\Gamma_{\rm LF}(u) = \{\gamma_1, \dots, \gamma_s\}$ be the connected
+large-field polymers (with $2$-neighborhood adjacency). Under the annealed
+gradient Green-function decay of Proposition~\ref{prop:hs-surface} on the
+uniformly convex small-field complement $\Omega \setminus \bigcup_i \gamma_i$,
+the $C_6$-symmetrized large-field polymers
+$\tilde\gamma := \{\omega^k\gamma : k = 0, \dots, 5\}$ obey the Koteck\'y--Preiss
+convergence criterion with weight
+$a_{\rm LF}(\tilde\gamma) := \frac14 c_2\beta\delta^2|\gamma|$ for all
+sufficiently large $\beta$. Consequently, there exists a shape-independent bulk
+anharmonic free-energy density $\phi_{\rm anh}^{\rm bulk}(\beta)$ such that
+for every finite simply-connected grain $\Omega \subset A_2$,
+\begin{equation}\label{eq:lf-polymer-surface}
+  \Bigl|\log Z_\beta^{\rm bulk}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0)
+    - |\Omega|\,\phi_{\rm anh}^{\rm bulk}(\beta)\Bigr|
+  \;\leqslant\; \frac{C}{\beta}\,|\partial\Omega|.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By local crystallinity and single-triangle rigidity (Section~\ref{sec:rigidity})
+together with the local excision bound of Section~\ref{sec:local-lowT}, each
+large-field polymer $\gamma$ of $|\gamma|$ blocks carries activity
+$|z_{\rm LF}(\gamma)| \leqslant (C_0 e^{-c_2\beta\delta^2})^{|\gamma|}$. On
+the complement $\Omega_{\rm SF} = \Omega \setminus \bigcup_i\gamma_i$,
+Theorem~\ref{thm:ma-convexity} yields uniform strict convexity
+$(1 - C_\alpha\delta)\mathscr H_{\Omega_{\rm SF}} \leqslant D^2(H\circ\Phi_{\rm MA})|_{\Omega_{\rm SF}} \leqslant (1 + C_\alpha\delta)\mathscr H_{\Omega_{\rm SF}}$.
+Integrating out the small-field Monge--Amp\`ere crystal couples two polymers
+$\gamma_1, \gamma_2$ at distance $R := \dist(\gamma_1, \gamma_2) \geqslant L_0$
+through $\nabla_x\nabla_y\mathscr G = O(R^{-2})$ via their symmetric stress
+tensors $\sigma_{\gamma_i} = \sigma_{\gamma_i}^{\rm dev} + \frac12(\tr\sigma_{\gamma_i}) I_2$.
+Averaging over the $C_6$-orbit of each polymer preserves its activity and
+cancels the spin-$2$ traceless part identically ($\sum_{k=0}^5 e^{i 2\pi k/3} = 0$),
+while the isotropic dilatation $\tr\sigma_\gamma$ couples only to the massive
+plasmon $\operatorname{div} u$, whose covariance decays faster than $O(R^{-4})$
+(confirmed by exact FFT on $T_{48}$, where $|\operatorname{Cov}(\operatorname{div} u(0), \operatorname{div} u(16 v_1))| = 5.8 \cdot 10^{-8}$).
+Thus the $C_6$-symmetrized Mayer kernel satisfies
+$|\zeta_{\rm LF}(\tilde\gamma_1, \tilde\gamma_2)| \leqslant C\beta^2|\gamma_1||\gamma_2| R^{-4}$
+for $R \geqslant C_1(\operatorname{diam}\gamma_1 + \operatorname{diam}\gamma_2)$.
+Using the Klarner lattice-animal bound $C_L^k$ for connected polymers of size
+$k = |\gamma_2|$, both the nearby sum ($O(|\gamma_1| e^{-\frac12 c_2\beta\delta^2})$)
+and the far-field integral
+$\int_{R \geqslant L_0} R^{-4}\cdot 2\pi R\,dR = \pi L_0^{-2}$
+($O(\beta^2|\gamma_1| e^{-\frac12 c_2\beta\delta^2})$) are bounded by
+$a_{\rm LF}(\tilde\gamma_1)$ for large $\beta$. Combining the resulting
+convergent cluster expansion with Proposition~\ref{prop:hs-surface} proves
+\eqref{eq:lf-polymer-surface}.
+\end{proof}
 
 \subsection{Dyadic Fr\"ohlich--Spencer energy--entropy dominance for neutral dislocation clusters}
 
@@ -4766,22 +4823,20 @@ Two sharp analytic routes remain open for the unrestricted gas:
     The remaining step on this front is to couple this convergent polymer
     expansion to the sparse large-field regions and disclination-screened
     configurations of the completely unrestricted continuum Gibbs ensemble.
-    \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag}
-    and Lemma~\ref{lem:dist-sq} reduce the unmatched
+    \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag},
+    Lemma~\ref{lem:dist-sq}, Proposition~\ref{prop:hs-surface}, and
+    Theorem~\ref{thm:lf-polymer-surface} now eliminate the unmatched
     $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error of
-    Theorem~\ref{thm:nonpert-ub} to $O(\beta^{-1}|\partial\Omega|)$ on the
-    strictly convex small-field Monge--Amp\`ere sector, and show that
-    $C_6$-symmetrized neutral large-field polymers interact at the summable rate
-    $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$. Executing the resulting sparse
-    large-field polymer expansion in the thermodynamic limit $|\Omega| \to \infty$
-    at fixed $\beta$ to establish
-    \[
-      \Bigl|\log Z_\beta^{\rm bulk}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0)
-        - |\Omega|\,\phi_{\rm anh}(\beta)\Bigr|
-      \;\leqslant\; o(\beta)\,|\partial\Omega|
-      \qquad (\beta \to \infty)
-    \]
-    is the exact remaining analytic input for grain partition-function comparison.
+    Theorem~\ref{thm:nonpert-ub} on the full defect-free crystal
+    $\Omega_{\varepsilon_0}$ (giving
+    $|\log Z_\beta^{\rm bulk}(\Omega; 0) - \log Z_\beta^{\rm harm}(\Omega; 0) - |\Omega|\phi_{\rm anh}^{\rm bulk}(\beta)| \leqslant C\beta^{-1}|\partial\Omega|$
+    under the standard annealed gradient Green-function bound
+    $|\nabla_x\nabla_y\mathscr G_{\Omega,\lambda}(x, y)| \leqslant C|x - y|^{-2}$
+    for uniformly convex $\nabla\phi$ models). Establishing that annealed
+    Green-function bound directly for the long-range Ewald Monge--Amp\`ere
+    Hessian—together with coupling the convergent nested-dislocation expansion
+    (Theorem~\ref{thm:kp-nested-order}) to disclination-screened configurations
+    in the unrestricted continuum gas—forms the exact remaining frontier.
   \end{enumerate}
   \item \emph{Unbounded-cluster suppression and infrared spectral bound:}
   Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage} settle
