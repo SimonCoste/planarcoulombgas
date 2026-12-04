@@ -72,11 +72,12 @@ between $C_6$-symmetrized large-field polymers;
 zero phonon-entropy loss and dyadic Fr\"ohlich--Spencer area-weighted
 energy--entropy dominance across all scales and diffuse widths; and
 (5)~spontaneous rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\beta > 0$)
-across a hierarchy of ensembles culminating in unrestricted-size neutral
+across a hierarchy of ensembles culminating in a convergent Koteck\'y--Preiss
+cluster expansion for \emph{arbitrarily nested}, unrestricted-size neutral
 dislocation clusters and arbitrary diffuse tilt walls in the small-field
 Monge--Amp\`ere crystal. Part~II collects reproducible numerical diagnostics,
-and Part~III isolates the two exact remaining steps for the completely
-unrestricted gas.
+and Part~III isolates the exact remaining steps for the completely unrestricted
+gas.
 \end{abstract}
 \maketitle
 
@@ -251,17 +252,19 @@ along five conceptual pillars:
     \item \emph{Bounded neutral multipoles and two-stage disclination/dislocation clusters}
     (Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage}):
     $m_6^2 \geqslant 1 - C K_{\rm disc}^3 r_*^2(1 + b_*^2 K_{\rm disl}^2)/\beta$;
-    \item \emph{Unrestricted-size neutral dislocation clusters and arbitrary diffuse tilt walls}
+    \item \emph{Arbitrarily nested, unrestricted-size neutral dislocation clusters and arbitrary diffuse tilt walls}
     in the small-field Monge--Amp\`ere ensemble
-    (Theorem~\ref{thm:unbounded-ma-order}): $m_6^2 \geqslant 1 - C/\beta$, with
-    no cap on cluster multiplicity $m$ or diffuse wall width $W$.
+    (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}):
+    $m_6^2 \geqslant 1 - C/\beta$, via a convergent all-orders Koteck\'y--Preiss
+    cluster expansion with no cap on cluster multiplicity $m$, diffuse wall
+    width $W$, or nesting depth.
   \end{itemize}
-  Part~III (Section~\ref{sec:frontier}) isolates the two remaining technical
-  steps separating Theorem~\ref{thm:unbounded-ma-order} from the completely
-  unrestricted 2DOCP: the sparse large-field polymer expansion in the
-  thermodynamic limit $|\Omega| \to \infty$ at fixed $\beta$, and nested
-  subclusters / disclination screening in the unrestricted ensemble (or
-  equivalently the dual infrared spectral bound of
+  Part~III (Section~\ref{sec:frontier}) isolates the exact remaining technical
+  gap separating Theorem~\ref{thm:kp-nested-order} from the completely
+  unrestricted 2DOCP: coupling the sparse large-field polymer expansion in
+  Monge--Amp\`ere gauge (and disclination-screened configurations) to the
+  unrestricted continuum measure in the thermodynamic limit $|\Omega| \to \infty$
+  at fixed $\beta$ (or equivalently proving the dual infrared spectral bound of
   Proposition~\ref{prop:infra-crit}).
 \end{enumerate}
 
@@ -287,7 +290,7 @@ Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge deco
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
 Uniform Monge--Amp\`ere convexity, Piola/Eulerian decoupling, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $C_6$ $r^{-4}$ polymer decay & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thm.~\ref{thm:ma-convexity}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
-Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& unbounded-cluster $m_6^2 \geqslant 1 - C/\beta$ in MA crystal & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}) \\
+Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily nested clusters & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Finite-$T$ pin work ($\beta = 140$), cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
@@ -4303,6 +4306,82 @@ from $\cosh(x) - 1 \leqslant x^2$ (for $|x| \leqslant 1$), \eqref{eq:nested-cros
 and $z_\ell \beta^2 E_{\rm harm}(Z_\ell') \leqslant C e^{-\frac12 c\beta E_{\rm min}}$.
 \end{proof}
 
+Grouping each neutral dislocation cluster $Z$ with its sign-reversed twin $-Z$
+into a sign-symmetrized polymer $\widetilde Z := \{+Z, -Z\}$ upgrades the
+one-loop estimate of Proposition~\ref{prop:nested-decoupling}(2) to a
+convergent all-orders Koteck\'y--Preiss cluster expansion, completely removing
+the non-nested restriction from Theorem~\ref{thm:unbounded-ma-order}.
+
+\begin{theorem}[Koteck\'y--Preiss convergence and orientational order for arbitrarily nested neutral clusters]\label{thm:kp-nested-order}
+Consider the sign-symmetrized polymer gas of \emph{arbitrarily nested} dyadic
+Fr\"ohlich--Spencer neutral dislocation clusters $\{\widetilde Z_j\}$ of
+unrestricted multiplicity $m_j \geqslant 2$ and unrestricted scale $L_{K_j}$
+($M \geqslant M_0$), with polymer activities
+$|z(\widetilde Z)| \leqslant \exp(-\beta(1 - C\delta^2 - C\beta^{-1})E_{\rm harm}(Z) - \frac12 c_{\rm core}\beta m E_{\rm min})$
+(supplied by Theorem~\ref{thm:multidisl-kthny}), hard-core exclusion only on
+core overlaps $U_{\rm core}(Z_1) \cap U_{\rm core}(Z_2) \neq \varnothing$, and
+sign-symmetrized harmonic multipole interaction
+$\cosh(W(Z_1, Z_2)) - 1$ ($W(Z_1, Z_2) := -\beta\langle w_{Z_1}^{\rm eq}, \mathscr H_\infty w_{Z_2}^{\rm eq}\rangle$).
+Set the Koteck\'y--Preiss weight
+$a(\widetilde Z) := \frac18\beta(E_{\rm harm}(Z) + c_{\rm core} m E_{\rm min})$.
+Then for all sufficiently large $\beta$:
+\begin{enumerate}
+  \item Every polymer $\widetilde Z_1$ satisfies the Koteck\'y--Preiss
+  convergence criterion
+  \begin{equation}\label{eq:kp-criterion}
+    \sum_{\widetilde Z_2} \bigl|\zeta(\widetilde Z_1, \widetilde Z_2)\bigr|\,|z(\widetilde Z_2)|\,e^{a(\widetilde Z_2)}
+    \;\leqslant\; a(\widetilde Z_1),
+  \end{equation}
+  where $\zeta(\widetilde Z_1, \widetilde Z_2) := -1$ on core overlaps and
+  $\zeta(\widetilde Z_1, \widetilde Z_2) := \cosh(W(Z_1, Z_2)) - 1$ otherwise.
+  \item Consequently, the polymer free energy on any simply-connected grain
+  $\Omega$ obeys exact surface-order scaling
+  $|\log Z_\beta^{\rm disl}(\Omega) - |\Omega| f_{\rm disl}(\beta)| \leqslant C e^{-\frac12 c_{\rm core}\beta E_{\rm min}}|\partial\Omega|$,
+  and every thermodynamic limit point satisfies spontaneous rotational symmetry
+  breaking $m_6^2 \geqslant 1 - C/\beta > 0$ with arbitrarily nested neutral
+  dislocation clusters and diffuse tilt walls of arbitrary width.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify \eqref{eq:kp-criterion} by splitting the sum over $\widetilde Z_2$
+into four regimes and applying Theorem~\ref{thm:fs-dominance} (at
+page~\pageref{thm:fs-dominance}):
+\begin{itemize}
+  \item \emph{Core overlap ($U_{\rm core}(Z_2) \cap U_{\rm core}(Z_1) \neq \varnothing$):}
+  Because $|U_{\rm core}(Z_1)| = O(m_1 r_0^2)$, summing
+  $|z(\widetilde Z_2)|e^{a(\widetilde Z_2)}$ over positions touching
+  $U_{\rm core}(Z_1)$ gives at most
+  $C m_1 r_0^2 e^{-\frac12 c_{\rm core}\beta E_{\rm min}} \ll a(\widetilde Z_1)$.
+  \item \emph{Nested inside $Z_1$ ($Z_2 \subset B_{\rm out}(Z_1) \setminus U_{\rm core}(Z_1)$):}
+  Proposition~\ref{prop:nested-decoupling}(2) bounds this sum by
+  $C e^{-\frac14 c_{\rm core}\beta E_{\rm min}}\beta E_{\rm harm}(Z_1) \ll a(\widetilde Z_1)$.
+  \item \emph{Disjoint exterior ($R := |w_1 - w_2| \geqslant \frac{M}{2}\max(L_{K_1}, L_{K_2})$):}
+  Multipole decay gives
+  $|W(Z_1, Z_2)| \leqslant C\beta L_{K_1} L_{K_2} R^{-2}\sqrt{E_{\rm harm}(Z_1) E_{\rm harm}(Z_2)}$.
+  For $M$ sufficiently large, $|W(Z_1, Z_2)| \leqslant \frac{1}{16}\beta(E_{\rm harm}(Z_1) + E_{\rm harm}(Z_2))$,
+  and integrating $L_{K_1}^2 L_{K_2}^2 R^{-4} \cdot 2\pi R\,dR$ over
+  $R \geqslant \frac{M}{2}\max(L_{K_1}, L_{K_2})$ yields
+  $\frac{4\pi}{M^2}\min(L_{K_1}^2, L_{K_2}^2)$. For $K_2 \leqslant K_1$ this is
+  $\frac{4\pi}{M^2} L_{K_2}^2$, while for $K_2 > K_1$ we bound
+  $L_{K_1}^2 \sum_{K_2 > K_1} \leqslant \sum_{K_2 > K_1} L_{K_2}^2$. In both
+  cases Theorem~\ref{thm:fs-dominance} bounds the sum by
+  $C\beta^2 M^{-2} r_0^2 e^{-\frac12 c_{\rm core}\beta E_{\rm min}} E_{\rm harm}(Z_1) \ll a(\widetilde Z_1)$.
+  \item \emph{Ancestor containing $Z_1$ ($Z_1 \subset B_{\rm out}(Z_2)$, $K_2 > K_1$):}
+  There are $O(L_{K_2}^2)$ placements of $w_2$ enclosing $Z_1$, and
+  Proposition~\ref{prop:nested-decoupling}(1) together with
+  Theorem~\ref{thm:fs-dominance} bounds this sum by
+  $C\beta^2 M^{-2} r_0^2 e^{-\frac12 c_{\rm core}\beta E_{\rm min}} E_{\rm harm}(Z_1) \ll a(\widetilde Z_1)$.
+\end{itemize}
+Summing the four bounds proves \eqref{eq:kp-criterion}. Standard
+Koteck\'y--Preiss cluster expansion immediately yields the surface-order free
+energy and bounds the one-point cluster probability by
+$|z(\widetilde Z)| e^{a(\widetilde Z)}$, so the expected area fraction of all
+clusters is $O(r_0^2 e^{-\frac12 c_{\rm core}\beta E_{\rm min}})$ by
+Theorem~\ref{thm:fs-dominance}, giving $m_6^2 \geqslant 1 - C/\beta > 0$ as in
+Theorem~\ref{thm:unbounded-ma-order}.
+\end{proof}
+
 \newpage
 \part*{Part II: Numerical Diagnostics and Experiments}
 
@@ -4678,13 +4757,15 @@ Two sharp analytic routes remain open for the unrestricted gas:
     Gibbs bounds with zero phonon-entropy loss
     (Theorems~\ref{thm:kthny-confinement} and~\ref{thm:multidisl-kthny}),
     dyadic Fr\"ohlich--Spencer area-weighted dominance
-    (Theorem~\ref{thm:fs-dominance}), and spontaneous rotational symmetry
-    breaking $m_6^2 \geqslant 1 - C/\beta$ for unrestricted-size neutral
-    dislocation clusters and arbitrary diffuse tilt walls in the small-field
-    Monge--Amp\`ere ensemble (Theorem~\ref{thm:unbounded-ma-order}). The
-    remaining step on this front is to extend the excision argument to nested
-    subclusters and disclination-screened configurations in the unrestricted
-    Gibbs ensemble.
+    (Theorem~\ref{thm:fs-dominance}), almost-orthogonal multipole decoupling of
+    nested clusters (Proposition~\ref{prop:nested-decoupling}), and a convergent
+    Koteck\'y--Preiss cluster expansion giving $m_6^2 \geqslant 1 - C/\beta$ for
+    \emph{arbitrarily nested}, unrestricted-size neutral dislocation clusters
+    and arbitrary diffuse tilt walls in the small-field Monge--Amp\`ere
+    ensemble (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}).
+    The remaining step on this front is to couple this convergent polymer
+    expansion to the sparse large-field regions and disclination-screened
+    configurations of the completely unrestricted continuum Gibbs ensemble.
     \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag}
     and Lemma~\ref{lem:dist-sq} reduce the unmatched
     $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error of
