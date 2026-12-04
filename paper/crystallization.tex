@@ -46,51 +46,37 @@ Universit\'e Paris Cit\'e, Paris, France}
 \date{\today}
 
 \begin{abstract}
-This manuscript unifies my rigorous and numerical research on the finite-temperature
-crystallization conjecture for the planar one-component plasma (2DOCP) left open
-in Section~11 of \emph{La M\'enagerie du Gaz de Coulomb} (\emph{main.pdf}):
-whether, at sufficiently large finite inverse temperature $\beta < \infty$,
-equilibrium states break rotational symmetry and retain long-range sixfold
-bond-orientational order. To keep rigorous mathematics strictly separate from
-numerical diagnostics, the manuscript is organized in three parts. Part~I proves
-nine clusters of rigorous results building directly on Theorems~A and~E and
-Appendix~B of \emph{main.pdf}: (i)~exact dyadic scale-telescoping, an
-aligning-field criterion, and an infrared spectral criterion; (ii)~a universal
-pointwise unlabeled minorant on every integer-area flat torus combining a
-short-range pair potential $\Psi \geqslant 0$, a bandlimited $L^2$
-density-fluctuation term, and the full $\dot H^{-1}$ bandlimited electric-field
-energy; (iii)~a local crystallinity criterion, logarithmic $\log(R/a_0)$
-dislocation bounds, area-order $R^2$ and thin-ring $\alpha^3 R^2$ disclination
-bounds, a uniform positive core gap $E_{\rm min} > 0$, and microscopic
-perimeter-order grain-boundary tension; (iv)~exponential low-temperature local
-crystallinity, simultaneous multi-square decoupling, unconditional area-order
-percolation, and multiplicative core-scale multi-defect tails
-$C_0^k e^{-\frac{1}{16}\beta k E_{\rm min}}$; (v)~spontaneous rotational
-symmetry breaking ($m_6^2 \geqslant 1 - C/\sqrt\beta$) in the defect-free 2DOCP;
-(vi)~exact $J$-duality and a massless $O(|\partial\Omega|)$ harmonic determinant
-bound on every simply-connected grain; (vii)~a polynomial two-stage
-Sandier--Serfaty ball construction ($K_{\rm disc}^3$) and exact area-preserving
-Volterra glide-dipole annihilation with $C_6$ trace cancellation;
-(viii)~trace-class covariance decay, surface-order quartic and full $r^{-3}$
-cubic anharmonicity, plasmon-gauge decoupling, an exact signed real-analytic
-square root of OpenAI's minorant, a non-perturbative two-sided harmonic sandwich
-on every simply-connected grain, and the quantitative unrestricted free-energy
-expansion
+This manuscript unifies my rigorous and numerical research on the
+finite-temperature crystallization conjecture for the two-dimensional
+one-component plasma (2DOCP), left open in Section~11 of
+\emph{La M\'enagerie du Gaz de Coulomb} (\emph{main.pdf}): whether, at
+sufficiently large finite inverse temperature $\beta < \infty$, equilibrium
+states break rotational symmetry and exhibit long-range sixfold
+bond-orientational order ($m_6^2(P) > 0$).
+
+Part~I establishes five main pillars of rigorous progress:
+(1)~the quantitative low-temperature free-energy expansion
 $f_\beta = \beta w_\triangle + 1 + \log(\beta/(2\pi)) + \frac12\ell_\triangle + O(\beta^{-1/4}(\log\beta)^4)$
-with $\rho_{\rm def}(\beta) \leqslant C\beta^{-5/4}(\log\beta)^4$; and
-(ix)~unconditional $\exp(-c\beta r^2)$ bulk Gibbs tails for non-identity $C_6$
-rotational holonomy on annuli via incompatible rigidity, the full microscopic
-Read--Shockley logarithmic lower bound
-$E \geqslant c\,\theta L(1 + \log(1/\theta))$ (and its diffuse-wall boost
-$c\,\theta L\log(M/\theta)$) via the Beurling transform and an elementary
-Cauchy--modulus Hardy inequality, exact nonlinear lattice reflection parity
-$Z_\beta(-s) = Z_\beta(+s)$ for glide dipoles yielding KTHNY power-law
-confinement $C_0'(d/r_0)^{-\beta a^2/(8\pi) + C_1}$ on any strictly convex
-Monge--Amp\`ere crystal, exact Eulerian and Lagrangian Piola-divergence
-Monge--Amp\`ere decoupling, a three-line $\sum_{x\in\Omega} d_x^{-2} \leqslant C|\partial\Omega|$
-boundary-sensitivity lemma, and $C_6$-symmetrized $O(r^{-4})$ summable
-large-field polymer decay. Part~II collects reproducible numerical diagnostics,
-and Part~III states the exact remaining two-step frontier for Conjecture~1.
+of the unrestricted gas, yielding exact equipartition and super-linear defect
+suppression $\rho_{\rm def}(\beta) \leqslant C\beta^{-5/4}(\log\beta)^4$;
+(2)~a universal pointwise unlabeled minorant, unconditional $\exp(-c\beta r^2)$
+bulk Gibbs tails for rotational holonomy, and the full microscopic
+Read--Shockley lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ (with
+its diffuse-wall boost $c\,\theta L\log(M/\theta)$) via the Beurling transform
+and a ten-line Cauchy--modulus Hardy inequality;
+(3)~uniform strict convexity of the 2DOCP Hamiltonian in the exact discrete
+Jacobian-$1$ Monge--Amp\`ere plasmon gauge, yielding surface-order bulk free
+energy on simply-connected small-field grains and $O(r^{-4})$ summable decay
+between $C_6$-symmetrized large-field polymers;
+(4)~exact multi-dislocation KTHNY--Peierls Gibbs partition-function bounds with
+zero phonon-entropy loss and dyadic Fr\"ohlich--Spencer area-weighted
+energy--entropy dominance across all scales and diffuse widths; and
+(5)~spontaneous rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\beta > 0$)
+across a hierarchy of ensembles culminating in unrestricted-size neutral
+dislocation clusters and arbitrary diffuse tilt walls in the small-field
+Monge--Amp\`ere crystal. Part~II collects reproducible numerical diagnostics,
+and Part~III isolates the two exact remaining steps for the completely
+unrestricted gas.
 \end{abstract}
 \maketitle
 
@@ -182,10 +168,106 @@ minimizer $P \in \mathscr M_\beta$ with strictly positive long-range sixfold
 orientational order: $m_6^2(P) > 0$.
 \end{conjecture}
 
-\subsection{Milestones: what is proved, what is numerical, and what remains open}
-To avoid any ambiguity between rigorous proofs and numerical diagnostics,
-Table~\ref{tab:status} summarizes the exact status of every component in this
-companion note.
+\subsection{Main advances and logical architecture}
+
+Because the full proof of Conjecture~\ref{conj:main} for the unrestricted
+continuum gas remains open, it is essential to make the structure of what I
+have proved—and what remains—completely transparent. Part~I builds the theory
+along five conceptual pillars:
+
+\begin{enumerate}
+  \item \emph{Quantitative thermodynamics of the unrestricted gas.}
+  In Section~\ref{sec:anharmonic}, I prove the quantitative low-temperature
+  expansion of the unrestricted microscopic free energy
+  (Theorem~\ref{thm:exact-free-energy}),
+  \[
+    f_\beta \;=\; \beta w_\triangle + 1 + \log\frac{\beta}{2\pi}
+      + \frac12\ell_\triangle + O\bigl(\beta^{-1/4}(\log\beta)^4\bigr),
+  \]
+  using an exact signed real-analytic square root of OpenAI's Gaussian minorant
+  and an anchored weighted KL--Shearer inequality. This implies exact
+  equipartition, super-linear topological defect suppression
+  $\rho_{\rm def}(\beta) \leqslant C\beta^{-5/4}(\log\beta)^4$ (ruling out
+  random polycrystals up to grain diameter $\beta^{5/4}/(\log\beta)^4$), and
+  sharp $O(1/\beta)$ mesoscopic orientational order on growing windows
+  (Corollary~\ref{cor:equipartition-defects}).
+
+  \item \emph{Microscopic defect energetics and the diffuse tilt-wall barrier.}
+  From the universal pointwise pair-plus-field minorant
+  (Theorem~\ref{thm:minorant-psi}), I derive local crystallinity, logarithmic
+  dislocation bounds, area-order $R^2$ and thin-ring $\alpha^3 R^2$ disclination
+  bounds, a uniform core gap $E_{\rm min} > 0$, unconditional area-order
+  percolation, and multiplicative core-scale multi-defect tails
+  $C_0^k e^{-\frac{1}{16}\beta k E_{\rm min}}$ with zero $\log\beta$ loss
+  (Sections~\ref{sec:rigidity}--\ref{sec:local-lowT}). In
+  Section~\ref{sec:tilt-rs-ma}, incompatible rigidity~\cite{msz} yields an
+  unconditional $\exp(-c\beta r^2)$ bulk Gibbs tail for non-identity $C_6$
+  rotational holonomy on annuli (Proposition~\ref{prop:msz-holonomy}), while
+  the Beurling transform and a ten-line Cauchy--modulus Hardy inequality
+  (Lemmas~\ref{lem:beurling}--\ref{lem:hardy}) establish the full microscopic
+  Read--Shockley lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ and
+  its diffuse-wall boost $c\,\theta L\log(M/\theta)$ directly for the 2DOCP
+  (Theorem~\ref{thm:micro-rs} and Corollary~\ref{cor:diffuse-boost}).
+
+  \item \emph{Monge--Amp\`ere plasmon-gauge convexity and surface-order bulk free energy.}
+  In linear displacement coordinates, the 2DOCP Hamiltonian is neither convex
+  nor quadratically dominated by $\mathscr H_\Omega$ (Remark~\ref{rem:nonconvex}):
+  transverse shear creates a $-N$ instability and macroscopic plasmon
+  potentials create a $-A$ instability. Passing to the exact discrete
+  Jacobian-$1$ Monge--Amp\`ere plasmon gauge
+  $\Phi_{\rm MA}(u_T, \tilde u_L) = u_T + \tilde u_L + P_L\nabla\phi_*(u_T)$
+  ($\det(I + D u_T^{\rm lo} + D^2\phi_*) \equiv 1$) cancels both instabilities
+  identically and restores uniform strict convexity
+  $(1 - C_\alpha\delta)\mathscr H_0 \leqslant D^2(H_{T_n}\circ\Phi_{\rm MA}) \leqslant (1 + C_\alpha\delta)\mathscr H_0$
+  on the convex small-field H\"older ball $\mathscr B_{C^{0,\alpha}}(\delta)$
+  (Theorem~\ref{thm:ma-convexity} and Proposition~\ref{prop:piola-lag}). Paired
+  with the massless $O(|\partial\Omega|)$ harmonic determinant
+  (Theorem~\ref{thm:harm-det}) and a three-line simply-connected
+  inverse-distance-squared lemma (Lemma~\ref{lem:dist-sq}), Helffer--Sj\"ostrand
+  boundary sensitivity yields surface-order anharmonic free energy with zero
+  unmatched area error on $\mathscr B_{C^{0,\alpha}}(\delta)$
+  (Proposition~\ref{prop:hs-surface}), while $C_6$-symmetrized large-field
+  polymers interact at the summable rate $O(|x_1 - x_2|^{-4}) \in L^1(\R^2)$.
+
+  \item \emph{Multi-dislocation KTHNY--Peierls confinement and Fr\"ohlich--Spencer dominance.}
+  Exact $D_6$ invariance of the defect-free bulk measure $\mu_0$, together with
+  massive plasmon incompressibility and Brascamp--Lieb in Monge--Amp\`ere
+  coordinates, cancels the naive $O(d)$ linear shift and bounds the anharmonic
+  variance by $O(\delta^2 + \beta^{-1}) E_{\rm harm}(Z)$ for \emph{arbitrary}
+  asymmetric neutral multi-dislocation clusters $Z$ (including diffuse tilt
+  walls and grain boundaries), yielding exact KTHNY power-law dipole confinement
+  (Theorem~\ref{thm:kthny-confinement}) and the general multi-dislocation Gibbs
+  ratio bound with zero $O(\operatorname{diam}(Z)^2)$ phonon-entropy loss
+  (Theorem~\ref{thm:multidisl-kthny}). Meanwhile, the dyadic
+  Fr\"ohlich--Spencer hierarchy proves that $e^{-\beta E(Z)}$ crushes the
+  area-weighted entropy of all neutral clusters across all scales and diffuse
+  widths (Theorem~\ref{thm:fs-dominance}).
+
+  \item \emph{Hierarchy of ensembles with proved spontaneous rotational symmetry breaking.}
+  Combining these pillars yields $m_6^2 > 0$ across a strictly increasing ladder
+  of models:
+  \begin{itemize}
+    \item \emph{Defect-free 2DOCP} (Theorem~\ref{thm:df-order}): $m_6^2 \geqslant 1 - C/\sqrt\beta$;
+    \item \emph{Bounded neutral multipoles and two-stage disclination/dislocation clusters}
+    (Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage}):
+    $m_6^2 \geqslant 1 - C K_{\rm disc}^3 r_*^2(1 + b_*^2 K_{\rm disl}^2)/\beta$;
+    \item \emph{Unrestricted-size neutral dislocation clusters and arbitrary diffuse tilt walls}
+    in the small-field Monge--Amp\`ere ensemble
+    (Theorem~\ref{thm:unbounded-ma-order}): $m_6^2 \geqslant 1 - C/\beta$, with
+    no cap on cluster multiplicity $m$ or diffuse wall width $W$.
+  \end{itemize}
+  Part~III (Section~\ref{sec:frontier}) isolates the two remaining technical
+  steps separating Theorem~\ref{thm:unbounded-ma-order} from the completely
+  unrestricted 2DOCP: the sparse large-field polymer expansion in the
+  thermodynamic limit $|\Omega| \to \infty$ at fixed $\beta$, and nested
+  subclusters / disclination screening in the unrestricted ensemble (or
+  equivalently the dual infrared spectral bound of
+  Proposition~\ref{prop:infra-crit}).
+\end{enumerate}
+
+\subsection{Milestone status table}
+To keep rigorous proofs strictly separate from numerical diagnostics,
+Table~\ref{tab:status} indexes every component in this manuscript.
 
 \begin{table}[ht]
 \centering
@@ -202,12 +284,15 @@ Rotational symmetry breaking ($m_6^2 \geqslant 1 - C/\sqrt\beta$) in defect-free
 $J$-duality \& massless ($\mu = 0$) $O(|\partial\Omega|)$ harmonic determinant bound & \textbf{Proved} & Section~\ref{sec:harm-det} (Thm.~\ref{thm:harm-det}) \\
 Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volterra glide-dipole annihilation with $C_6$ trace cancellation & \textbf{Proved} & Section~\ref{sec:multipoles} (Thms.~\ref{thm:ball-multipoles}, \ref{thm:two-stage}, Prop.~\ref{prop:volterra-dipole}) \\
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
-Infrared spectral criterion, $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail, microscopic Read--Shockley \& diffuse-wall boost, exact glide-dipole parity, uniform MA convexity, KTHNY dipole \& multi-dislocation partition-function bounds, Piola/Eulerian MA decoupling, Helffer--Sj\"ostrand surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$, $C_6$ $r^{-4}$ polymer decay \& dyadic Fr\"ohlich--Spencer area-weighted energy--entropy dominance & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}, \ref{prop:even-dipole}, \ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lems.~\ref{lem:beurling}, \ref{lem:hardy}, \ref{lem:dist-sq}, Thms.~\ref{thm:micro-rs}, \ref{thm:ma-convexity}, \ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, Cor.~\ref{cor:diffuse-boost}) \\
+Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
+Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
+Uniform Monge--Amp\`ere convexity, Piola/Eulerian decoupling, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $C_6$ $r^{-4}$ polymer decay & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thm.~\ref{thm:ma-convexity}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
+Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance \& unbounded-cluster $m_6^2 \geqslant 1 - C/\beta$ in MA crystal & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Prop.~\ref{prop:even-dipole}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}) \\
 \midrule
-Phonon FFT, relaxed dipoles, circular grain tension, $L \leqslant 32$ determinants, anharmonic, Monge--Amp\`ere Hessian, all-orders $D_6$ Volterra, Read--Shockley $\gamma(\theta)/\theta$ \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
-Pin work at $\beta = 140$, cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
+Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
+Finite-$T$ pin work ($\beta = 140$), cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
 \midrule
-Conjecture~\ref{conj:main} for unrestricted 2DOCP (sparse large-field polymer expansion in MA gauge \& multiscale Peierls--KTHNY contour comparison) & \emph{Open} & Section~\ref{sec:frontier} \\
+Conjecture~\ref{conj:main} for unrestricted 2DOCP (sparse large-field polymer expansion \& nested clusters / disclination screening) & \emph{Open} & Section~\ref{sec:frontier} \\
 \bottomrule
 \end{tabular}
 \caption{Status of rigorous proofs, numerical diagnostics, and remaining open steps.}
@@ -4105,18 +4190,68 @@ $M^{(4 - c_0 a^2\beta)(K - m)}$ for $c_0 a^2\beta > 8$. Summing the convergent
 geometric series over $K \geqslant 1$ yields \eqref{eq:fs-dominance}.
 \end{proof}
 
+Combining the multi-dislocation Gibbs partition-function bound
+(Theorem~\ref{thm:multidisl-kthny}), the dyadic Fr\"ohlich--Spencer
+area-weighted dominance (Theorem~\ref{thm:fs-dominance}), and the disk Neumann
+Green-function estimate of Section~\ref{sec:multipoles} upgrades rotational
+symmetry breaking from bounded-multiplicity multipoles
+(Theorems~\ref{thm:ball-multipoles} and~\ref{thm:two-stage}) to
+\emph{arbitrarily large} neutral dislocation clusters and diffuse tilt walls of
+arbitrary width.
+
+\begin{theorem}[Spontaneous rotational symmetry breaking with unrestricted neutral dislocation clusters in the small-field Monge--Amp\`ere ensemble]\label{thm:unbounded-ma-order}
+Consider the periodic 2DOCP ensemble on $T_n$ allowing arbitrarily many
+non-nested dyadic Fr\"ohlich--Spencer neutral dislocation clusters $\{Z_j\}$ of
+\emph{unrestricted} multiplicity $m_j \in \{2, 3, \dots\}$ and \emph{unrestricted}
+scale $L_{K_j}$ (including macroscopic rotated grains and diffuse tilt walls of
+arbitrary width $W$), where each cluster carries core cost at least
+$c_{\rm core} m_j E_{\rm min}$, is separated by at least $8 L_{K_j}$ from all
+other clusters, and has exterior phonons in the small-field Monge--Amp\`ere
+domain $\mathscr B_{C^{0,\alpha}}(\delta/2)$ outside $U_{\rm core}(Z_j)$. Then
+for all sufficiently large $\beta$, every thermodynamic limit point
+$P_\beta^{\rm MA}$ obeys
+\begin{equation}\label{eq:unbounded-ma-order}
+  m_6^2\bigl(P_\beta^{\rm MA}\bigr) \;\geqslant\; 1 - \frac{C}{\beta} \;>\; 0,
+\end{equation}
+uniformly in cluster sizes and diffuse wall widths.
+\end{theorem}
+
+\begin{proof}
+Fix a single neutral cluster $Z$ of multiplicity $m \geqslant 2$ and dyadic
+scale $K \geqslant 1$ anchored at $0$. Because all other clusters $Z' \neq Z$
+lie at distance at least $8 L_K$, the incompressible Volterra excision of $Z$
+supported inside $B(0, 2 L_K)$ leaves every $Z' \neq Z$ untouched. Applying
+Theorem~\ref{thm:multidisl-kthny} on the small-field exterior together with the
+core cost $c_{\rm core} m E_{\rm min}$ yields
+\[
+  \Pp_\beta^{\rm MA}(Z\text{ occurs})
+  \;\leqslant\; \exp\Bigl(-\beta\bigl(1 - C\delta^2 - C\beta^{-1}\bigr) E_{\rm harm}(Z)
+    - \tfrac12 c_{\rm core}\beta m E_{\rm min}\Bigr).
+\]
+By translation invariance and Theorem~\ref{thm:fs-dominance}, the expected area
+fraction covered by all neutral clusters obeys
+\[
+  \E_\beta^{\rm MA}\!\left[\frac{1}{|T_n|}\sum_j L_{K_j}^2\right]
+  \;\leqslant\; \sum_{m \geqslant 2}\sum_{K \geqslant 1} L_K^2
+    \sum_{\substack{Z \text{ neutral of scale } K \\ |Z| = m,\; 0 \in Z}}
+      \Pp_\beta^{\rm MA}(Z\text{ occurs})
+  \;\leqslant\; C\,r_0^2\,e^{-c_{\rm core}\beta E_{\rm min}}.
+\]
+Outside $\bigcup_j B(w_j, L_{K_j})$, the orientation field has zero net Burgers
+charge around every ball $B(w_j, L_{K_j})$, so the disk Neumann Green-function
+estimate of Section~\ref{sec:multipoles} bounds the orientational order loss by
+$1 - M_{T_n}(L) \leqslant C\beta^{-1} + C|T_n|^{-1}\E[\sum_j L_{K_j}^2]$,
+giving \eqref{eq:unbounded-ma-order} as $n \to \infty$ and $L \to \infty$.
+\end{proof}
+
 \newpage
 \part*{Part II: Numerical Diagnostics and Experiments}
 
 \noindent\emph{Every result in Part~II is a finite-size numerical diagnostic,
-not a mathematical proof. All computations are reproducible from the scripts in
-the \emph{research/} directory (including \emph{test\_melting.py},
-\emph{test\_grain.py}, \emph{verify\_anharmonic\_surface.py},
-\emph{verify\_advances.py}, \emph{verify\_plasmon\_gauge.py},
-\emph{verify\_signed\_root\_and\_volterra.py},
-\emph{verify\_monge\_ampere\_kthny\_read\_shockley.py}, and
-\emph{verify\_eulerian\_ma\_gauge.py}, compiling \emph{melting\_kernel.cpp});
-raw Monte Carlo histories are archived in \emph{melting\_samples.jsonl}.}
+not a mathematical proof. All computations are reproducible from the Python and
+C++ verification scripts archived in the \emph{research/} directory
+(compiling \emph{melting\_kernel.cpp}); raw Monte Carlo histories are archived
+in \emph{melting\_samples.jsonl}.}
 
 \section{Zero-temperature diagnostics: phonons, dipoles, grain tension, and determinants}\label{sec:num-zeroT}
 
@@ -4268,10 +4403,9 @@ Section~\ref{sec:tilt-rs-ma}:
   transverse shear ($\|D u_T\|_\infty = 0.08$) and macroscopic plasmon potential
   $\psi(x) = A\sin(k_1 \cdot x)$ ($A = 0.06/|k_1| \propto N$), the worst-case
   normalized second derivative $d^2 E / Q_0$ collapses in linear coordinates
-  ($+0.4765, +0.2713, +0.0636$ for $N = 8, 12, 16$) while remaining uniformly
-  positive in both Lagrangian MA ($+0.8863, +0.9126, +0.9251$) and Eulerian MA
-  ($+0.8803, +0.9153, +0.9319$) gauges, confirming
-  Proposition~\ref{prop:piola-lag}.
+  ($0.4765, 0.2713, 0.0636$ for $N = 8, 12, 16$) while remaining uniformly
+  positive in both Lagrangian MA ($0.886, 0.913, 0.925$) and Eulerian MA
+  ($0.880, 0.915, 0.932$) gauges, confirming Proposition~\ref{prop:piola-lag}.
   \item \emph{All-orders $D_6$ Volterra cancellation:} Across $120$ lattice
   shells and glide offsets $m = 3, 5, 7, 9$, the exact coset cut-counting
   identity $N_{\rm cross}(p v_1 + q v_2) = m q$ holds with zero integer error,
@@ -4480,13 +4614,18 @@ Two sharp analytic routes remain open for the unrestricted gas:
     Read--Shockley lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ and
     diffuse-wall boost $c\,\theta L\log(M/\theta)$ matching diffuse positional
     entropy at every width $W$ (Theorem~\ref{thm:micro-rs} and
-    Corollary~\ref{cor:diffuse-boost}), and the exact KTHNY power-law dipole
-    confinement $C_0'(d/r_0)^{-\frac{\beta a^2}{8\pi} + C_1}$ on any
-    $\sigma_y$-invariant strictly convex Monge--Amp\`ere small-field crystal
-    (Proposition~\ref{prop:even-dipole} and Theorem~\ref{thm:kthny-confinement}).
-    The remaining step on this front is to pair these deterministic and
-    small-field bounds with a multiscale Peierls--KTHNY contour comparison in
-    the unrestricted Gibbs ensemble.
+    Corollary~\ref{cor:diffuse-boost}), uniform Monge--Amp\`ere convexity
+    (Theorem~\ref{thm:ma-convexity}), KTHNY dipole and general multi-dislocation
+    Gibbs bounds with zero phonon-entropy loss
+    (Theorems~\ref{thm:kthny-confinement} and~\ref{thm:multidisl-kthny}),
+    dyadic Fr\"ohlich--Spencer area-weighted dominance
+    (Theorem~\ref{thm:fs-dominance}), and spontaneous rotational symmetry
+    breaking $m_6^2 \geqslant 1 - C/\beta$ for unrestricted-size neutral
+    dislocation clusters and arbitrary diffuse tilt walls in the small-field
+    Monge--Amp\`ere ensemble (Theorem~\ref{thm:unbounded-ma-order}). The
+    remaining step on this front is to extend the excision argument to nested
+    subclusters and disclination-screened configurations in the unrestricted
+    Gibbs ensemble.
     \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag}
     and Lemma~\ref{lem:dist-sq} reduce the unmatched
     $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error of
