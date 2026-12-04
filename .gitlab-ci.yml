@@ -8,6 +8,7 @@ pages:
     - cp site/index.html site/simulation.html site/crystallization.html site/style.css site/robots.txt site/sitemap.xml site/llms.txt public/
     - cp site/crystallization.pdf public/crystallization.pdf
     - cp paper/main.pdf public/main.pdf
+    - cp paper/arithmetic_certificate.pdf public/arithmetic_certificate.pdf
     - cp docs/OpenAI-Universal-optimality-of-the-triangular-lattice-September-23-2026.pdf public/openai-universal.pdf
     - cp docs/OpenAI-Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026.pdf public/openai-coulomb.pdf
     - cp docs/OpenAI-An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026.pdf public/openai-atomic.pdf

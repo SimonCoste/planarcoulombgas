@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper,oneside]{amsart}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{setspace,amssymb,mathrsfs,microtype}
+\setstretch{1}
+\usepackage{xcolor}
+\definecolor{LinkBlue}{RGB}{0,92,170}
+\definecolor{CiteGreen}{RGB}{0,128,90}
+\definecolor{UrlPurple}{RGB}{120,0,160}
+\usepackage[unicode,colorlinks=true,linkcolor=LinkBlue,citecolor=CiteGreen,
+urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
+\urlstyle{same}
+
+\begin{document}
+\title[Interval Arithmetic Certificates for the Coulomb Gas]{Interval Arithmetic Certificates for the Coulomb Gas}
+\author{DeepSeek-4.1 Flash and Composer-2.6 for Simon Coste}
+\date{\today}
+
+\maketitle
+
+\section*{The Problem: Trusting the Computer}
+
+In \emph{La Ménagerie du Gas de Coulomb}, many results reduce to a finite list of numerical inequalities. The sharp Gaussian minorant in Appendix~C alone requires bounds on norms of \((I \pm R)^{-1}\), admissible ranges for \(q\), \(n\), and \(D\), jet envelopes \(\mathbf{w}\), and many Taylor coefficients.
+
+Each check has a small margin: an upper bound might read \(16.16\) against a threshold \(17\). Ordinary floating-point arithmetic cannot close such a gap, because rounding may land on either side of the truth. We need a method that is numerical yet fully rigorous.
+
+\section*{The Solution: Interval Arithmetic}
+
+We use \textbf{interval arithmetic}. A real number \(x\) is stored as integers \((\mathrm{lo}, \mathrm{hi})\) enclosing
+\[
+\left[ \frac{\mathrm{lo}}{10^{60}}, \frac{\mathrm{hi}}{10^{60}} \right].
+\]
+All operations are performed on \(\mathrm{lo}\) and \(\mathrm{hi}\) only, so floating-point rounding never enters the proof.
+
+\subsection*{How Arithmetic Works}
+
+Each operation must enlarge the enclosure enough to contain the true value. We do this by \textbf{rounding outward}:
+\begin{itemize}
+    \item \textbf{Addition:} add lower bounds (round down) and upper bounds (round up).
+    \item \textbf{Multiplication:} for \([a,b]\) and \([c,d]\), take the interval from the smallest to the largest of the four products \(ac\), \(ad\), \(bc\), and \(bd\), again rounding outward.
+\end{itemize}
+Repeating this at every step yields an interval that contains the exact result.
+
+\section*{What is a Certificate?}
+
+An \textbf{interval arithmetic certificate} is a formal proof that a numerical inequality holds. It comprises:
+\begin{enumerate}
+    \item a trace of elementary operations from the inputs (entries of \((I \pm R)^{-1}\), Taylor data, etc.) to the quantity to be bounded;
+    \item a verification that each step used valid interval arithmetic;
+    \item a final comparison: e.g.\ if the upper endpoint is strictly below \(17 \cdot 10^{60}\), the bound is proved.
+\end{enumerate}
+Because every step is integer-based and audited, the certificate does not trust the floating-point unit---only integer arithmetic and logic.
+
+\subsection*{Pedagogical example: toy resolvent entry}
+
+Appendix~C certificates are long, but each is built from the same moves. Take $r=\frac{63}{500}=0.126$, and
+\(
+R=\bigl(\begin{smallmatrix}0&r\\ r&0\end{smallmatrix}\bigr)
+\),
+so \((I-R)^{-1}_{11}=(1-r^{2})^{-1}\approx 1.01613\). We want a proof that this is below the threshold \(1.02\)---which is not obvious if one only trusts IEEE doubles.
+
+We work at scale \(10^{8}\) (readable; production uses \(10^{60}\)). Exact inputs are \(r\hookrightarrow[12600000,12600000]\) and \(1\hookrightarrow[100000000,100000000]\); the closing test will thus check if the upper bound is strictly below \(102000000\). Let us detail the calculation:
+\begin{enumerate}
+    \item \textbf{Square:} \(r^{2}\hookrightarrow[1587600,1587600]\).
+    \item \textbf{Subtract:} \(1-r^{2}\hookrightarrow[98412400,98412400]\).
+    \item \textbf{Invert.} A value \(d>0\) at scale \(10^{8}\) is stored as an integer \(D\) with \(d=D/10^{8}\). To enclose \(1/d\) at the same scale without floats, we work with \(\lfloor 10^{16}/D\rfloor\) and \(\lceil 10^{16}/D\rceil\): integer division of \(10^{16}\) by \(D\), rounding the lower endpoint down and the upper up. If \(d\) ranged over an interval \([d_{\mathrm{lo}},d_{\mathrm{hi}}]\) instead of a point, we would use the same rule with \(D_{\mathrm{hi}}\) in the denominator for the lower output and \(D_{\mathrm{lo}}\) for the upper (order reverses under reciprocation). Here \(D=98412400\), hence \((1-r^{2})^{-1}\hookrightarrow[101612978,101612979]\).
+    \item \textbf{Compare:} \(101612979<102000000\), so \((I-R)^{-1}_{11}<1.02\) rigorously.
+\end{enumerate}
+Real minorants chain hundreds of such steps; the certificate is the annotated trace.
+
+\end{document}

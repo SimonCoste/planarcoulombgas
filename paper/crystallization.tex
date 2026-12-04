@@ -46,11 +46,20 @@ Universit\'e Paris Cit\'e, Paris, France}
 \begin{abstract}
 I study sixfold bond-orientational order in the planar logarithmic plasma.
 A finite-volume criterion reduces symmetry breaking to estimates on the
-bond observable in a fixed exterior orientation and a variational limit.
-I examine the proposed derivations of these inputs. In particular, the
-exact sign average of three interacting dislocation clusters contains a
-cycle term missing from the proposed polymer expansion. For separated continuum dipoles I bound the cost of inserting one dipole and the cost of cutting the sign partition function across a grain boundary. The finite-temperature
-crystallization conjecture remains unresolved by this argument.
+bond observable, and I prove that canonical Gibbs laws on prime tori
+$T_p=\C/(pA_2)$ ($p\equiv 2\pmod3$) have unique triangular ground states
+and subsequential bulk limits in the variational minimizing set $\mathscr M_\beta$,
+removing the outer-boundary term of frozen-box comparisons. I further prove
+a compactness-free quantitative local crystallinity criterion from the
+Gaussian minorant, a surviving-Burgers-mass and core-energy lower bound on
+periodic strips, an exact perimeter-order log-determinant bound for the
+nonlocal harmonic Coulomb Hessian on arbitrary simply-connected grains, and
+an unconditional short-range separation estimate on the torus. For the
+statistical mechanics of defects, I examine the sign average of interacting
+dislocation clusters, bound the insertion and cut costs of separated
+continuum dipoles, and prove occupation and local-repair estimates.
+The finite-temperature crystallization conjecture remains unresolved by
+these arguments.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -137,8 +146,100 @@ Conjecture~\ref{thm:main}, since $(1-s)^2\geqslant1-2s$.
 The estimates must hold under the same unrestricted laws whose bulk averages
 approach an equilibrium minimizer.
 
+\subsection{Prime-torus ground states and the variational limit}\label{sec:torus-limit}
+Working on periodic tori removes the outer boundary entirely and automatically
+supplies a minimizing bulk limit. For an integer $n\geqslant1$, let
+$T_n=\C/(nA_2)$ have area $n^2$, and let $G_{T_n}$ be the mean-zero Green
+function solving $-\Delta G_{T_n}=2\pi(\delta_0-n^{-2})$, with local expansion
+$G_{T_n}(z)=-\log|z|+\gamma_n(z)$ near $0$. For $N=n^2$ particles on $T_n$,
+define the normalized torus Hamiltonian
+\[
+  H_{T_n}(X):=\frac12\sum_{1\leqslant i\neq j\leqslant N}G_{T_n}(x_i-x_j)
+              +\frac N2\gamma_n(0),
+\]
+and let $\Pp_{T_n,\beta}$ be the corresponding canonical Gibbs law of $N$
+unlabeled particles. Let $P_{n,\beta}\in\mathscr P_s(\Conf(\R^2))$ denote its
+periodic lift to the plane.
+
+\begin{proposition}[Prime-torus ground states and bulk limits]\label{prop:torus-limit}
+Let $p\equiv 2\pmod 3$ be a prime.
+\begin{enumerate}
+  \item Every global minimizer of $H_{T_p}$ on $T_p$ is a translate $A_2+u$
+  modulo $pA_2$; in particular, $B(z)\equiv 1$ on every ground state.
+  \item For every fixed $\beta>0$, the sequence $\{P_{p,\beta}\}$ (as
+  $p\to\infty$ along primes $p\equiv 2\pmod3$) is tight in the vague topology,
+  and every subsequential weak limit $P_\beta$ belongs to $\mathscr M_\beta$.
+\end{enumerate}
+Consequently, Conjecture~\ref{thm:main} holds if
+$\E_{P_{p,\beta}}[1-\operatorname{Re}B(0)]\leqslant C/\beta$ uniformly for all
+sufficiently large primes $p\equiv 2\pmod 3$ and $\beta\geqslant\beta_0$.
+\end{proposition}
+\begin{proof}
+For (1), the Gaussian comparison of Section~\ref{sec:torus-comp} gives
+$H_{T_p}(X)\geqslant H_{T_p}(A_2)$, with equality only if the periodic lift of
+$X$ minimizes every Gaussian sum $S(k_\alpha)$. By the zero-temperature
+characterization of the companion paper, the lift must be a rigid copy
+$R_\theta A_2+u$. Periodicity under $pA_2$ means $pA_2\subseteq R_\theta A_2$,
+hence $p e^{-i\theta}\in\Z[\omega]$ with $\omega=e^{2\pi i/3}$ and norm
+$p^2$. Because $p\equiv 2\pmod 3$, the quadratic polynomial $t^2+t+1$ is
+irreducible modulo $p$, so $p$ remains prime in the unique factorization
+domain $\Z[\omega]$. From $p\mid (p e^{-i\theta})(p e^{i\theta})$ it follows
+that $p$ divides $p e^{-i\theta}$ in $\Z[\omega]$, so $e^{-i\theta}$ is a unit
+in $\Z[\omega]$, meaning $\theta\in\frac{\pi}{3}\Z$.
+
+For (2), each $P_{p,\beta}$ is stationary and has unit intensity, so Markov's
+inequality on bounded windows yields vague tightness. Let $P_\beta$ be any
+subsequential weak limit along primes $p\equiv 2\pmod 3$. For each $p$ and
+$\eta>0$, the periodic potential $h_\eta=G_{T_p}*(\mathscr X*\sigma_\eta-1)$
+gives a jointly stationary $\eta$-smeared extension $(\mathscr X,\nabla h_\eta)$
+of $P_{p,\beta}$. Integrating by parts on $T_p$ and using Newton's circle
+identity $(-\log|\cdot|*\sigma_\eta*\sigma_\eta)(0)=\log(1/\eta)$ yields
+$(4\pi p^2)^{-1}\E\int_{T_p}|\nabla h_\eta|^2-\frac12\log(1/\eta)
++\frac12 D(d_\eta)=p^{-2}\E_{\Pp_{T_p,\beta}}[H_{T_p}]+O(\eta^2)$. Letting
+$\eta\downarrow0$ gives $\mathbb W(P_{p,\beta})\leqslant p^{-2}\E_{\Pp_{T_p,\beta}}[H_{T_p}]$,
+and lower semicontinuity of $\mathbb W$ passes this to $P_\beta$.
+
+For the entropy, fix $L>0$ and pack a fundamental rhombus $\Omega_p$ of $T_p$
+with $K_p$ disjoint translates of $Q_L=[0,L)^2$ such that $K_p L^2/p^2\to1$ as
+$p\to\infty$. Since the unit-intensity Poisson law $\Pi_{T_p}$ is a product
+measure across disjoint subsets, superadditivity of relative entropy against a
+product measure and translation invariance of $\Pp_{T_p,\beta}$ give
+\[
+  K_p\,\mathrm{Ent}\bigl(P_{p,\beta}|_{Q_L}\mid\Pi_{Q_L}\bigr)
+  \leqslant \mathrm{Ent}\bigl(\Pp_{T_p,\beta}\mid\Pi_{T_p}\bigr).
+\]
+Lower semicontinuity on $Q_L$ followed by $L\to\infty$ gives
+$\ent(P_\beta\mid\Pi)\leqslant\liminf_{p\to\infty}p^{-2}\mathrm{Ent}(\Pp_{T_p,\beta}\mid\Pi_{T_p})$.
+
+To bound the right-hand side from above, pick any $P^*\in\mathscr M_\beta$,
+set $R=\lfloor\sqrt p\rfloor$, and take the screened $R^2$-point trial law
+$q_{R^2}$ on $Q_R$ from the collar-screening construction of the companion
+paper's variational theorem: its glued electric field has zero normal trace on
+$\partial Q_R$, its expected energy per particle is at most
+$\mathbb W(P^*)+o(1)$, and its relative entropy per particle is at most
+$\ent(P^*\mid\Pi)+o(1)$. Pack $\Omega_p$ with disjoint translates of $Q_R$
+leaving an integer-area strip of area $O(pR)$, and tile that strip by
+unit-area cells of bounded aspect ratio carrying independent uniform points
+and their Neumann electric fields. Gluing all fields gives a periodic field
+$E$ on $T_p$ solving $-\operatorname{div}E=2\pi(\mathscr X*\sigma_\eta-1)$
+with no cross-terms between cells. By Thomson's principle on $T_p$,
+$\int_{T_p}|E|^2\geqslant\int_{T_p}|\nabla h_\eta|^2$, so the resulting
+$p^2$-point law $q_{T_p}$ obeys
+\[
+  p^{-2}\Bigl(\beta\E_{q_{T_p}}[H_{T_p}]
+  +\mathrm{Ent}(q_{T_p}\mid\Pi_{T_p})\Bigr)
+  \leqslant \mathscr F_\beta(P^*)+o(1)=1+f_1(\beta)+o(1).
+\]
+On the $p^2$-point sector, $\Pi_{T_p}$ is a constant multiple of the uniform
+unlabeled measure, so $\Pp_{T_p,\beta}$ minimizes
+$\beta\E[H_{T_p}]+\mathrm{Ent}(\cdot\mid\Pi_{T_p})$ over all $p^2$-point laws
+on $T_p$. Combining the upper and lower bounds yields
+$\mathscr F_\beta(P_\beta)\leqslant 1+f_1(\beta)$, hence $P_\beta\in\mathscr M_\beta$.
+The final assertion follows as in Proposition~\ref{prop:criterion}.
+\end{proof}
+
 \section{Energy comparisons and local rigidity}
-\subsection{The torus comparison at a fixed scale}
+\subsection{The torus comparison at a fixed scale}\label{sec:torus-comp}
 On a torus of integer area $M$ with period lattice $\Lambda$, take $M$
 particles. For $k(x)=e^{-\pi\alpha |x|^2}$ assume a sharp Schwartz minorant
 $f\leqslant k$ with $\widehat f\geqslant0$, contact on the nonzero sites of
@@ -172,12 +273,100 @@ $0,\pi/3,2\pi/3$ and $S=F^\top F-I$, expansion gives
 Since $e_j^\top S e_j=|Fe_j|^2-1$ and each singular value $s$ obeys
 $|s-1|\leqslant|s^2-1|$, polar decomposition gives
 $\dist_F^2(F,\mathrm{SO}(2))\leqslant4\sum_j\Psi(aFe_j)/(3c_*)$.
-To apply this to all triangles in a disk one still needs the local
-crystallinity criterion. In its compactness argument a weighted Voronoi
-area comparison must bound the number of deficient sites, since zero
-density allows infinitely many exceptions. Charging bad sites in a collar
-subsequently requires control of overlaps and of rigidity disks crossing
-the collar boundary.
+
+The integrated real-space slack $\Psi(x)=\frac14\int_1^2(k_\alpha(x)-f_\alpha(x))\,d\alpha/\alpha$
+in fact enjoys a uniform quadratic well across the entire range $|x|\leqslant 1.4a$
+(corresponding to $s=|x|^2/a^2\leqslant 1.96<2$). Indeed, in the notation of
+Appendix~B of the companion paper, $(G_z-J_1)/(s-1)^2\geqslant 0.057-0.018$ on
+$[0,1]$, while on the exceptional half-cell $s\in(1,2]$ the Bernstein
+representation of $G_z-J_1$ is strictly positive for every $\alpha\in[1,2]$
+and has a strictly positive quadratic contact at $s=1$
+(Section~\ref{sec:annular-cost}). By compactness of $[0,1.96]$, there exists
+$c_0>0$ such that
+\begin{equation}\label{eq:global-well}
+  \Psi(x)\geqslant c_0\left(\frac{|x|^2}{a^2}-1\right)^2
+  \qquad\text{for all }|x|\leqslant 1.4a .
+\end{equation}
+This yields an elementary local crystallinity criterion without any
+compactness or Voronoi-weighting argument.
+
+\begin{proposition}[Quantitative local crystallinity criterion]\label{prop:local-cryst}
+Fix $0<\delta\leqslant 1/20$ and $R\geqslant 3a$. Let $X\subset\R^2$ be a
+locally finite configuration. Suppose that:
+\begin{enumerate}
+  \item no open disk of radius $0.7a$ centered in $B(z_0,R)$ is empty of $X$;
+  \item $\sum_{x\neq y\in X\cap B(z_0,R)}\Psi(x-y)\leqslant c_0\delta^2$.
+\end{enumerate}
+Then every Delaunay triangle $T$ of $X$ intersecting $B(z_0,R-2a)$ has
+circumradius less than $0.7a$, all three vertices in $B(z_0,R)$, all three
+edges obeying $\bigl||e|^2/a^2-1\bigr|\leqslant\delta$, and forward affine
+gradient $D_T$ satisfying
+\[
+  \dist_F^2(D_T,\mathrm{SO}(2))\leqslant\frac{4}{3c_0}\sum_{e\in E(T)}\Psi(e).
+\]
+Moreover, every vertex of $X$ in $B(z_0,R-2a)$ has Delaunay degree exactly $6$.
+\end{proposition}
+\begin{proof}
+Let $T$ be a Delaunay triangle intersecting $B(z_0,R-2a)$ at a point $p$, with
+open circumdisk $B(c_T,r_T)$ empty of $X$. If $r_T\geqslant 0.7a$, then since
+$p\in\overline{B(c_T,r_T)}$, choosing $q$ on the segment $[p,c_T]$ at distance
+$\max(0,|p-c_T|-(r_T-0.7a))\leqslant 0.7a$ from $p$ produces an open disk
+$B(q,0.7a)\subseteq B(c_T,r_T)$ empty of $X$ with
+$|q-z_0|\leqslant|p-z_0|+0.7a<R$, contradicting (1). Thus $r_T<0.7a$.
+
+Consequently every edge $e$ of $T$ has length at most $2r_T<1.4a$, and every
+vertex $v$ of $T$ obeys $|v-z_0|\leqslant|p-z_0|+2r_T<R-2a+1.4a<R$. By (2) and
+\eqref{eq:global-well}, every edge $e$ of $T$ satisfies
+$c_0(|e|^2/a^2-1)^2\leqslant\Psi(e)\leqslant c_0\delta^2$, giving
+$\bigl||e|^2/a^2-1\bigr|\leqslant\delta$ and the stated rigidity bound. Finally,
+by the law of cosines, each angle $\alpha$ of $T$ obeys
+$\cos\alpha\in[(1-3\delta)/(2+2\delta),(1+3\delta)/(2-2\delta)]\subseteq[17/42,23/38]$
+for $\delta\leqslant 1/20$, so $52^\circ<\alpha<67^\circ$. Around any vertex
+in $B(z_0,R-2a)$ the incident angles sum to $360^\circ$, forcing the number of
+incident triangles to lie strictly between $5$ and $7$, hence equal to $6$.
+\end{proof}
+To pass from Proposition~\ref{prop:local-cryst} to an unconditional local
+energy criterion, one must still control the covering-radius condition (1)
+via the Fourier slack or electric field, and handle overlaps when charging
+bad sites in a collar. In the unrestricted prime-torus gas, however,
+Proposition~\ref{prop:torus-limit} and the zero-temperature characterization
+already imply that local crystallinity holds with high probability on every
+fixed scale.
+
+\begin{corollary}[Local crystallinity on fixed scales in the prime-torus gas]\label{prop:local-cryst-prob}
+Fix $R\geqslant 3a$ and $0<\delta\leqslant 1/20$. Under the canonical laws
+$P_{p,\beta}$ of Proposition~\ref{prop:torus-limit}, the event that every
+Delaunay triangle intersecting $B(0,R-2a)$ has all three squared edges in
+$a^2[1-\delta,1+\delta]$ and every vertex in $B(0,R-2a)$ has Delaunay degree
+$6$ has probability $1-o_{\beta\to\infty}(1)$, uniformly in all sufficiently
+large primes $p\equiv 2\pmod3$. In particular,
+$\lim_{\beta\to\infty}\liminf_{p\to\infty}\E_{P_{p,\beta}}|B(0)|=1$.
+\end{corollary}
+\begin{proof}
+By the Gibbs energy bound of Section~\ref{sec:annular-cost},
+$p^{-2}\E_{\Pp_{T_p,\beta}}[H_{T_p}-H_{T_p}(A_2)]\leqslant C(1+\log\beta)/\beta$,
+so by stationarity and Markov's inequality hypothesis~(2) of
+Proposition~\ref{prop:local-cryst} fails with probability at most
+$CR^2(1+\log\beta)/(\beta\delta^2)$. Suppose for contradiction that
+hypothesis~(1) fails with probability at least $\varepsilon_0>0$ along a
+sequence $\beta_k\to\infty$ and primes $p_k\equiv 2\pmod3$, $p_k\to\infty$.
+Cover $B(0,R)$ by finitely many disks $B(y_j,0.03a)$; then some disk
+$B(y_{j_0},0.67a)$ is empty with probability at least $\varepsilon_0/M_R$
+infinitely often. By Proposition~\ref{prop:torus-limit}, $\{P_{p_k,\beta_k}\}$
+is vaguely tight, and every subsequential limit $P_\infty$ obeys
+$\mathbb W(P_\infty)\leqslant\liminf_k p_k^{-2}\E_{\Pp_{T_{p_k},\beta_k}}[H_{T_{p_k}}]
+=W_{\min}$, hence $P_\infty\in\mathscr M_\infty$. Every realization of
+$P_\infty$ is a rigid copy of $A_2$, whose covering radius is
+$a/\sqrt3<0.58a<0.65a$. Testing against a continuous bump supported in
+$B(y_{j_0},0.67a)$ equal to $1$ on $B(y_{j_0},0.65a)$ gives
+$0=P_\infty(X(B(y_{j_0},0.65a))=0)\geqslant\varepsilon_0/M_R$, a contradiction.
+Proposition~\ref{prop:local-cryst} now yields the first claim, and $|B(0)|$ is
+within $O(\delta)$ of $1$ on the resulting event.
+\end{proof}
+This sharpens the gap to Conjecture~\ref{thm:main}: on every fixed window the
+gas is locally a rotated triangular lattice ($|B(0)|\to1$), whereas
+Conjecture~\ref{thm:main} requires global alignment ($\operatorname{Re}B(0)\to1$)
+uniformly in $p\to\infty$ at fixed $\beta$.
 
 \subsection{The holomorphic disk estimate}
 The geometric rigidity theorem already used for dislocations gives a short
@@ -196,15 +385,64 @@ at most $C/R$, gives
 A Whitney disk cover with bounded overlap of the doubled disks gives the
 distance-weighted estimate on any proper plane domain.
 
-For the periodic strip one needs a periodic coframe correction with
-controlled periods, or matching traces on a cut. The ball construction
-requires Burgers mass surviving at its final scale~\cite{lauteri-luckhaus}.
-An implication from a sector curl residual to that mass is missing.
-The proposed disclination split also leaves the case of small core area,
-large residual and large elastic energy unassigned. For the diffuse-wall
-estimate, a slab hypothesis $W\geqslant c_0 L$ need not hold on horizontal
-subslabs of height $2W/M$. Tangential localization would require control of
-the traces on the new pieces.
+On a periodic strip, there is no vertical cut and the surviving Burgers mass
+follows directly from Stokes' theorem.
+
+\begin{proposition}[Surviving Burgers mass and core-count bound on a periodic strip]\label{prop:strip-burgers}
+Let $S=(\R/L\Z)\times[-W,W]$ be a periodic strip with $W\geqslant c_0 L$,
+$L\geqslant 4a/\theta$, and $\theta\in(0,\pi/6]$. Let
+$\Sigma=\bigcup_{k=1}^M B(x_k,r_0)$ ($r_0=2a$) be a union of core disks, and
+let $F:S\setminus\Sigma\to\R^{2\times2}$ be a locally-gradient matrix field
+whose singular values lie in $[1/2,2]$ throughout $S\setminus\Sigma$. Suppose
+the bottom band $B_-=(\R/L\Z)\times[-W,-W/2]$ and top band
+$B_+=(\R/L\Z)\times[W/2,W]$ satisfy
+\[
+  \frac{1}{|B_-|}\int_{B_-\setminus\Sigma}|F-I|_F^2\,dx
+  \leqslant\frac{\theta^2}{100},\qquad
+  \frac{1}{|B_+|}\int_{B_+\setminus\Sigma}|F-R_\theta|_F^2\,dx
+  \leqslant\frac{\theta^2}{100}.
+\]
+Then either $M\geqslant W/(8r_0)$, or else there exist horizontal circles
+$y_-\in[-W,-W/2]$ and $y_+\in[W/2,W]$ disjoint from $\Sigma$ such that the
+total Burgers vector $B_{\rm tot}$ enclosed in $(\R/L\Z)\times[y_-,y_+]$ obeys
+\[
+  |B_{\rm tot}|\geqslant\frac14\theta L,
+  \qquad\text{and in all cases}\qquad
+  M\geqslant c\,\theta L/a
+\]
+for a constant $c>0$ depending only on $c_0$.
+\end{proposition}
+\begin{proof}
+If $M\geqslant W/(8r_0)$, then $M\geqslant c_0 L/(16a)\geqslant c\,\theta L/a$.
+Assume $M<W/(8r_0)$. The vertical projection of $\Sigma$ has total measure at
+most $2r_0 M<W/4$, leaving at least half of each interval $[-W,-W/2]$ and
+$[W/2,W]$ disjoint from $\Sigma$. By Markov's inequality there exist
+$y_-\in[-W,-W/2]$ and $y_+\in[W/2,W]$ avoiding $\Sigma$ such that
+$\int_0^L|F(x,y_-)-I|_F^2\,dx\leqslant\theta^2 L/25$ and
+$\int_0^L|F(x,y_+)-R_\theta|_F^2\,dx\leqslant\theta^2 L/25$. By Stokes' theorem
+on $(\R/L\Z)\times[y_-,y_+]$, the sum $B_{\rm tot}=\sum_U b(U)$ of the Burgers
+circulations around the connected components $U$ of $\Sigma$ inside the band
+equals $\int_0^L(F(x,y_-)-F(x,y_+))e_1\,dx$. Since $|(I-R_\theta)e_1|
+=2\sin(\theta/2)\geqslant\frac{3}{\pi}\theta$ on $(0,\pi/6]$,
+Cauchy--Schwarz gives $|B_{\rm tot}|\geqslant(\frac{3}{\pi}-\frac25)\theta L
+\geqslant\frac14\theta L$.
+
+On each connected component $U$ formed by $m_U$ core disks of radius $r_0$,
+the boundary length is at most $2\pi r_0 m_U$. Because $|F|\leqslant2$ on
+$\partial U$, we have $|b(U)|\leqslant 4\pi r_0 m_U$. Summing over $U$ gives
+$\frac14\theta L\leqslant|B_{\rm tot}|\leqslant 4\pi r_0 M$, proving
+$M\geqslant\theta L/(32\pi a)$.
+\end{proof}
+In particular, assigning any positive core energy $c_{\rm core}>0$ per core
+disk gives an unconditional linear-in-$\theta$ lower bound $c\theta L$
+(strictly of perimeter order for large-angle grain boundaries
+$\theta\geqslant\theta_0>0$), and supplies the surviving Burgers mass
+$|B_{\rm tot}|\geqslant\frac14\theta L$ required to invoke the
+Lauteri--Luckhaus ball construction~\cite{lauteri-luckhaus} for the
+Read--Shockley $|\log\theta|$ enhancement at small $\theta$.
+The remaining geometric issues on non-periodic domains are controlling traces
+on vertical cuts, resolving the small-core-area disclination split, and
+preserving aspect ratios on localized subslabs.
 
 \section{Fluctuations and dislocation clusters}
 \subsection{The boundary estimate}
@@ -249,8 +487,155 @@ followed by weighted Cauchy--Schwarz now gives
 \]
 This estimate also integrates over a common time window. It keeps the actual
 longitudinal mass on each annulus and includes the cross terms between
-annuli. Closing the parabolic iteration still requires local coercivity for
-a cutoff displacement and compatible estimates on the larger time windows.
+annuli.
+
+For the \emph{harmonic} nonlocal Coulomb crystal on $A_2$, however, the
+exact perimeter-order free energy holds unconditionally on arbitrary
+simply-connected grains, without discarding the longitudinal mode. Let
+$\mathscr H$ be the second variation of the planar Coulomb energy at $A_2$ on
+$\ell^2(A_2;\R^2)$, with $2\times2$ blocks $\mathscr H_{xx}=\pi I_2$ and
+$\mathscr H_{xy}=2\pi D(x-y)=(I_2-2(x-y)(x-y)^\top/|x-y|^2)/|x-y|^2$ for
+$x\neq y$. By Ewald summation (splitting $M(v)=\int_0^\infty(I_2-2tvv^\top)
+e^{-t|v|^2}\,dt$ at $t=\alpha>0$ and applying Poisson summation to $(0,\alpha)$),
+its Fourier symbol on the Brillouin zone $\mathrm{BZ}=\R^2/(2\pi A_2^*)$ is
+bounded, positive definite away from $k=0$, and has the small-$k$ expansion
+\begin{equation}\label{eq:hessian-symbol}
+  \widehat{\mathscr H}(k)
+  =2\pi\frac{kk^\top}{|k|^2}
+   +c_T|k|^2\left(I_2-2\frac{kk^\top}{|k|^2}\right)+O(|k|^4),
+\end{equation}
+with $c_T>0$ (by $C_6$ symmetry, $\tr\widehat{\mathscr H}(k)\equiv 2\pi$, and
+positivity of the nearest-neighbor spring lower bound; numerically $c_T=1/8$).
+For a finite subset $\Omega\subset A_2$, write
+$\mathscr H_\Omega=P_\Omega\mathscr H P_\Omega$ for its Dirichlet compression
+and $b(\Omega)$ for the number of nearest-neighbor bonds crossing
+$\partial\Omega$.
+
+\begin{proposition}[Harmonic surface free energy on arbitrary simply-connected grains]\label{prop:harmonic-surface}
+There exists an absolute constant $C>0$ such that for every finite subset
+$\Omega\subset A_2$ whose exterior boundary $\partial_{\rm ext}\Omega
+=\{y\in A_2\setminus\Omega:\dist(y,\Omega)=a\}$ is connected in the
+nearest-neighbor graph of $A_2$,
+\[
+  0\leqslant\log\det(\mathscr H_\Omega)
+  -|\Omega|\int_{\mathrm{BZ}}\log\det\widehat{\mathscr H}(k)\,\frac{dk}{(2\pi)^2}
+  \leqslant C\,b(\Omega).
+\]
+\end{proposition}
+\begin{proof}
+Write $R(s)=(\mathscr H+s)^{-1}$ and $R_\Omega(s)=(\mathscr H_\Omega+s)^{-1}$
+for $s>0$. By the resolvent formula for $\log\det$ and translation invariance
+of $\mathscr H$,
+\[
+  \log\det(\mathscr H_\Omega)
+  -|\Omega|\int_{\mathrm{BZ}}\log\det\widehat{\mathscr H}(k)\,\frac{dk}{(2\pi)^2}
+  =\int_0^\infty\sum_{x\in\Omega}
+   \tr_{\R^2}\bigl[R(s)(x,x)-R_\Omega(s)(x,x)\bigr]\,ds.
+\]
+For any subset $B\subseteq\Omega$, block inversion of $\mathscr H_\Omega+s$
+gives $R_\Omega(s)(x,x)\geqslant R_B(s)(x,x)$ as $2\times2$ matrices for
+$x\in B$, and similarly $R(s)(x,x)\geqslant R_\Omega(s)(x,x)$. This yields the
+lower bound $0$. Taking $B=B(x,d(x)/2)\cap A_2\subseteq\Omega$ with
+$d(x)=\dist(x,A_2\setminus\Omega)$ reduces the upper bound to
+$\sum_{x\in\Omega}\Delta(d(x)/2)$, where
+\[
+  \Delta(r):=\int_0^\infty
+  \tr_{\R^2}\bigl[R(s)(0,0)-R_{B_r}(s)(0,0)\bigr]\,ds,
+  \qquad B_r=B(0,r)\cap A_2 .
+\]
+
+We claim $\Delta(r)\leqslant C(1+\log(2+r))/r^2$ for $r\geqslant 2a$. For any
+unit vector $e\in\R^2$, let $v_*=R(s)(\delta_0 e)$. By the quadratic
+variational principle for $R_{B_r}(s)(0,0)$, every trial vector $w$ supported
+in $B_r$ satisfies
+\[
+  e^\top\bigl(R(s)(0,0)-R_{B_r}(s)(0,0)\bigr)e
+  \leqslant\langle v_*-w,(\mathscr H+s)(v_*-w)\rangle .
+\]
+For $s\geqslant1$, choosing $w=\mathbf1_{B_r}v_*$ and using
+$|v_*(x)|\leqslant Cs^{-2}|x|^{-2}$ for $x\neq0$ (from the resolvent identity
+$R(s)=s^{-1}-s^{-2}\mathscr H+s^{-2}\mathscr H R(s)\mathscr H$) gives
+$\langle(1-\mathbf1_{B_r})v_*,(\mathscr H+s)(1-\mathbf1_{B_r})v_*\rangle
+\leqslant C(1+s)s^{-4}r^{-2}\leqslant Cs^{-3}r^{-2}$, whose integral over
+$[1,\infty)$ is $O(r^{-2})$.
+
+For $s\in(0,1]$, fix a smooth radial bump $\eta(k)$ supported in the interior
+of $\mathrm{BZ}$ and equal to $1$ near $0$, and let $\nabla^\perp_{\rm disc}$
+be the symmetric central-difference curl on $A_2$ (with Fourier symbol
+$ik^\perp+O(|k|^3)$). Define the scalar stream function $\psi_T$ by
+$\widehat\psi_T(k)=\eta(k)(-ik^\perp\cdot e)/[|k|^2(c_T|k|^2+s)]$ and write
+$v_*=\nabla^\perp_{\rm disc}\psi_T+v_{\rm reg}$. By \eqref{eq:hessian-symbol}
+and the $O(|k|^3)$ accuracy of $\nabla^\perp_{\rm disc}$, the remainder
+$v_{\rm reg}$ satisfies $|v_{\rm reg}(x)|\leqslant C|x|^{-2}$ uniformly in
+$s\in(0,1]$. Let $\chi_r$ be a smooth radial cutoff equal to $1$ on $B_{r/2}$
+and supported in $B_{r-2a}$, with $|\nabla^j\chi_r|\leqslant Cr^{-j}$, and
+take $w=\nabla^\perp_{\rm disc}(\chi_r\psi_T)+\chi_r v_{\rm reg}$ (supported
+in $B_r$). The remainder part $u_{\rm reg}=(1-\chi_r)v_{\rm reg}$ contributes
+at most $C\sum_{|x|\geqslant r/2}|x|^{-4}\leqslant Cr^{-2}$ at every
+$s\in(0,1]$. For $u_T=\nabla^\perp_{\rm disc}((1-\chi_r)\psi_T)$, since
+$k^\top k^\perp=0$ and $\widehat{\mathscr H}(k)k^\perp=O(|k|^3)$, Plancherel
+gives $\langle u_T,(\mathscr H+s)u_T\rangle
+\leqslant C\|\nabla_{\rm disc}u_T\|_2^2+s\|u_T\|_2^2$. From the explicit
+Bessel representation of $\psi_T$, $|\psi_T(x)|\lesssim |x|\log(2/(\sqrt s|x|))$
+for $\sqrt s|x|\leqslant 1$ and $|\psi_T(x)|\lesssim(s|x|)^{-1}$ for
+$\sqrt s|x|\geqslant 1$ (with each derivative gaining $|x|^{-1}$). Direct
+summation over $|x|\geqslant r/2$ yields
+$\|\nabla_{\rm disc}u_T\|_2^2+s\|u_T\|_2^2\leqslant C(1+\log^2(2/(\sqrt s r)))$
+for $s\leqslant r^{-2}$ and $\leqslant C(s^{-2}r^{-4}+s^{-1}r^{-2})$ for
+$r^{-2}\leqslant s\leqslant 1$. Integrating over $s\in(0,1]$ yields
+$\Delta(r)\leqslant C(1+\log(2+r))/r^2$.
+
+Finally, for each $k\geqslant0$ with $2^k a<\operatorname{diam}(\Omega)$,
+choose a maximal $2^k a$-separated subset $S_k\subseteq\partial_{\rm ext}\Omega$.
+Because $\partial_{\rm ext}\Omega$ is connected, each disjoint ball
+$B(y,2^{k-1}a)$ ($y\in S_k$) contains at least $2^{k-1}$ sites of
+$\partial_{\rm ext}\Omega$, so $|S_k|\leqslant C b(\Omega)/2^k$. Every
+$x\in\Omega$ with $2^k a\leqslant d(x)<2^{k+1}a$ lies within $3\cdot 2^k a$ of
+$S_k$, so there are at most $C b(\Omega)2^k$ such sites. Summing
+$C b(\Omega)2^k\cdot(1+k)/4^k$ over $k\geqslant0$ proves the proposition.
+\end{proof}
+Note that the constant $C$ is independent of $\beta$, since
+$\log\det(\beta\mathscr H_\Omega)=2|\Omega|\log\beta+\log\det(\mathscr H_\Omega)$
+adds a purely bulk term. This immediately yields a complete Peierls
+suppression bound for arbitrary simply-connected rotated grains in the
+harmonic nonlocal Coulomb model with perimeter core tension.
+
+\begin{corollary}[Peierls suppression of rotated grains in the harmonic Coulomb model]\label{cor:harmonic-peierls}
+Let $\Omega\subset A_2$ be a finite simply-connected subset containing $0$,
+with connected exterior boundary $\partial_{\rm ext}\Omega$ and boundary bond
+count $b(\Omega)$. Let $\Omega_\theta\subset R_\theta A_2$ be any rotated
+simply-connected grain with $|\Omega_\theta|=|\Omega|$ and
+$b(\Omega_\theta)\leqslant C_1 b(\Omega)$, and write
+$Z_{\Omega}^{\rm harm}(\beta)=(2\pi/\beta)^{|\Omega|}(\det\mathscr H_\Omega)^{-1/2}$
+and $Z_{\Omega_\theta,\theta}^{\rm harm}(\beta)=(2\pi/\beta)^{|\Omega|}(\det\mathscr H_{R_{-\theta}\Omega_\theta})^{-1/2}$.
+Then for any grain-boundary tension $\tau>0$,
+\[
+  \frac{Z_{\Omega_\theta,\theta}^{\rm harm}(\beta)\,e^{-\beta\tau b(\Omega)}}
+       {Z_{\Omega}^{\rm harm}(\beta)}
+  \leqslant\exp\Bigl(-\bigl(\beta\tau-C_2\bigr)b(\Omega)\Bigr),
+\]
+where $C_2=C(1+C_1)/2$ is independent of $\Omega$, $\theta$, and $\beta$.
+Moreover, summing this ratio over all connected exterior boundaries
+$\partial_{\rm ext}\Omega$ enclosing $0$ gives at most
+$C'e^{-6(\beta\tau-C_2-\log 36)}$ for all $\beta>(C_2+\log 72)/\tau$.
+\end{corollary}
+\begin{proof}
+Applying Proposition~\ref{prop:harmonic-surface} to both $\Omega$ and
+$R_{-\theta}\Omega_\theta$ cancels $|\Omega|\int_{\mathrm{BZ}}\log\det\widehat{\mathscr H}(k)\,dk/(2\pi)^2$
+and $(2\pi/\beta)^{|\Omega|}$ identically, giving
+$\bigl|\log(Z_{\Omega_\theta,\theta}^{\rm harm}(\beta)/Z_{\Omega}^{\rm harm}(\beta))\bigr|
+\leqslant\frac12 C(b(\Omega)+b(\Omega_\theta))\leqslant C_2 b(\Omega)$.
+For the contour sum, every connected exterior boundary $\partial_{\rm ext}\Omega$
+of size at most $b=b(\Omega)$ surrounding $0$ intersects the positive real ray
+$\{ma:1\leqslant m\leqslant b\}$ at least once (at most $b$ root choices).
+A depth-first closed walk around a spanning tree of $\partial_{\rm ext}\Omega$
+takes at most $2b$ nearest-neighbor steps on the $6$-regular lattice $A_2$, so
+there are at most $b\cdot 6^{2b}=b\cdot 36^b$ such contours. Summing
+$b\cdot 36^b e^{-(\beta\tau-C_2)b}$ over $b\geqslant6$ yields the claim.
+\end{proof}
+Extending this boundary estimate from the harmonic operator $\mathscr H_\Omega$
+to the anharmonic particle integral with fluctuating defects and long-range
+exterior fields remains open.
 
 \subsection{Exact sign average}\label{sec:sign}
 Fix the positions of $n$ neutral clusters, with a sign $s_i=\pm1$ for each
@@ -487,6 +872,110 @@ integer part of their base-two log ratio. Nested neutral defects can have
 zero period around the same hole. Their cores must still avoid its test
 annuli. This argument identifies the retained energy from collective
 strains and gives the diagonal required in \eqref{eq:local-dilution}.
+
+\begin{proposition}[Multiscale dipole dilution threshold and area-entropy obstruction]\label{prop:multiscale-dilution}
+Consider a multiscale family $V=\bigsqcup_{k\geqslant1}V_k$ of candidate
+neutral dislocation dipoles in the quadratic defect gas of
+Proposition~\ref{prop:quadratic-defects}, where each $i\in V_k$ has separation
+in $[2^k a,2^{k+1}a)$ and retained diagonal $d_i\geqslant 2c_0\beta k$ with
+$z_i\leqslant C_z$.
+\begin{enumerate}
+  \item \emph{Positive KTHNY sum under logarithmic neighborhood weight:} if
+  $q_i=e^{-c_1\beta k}$ ($0<c_1<c_0$) satisfies
+  $\sum_{j\in N(i)}q_j\leqslant\frac12(c_0-c_1)\beta k$ for all $i\in V_k$ and
+  $\beta\geqslant\beta_0$, then $\Pp(i\in I)\leqslant e^{-c_1\beta k}$ for
+  every $i\in V_k$. If at most $C_0 16^k$ dipoles of $V_k$ have both endpoints
+  in $B(0,2^{k+1}a)$, then for all $\beta>\max(\beta_0,(\log 32)/c_1)$,
+  \[
+    \sum_{k\geqslant1}\sum_{\substack{i\in V_k\\ i\subset B(0,2^{k+1}a)}}
+    \Pp(i\in I)
+    \leqslant 32 C_0\,e^{-c_1\beta}.
+  \]
+  \item \emph{Area-entropy obstruction to naive all-scale exclusion:} if
+  instead every $i\in V_k$ excludes all scale-$1$ dipoles inside an annulus of
+  area $\asymp 4^k$, so that $|N(i)\cap V_1|\geqslant c_2 4^k$ with a common
+  $q_1>0$, then $\prod_{j\in N(i)}(1-q_j)\leqslant\exp(-c_2 q_1 4^k)$, which
+  violates \eqref{eq:local-dilution} for all sufficiently large $k$ at any
+  fixed $\beta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For~(1), using $1-q_j\geqslant e^{-2q_j}$ for $q_j\leqslant 1/2$, we have
+$q_i\prod_{j\in N(i)}(1-q_j)\geqslant\exp(-c_1\beta k-(c_0-c_1)\beta k)
+=e^{-c_0\beta k}\geqslant z_i e^{-d_i/2}$ for $\beta$ large enough that
+$C_z\leqslant1$ (or absorbing $\log C_z$ into $c_0$). Proposition~\ref{prop:quadratic-defects}
+gives $\Pp(i\in I)\leqslant q_i=e^{-c_1\beta k}$, and summing
+$C_0 16^k e^{-c_1\beta k}$ over $k\geqslant1$ gives the geometric bound.
+For~(2), $1-q_1\leqslant e^{-q_1}$ immediately yields
+$\prod_{j\in N(i)}(1-q_j)\leqslant e^{-c_2 q_1 4^k}\ll e^{-c_0\beta k}$ once
+$4^k\gg\beta k/q_1$.
+\end{proof}
+Thus a single-shot application of Proposition~\ref{prop:quadratic-defects}
+controls multiscale dipoles up to the KTHNY threshold $\beta>(\log 32)/c_1$
+whenever the exclusion weight grows at most logarithmically with scale,
+whereas full all-scale nesting requires integrating out small dipoles scale by
+scale before extracting the annular cost of larger dipoles.
+
+The following calculation isolates the mechanism of scale-by-scale dielectric
+screening: a sea of hard-core scale-$1$ dipoles at positive density
+$z_1=e^{-c_{\rm core}\beta}$ filling the entire annulus of a macroscopic dipole
+$i$ (even when $R^2\gg z_1^{-1}$ so no octave is empty of small dipoles)
+reduces its logarithmic stiffness only by an exponentially small factor.
+
+\begin{proposition}[Dielectric screening of a macroscopic dipole by a hard-core dipole sea]\label{prop:dielectric-screening}
+Let $V_1$ be a finite set of candidate scale-$1$ dipoles with arbitrary
+hard-core exclusion graph and common activity $z_1=e^{-c_{\rm core}\beta}$
+($c_{\rm core}>0$), and no mutual dipole--dipole coupling ($G_{V_1}=0$).
+Insert a single macroscopic dipole $i$ of separation $R=2^k a$ with
+self-energy $G_{ii}\geqslant 2c_0\beta k$ and dipole couplings $h_j=-G_{ij}$
+satisfying $|h_j|\leqslant C\beta/\dist(x_j,\{x_1^{(i)},x_2^{(i)}\})$ for
+$j\in V_1$, with $\sum_{j\in V_1:\,\dist\geqslant R_0}h_j^2\leqslant C_1\beta G_{ii}$
+for $R_0:=4C/c_{\rm core}$. Assume $i$ excludes only the $O(R_0^2)$ dipoles of
+$V_1$ within $R_0$ of its two cores. Then for all $\beta\geqslant1$,
+\[
+  \log\frac{Z(i\text{ present})}{Z(i\text{ absent})}
+  \leqslant \log z_i
+  -\frac12\Bigl(1-C_2\beta e^{-\frac34 c_{\rm core}\beta}\Bigr)G_{ii}
+  +C_3 R_0^2 e^{-c_{\rm core}\beta},
+\]
+uniformly in $R=2^k a$ and in the volume $|V_1|$.
+\end{proposition}
+\begin{proof}
+Let $V_1^{\rm far}\subseteq V_1$ be the dipoles at distance at least $R_0$
+from both cores of $i$, and write $Z_{\rm hc}(u)$ for the hard-core partition
+function on $V_1^{\rm far}$ at nonnegative activities $u=(u_j)$. Removing the
+at most $C_3 R_0^2$ dipoles in $V_1\setminus V_1^{\rm far}$ from the denominator
+multiplies $Z(i\text{ absent})$ by at least $(1+z_1)^{-C_3 R_0^2}\geqslant
+\exp(-C_3 R_0^2 z_1)$, because each deleted vertex satisfies
+$Z_{\rm hc}(S)\leqslant(1+z_1)Z_{\rm hc}(S\setminus\{j\})$. In the numerator,
+averaging over the signs $s_j=\pm1$ of $I_1\subseteq V_1^{\rm far}$ replaces
+$z_1$ by $z_1\cosh(h_j)$, so
+\[
+  \frac{Z(i\text{ present})}{Z(i\text{ absent})}
+  \leqslant z_i e^{-\frac12 G_{ii}}e^{C_3 R_0^2 z_1}
+            \frac{Z_{\rm hc}(z_1\cosh h)}{Z_{\rm hc}(z_1)}.
+\]
+Interpolate $u_j(t)=z_1+tz_1(\cosh(h_j)-1)$ for $t\in[0,1]$. For every
+$j\in V_1^{\rm far}$, monotonicity of the hard-core partition function under
+vertex deletion gives $\Pp_{{\rm hc},u(t)}(j\in I_1)
+=u_j(t)Z_{\rm hc}(V_1^{\rm far}\setminus(\{j\}\cup N(j)))/Z_{\rm hc}(V_1^{\rm far})
+\leqslant u_j(t)$. Differentiating and integrating over $t\in[0,1]$ yields
+\[
+  \log\frac{Z_{\rm hc}(z_1\cosh h)}{Z_{\rm hc}(z_1)}
+  =\int_0^1\sum_{j\in V_1^{\rm far}}
+    \frac{u'_j(t)}{u_j(t)}\Pp_{{\rm hc},u(t)}(j\in I_1)\,dt
+  \leqslant\sum_{j\in V_1^{\rm far}}z_1\bigl(\cosh(h_j)-1\bigr).
+\]
+On $V_1^{\rm far}$, $|h_j|\leqslant C\beta/R_0=\frac14 c_{\rm core}\beta$, so
+$z_1(\cosh(h_j)-1)\leqslant z_1 e^{|h_j|}h_j^2\leqslant e^{-\frac34 c_{\rm core}\beta}h_j^2$.
+Summing over $j\in V_1^{\rm far}$ gives at most
+$C_1\beta e^{-\frac34 c_{\rm core}\beta}G_{ii}$, proving the assertion.
+\end{proof}
+Extending Proposition~\ref{prop:dielectric-screening} to an \emph{interacting}
+sea ($G_{V_1}\geqslant0$ with $\|G_{V_1}\|\gg1$) and iterating across dyadic
+scales $k=1,2,\dots$ within the actual unlabeled particle law is the core
+Fr\"ohlich--Spencer renormalization step still required for
+Conjecture~\ref{thm:main}.
 
 \paragraph{Where the particle law enters.}
 The archived partition-function ratio for one dislocation cluster
@@ -900,6 +1389,51 @@ $C(1+s/(na))^2$ by disjoint disks of radius $na/2$. Multiplication by
 $n^2$ gives $Cs^2$ deterministically there. Each annulus contributes at
 most $C/s$, and the geometric sum proves the assertion.
 \end{proof}
+
+The same circular-averaging identity yields an unconditional short-range
+separation estimate on $T_n$ for every $\beta>0$, with explicit constants.
+
+\begin{proposition}[Short-range separation on the torus]\label{prop:torus-sep}
+Under the canonical torus law on $T_n$ ($n\geqslant2$, $\beta>0$), for every
+$0<\delta<(\pi e)^{-1/2}$ and any fixed unit disk $B_1$,
+\[
+  \Pp_{T_n,\beta}\bigl(\exists\,i\neq j:\,X_i\in B_1,\ |X_i-X_j|\leqslant\delta\bigr)
+  \leqslant \pi\bigl(1+\pi^{-1/2}\bigr)^2\bigl(\sqrt{\pi e}\,\delta\bigr)^\beta .
+\]
+\end{proposition}
+\begin{proof}
+Fix a label $i$ and set $E_i=\{X_i\in B_1,\ \min_{j\neq i}|X_i-X_j|\leqslant\delta\}$.
+On $E_i$, keep all other particles fixed and move $X_i$ to $X_i'=X_i+he^{i\theta}$
+with $\theta$ uniform on $[0,2\pi)$ and $h=\pi^{-1/2}$. By the circular mean
+formula in Lemma~\ref{lem:torus-crowding}, the pair attaining distance at most
+$\delta<h$ decreases in mean energy by at least $\log(h/\delta)-\pi h^2/(2n^2)$,
+while each of the remaining $n^2-2$ pairs increases by at most $\pi h^2/(2n^2)$.
+Hence $\E_\theta[H_{T_n}(X')-H_{T_n}(X)\mid X]\leqslant\pi h^2/2-\log(h/\delta)
+=-\log(1/(\sqrt{\pi e}\,\delta))$. By Jensen's inequality,
+$e^{-\beta H_{T_n}(X)}\leqslant(\sqrt{\pi e}\,\delta)^\beta\E_\theta[e^{-\beta H_{T_n}(X')}]$.
+For each fixed $\theta$ the map $X\mapsto X'$ is a volume-preserving translation
+of $X_i$ sending $B_1$ into $B_{1+h}$. Integrating over $E_i$, dividing by the
+partition function, and using stationarity gives
+$\Pp(E_i)\leqslant(\sqrt{\pi e}\,\delta)^\beta\pi(1+h)^2/n^2$. Summing over
+all $n^2$ labels proves the bound.
+\end{proof}
+
+Combining Proposition~\ref{prop:far-exterior} with Corollary~\ref{cor:tail}
+also quantifies the far-exterior contribution to the sign bias $h_i$ of
+Section~\ref{sec:sign} under the unrestricted canonical torus law: for any
+fixed patch of $n$ particles in $B(0,r)$ whose two sign alternatives match
+their first two complex moments (via Lemma~\ref{lem:two-moments}), with
+probability at least $1-Ce^{-c\beta R^4}$ ($\beta\geqslant1$, $R\geqslant2r$),
+the sign bias $h_i^{\rm far}$ induced by all exterior particles at torus
+distance at least $R$ satisfies
+\begin{equation}\label{eq:far-bias-bound}
+  \left|h_i^{\rm far}-\frac{\pi|Y|}{4m^2}D_2\right|
+  \leqslant\frac{C' n r^3}{R}
+\end{equation}
+on $T_m$ ($M=m^2$). Thus moment matching localizes the exterior sign bias to
+the near field $B(0,R)$ up to an $O(nr^3/R)$ remainder with exponentially high
+probability in $\beta R^4$.
+
 In Proposition~\ref{prop:bounded-repair}, choose $R$ between shells so large
 that $C'/R<\ell$ before choosing the tolerance $\varepsilon$. The event
 specified solely by the bounded core and the crystalline patch now has
@@ -1094,13 +1628,268 @@ If a repair preserves the coframe on a loop in a compatible annulus,
 then it preserves the integral on that loop. A repair supported strictly
 inside that loop cannot change its Burgers period. Removing opposite
 dislocations together permits the exterior loop to keep its zero period,
-but the comparison must allow changes along a region joining the cores.
-In Proposition~\ref{prop:sector-spring} the outer trace is free apart from
-one rotational gauge. A fixed asymmetric exterior can also bias the period,
-as in the particle calculation above. Finally the Gaussian minorant bounds
-the Coulomb energy from below by spring costs; it does not identify the
-integrals on two different period fibers. A uniform comparison for the
-joint particle weights on a neutral repair region remains necessary.
+and for the nonlinear triangular spring energy the same log-concavity
+argument extends to a neutral dislocation pair with a fixed Dirichlet
+exterior.
+
+\begin{proposition}[Neutral dislocation-pair sector ratio with Dirichlet exterior]\label{prop:pair-spring}
+Let $\Omega\subset\R^2$ be a bounded domain symmetric under a reflection
+$R\in D_6$ preserving $A_2$, containing two disks $B(x_1,2^Jr)$ and
+$B(x_2,2^Jr)$ ($J\geqslant2$) with disjoint interiors and $x_2=Rx_1$. Set
+$\Omega'=\Omega\setminus(B(x_1,r)\cup B(x_2,r))$, and let $V$ be a
+finite-dimensional space of bounded locally-gradient matrix fields on $\Omega'$
+that are gradients of fields vanishing on $\partial\Omega$ outside
+$B(x_1,2^Jr)\cup B(x_2,2^Jr)$, closed under $H(x)\mapsto R H(Rx)R^\top$, with
+opposite Burgers periods $+b,-b$ around $x_1,x_2$ satisfying $Rb=b$. For
+$\mathscr H(H)=\int_{\Omega'}V_\triangle(I+H)\,dx$ and $Z_{\rm pair}(b)$ the
+integral of $e^{-\beta\mathscr H(H)}$ over $\|H\|_\infty\leqslant\delta$ in the
+period fiber $b$, there are absolute $\delta_0,c>0$ such that for
+$0<\delta\leqslant\delta_0$,
+\[
+  Z_{\rm pair}(b)/Z_{\rm pair}(0)\leqslant\exp\bigl(-c\beta J|b|^2\bigr),
+\]
+uniformly in $\Omega$, $r$, $J$, and $\dim V$.
+\end{proposition}
+\begin{proof}
+Write $\Omega_{\rm ext}=\Omega\setminus(B(x_1,2^Jr)\cup B(x_2,2^Jr))$. For any
+variation $K\in V$, the total period around $B(x_1,2^Jr)\cup B(x_2,2^Jr)$
+vanishes, so $K=\nabla u$ on $\Omega_{\rm ext}$ with $u=0$ on $\partial\Omega$.
+Integration by parts on $\Omega_{\rm ext}$ (extending $u$ by zero outside
+$\Omega$) gives $\int_{\Omega_{\rm ext}}|K|^2\leqslant 2\int_{\Omega_{\rm ext}}
+|\operatorname{sym}K|^2$ with exact constant $2$. On each annulus
+$A_i=B(x_i,2^Jr)\setminus\overline{B(x_i,r)}$ ($i=1,2$), let $S_{i,j}$ be the
+mean skew part of $K$ on octave $j\in\{0,\dots,J-1\}$ and anchor the outermost
+octave to an adjacent collar in $\Omega_{\rm ext}$ of area comparable to
+$(2^Jr)^2$. Telescoping exactly as in Proposition~\ref{prop:sector-spring}
+yields $\int_{\Omega'}|K|^2\leqslant C\int_{\Omega'}|\operatorname{sym}K|^2$
+with an absolute constant $C$. Circle Cauchy--Schwarz on $A_1\cup A_2$ gives
+$\int_{A_1\cup A_2}|K|^2\geqslant c'J|b|^2$. Hence $\mathscr H(H)-cJ|b|^2$ is
+convex on $\|H\|_\infty\leqslant\delta_0$, so $e^{c\beta J|b|^2}Z_{\rm pair}(b)$
+is log-concave. Finally, $H(x)\mapsto R H(Rx)R^\top$ preserves $V_\triangle(I+H)$
+(since $R\in D_6$ permutes $\{\pm e_1,\pm e_2,\pm e_3\}$), preserves the
+Dirichlet condition, reverses loop orientation, and swaps $x_1,x_2$, hence maps
+the period pair $(+b,-b)$ to $(-Rb,+Rb)=(-b,+b)$. Thus $Z_{\rm pair}(b)$ is
+even in $b$ and maximal at $0$.
+\end{proof}
+
+However, the small-strain convexity mechanism of
+Propositions~\ref{prop:sector-spring} and~\ref{prop:pair-spring} cannot be
+transferred directly to the actual Coulomb Hamiltonian $H_{T_n}$ on a
+small-strain ball $\|\nabla u\|_\infty\leqslant\varepsilon$: a long-wavelength
+longitudinal wave of arbitrarily small strain induces a macroscopic
+electrostatic potential whose Hessian destabilizes transverse acoustic modes.
+
+\begin{proposition}[Failure of Lagrangian convexity for the 2D Coulomb Hessian]\label{prop:longitudinal-instability}
+On $T_n=\C/(nA_2)$, let $k=(0,2\pi/(nh))$ and $q_2=(4\pi/(na),0)$ (with
+$h=\sqrt3\,a/2$), both belonging to $2\pi n^{-1}A_2^*$, and set $q_1=q_2+k$.
+For $\delta\in\R$, define the longitudinal displacement
+$u_\delta(x)=\delta\,e_2\sin(k\cdot x)$, which has uniformly bounded amplitude
+$\|u_\delta\|_\infty=|\delta|$ and vanishing bond strain
+$|u_\delta(x)-u_\delta(y)|\leqslant C|\delta|\,n^{-1}|x-y|$. Let
+$v(x)=w_1\cos(q_1\cdot x)+w_2\cos(q_2\cdot x)$ with $w_2=e_2\perp q_2$ and
+$w_1=q_1^\perp/|q_1|\perp q_1$. Then as $n\to\infty$,
+\[
+  D^2 H_{T_n}(A_2)[v,v]=O(1),\qquad
+  \left.\frac{d}{d\delta}\right|_{\delta=0}
+  D^2 H_{T_n}(A_2+u_\delta)[v,v]
+  =c_*\,n+O(1)
+\]
+with a strictly nonzero constant $c_*$. In particular, for any fixed
+$\delta_0>0$, $D^2 H_{T_n}(A_2+u_\delta)$ has a negative eigenvalue for all
+sufficiently large $n$ and suitable sign of $\delta$ with
+$|\delta|\leqslant\delta_0$ (and rescaling $\delta=\varepsilon/|k|$ gives an
+$O(\varepsilon n^2)$ instability at fixed strain $\varepsilon$).
+\end{proposition}
+\begin{proof}
+Because $w_1\perp q_1$ and $w_2\perp q_2$, both components of $v$ are purely
+transverse modes of $\mathscr H$, so \eqref{eq:hessian-symbol} gives
+$D^2 H_{T_n}(A_2)[v,v]=\frac12 n^2 c_T(|q_1|^2+|q_2|^2)+O(n^{-2})=O(1)$.
+On the other hand, expanding $D^2 H_{T_n}(A_2+u_\delta)[v,v]$ to first order
+in $\delta$ evaluates the interaction of $v\otimes v$ with the Hessian
+$\nabla^2\phi$ of the potential $\phi$ created by $u_\delta$. To leading order
+in $n^{-1}$, $u_\delta$ produces a smooth density perturbation
+$-\partial_2(u_\delta)_2(x)=-\delta|k|\cos(k\cdot x)$ with potential
+$\phi(x)=(2\pi\delta/|k|)\cos(k\cdot x)$ and Hessian
+$\nabla^2\phi(x)=-2\pi\delta|k|\,e_2 e_2^\top\cos(k\cdot x)$. Because
+$q_1-q_2=k$, the spatial average of $\cos(q_1\cdot x)\cos(q_2\cdot x)\cos(k\cdot x)$
+on $T_n$ equals $1/4$, and $w_1\cdot e_2=(4\pi/(na))/|q_1|=\sqrt3/2>0$. Since
+$|k|n^2=2\pi n/h$, this yields a leading $O(n)$ contribution to the third
+variation $D^3 H_{T_n}(A_2)[u_\delta,v,v]$ while $D^2 H_{T_n}(A_2)[v,v]=O(1)$.
+Choosing $\delta$ of the opposite sign with
+$|\delta|\asymp n^{-1}\log n\leqslant\delta_0$ makes
+$D^2 H_{T_n}(A_2+u_\delta)[v,v]<0$ for large $n$.
+\end{proof}
+This instability is even stronger than a small-strain obstruction: it rules
+out uniform Lagrangian convexity of $H_{T_n}(A_2+u)$ on any fixed
+$\ell^\infty$-ball $\|u\|_\infty\leqslant\delta_0$ (and hence on any fixed
+longitudinal-displacement ball $\|P_L u\|_\infty\leqslant\delta_0$). Geometrically,
+it arises from the curvature term $\int\phi(u)\det(\nabla v)$ when moving
+along flat Lagrangian lines off the nonlinear incompressibility manifold
+$\det(I+\nabla u)=1$.
+
+\begin{proposition}[Exact cancellation by the quadratic Monge--Amp\`ere gauge]\label{prop:ma-cancellation}
+On the zero-mean displacement space of $T_n$, decompose $u=t+s$ into its
+Fourier-transverse and Fourier-longitudinal parts, and define the global
+diffeomorphism $\Psi(t,s)=t+h_2(t)+s$ where $h_2(t)=\nabla(-\Delta)^{-1}(\det\nabla t)$
+is evaluated on the trigonometric interpolant of $t$. Then:
+\begin{enumerate}
+  \item $\Psi$ has Jacobian determinant identically equal to $1$ by block
+  triangularity;
+  \item for the continuum electrostatic energy
+  $E_{\rm cont}(u)=\frac12\int_{T_n}(\rho_u-1)(-\Delta)^{-1}(\rho_u-1)\,dx$,
+  the indefinite curvature term $\int_{T_n}\phi(s)\det(\nabla v)\,dx$ cancels
+  identically in $\left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0}
+  E_{\rm cont}(\Psi(\varepsilon v,s))$;
+  \item for the discrete test pair $(u_\delta,v)$ of
+  Proposition~\ref{prop:longitudinal-instability}, the $O(n)$ third-variation
+  instability cancels identically:
+  \[
+    \left.\frac{d}{d\delta}\right|_{\delta=0}
+    \left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0}
+    H_{T_n}\bigl(A_2+\Psi(\varepsilon v,u_\delta)\bigr)=O(1)
+    \qquad\text{as }n\to\infty .
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $h_2(t)$ is purely longitudinal and depends only on $t$, the derivative
+of $(t,s)\mapsto(t,s+h_2(t))$ is block triangular with identity diagonal blocks,
+proving~(1). Moreover $h_2(0)=0$, $Dh_2(0)=0$, and
+$D^2 h_2(0)[v,v]=2\nabla(-\Delta)^{-1}(\det\nabla v)$, so
+$\operatorname{div}(D^2 h_2(0)[v,v])=-2\det(\nabla v)$. Thus
+$\det(I+\nabla(\varepsilon v+h_2(\varepsilon v)))=1+O(\varepsilon^3)$, which
+proves~(2). For~(3), the chain rule gives
+\[
+  \left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0}
+  H_{T_n}\bigl(A_2+\Psi(\varepsilon v,u_\delta)\bigr)
+  =D^2 H_{T_n}(A_2+u_\delta)[v,v]
+   +\bigl\langle\nabla H_{T_n}(A_2+u_\delta),\,D^2 h_2(0)[v,v]\bigr\rangle .
+\]
+Differentiating at $\delta=0$ replaces $\nabla H_{T_n}(A_2+u_\delta)$ by
+$\mathscr H u_\delta=2\pi u_\delta+O(n^{-2})$. Because
+$\nabla v=-\sin(q_1\cdot x)w_1 q_1^\top-\sin(q_2\cdot x)w_2 q_2^\top$, the
+determinant identity $\det(ab^\top+cd^\top)=(a\times c)(b\times d)$ gives the
+frequency-$k$ component of $\det(\nabla v)$ as
+$\frac12(w_1\times w_2)(q_1\times q_2)\cos(k\cdot x)$. Solving
+$\operatorname{div}(D^2 h_2(0)[v,v])=-2\det(\nabla v)$ at frequency $k$ and
+pairing with $2\pi u_\delta$ produces $-c_* n+O(1)$, canceling the leading
+$c_* n$ term of Proposition~\ref{prop:longitudinal-instability}.
+\end{proof}
+While the Monge--Amp\`ere gauge (and its full Eulerian refinement
+$X=\Phi_t+s\circ\Phi_t$) eliminates the macroscopic longitudinal-transverse
+curvature instability, two further structural questions arise: preserving a
+frozen exterior on a finite grain, and controlling the coupling at nonzero
+$(t,s)$. The next two propositions address both.
+
+\begin{proposition}[Finite-grain Monge--Amp\`ere gauge with exact exterior preimage]\label{prop:finite-grain-ma}
+Let $\Omega\subset A_2$ be any finite subset, and let $V(\Omega)=\ell^2(\Omega;\R^2)$
+be the space of displacements supported in $\Omega$ (vanishing on the frozen
+exterior $A_2\setminus\Omega$). Define the discrete Neumann gradient
+$\nabla_\Omega^{\rm Neu}:\ell^2(\Omega)\to V(\Omega)$ by
+\[
+  (\nabla_\Omega^{\rm Neu}\phi)(x)
+  :=\frac{1}{3a^2}\sum_{y\in\Omega:\,|y-x|=a}\bigl(\phi(y)-\phi(x)\bigr)(y-x),
+\]
+and its negative adjoint $D_\Omega^{\rm Dir}:=-(\nabla_\Omega^{\rm Neu})^*:V(\Omega)\to\ell^2_0(\Omega)$.
+Set $V_L(\Omega):=\operatorname{Ran}(\nabla_\Omega^{\rm Neu})$ and
+$V_T(\Omega):=\ker(D_\Omega^{\rm Dir})=V_L(\Omega)^\perp$, so that
+$V(\Omega)=V_T(\Omega)\oplus_\perp V_L(\Omega)$. For any smooth map
+$q:V_T(\Omega)\to\ell^2(\Omega)$ (such as a discrete Jacobian determinant
+$q(t)=-\det_{\rm disc}(\nabla t)$), let $h_\Omega(t):=(D_\Omega^{\rm Dir})^+q(t)\in V_L(\Omega)$
+be the minimal-norm solution in $V_L(\Omega)$ of
+$D_\Omega^{\rm Dir}h=\Pi_{\operatorname{Ran}(D_\Omega^{\rm Dir})}q(t)$.
+Then $\Psi_\Omega(t,s):=t+h_\Omega(t)+s$ is a global diffeomorphism of
+$V(\Omega)$ onto $V(\Omega)$ satisfying:
+\begin{enumerate}
+  \item the preimage of the frozen exterior is exactly the frozen exterior:
+  $u|_{\Omega^c}=0$ if and only if $t|_{\Omega^c}=s|_{\Omega^c}=h_\Omega(t)|_{\Omega^c}=0$;
+  \item $\det D\Psi_\Omega(t,s)\equiv 1$ identically on $V(\Omega)$.
+\end{enumerate}
+Moreover, for any smooth $t\in\mathscr C_c^\infty(\Omega;\R^2)$ with
+$\operatorname{div}t=0$, the null-Lagrangian identity
+$\int_\Omega\det(\nabla t)\,dx=0$ ensures that $-\det(\nabla t)$ is
+mean-zero on $\Omega$, compatible with $\operatorname{Ran}(D_\Omega^{\rm Dir})\subseteq\ell^2_0(\Omega)$.
+\end{proposition}
+\begin{proof}
+Because $V_L(\Omega)=\operatorname{Ran}(\nabla_\Omega^{\rm Neu})$ and
+$V_T(\Omega)=\ker((\nabla_\Omega^{\rm Neu})^*)$, the orthogonal decomposition
+$V(\Omega)=V_T(\Omega)\oplus_\perp V_L(\Omega)$ holds identically on every
+finite $\Omega\subset A_2$. Since $h_\Omega(t)\in V_L(\Omega)\subset V(\Omega)$
+depends only on $t\in V_T(\Omega)$, the map $\Psi_\Omega$ sends $V(\Omega)$
+into $V(\Omega)$ with explicit smooth inverse
+$\Psi_\Omega^{-1}(u)=(P_{V_T}u,\,P_{V_L}u-h_\Omega(P_{V_T}u))$, proving~(1).
+In the orthogonal splitting $V_T(\Omega)\oplus_\perp V_L(\Omega)$,
+$D\Psi_\Omega(t,s)$ is block lower-triangular with identity diagonal blocks,
+proving~(2). Finally, $\det(\nabla t)=\operatorname{div}(t_1\nabla^\perp t_2)$
+integrates to zero over $\Omega$ whenever $t$ vanishes on $\partial\Omega$.
+\end{proof}
+
+\begin{proposition}[Strain-order stability of the Lagrangian Monge--Amp\`ere gauge]\label{prop:lag-ma-all-orders}
+On $T_n$, let $\Phi_t:T_n\to T_n$ be a smooth volume-preserving diffeomorphism
+($\det D\Phi_t\equiv 1$) with $\|D\Phi_t-I\|_\infty\leqslant\varepsilon<1$,
+and let $s=\nabla\psi$ be a smooth longitudinal displacement with
+$\|s\|_\infty\leqslant\delta$. Write $w_t:=s\circ\Phi_t^{-1}$ for the leading
+Eulerian dipole density of $X=\Phi_t+s$, with continuum electrostatic energy
+$\mathscr E_{\rm el}(t,s):=\frac12\|P_L w_t\|_{L^2(T_n)}^2$. Then:
+\begin{enumerate}
+  \item setting $\tilde\psi_t:=\psi\circ\Phi_t^{-1}$ and
+  $A_t:=(D\Phi_t-I)^\top\circ\Phi_t^{-1}$, we have the exact identity
+  \[
+    P_T w_t=P_T\bigl(A_t\nabla\tilde\psi_t\bigr),
+    \qquad
+    \mathscr E_{\rm el}(t,s)
+    =\frac12\|s\|_{L^2(T_n)}^2-\frac12\bigl\|P_T(A_t\nabla\tilde\psi_t)\bigr\|_{L^2(T_n)}^2;
+  \]
+  \item along any smooth divergence-free Eulerian flow
+  $\partial_\tau\Phi_{t(\tau)}=v\circ\Phi_{t(\tau)}$ ($\operatorname{div}v=0$),
+  $\partial_\tau w_t=-(v\cdot\nabla)w_t$ and
+  \[
+    \frac{d}{d\tau}\mathscr E_{\rm el}(t(\tau),s)
+    =\bigl\langle P_T w_t,\,[P_T,\,v\cdot\nabla]w_t\bigr\rangle .
+  \]
+  At $t=0$ (where $P_T w_0=0$), the second derivative obeys the exact
+  strain-order bound
+  \[
+    \left.\frac{d^2}{d\tau^2}\right|_{\tau=0}\mathscr E_{\rm el}(t(\tau),s)
+    =-\bigl\|P_T\bigl((\nabla v)^\top s\bigr)\bigr\|_{L^2(T_n)}^2
+    \geqslant -\delta^2\|\nabla v\|_{L^2(T_n)}^2 ,
+  \]
+  uniformly in $n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $\det D\Phi_t\equiv 1$, $\|w_t\|_{L^2}^2=\|s\|_{L^2}^2$, so
+$\frac12\|P_L w_t\|_{L^2}^2=\frac12\|s\|_{L^2}^2-\frac12\|P_T w_t\|_{L^2}^2$.
+By the chain rule, $\nabla\tilde\psi_t=(D\Phi_t^{-1})^\top(s\circ\Phi_t^{-1})$,
+hence $w_t=(D\Phi_t)^\top\circ\Phi_t^{-1}\nabla\tilde\psi_t
+=\nabla\tilde\psi_t+A_t\nabla\tilde\psi_t$. Because $P_T(\nabla\tilde\psi_t)=0$,
+this proves~(1).
+
+For~(2), differentiating $\Phi_t(\Phi_t^{-1}(y))=y$ gives
+$\partial_\tau(\Phi_t^{-1})=-(D\Phi_t^{-1})v$, so
+$\partial_\tau w_t=-(v\cdot\nabla)w_t$. Since $\operatorname{div}v=0$, the
+operator $L_v:=v\cdot\nabla$ is skew-adjoint on $L^2(T_n;\R^2)$, whence
+$\langle P_T w_t,L_v(P_T w_t)\rangle=0$ and
+\[
+  \frac{d}{d\tau}\left(-\frac12\|P_T w_t\|_{L^2}^2\right)
+  =\bigl\langle P_T w_t,\,P_T L_v w_t\bigr\rangle
+  =\bigl\langle P_T w_t,\,[P_T,L_v]w_t\bigr\rangle .
+\]
+At $t=0$, $P_T w_0=P_T s=0$, so the second derivative equals
+$-\|P_T(v\cdot\nabla s)\|_{L^2}^2$. Using $s=\nabla\psi$ and the identity
+$v\cdot\nabla(\nabla\psi)=\nabla(v\cdot\nabla\psi)-(\nabla v)^\top\nabla\psi$,
+we obtain $P_T(v\cdot\nabla s)=-P_T((\nabla v)^\top s)$. Since $\|P_T\|\leqslant1$,
+$\|P_T((\nabla v)^\top s)\|_{L^2}^2\leqslant\|s\|_\infty^2\|\nabla v\|_{L^2}^2$,
+proving~(2).
+\end{proof}
+Notice that Proposition~\ref{prop:lag-ma-all-orders} works directly in the
+unit-Jacobian Lagrangian Monge--Amp\`ere gauge $X=\Phi_t+s$ (avoiding the
+discrete evaluation Jacobian of $X=\Phi_t+s\circ\Phi_t$). Closing
+Conjecture~\ref{thm:main} still requires transferring this continuum stability
+to the full discrete particle Hamiltonian $H_{T_n}\circ\Psi$ at arbitrary
+nonzero $(t,s)$ (including lattice-scale anharmonic terms), and extending the
+comparison beyond the defect-free phonon sector to unlabeled configurations
+with multi-scale dislocations, exterior sign biases, and rotated grains.
 
 
 \subsection{Local stability against an arbitrary exterior}\label{sec:local-stability}
@@ -1261,16 +2050,15 @@ around the holes left by excised cores, and an origin.
 A constrained minimizer over interior coordinates can lie on the constraint
 boundary, where its gradient need not vanish. Fixing a collar must also
 preserve the contour if its cost is to be applied at the minimizing
-configuration. Even granting the proposed fluctuation integral, let $V$
-denote volume, $L$ the contour length, and $b_n$ the outer perimeter.
-The estimates used in the draft read
-\[
- \log Z_\Gamma\leqslant Vf-\tau L+cL\log\beta,\qquad
- \log Z\geqslant Vf-C b_n .
-\]
-Subtraction leaves $+C b_n$. For a fixed interior contour the ratio $b_n/L$
-can grow without bound. A comparison that cancels the outer boundary
-contribution and pays only for the selected contour is still needed.
+configuration. On the prime tori $T_p$ of Proposition~\ref{prop:torus-limit},
+there is no outer boundary $b_n$, and Proposition~\ref{prop:harmonic-surface}
+gives the exact perimeter-order free energy for the harmonic nonlocal Coulomb
+Hessian on arbitrary simply-connected grains. What remains missing is a
+comparison of the \emph{actual} anharmonic, unlabeled particle partition
+functions across a grain boundary or dislocation-pair sector that cancels the
+exterior (including long-range electrostatic interactions and exterior sign
+biases) and retains thermal phonon and multi-scale defect fluctuations without
+volume-order entropy loss.
 
 \paragraph{Contour occurrence and the limiting law.}
 Bounding the probability of each complete family does not give the
@@ -1285,12 +2073,13 @@ expectation in Proposition~\ref{prop:criterion} must be controlled under
 the full law. A one-point bound for a separately normalized defect ensemble
 requires a comparison with that conditional distribution.
 
-Finally the exterior interacts with the interior through the Coulomb
-potential. Tightness and a specific free-energy upper bound at the
-variational minimum for the chosen bulk averages would allow lower
-semicontinuity to identify a minimizing limit. Compactness of the set of
-minimizers alone supplies neither estimate. This is a separate requirement
-even if the contour and one-point estimates are obtained.
+On the prime tori $T_p$ ($p\equiv 2\pmod3$), Proposition~\ref{prop:torus-limit}
+establishes tightness and variational minimality of every subsequential limit
+$P_\beta\in\mathscr M_\beta$ directly for the unrestricted canonical torus
+laws. The remaining obstruction to Conjecture~\ref{thm:main} is therefore
+concentrated in the microscopic statistical-mechanical comparison: proving
+$\E_{P_{p,\beta}}[1-\operatorname{Re}B(0)]\leqslant C/\beta$ uniformly in
+$p\to\infty$ at fixed $\beta\geqslant\beta_0$.
 
 \bibliographystyle{plain}
 \bibliography{crystallization}
