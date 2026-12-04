@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dbar}{\overline{\partial}}
+
+\title{Complex-Analytic Microscopic Read--Shockley Bounds, Exact Glide-Dipole Parity, and Eulerian Monge--Amp\`ere Decoupling for the Two-Dimensional Coulomb Gas}
+\author{Research log for the Coulomb m\'enagerie}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I record three rigorous advances toward the finite-temperature crystallization conjecture for the two-dimensional one-component plasma (2DOCP). First, using the Beurling--Ahlfors transform and a ten-line Cauchy--modulus Hardy inequality, I reduce the nonlinear microscopic 2DOCP elasticity outside defect cores to a single holomorphic function with exact quantized Burgers circulations, and prove the full microscopic Read--Shockley logarithmic lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ (together with its diffuse-wall boost $c\,\theta L\log(M/\theta)$) directly for the 2DOCP Hamiltonian. Second, I observe an exact lattice reflection parity for glide dipoles that forces the full nonlinear dipole partition function $Z_\beta(s)$ to be an even function of the slip amplitude $s$, cancelling all odd-order anharmonic shifts identically and isolating the Brascamp--Lieb variance bound for KTHNY power-law confinement. Third, I identify an exact Eulerian Monge--Amp\`ere plasmon gauge $X = (\mathrm{id} + \tilde u_L) \circ \Phi_{u_T}$ that decouples the entire macroscopic electrostatic energy from transverse phonons to all orders, eliminating both the linear $-N$ instability and the Lagrangian $-\sqrt{\log N}$ plasmon-potential coupling.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Overview and context}
+
+In the companion manuscript \emph{melting.tex} and the preceding note \emph{tilt\_boundary.tex}, two sharp analytic obstacles stand between the proved low-temperature theory of the 2DOCP and Conjecture~1 (spontaneous sixfold bond-orientational order $m_6^2(P) > 0$ for all sufficiently large finite $\beta$). The first obstacle is the diffuse tilt-wall problem: rotating a macroscopic grain of perimeter $L$ by an angle $\theta$ need not occur across a sharp single-scale interface, and any Peierls-type estimate must capture the logarithmic dislocation energy across arbitrary widths $W$. The second obstacle is controlling the anharmonic bulk crystal and KTHNY dipole confinement without losing an unmatched area term $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ or suffering from the non-convexity of the Coulomb Hamiltonian in linear coordinates.
+
+In this log I record three self-contained developments that advance both fronts:
+\begin{enumerate}
+  \item Section~\ref{sec:read-shockley} proves the full microscopic Read--Shockley lower bound $E \geqslant c\,\theta L(1 + \log(1/\theta))$ directly for the 2DOCP local excess energy $\widetilde{\mathscr{E}}$ (Theorem~\ref{thm:micro-rs}), together with a diffuse-wall refinement (Corollary~\ref{cor:diffuse-boost}) that matches the positional entropy $O(\theta L \log(W/\theta))$ at every width $W$. The proof avoids the harmonic matrix competitor of Lauteri and Luckhaus~\cite{lauteri-luckhaus} completely by passing to a single holomorphic function $f = p - \mathscr{B} q$ via the Beurling--Ahlfors transform and applying an elementary Cauchy--modulus Hardy inequality (Lemma~\ref{lem:hardy}).
+  \item Section~\ref{sec:dipole-parity} proves that the exact lattice reflection $\sigma_y(x, y) = (x, -y)$ reverses the equilibrium glide-dipole field ($\sigma_y^* w^{\rm eq} = -w^{\rm eq}$), so the full nonlinear partition function $Z_\beta(s)$ is an even function of $s$ (Proposition~\ref{prop:even-dipole}). This cancels all odd-order anharmonic shifts to all orders and expresses the dipole free energy purely in terms of the second derivative $\partial_t^2 H$ and the variance $\beta\Var_{\mu_t}(\partial_t H)$.
+  \item Section~\ref{sec:eulerian-ma} analyzes the Monge--Amp\`ere plasmon gauge tested numerically in \emph{verify\_monge\_ampere\_kthny\_read\_shockley.py}, uncovers a subtle $-\sqrt{\log N}$ GFF plasmon-potential coupling in Lagrangian coordinates, and introduces the Eulerian Monge--Amp\`ere gauge $X = (\mathrm{id} + \tilde u_L) \circ \Phi_{u_T}$ (Proposition~\ref{prop:eulerian-decoupling}), which decouples the macroscopic electrostatic energy from $u_T$ identically to all orders.
+\end{enumerate}
+
+\section{Complex-analytic microscopic Read--Shockley lower bound}\label{sec:read-shockley}
+
+Let $S_{L, W} := (\R / L\Z) \times [-W, W]$ be a periodic slab of length $L$ and half-height $W$, and let $X$ be a 2DOCP particle configuration in $S_{L, W}$ with additive local excess energy $E := \widetilde{\mathscr{E}}(S_{L, W})$ from \emph{melting.tex}. By the local crystallinity lemma, fixing a small goodness tolerance $\delta_0 > 0$ and radius $R_1$, we may choose a maximal $2R_1$-separated family of hot centers $\{z_i\}_{i=1}^m$ with $m \leqslant C_1 E$, and set
+\[
+  \mathscr{D}_{\rm hot} \;:=\; \bigcup_{i=1}^m B(z_i, r_0), \qquad r_0 := 4R_1 + 10a,
+\]
+so that every Delaunay triangle intersecting $U := S_{L, W} \setminus \overline{\mathscr{D}_{\rm hot}}$ is $\delta_0$-good and every vertex there has degree six. Throughout this section I assume that every connected component of $\mathscr{D}_{\rm hot}$ has trivial $C_6$ rotational holonomy (no isolated disclinations, which are already exponentially suppressed in the bulk Gibbs measure by the $e^{-c\beta r^2}$ tail of \emph{tilt\_boundary.tex}).
+
+\subsection{Reduction to a holomorphic function via the Beurling transform}
+
+Because all connected components of $\mathscr{D}_{\rm hot}$ have trivial $C_6$ holonomy, the piecewise-constant affine deformation gradient mapping each good Delaunay triangle onto an equilateral reference triangle of $A_2$ lifts to a single-valued matrix field $A : U \to GL_2^+(\R)$ with $\operatorname{curl} A = 0$ in the sense of distributions on $U$. Writing $A(w) = p\,w + q\,\bar w$ with $p, q : U \to \C$ and identifying $\R^2 \cong \C$, the Frobenius distance to $SO(2)$ satisfies the exact identity
+\[
+  \dist^2\bigl(A(x), SO(2)\bigr) \;=\; 2\Bigl[\bigl(|p(x)| - 1\bigr)^2 + |q(x)|^2\Bigr],
+\]
+so single-triangle rigidity yields
+\begin{equation}\label{eq:pq-energy}
+  \int_U \Bigl[\bigl(|p(x)| - 1\bigr)^2 + |q(x)|^2\Bigr]\,dx \;\leqslant\; C_3 E.
+\end{equation}
+In complex coordinates, $\operatorname{curl} A = 0$ on $U$ is equivalent to $\dbar p - \partial q = 0$ in $\mathscr{D}'(U)$, and for every rectifiable closed curve $\gamma \subset U$ the circulation of the closed one-form $p\,dz + q\,d\bar z$ equals the quantized Burgers vector
+\[
+  \oint_\gamma \bigl(p\,dz + q\,d\bar z\bigr) \;=\; b(\gamma) \;\in\; A_2.
+\]
+
+\begin{lemma}[Beurling reduction to a holomorphic field]\label{lem:beurling}
+Extend $q$ by zero outside $U$, let $h(z) := \frac{1}{\pi}\int_{\C} \frac{q(w)}{z - w}\,dw$ be its Cauchy transform, and let $\mathscr{B} q := \partial h$ be its Beurling--Ahlfors transform (an exact $L^2(\C)$ isometry with $\dbar(\mathscr{B} q) = \partial q$). On $U$, set
+\[
+  f \;:=\; p - \mathscr{B} q.
+\]
+Then $f$ is holomorphic on $U$, satisfies
+\begin{equation}\label{eq:f-energy}
+  \int_U \bigl(|f(x)| - 1\bigr)^2\,dx \;\leqslant\; 2 C_3 E,
+\end{equation}
+and preserves every quantized Burgers circulation exactly: for every rectifiable closed curve $\gamma \subset U$,
+\begin{equation}\label{eq:f-burgers}
+  \oint_\gamma f(z)\,dz \;=\; b(\gamma) \;\in\; A_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In $\mathscr{D}'(U)$ we have $\dbar f = \dbar p - \dbar(\mathscr{B} q) = \dbar p - \partial q = 0$, so Weyl's lemma implies that $f$ is holomorphic on $U$. By the triangle inequality $\bigl||f| - 1\bigr| \leqslant \bigl||p| - 1\bigr| + |\mathscr{B} q|$ and the $L^2$-isometry $\|\mathscr{B} q\|_{L^2(\C)} = \|q\|_{L^2(U)}$, we obtain \eqref{eq:f-energy} from \eqref{eq:pq-energy}. Finally, because $q \in L^\infty_c(\C)$, the Cauchy transform $h$ belongs to $W^{1,p}_{\rm loc}(\C)$ for all $p < \infty$ and is therefore globally continuous on $\C$, with $dh = (\mathscr{B} q)\,dz + q\,d\bar z$. On $U$ the one-form $f\,dz = (p\,dz + q\,d\bar z) - dh$ has local primitive $u - h$, where $u$ is the continuous piecewise-affine reference map. Since $h$ is single-valued on $\C$, its jump around any closed curve $\gamma \subset U$ vanishes, yielding \eqref{eq:f-burgers}.
+\end{proof}
+
+\subsection{The Cauchy--modulus Hardy inequality}
+
+The next lemma replaces the harmonic matrix competitor and geometric rigidity estimates of~\cite{lauteri-luckhaus} by a ten-line elementary estimate for holomorphic functions.
+
+\begin{lemma}[Cauchy--modulus Hardy inequality]\label{lem:hardy}
+There exists an explicit absolute constant $C_0 > 0$ such that for every disk $B(z_0, R) \subset \C$ and every holomorphic function $f$ on $B(z_0, R)$,
+\begin{equation}\label{eq:disk-hardy}
+  \int_{B(z_0, R/2)} |f'(z)|^2\,R^2\,dz \;\leqslant\; C_0 \int_{B(z_0, R)} \bigl(|f(z)| - 1\bigr)^2\,dz.
+\end{equation}
+Consequently, for every open set $V \subset \C$ and every holomorphic function $f$ on $V$,
+\begin{equation}\label{eq:global-hardy}
+  \int_V |f'(z)|^2\,\dist(z, \partial V)^2\,dz \;\leqslant\; C_0' \int_V \bigl(|f(z)| - 1\bigr)^2\,dz.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By translation and dilation invariance we may take $z_0 = 0$ and $R = 1$, and write $I := \int_{B_1} (|f| - 1)^2\,dz$. Let $C_1$ be the Bergman--Cauchy constant satisfying $\int_{B_{1/2}} |f'|^2 \leqslant C_1 \int_{B_1} |f|^2$, and let $M$ be the Cauchy constant such that $\|f\|_{L^2(B_1)} \leqslant 2$ implies $\sup_{B_{7/8}} |f'| \leqslant M$. Set $r_* := \min(1/8, 1/(4M))$ and $\varepsilon_0 := \min(1, \pi r_*^2 / 16)$.
+
+If $I \geqslant \varepsilon_0$, then $\int_{B_1} |f|^2 \leqslant 2I + 2\pi \leqslant (2 + 2\pi/\varepsilon_0) I$, and therefore
+\[
+  \int_{B_{1/2}} |f'|^2 \;\leqslant\; C_1\Bigl(2 + \frac{2\pi}{\varepsilon_0}\Bigr) I.
+\]
+Suppose instead that $I < \varepsilon_0$. Then $\|f\|_{L^2(B_1)} \leqslant \sqrt{\pi} + \sqrt{\varepsilon_0} \leqslant 2$, so $|f'| \leqslant M$ on $B_{7/8}$. If $\bigl||f(w)| - 1\bigr| \geqslant 1/2$ at some $w \in B_{3/4}$, then $\bigl||f| - 1\bigr| \geqslant 1/4$ throughout $B(w, r_*) \subset B_{7/8}$, giving $I \geqslant \pi r_*^2 / 16 \geqslant \varepsilon_0$, a contradiction. Thus $1/2 \leqslant |f(z)| \leqslant 3/2$ everywhere on $B_{3/4}$. Because $B_{3/4}$ is simply connected and $f$ does not vanish there, $f$ admits a holomorphic logarithm $g = \log f$ on $B_{3/4}$. Its real part $v := \operatorname{Re} g = \log|f|$ is harmonic on $B_{3/4}$ and obeys $|v| \leqslant 2\bigl||f| - 1\bigr|$. By Caccioppoli's inequality for harmonic functions on $B_{1/2} \subset B_{3/4}$ and the identity $|g'| = |\nabla v|$,
+\[
+  \int_{B_{1/2}} |f'|^2 \;\leqslant\; \frac{9}{4} \int_{B_{1/2}} |g'|^2 \;=\; \frac{9}{4} \int_{B_{1/2}} |\nabla v|^2 \;\leqslant\; \frac{9}{4} C_2 \int_{B_{3/4}} v^2 \;\leqslant\; 9 C_2 I.
+\]
+This proves \eqref{eq:disk-hardy} with $C_0 = \max\{C_1(2 + 2\pi/\varepsilon_0), 9 C_2\}$. Summing \eqref{eq:disk-hardy} over a standard Whitney covering of $V$ by disks of bounded overlap yields \eqref{eq:global-hardy}.
+\end{proof}
+
+\subsection{The microscopic Read--Shockley theorem}
+
+Combining Lemmas~\ref{lem:beurling} and~\ref{lem:hardy} with the sparse-annulus foliation of Lauteri and Luckhaus~\cite[Lemma~8 and Lemma~10]{lauteri-luckhaus} and a telescoping puncture-count identity yields the full logarithmic lower bound directly for the 2DOCP.
+
+\begin{theorem}[Microscopic Read--Shockley lower bound for the 2DOCP]\label{thm:micro-rs}
+There exist universal constants $c, c_1, C_2 > 0$ such that the following holds. Let $X$ be a 2DOCP configuration in the periodic slab $S_{L, W} = (\R/L\Z) \times [-W, W]$ with $W \geqslant c_0 L$, local excess energy $E = \widetilde{\mathscr{E}}(S_{L, W})$, and no isolated disclinations. Suppose that on the bottom and top boundary strips $S_- := (\R/L\Z) \times [-W, -3W/4]$ and $S_+ := (\R/L\Z) \times [3W/4, W]$, the lifted coframe satisfies
+\[
+  \frac{1}{|S_-|}\int_{S_-} |p - 1|^2\,dx \;\leqslant\; \varepsilon^2, \qquad \frac{1}{|S_+|}\int_{S_+} |p - e^{i\theta}|^2\,dx \;\leqslant\; \varepsilon^2
+\]
+for some misorientation $\theta \in [C_2 / L, \pi/6]$ and $\varepsilon \leqslant c_1 \theta$. Then
+\begin{equation}\label{eq:micro-rs}
+  E \;\geqslant\; c\,\theta\,L\,\Bigl(1 + \log\frac{1}{\theta}\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We may assume $E < \theta L \log(1/\theta)$ (otherwise \eqref{eq:micro-rs} holds immediately). Let $f = p - \mathscr{B} q$ be the holomorphic function of Lemma~\ref{lem:beurling} on $U = S_{L, W} \setminus \overline{\mathscr{D}_{\rm hot}}$, where $\mathscr{D}_{\rm hot}$ is covered by $m' \leqslant m \leqslant C_1 E$ pairwise disjoint balls $\mathscr{B}_0 = \{B_{0, j}\}_{j \in I_0}$ of radius $5 r_0$.
+
+Following~\cite[Theorem~2]{lauteri-luckhaus}, we build a nested sequence of families of pairwise disjoint balls $\mathscr{B}_k = \{B_{k, j} = B(x_{k, j}, \varrho_{k, j})\}_{j \in I_k}$ for $k = 0, 1, \dots, K$ as follows. Given $\mathscr{B}_k$, let $\mu_k := \mathscr{H}^1 \llcorner \partial(\bigcup_{j \in I_k} B_{k, j})$ (total mass $2\pi \sum_{j \in I_k} \varrho_{k, j}$), and for each $j \in I_k$ set
+\[
+  \tilde\varrho_{k, j} \;:=\; \max\Bigl\{\varrho_{k, j},\; \sup\bigl\{\varrho > 0 : \mu_k\bigl(B(x_{k, j}, 2\varrho) \setminus B(x_{k, j}, \varrho)\bigr) > \delta_0 \varrho\bigr\}\Bigr\},
+\]
+where $\delta_0 \in (0, 1)$ is the sparseness constant of~\cite[Lemma~8]{lauteri-luckhaus}. Applying Vitali's covering lemma to $\{B(x_{k, j}, 2\tilde\varrho_{k, j})\}$ gives a disjoint subfamily indexed by $I_k'$ whose $3$-fold dilates $\{B(x_{k, j}, 6\tilde\varrho_{k, j})\}_{j \in I_k'}$ cover $\bigcup \mathscr{B}_k$ and obey $\sum_{j \in I_k'} \tilde\varrho_{k, j} \leqslant (1 + 2\pi/\delta_0) \sum_{j \in I_k} \varrho_{k, j}$. Enlarging by a factor of $30$ to $\{B(x_{k, j}, 180\tilde\varrho_{k, j})\}_{j \in I_k'}$ and merging touching balls (summing their radii) produces $\mathscr{B}_{k+1}$ with
+\[
+  \sum_{i \in I_{k+1}} \varrho_{k+1, i} \;\leqslant\; C_0 \sum_{j \in I_k} \varrho_{k, j} \;\leqslant\; C_0^{k+1}\,5 m r_0, \qquad C_0 := 180\Bigl(1 + \frac{2\pi}{\delta_0}\Bigr).
+\]
+Choose $K := \lfloor (\log C_0)^{-1} \log(\frac{\min(L, W)}{80 C_1 r_0 E}) \rfloor$, so that $\sum_{i \in I_K} \varrho_{K, i} \leqslant \frac{1}{16}\min(L, W)$.
+
+By Fubini's theorem, the vertical projection of $\bigcup \mathscr{B}_K$ covers at most half the height of each strip $S_\pm$. Since $\|f - p\|_{L^2(U)} \leqslant \sqrt{C_3 E}$ and $E < \theta L \log(1/\theta) \ll \theta^2 L W$ for $\theta \geqslant C_2/L$, Markov's inequality selects heights $y_- \in [-W, -3W/4]$ and $y_+ \in [3W/4, W]$ whose horizontal loops $\gamma_{y_\pm}$ avoid $\bigcup \mathscr{B}_K$ and satisfy $\bigl|\int_{\gamma_{y_-}} f\,dx - L\bigr| \leqslant \frac18\theta L$ and $\bigl|\int_{\gamma_{y_+}} f\,dx - L e^{i\theta}\bigr| \leqslant \frac18\theta L$. By \eqref{eq:f-burgers}, the balls of $\mathscr{B}_K$ lying strictly between $y_-$ and $y_+$ have net Burgers sum $B_{\rm tot} = \int_{\gamma_{y_-}} f\,dx - \int_{\gamma_{y_+}} f\,dx$, whence $|B_{\rm tot}| \geqslant \frac12\theta L$.
+
+Define $\tau_k := \sum_{j \in I_k} |b(B_{k, j})|$ (restricting to balls contained between $y_-$ and $y_+$). By the triangle inequality, $\tau_0 \geqslant \tau_1 \geqslant \dots \geqslant \tau_K \geqslant |B_{\rm tot}| \geqslant \frac12\theta L$. Moreover, each initial ball $B_{0, j}$ of radius $5 r_0$ has $|b(B_{0, j})| \leqslant C r_0$, so $\tau_0 \leqslant C_5 m$.
+
+At each level $k \in \{0, \dots, K - 1\}$ and each $i \in I_{k+1}$, apply~\cite[Lemma~10]{lauteri-luckhaus} inside $B_{k+1, i}$ to the discrete measure $\sum_{j \in I_k} |b(B_{k, j})|\,\delta_{x_{k, j}}$. This yields pairwise disjoint balls $B(x_{k, \nu}, R_{k, \nu}) \subset B_{k+1, i}$ with $R_{k, \nu} > 18\tilde\varrho_{k, \nu}$ whose inner halves capture at least a fraction $\varepsilon_0 = (2 \cdot 13^2)^{-1}$ of $\sum_{B_{k, j} \subset B_{k+1, i}} |b(B_{k, j})|$. Because $R_{k, \nu}/2 > \tilde\varrho_{k, \nu}$, the annulus $A_{k, \nu} := B(x_{k, \nu}, R_{k, \nu}) \setminus B(x_{k, \nu}, R_{k, \nu}/2)$ satisfies the sparseness bound $\mu_k(A_{k, \nu}) \leqslant \delta_0 R_{k, \nu}/2$. By~\cite[Lemma~8]{lauteri-luckhaus}, there exists a Lipschitz foliation $\phi_{k, \nu} : A_{k, \nu} \to [0, 1]$ equal to $1$ near the inner circle, $0$ near the outer circle, and constant on each ball $B_{k, j} \subset A_{k, \nu}$, with
+\[
+  \int_{V_{k, \nu}} \frac{|\nabla \phi_{k, \nu}(z)|^2}{\dist(z, \partial V_{k, \nu})^2}\,dz \;\leqslant\; \frac{C}{R_{k, \nu}^2}\bigl(1 + N_{k, \nu}\bigr),
+\]
+where $V_{k, \nu} := \{0 < \phi_{k, \nu} < 1\} \setminus \bigcup_{j \in I_k} \overline{B_{k, j}} \subset U$ and $N_{k, \nu}$ is the number of level-$k$ balls $B_{k, j}$ lying inside $\{0 < \phi_{k, \nu} < 1\}$.
+
+For every regular level $h \in (0, 1)$ of $\phi_{k, \nu}$, the exact differential $d((z - x_{k, \nu}) f(z)) = f(z)\,dz + (z - x_{k, \nu}) f'(z)\,dz$ gives the one-line identity
+\[
+  \oint_{\{\phi_{k, \nu} = h\}} f(z)\,dz \;=\; -\oint_{\{\phi_{k, \nu} = h\}} (z - x_{k, \nu}) f'(z)\,dz.
+\]
+Integrating over $h \in (0, 1)$ via the coarea formula, applying Cauchy--Schwarz together with the localized Cauchy--modulus Hardy inequality \eqref{eq:global-hardy} on $V_{k, \nu}$ (at page~\pageref{lem:hardy}), and summing over $\nu$ and $i \in I_{k+1}$ as in~\cite[Eq.~(24)]{lauteri-luckhaus} yields
+\[
+  \tau_{k+1} \;\leqslant\; (1 - \varepsilon_0)\,\tau_k \;+\; C \sum_{\nu} \sqrt{E(V_{k, \nu})\bigl(1 + N_{k, \nu}\bigr)},
+\]
+where $E(V_{k, \nu}) := \int_{V_{k, \nu}} (|f| - 1)^2\,dz$. Rearranging and summing over $k = 0, \dots, K - 1$ gives, with $S := \sum_{k=0}^{K-1} \tau_k \geqslant K |B_{\rm tot}|$,
+\begin{equation}\label{eq:key-sum}
+  \varepsilon_0\,S \;\leqslant\; (\tau_0 - \tau_K) + C \left(\sum_{k=0}^{K-1} \sum_{\nu} E(V_{k, \nu})\right)^{1/2} \left(\sum_{k=0}^{K-1} \sum_{\nu} \bigl(1 + N_{k, \nu}\bigr)\right)^{1/2}.
+\end{equation}
+Now observe three exact bounds on the right-hand side of \eqref{eq:key-sum}:
+\begin{enumerate}
+  \item The open sets $V_{k, \nu}$ are pairwise disjoint across all $k$ and $\nu$ (since $V_{k, \nu} \subset \bigcup \mathscr{B}_{k+1} \setminus \bigcup \mathscr{B}_k$), so $\sum_{k, \nu} E(V_{k, \nu}) \leqslant \int_U (|f| - 1)^2\,dz \leqslant 2 C_3 E$.
+  \item Every ball $B_{k, j}$ counted in $N_{k, \nu}$ lies inside the same $B_{k+1, i}$ as the distinct inner ball $B_{k, \nu} \subset \{\phi_{k, \nu} = 1\}$, so $\sum_{\nu} N_{k, \nu} \leqslant |I_k| - |I_{k+1}|$. Telescoping over $k = 0, \dots, K - 1$ yields the exact bound
+  \[
+    \sum_{k=0}^{K-1} \sum_{\nu} N_{k, \nu} \;\leqslant\; |I_0| - |I_K| \;\leqslant\; m.
+  \]
+  \item Every selected ball $B(x_{k, \nu}, R_{k, \nu})$ carries nonzero Burgers mass in $\tau_k$, hence at least $a$, so the number of selected annuli at level $k$ is at most $\tau_k / a$, giving $\sum_{k, \nu} 1 \leqslant S / a$.
+\end{enumerate}
+Substituting these three bounds and $\tau_0 \leqslant C_5 m$ into \eqref{eq:key-sum} gives
+\[
+  \varepsilon_0\,S \;\leqslant\; C_5 m \;+\; C'\sqrt{E\,(m + S/a)}.
+\]
+If $C_5 m \geqslant \frac{\varepsilon_0}{2} S$, then $E \geqslant m / C_1 \geqslant \frac{\varepsilon_0}{2 C_1 C_5} S$. Otherwise $\frac{\varepsilon_0}{2} S \leqslant C'\sqrt{E\,(\frac{\varepsilon_0}{2 C_5} + \frac{1}{a}) S}$, and squaring gives $E \geqslant c'' S$. In either case $E \geqslant c_3 K |B_{\rm tot}| \geqslant \frac12 c_3 \theta L K$. Finally, since $E < \theta L \log(1/\theta)$ and $W \geqslant c_0 L$, we have $K \geqslant (\log C_0)^{-1} \log\bigl(\frac{c_0}{80 C_1 r_0 \theta \log(1/\theta)}\bigr) - 1$, which implies \eqref{eq:micro-rs}.
+\end{proof}
+
+\begin{corollary}[Diffuse tilt-wall energy boost]\label{cor:diffuse-boost}
+Under the hypotheses of Theorem~\ref{thm:micro-rs}, suppose the slab $S_{L, W}$ is partitioned into $M \geqslant 1$ horizontal sub-slabs of height $h = 2W / M \geqslant c_0 a M / \theta$ across which the orientation angle advances by $\delta\theta_1, \dots, \delta\theta_M \in [C_2 / h, \theta/M]$ with $\sum_{j=1}^M \delta\theta_j = \theta$. Then summing Theorem~\ref{thm:micro-rs} over the $M$ disjoint sub-slabs yields
+\[
+  E \;\geqslant\; c\,\theta\,L\,\log\frac{M}{\theta}.
+\]
+In particular, spreading $\theta L / a$ dislocations uniformly across a diffuse layer of width $W \gg a/\theta$ (so $M \asymp \sqrt{\theta W / a}$) boosts the energy to $E \geqslant \frac{c}{2}\,\theta\,L\,\log(W/(a\theta))$, matching the diffuse positional entropy $O(\theta L \log(W/\theta))$ with an explicit factor of $c\beta$ at every width $W \in [a/\theta, L]$.
+\end{corollary}
+
+\section{Exact lattice reflection parity for glide dipoles}\label{sec:dipole-parity}
+
+Recall Proposition~6.4 (\emph{prop:volterra-dipole}) of \emph{melting.tex}: for a glide dislocation dipole with cores at $z_1 = (-d/2, 0)$ and $z_2 = (+d/2, 0)$ ($d \geqslant 10 r_0$) and Burgers vector $b = (a, 0) \in A_2$, the equilibrium dipole field $w^{\rm eq}$ minimizes the slip-unwrapped harmonic energy $\frac12\langle w, \mathscr{H}_\infty w\rangle$ subject to fixed core data in $U_{\rm core} = B(z_1, 2r_0) \cup B(z_2, 2r_0)$ and jump $w_x(x, 0^+) - w_x(x, 0^-) = -a$ across $(-d/2, d/2) \times \{0\}$.
+
+\begin{proposition}[Exact nonlinear reflection parity of glide dipoles]\label{prop:even-dipole}
+Let $\sigma_y : (x, y) \mapsto (x, -y)$ be the vertical reflection across the glide axis $\{y = 0\}$, and let $(\sigma_y^* u)(x, y) := (u_x(x, -y), -u_y(x, -y))$ be its action on displacement fields on $A_2$. Then:
+\begin{enumerate}
+  \item $\sigma_y$ preserves the triangular lattice $A_2$ and the core set $U_{\rm core}$, and reverses the equilibrium glide-dipole field identically:
+  \[
+    \sigma_y^* w^{\rm eq} \;=\; -w^{\rm eq}.
+  \]
+  \item For the full nonlinear 2DOCP Hamiltonian $H(A_2 + u + s w^{\rm eq})$ on any $\sigma_y$-symmetric torus $T_n$, the interpolating partition function $Z_\beta(s) := \int e^{-\beta H(A_2 + u + s w^{\rm eq})}\,du$ is an exact even function of $s$:
+  \[
+    Z_\beta(-s) \;=\; Z_\beta(+s).
+  \]
+  Consequently, every odd-order anharmonic shift $\E_{\mu_0}[R_{2k+1}(u, \dots, u, w^{\rm eq})]$ vanishes identically under the full nonlinear bulk Gibbs measure $\mu_0$ (not merely under the harmonic measure), and the dipole free-energy increment admits the exact second-order representation
+  \begin{equation}\label{eq:dipole-free-energy}
+    -\frac{1}{\beta}\log\frac{Z_\beta(1)}{Z_\beta(0)} \;=\; \int_0^1 (1 - t)\Bigl(\E_{\mu_t}\bigl[\partial_t^2 H(A_2 + u + t w^{\rm eq})\bigr] - \beta\Var_{\mu_t}\bigl(\partial_t H(A_2 + u + t w^{\rm eq})\bigr)\Bigr)\,dt.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $A_2 = \Z v_1 + \Z v_2$ with $v_1 = (a, 0)$ and $v_2 = (a/2, a\sqrt{3}/2)$, we have $\sigma_y(v_1) = v_1$ and $\sigma_y(v_2) = v_1 - v_2 \in A_2$, so $\sigma_y(A_2) = A_2$. Since $z_1, z_2 \in \{y = 0\}$, $\sigma_y(U_{\rm core}) = U_{\rm core}$. Under $\sigma_y$, the upper and lower banks of the slip cut $(-d/2, d/2) \times \{0^\pm\}$ are interchanged, so $(\sigma_y^* w)_x(x, 0^+) - (\sigma_y^* w)_x(x, 0^-) = w_x(x, 0^-) - w_x(x, 0^+) = +a = -(-a)$. By uniqueness of the $\mathscr{H}_\infty$-minimizer with $\sigma_y$-odd core boundary data, $\sigma_y^* w^{\rm eq} = -w^{\rm eq}$.
+
+For part~(2), Euclidean isometry invariance of $H$ gives
+\[
+  H\bigl(A_2 + \sigma_y^* u - s w^{\rm eq}\bigr) \;=\; H\bigl(\sigma_y(A_2 + u + s w^{\rm eq})\bigr) \;=\; H\bigl(A_2 + u + s w^{\rm eq}\bigr).
+\]
+Since $u \mapsto \sigma_y^* u$ is an orthogonal linear involution of Jacobian determinant $1$, integrating $e^{-\beta H}$ over $u$ yields $Z_\beta(-s) = Z_\beta(+s)$. Thus $F_\beta(s) := -\beta^{-1}\log Z_\beta(s)$ satisfies $F_\beta'(0) = 0$, and Taylor's formula with integral remainder $F_\beta(1) - F_\beta(0) = \int_0^1 (1 - t) F_\beta''(t)\,dt$ gives \eqref{eq:dipole-free-energy}.
+\end{proof}
+
+\begin{remark}[KTHNY exponent via Brascamp--Lieb]
+Because $\langle u, \mathscr{H}_\infty w^{\rm eq}\rangle = 0$ identically outside $U_{\rm core}$, the linear-in-$u$ term in $\partial_t H$ vanishes, leaving $\partial_t H = t\langle w^{\rm eq}, \mathscr{H}_\infty w^{\rm eq}\rangle + Q_{w^{\rm eq}}(u) + O(t |D w^{\rm eq}|^2 |D u|)$. On any strictly log-concave small-field sector with Hessian $\geqslant c_0 \mathscr{H}_0$, the Brascamp--Lieb inequality~\cite{brascamp-lieb} immediately bounds $\beta\Var_{\mu_t}(Q_{w^{\rm eq}}(u)) \leqslant C\beta^{-1}\log(d/r_0)$ and $\beta\Var_{\mu_t}(t R_3(u, w^{\rm eq}, w^{\rm eq})) \leqslant C$, yielding the bare KTHNY dipole free energy $F_\beta(1) - F_\beta(0) = (\frac{a^2}{8\pi} - O(\beta^{-1}))\log(d/r_0) + O(1)$.
+\end{remark}
+
+\section{Lagrangian versus Eulerian Monge--Amp\`ere plasmon gauges}\label{sec:eulerian-ma}
+
+In \emph{verify\_monge\_ampere\_kthny\_read\_shockley.py}, the Lagrangian Monge--Amp\`ere plasmon gauge
+\[
+  \Phi_{\rm MA}^{\rm Lag}(u_T, \tilde u_L) \;:=\; u_T + \tilde u_L + \nabla \phi_*(u_T), \qquad \det\bigl(I + D u_T^{\rm lo} + D^2\phi_*\bigr) \;\equiv\; 1,
+\]
+was tested numerically on tori $T_N$ for $N = 8, 12, 16, 20$. For a pure long-wavelength transverse shear mode ($\tilde u_L = 0$, $\|D u_T\|_\infty = 0.08$), the linear-coordinate Hessian $D^2 H$ develops a negative eigenvalue scaling linearly as $-N$ ($-0.49, -1.22, -1.94, -2.67$), whereas the Monge--Amp\`ere Hessian $D^2(H \circ \Phi_{\rm MA}^{\rm Lag})$ remains strictly positive uniformly across $N$ ($[+0.61, +1.37]$ through $[+0.58, +1.50]$).
+
+However, analyzing the chain-rule Hessian $D^2(H \circ \Phi_{\rm MA}^{\rm Lag})[v, v] = D^2 H[J v, J v] + 2\langle \chi, \det(F_{v_T})\rangle$ (where $L_M^* \chi = \operatorname{div}(\nabla H(X))$) when a thermal plasmon $\tilde u_L = \nabla \psi \neq 0$ is present reveals a subtle logarithmic coupling: because $\nabla H(\tilde u_L) \approx 2\pi \tilde u_L = 2\pi \nabla \psi$, we have $\chi \approx -2\pi\psi$, introducing the cross-term
+\[
+  -4\pi \int \psi(x)\,\det\bigl(D v_T^{\rm lo}(x)\bigr)\,dx.
+\]
+Since $\psi$ is a two-dimensional Gaussian free field of variance $\sim (2\pi\beta)^{-1}\log N$, this Lagrangian cross-term produces a slow $O(\beta^{-1/2}\sqrt{\log N})$ drift in the minimum eigenvalue (confirmed numerically on thermal samples at $\beta = 500$, where $\lambda_{\min}$ drifts from $+0.505$ at $N=8$ to $+0.306$ at $N=16$).
+
+This coupling is purely an artifact of adding $\tilde u_L$ in Lagrangian coordinates rather than Eulerian coordinates.
+
+\begin{proposition}[Exact all-orders decoupling in Eulerian Monge--Amp\`ere gauge]\label{prop:eulerian-decoupling}
+Let $\Phi_{u_T}(x) := x + u_T^{\rm lo}(x) + \nabla\phi_*(u_T)(x)$ be the exact area-preserving diffeomorphism ($\det D\Phi_{u_T} \equiv 1$) associated with $u_T$, and define the Eulerian Monge--Amp\`ere map
+\[
+  X(x) \;:=\; \bigl((\mathrm{id} + \tilde u_L) \circ \Phi_{u_T}\bigr)(x) \;=\; \Phi_{u_T}(x) + \tilde u_L\bigl(\Phi_{u_T}(x)\bigr).
+\]
+Then:
+\begin{enumerate}
+  \item For fixed $u_T$, the linear map $\tilde u_L \mapsto \tilde u_L \circ \Phi_{u_T}$ is an exact $L^2(T_n)$ isometry (continuum Jacobian determinant identically equal to $1$).
+  \item The pushforward of the uniform Lebesgue background by $X$ is identically independent of $u_T$:
+  \[
+    X_\#(dx) \;=\; (\mathrm{id} + \tilde u_L)_\#\bigl((\Phi_{u_T})_\#(dx)\bigr) \;=\; (\mathrm{id} + \tilde u_L)_\#(dx).
+  \]
+  Consequently, the entire macroscopic electrostatic energy $\frac12\|X_\#(dx) - dx\|_{\dot H^{-1}}^2$ depends exclusively on $\tilde u_L$, eliminating both the $-N$ linear instability and the $-\sqrt{\log N}$ Lagrangian GFF plasmon-potential coupling to all orders.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\det D\Phi_{u_T} \equiv 1$, the change of variables $y = \Phi_{u_T}(x)$ preserves Lebesgue measure $dx = dy$, which yields both the $L^2$-isometry $\|\tilde u_L \circ \Phi_{u_T}\|_{L^2} = \|\tilde u_L\|_{L^2}$ and the pushforward identity $(\Phi_{u_T})_\#(dx) = dx$.
+\end{proof}
+
+\section{Remaining frontier for Conjecture~1}
+
+Combining Theorem~\ref{thm:micro-rs}, Corollary~\ref{cor:diffuse-boost}, Proposition~\ref{prop:even-dipole}, and Proposition~\ref{prop:eulerian-decoupling} sharpens the remaining gap to Conjecture~1 to two concrete problems:
+\begin{enumerate}
+  \item \emph{Discrete Eulerian gauge convexity and surface-order bulk free energy:} Implement and prove a discrete Jacobian-$1$ version of the Eulerian Monge--Amp\`ere decoupling (Proposition~\ref{prop:eulerian-decoupling}) on simply-connected grains $\Omega \subset A_2$, together with a small-field/large-field polymer expansion that handles sparse thermal hot spots in the thermodynamic limit $|\Omega| \to \infty$ at fixed $\beta$, thereby removing the $O(\beta^{-1/5}(\log\beta)^4|\Omega|)$ area error in \emph{melting.tex}.
+  \item \emph{Multiscale Peierls--KTHNY contour suppression:} Pair the diffuse tilt-wall lower bound (Theorem~\ref{thm:micro-rs} and Corollary~\ref{cor:diffuse-boost}) with the surface-order grain partition function comparison to convert the deterministic $\beta$-dominance over diffuse positional entropy into an unconditional Gibbs probability bound for macroscopic misoriented grains.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{read_shockley_and_eulerian_gauge}
+
+\end{document}
