@@ -3,9 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>simulation · the planar coulomb gas</title>
-  <meta name="description" content="An interactive simulation of the planar Coulomb gas at various temperatures.">
+  <title>Simulation of the planar Coulomb gas — Simon Coste</title>
+  <meta name="description" content="An interactive simulation of 256 points in the planar Coulomb gas, from a warm fluid down to the triangular crystal.">
   <meta name="author" content="Simon Coste">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://coulombgas-794b31.gitlab.io/simulation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The planar Coulomb gas">
+  <meta property="og:title" content="Simulation of the planar Coulomb gas — Simon Coste">
+  <meta property="og:description" content="An interactive simulation of the planar Coulomb gas at various temperatures, by Simon Coste.">
+  <meta property="og:url" content="https://coulombgas-794b31.gitlab.io/simulation.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Simulation of the planar Coulomb gas — Simon Coste">
+  <meta name="twitter:description" content="An interactive simulation of the planar Coulomb gas at various temperatures, by Simon Coste.">
+  <link rel="author" href="https://gitlab.com/SimonCoste">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Simulation of the planar Coulomb gas",
+    "url": "https://coulombgas-794b31.gitlab.io/simulation.html",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://coulombgas-794b31.gitlab.io/#website" },
+    "author": {
+      "@type": "Person",
+      "@id": "https://coulombgas-794b31.gitlab.io/#simon-coste",
+      "name": "Simon Coste",
+      "affiliation": "Laboratoire de Probabilités, Statistique et Modélisation, Université Paris Cité"
+    },
+    "description": "An interactive Langevin simulation of 256 points of the planar Coulomb gas."
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,560;1,8..60,400&display=swap" rel="stylesheet">
@@ -22,7 +52,7 @@
     </p>
 
     <div class="stage">
-      <canvas id="disk" width="720" height="720"></canvas>
+      <canvas id="disk" width="720" height="720" role="img" aria-label="Simulation of 256 points of the planar Coulomb gas inside a disk"></canvas>
       <div class="controls">
         <label>
           temperature

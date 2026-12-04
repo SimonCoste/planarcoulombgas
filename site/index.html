@@ -3,9 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>the planar coulomb gas</title>
-  <meta name="description" content="A self-contained theory of the planar Coulomb gas.">
+  <title>The planar Coulomb gas — Simon Coste</title>
+  <meta name="description" content="Simon Coste writes a self-contained theory of the planar Coulomb gas: local laws, hyperuniformity, number rigidity, the Gaussian free field, and crystallization.">
   <meta name="author" content="Simon Coste">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://coulombgas-794b31.gitlab.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The planar Coulomb gas">
+  <meta property="og:title" content="The planar Coulomb gas — Simon Coste">
+  <meta property="og:description" content="A self-contained theory of the planar Coulomb gas, by Simon Coste (Université Paris Cité).">
+  <meta property="og:url" content="https://coulombgas-794b31.gitlab.io/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The planar Coulomb gas — Simon Coste">
+  <meta name="twitter:description" content="A self-contained theory of the planar Coulomb gas, by Simon Coste (Université Paris Cité).">
+  <meta name="citation_title" content="La Ménagerie du Gas de Coulomb">
+  <meta name="citation_author" content="Coste, Simon">
+  <meta name="citation_author_institution" content="Université Paris Cité">
+  <meta name="citation_publication_date" content="2026/12/04">
+  <meta name="citation_pdf_url" content="https://coulombgas-794b31.gitlab.io/main.pdf">
+  <meta name="citation_abstract_html_url" content="https://coulombgas-794b31.gitlab.io/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="Coulomb gas; 2DOCP; hyperuniformity; number rigidity; Gaussian free field; crystallization">
+  <link rel="author" href="https://gitlab.com/SimonCoste">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Description of this site">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://coulombgas-794b31.gitlab.io/#simon-coste",
+        "name": "Simon Coste",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Laboratoire de Probabilités, Statistique et Modélisation, Université Paris Cité",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Paris",
+            "addressCountry": "FR"
+          }
+        },
+        "url": "https://coulombgas-794b31.gitlab.io/",
+        "sameAs": "https://gitlab.com/SimonCoste"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://coulombgas-794b31.gitlab.io/#website",
+        "url": "https://coulombgas-794b31.gitlab.io/",
+        "name": "The planar Coulomb gas",
+        "inLanguage": "en",
+        "author": { "@id": "https://coulombgas-794b31.gitlab.io/#simon-coste" },
+        "description": "A self-contained theory of the planar Coulomb gas, written by Simon Coste."
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://coulombgas-794b31.gitlab.io/main.pdf",
+        "name": "La Ménagerie du Gas de Coulomb",
+        "headline": "A self-contained theory of the planar Coulomb gas",
+        "author": { "@id": "https://coulombgas-794b31.gitlab.io/#simon-coste" },
+        "url": "https://coulombgas-794b31.gitlab.io/main.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en",
+        "datePublished": "2026-12-04",
+        "isPartOf": { "@id": "https://coulombgas-794b31.gitlab.io/#website" },
+        "keywords": [
+          "planar Coulomb gas",
+          "two-dimensional one-component plasma",
+          "hyperuniformity",
+          "number rigidity",
+          "Gaussian free field",
+          "Leblé–Serfaty principle",
+          "crystallization conjecture"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,560;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -21,7 +96,6 @@
 
       <p>
       The papers are long, arduous, and the arguments often sit under incremental layers of technical machinery which was not efficiently accessible. With the unapologetic help of my herd of AI agents, I am currently working on unifying and simplifying the arguments for the 2DOCP. <a class="paper" href="main.pdf">My survey paper here</a> is being produced by rounds of edits between me and Astra-6.2, Fable-5.2, Gemini-4-Neon and Carbon. In its current form (december 4) it has lots of AI slop (although much more readable than your usual AI slop), but the final edit rounds will only be by me. The Lean certificate will soon be available.</p>
-    </p>
       
       <p>I think I managed to make progresses. First, from a purely personal point of view, I understood things that I only knew vaguely before without having had the courage to read the true proofs. Second, I am refining a final « overview paper », which derives from first principles, in a self-contained and (hopefully) readable presentation, nearly all the important results on the 2DOCP, in no more than 40 well-spaced pages: <em>local laws, hyperuniformity and number rigidity, fluctuations governed by the Gaussian free field, the free-energy expansion, the Leblé–Serfaty principle, and crystallization on the triangular lattice at zero temperature.</em>. This last result was part of the « OpenAI 6/10 dump » in three preprints, <a href="openai-universal.pdf">1</a>, <a href="openai-coulomb.pdf">2</a>, <a href="openai-atomic.pdf">3</a>. 
       The other results can be found in at least 5 different papers, each of them more than 50 pages long. My agents found ways to reorganize  the technical bricks needed for the proofs, and in many cases, found simpler reductions. The good proof of a mathematical result is not often the shortest one, but I think I managed to find a good compromise between human readability, formal completeness, and significance. 
