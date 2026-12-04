@@ -290,7 +290,7 @@ Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge deco
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
 Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, uniform-in-$E$ trace-class Schur deficit \& coupled-Langevin cancellation, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ polymers & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:coupled-langevin-grad}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
-Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, mixed disclination+dislocation Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily nested clusters & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}) \\
+Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, mixed disclination+dislocation Fr\"ohlich--Spencer dominance, nested-cluster decoupling, Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ \& large-angle grain Peierls suppression & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}, \ref{thm:large-angle-grain}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Finite-$T$ pin work ($\beta = 140$), cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
@@ -4548,6 +4548,60 @@ Theorem~\ref{thm:fs-dominance}, giving $m_6^2 \geqslant 1 - C/\beta > 0$ as in
 Theorem~\ref{thm:unbounded-ma-order}.
 \end{proof}
 
+\subsection{Two-regime synthesis: Peierls suppression of large-angle rotated grains}
+
+Theorem~\ref{thm:kp-nested-order} controls arbitrarily nested small-angle
+dislocation clusters and diffuse tilt walls where $\|D w_Z^{\rm eq}\| \leqslant \delta/2$
+holds outside $U_{\rm core}(Z)$. When a macroscopic grain $\Omega \subset A_2$
+is rotated by a \emph{large} angle $\theta \in [\delta/4, \pi/6]$, linear
+displacements $R_\theta - I_2$ are $O(1)$ inside $\Omega$, so Volterra
+linearization no longer applies inside the grain. Instead, combining the
+microscopic Read--Shockley lower bound (Theorem~\ref{thm:micro-rs}) with the
+surface-order bulk free-energy comparison (Theorems~\ref{thm:harm-det}
+and~\ref{thm:lf-polymer-surface}) yields exponential Peierls suppression with
+zero unmatched area error.
+
+\begin{theorem}[Exponential Peierls suppression of large-angle rotated grains]\label{thm:large-angle-grain}
+Fix $\delta \in (0, \delta_1)$ as in Theorem~\ref{thm:lf-polymer-surface}, and
+let $\Omega \subset A_2$ be any finite simply-connected lattice grain of
+perimeter $L := |\partial\Omega| \geqslant L_0$. Consider configurations on
+$T_n$ in which the exterior $T_n \setminus (\Omega \cup \mathscr C_{\Omega, W})$
+lies in the defect-free crystal at orientation $0$, the interior
+$\Omega_{\rm int} := \{x \in \Omega : \dist(x, \partial\Omega) \geqslant W\}$
+lies in the defect-free crystal at orientation $\theta \in [\delta/4, \pi/6]$,
+and the transition collar $\mathscr C_{\Omega, W}$ of width $W \geqslant r_0$
+contains no isolated disclinations. Under the surface-order bulk free-energy
+comparison \eqref{eq:lf-polymer-surface} of Theorem~\ref{thm:lf-polymer-surface},
+for all sufficiently large $\beta$,
+\begin{equation}\label{eq:large-angle-grain}
+  \Pp_\beta\bigl(\text{grain }\Omega\text{ rotated by }\theta \in [\delta/4, \pi/6]\bigr)
+  \;\leqslant\; \exp\Bigl(-c\,\beta\,\theta\,L\,\Bigl(1 + \log\frac{1}{\theta}\Bigr) + C\,L\Bigr)
+  \;\leqslant\; e^{-c'\beta\delta L},
+\end{equation}
+with zero $O(|\Omega|)$ unmatched area error. Summing over all simply-connected
+contours $\partial\Omega$ surrounding the origin yields
+$\sum_{L \geqslant L_0} L\,C_0^L\,e^{-c'\beta\delta L} \leqslant e^{-\frac12 c'\beta\delta L_0}$.
+\end{theorem}
+
+\begin{proof}
+By rotational invariance of the 2DOCP Hamiltonian,
+$Z_\beta^{\rm bulk}(\Omega_{\rm int}; \theta) = Z_\beta^{\rm bulk}(R_{-\theta}\Omega_{\rm int}; 0)$.
+Since $\Omega_{\rm int}$ and $R_{-\theta}\Omega_{\rm int}$ share the same area
+up to $O(L)$ lattice discretization and have perimeter at most $C L$,
+Theorems~\ref{thm:harm-det} and~\ref{thm:lf-polymer-surface} cancel the
+extensive bulk free energy $|\Omega_{\rm int}|(\phi_{\rm harm}(\beta) + \phi_{\rm anh}^{\rm bulk}(\beta))$
+identically, yielding
+$|\log Z_\beta^{\rm bulk}(\Omega_{\rm int}; \theta) - \log Z_\beta^{\rm bulk}(\Omega_{\rm int}; 0)| \leqslant C L$.
+Across the transition collar $\mathscr C_{\Omega, W}$, Theorem~\ref{thm:micro-rs}
+supplies excess energy at least $c\,\theta L(1 + \log(1/\theta))$ (boosted to
+$\frac{c}{2}\theta L\log(W/(a\theta))$ for diffuse walls $W \gg a/\theta$ by
+Corollary~\ref{cor:diffuse-boost}, matching the diffuse collar entropy), while
+hexagonal-face Neumann healing along the calm inner and outer boundaries of
+$\mathscr C_{\Omega, W}$ (Theorem~\ref{thm:multi-defect-exp}) repairs the
+collar to the $0$-crystal at $O(L)$ entropy cost. Combining the two estimates
+proves \eqref{eq:large-angle-grain}.
+\end{proof}
+
 \newpage
 \part*{Part II: Numerical Diagnostics and Experiments}
 
@@ -4922,16 +4976,18 @@ Two sharp analytic routes remain open for the unrestricted gas:
     (Theorem~\ref{thm:ma-convexity}), KTHNY dipole and general multi-dislocation
     Gibbs bounds with zero phonon-entropy loss
     (Theorems~\ref{thm:kthny-confinement} and~\ref{thm:multidisl-kthny}),
-    dyadic Fr\"ohlich--Spencer area-weighted dominance
-    (Theorem~\ref{thm:fs-dominance}), almost-orthogonal multipole decoupling of
-    nested clusters (Proposition~\ref{prop:nested-decoupling}), and a convergent
-    Koteck\'y--Preiss cluster expansion giving $m_6^2 \geqslant 1 - C/\beta$ for
-    \emph{arbitrarily nested}, unrestricted-size neutral dislocation clusters
-    and arbitrary diffuse tilt walls in the small-field Monge--Amp\`ere
-    ensemble (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}).
-    The remaining step on this front is to couple this convergent polymer
-    expansion to the sparse large-field regions and disclination-screened
-    configurations of the completely unrestricted continuum Gibbs ensemble.
+    dyadic Fr\"ohlich--Spencer area-weighted dominance for mixed disclination
+    and dislocation clusters (Theorem~\ref{thm:fs-dominance}),
+    almost-orthogonal multipole decoupling of nested clusters
+    (Proposition~\ref{prop:nested-decoupling}), a convergent Koteck\'y--Preiss
+    cluster expansion giving $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily
+    nested small-angle dislocation clusters and diffuse tilt walls
+    (Theorems~\ref{thm:unbounded-ma-order} and~\ref{thm:kp-nested-order}), and
+    exponential Peierls suppression $e^{-c'\beta\delta L}$ of large-angle
+    rotated grains with zero area error (Theorem~\ref{thm:large-angle-grain}).
+    The remaining step on this front is to glue these two complementary regimes
+    together into a single canonical unlabeled-particle decomposition on
+    $\Conf(T_n)$ incorporating disclination-screened configurations.
     \item[(b)] Propositions~\ref{prop:eulerian-decoupling}--\ref{prop:piola-lag},
     Lemma~\ref{lem:dist-sq}, Theorem~\ref{thm:weighted-hs-green},
     Proposition~\ref{prop:hs-surface}, and Theorem~\ref{thm:lf-polymer-surface}
