@@ -289,8 +289,8 @@ Polynomial two-stage ball construction ($K_{\rm disc}^3$) \& incompressible Volt
 Trace-class covariance, full $r^{-3}$ cubic surface variance, plasmon-gauge decoupling, exact signed minorant root, $\beta^{-1/4}$ free energy, $\rho_{\rm def} \leqslant C\beta^{-5/4}(\log\beta)^4$ \& $\beta^{-1/5}$ two-sided $Z_\beta^{\rm bulk}$ sandwich & \textbf{Proved} & Section~\ref{sec:anharmonic} (Thms.~\ref{thm:trace-cov-anh}--\ref{thm:nonpert-ub}, Props.~\ref{prop:cubic-cancel}, \ref{prop:plasmon-gauge}, Lems.~\ref{lem:signed-root}, \ref{lem:kl-shearer}, Cor.~\ref{cor:equipartition-defects}) \\
 Infrared spectral criterion \& unconditional $e^{-c\beta r^2}$ bulk $C_6$-holonomy tail & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:infra-crit}, \ref{prop:msz-holonomy}) \\
 Microscopic Read--Shockley lower bound \& diffuse tilt-wall energy boost & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Lems.~\ref{lem:beurling}--\ref{lem:hardy}, Thm.~\ref{thm:micro-rs}, Cor.~\ref{cor:diffuse-boost}) \\
-Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& full $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ large-field polymer expansion & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
-Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily nested clusters & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}) \\
+Uniform Monge--Amp\`ere convexity, Muckenhoupt-$A_2$ annealed Green bound, uniform-in-$E$ trace-class Schur deficit \& coupled-Langevin cancellation, surface free energy on $\mathscr B_{C^{0,\alpha}}(\delta)$ \& $\Omega_{\varepsilon_0}$ via $C_6$ $r^{-4}$ polymers & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Thms.~\ref{thm:ma-convexity}, \ref{thm:weighted-hs-green}, \ref{thm:lf-polymer-surface}, Props.~\ref{prop:eulerian-decoupling}, \ref{prop:coupled-langevin-grad}, \ref{prop:hs-surface}, Lem.~\ref{lem:dist-sq}) \\
+Glide-dipole parity, KTHNY dipole \& multi-dislocation Gibbs bounds, mixed disclination+dislocation Fr\"ohlich--Spencer dominance, nested-cluster decoupling \& Koteck\'y--Preiss $m_6^2 \geqslant 1 - C/\beta$ for arbitrarily nested clusters & \textbf{Proved} & Section~\ref{sec:tilt-rs-ma} (Props.~\ref{prop:even-dipole}, \ref{prop:nested-decoupling}, Thms.~\ref{thm:kthny-confinement}, \ref{thm:multidisl-kthny}, \ref{thm:fs-dominance}, \ref{thm:unbounded-ma-order}, \ref{thm:kp-nested-order}) \\
 \midrule
 Zero-$T$ phonons, dipoles, grain tension, determinants, anharmonic, MA Hessian, Volterra $D_6$, Read--Shockley \& plasmon-potential checks & \emph{Numerical} & Section~\ref{sec:num-zeroT} (scripts in \emph{research/}) \\
 Finite-$T$ pin work ($\beta = 140$), cold-$\beta$ annuli ($100\%$ clean at $\beta = 350$), unpinned blocks & \emph{Numerical} & Section~\ref{sec:num-finiteT} (\emph{test\_melting.py}) \\
@@ -4142,6 +4142,67 @@ $2 C_\gamma$. Applying this bound to $\delta_x$ (where $w_x(x) = 1$) gives
 \eqref{eq:weighted-hs-green}.
 \end{proof}
 
+To extend the boundary-sensitivity control from $T_n$ to an arbitrary finite
+simply-connected Dirichlet grain $\Omega \subset A_2$ without imposing corner
+regularity on $\partial\Omega$, the variational deficit \eqref{eq:var-deficit}
+upgrades immediately to all spectral parameters $E \geqslant 0$, and couples
+directly with the stationary Langevin difference equation.
+
+\begin{proposition}[Uniform-in-$E$ trace-class Schur deficit and coupled-Langevin boundary cancellation]\label{prop:coupled-langevin-grad}
+Let $\Omega \subset A_2$ be any finite simply-connected lattice grain.
+\begin{enumerate}
+  \item \emph{(Uniform-in-$E$ trace-class deficit.)} For every spectral
+  parameter $E \geqslant 0$, the positive semidefinite resolvent deficit
+  $\Delta G_E := (E + \mathscr H_\infty)^{-1}|_\Omega - (E + \mathscr H_\Omega)^{-1} \geqslant 0$
+  obeys
+  \begin{equation}\label{eq:unif-E-trace}
+    \sup_{E \geqslant 0}\;\tr\bigl(\nabla \Delta G_E \nabla^*\bigr)
+    \;\leqslant\; C\,|\partial\Omega|.
+  \end{equation}
+  \item \emph{(Coupled-Langevin gradient-difference identity.)} Let $u_t^\Omega$
+  and $u_t^{T_n}$ be stationary Langevin diffusions for $H_{\Omega,\lambda}$ and
+  $H_{T_n,\lambda}$ in Monge--Amp\`ere coordinates driven by the same Brownian
+  motion $\{B_t(x)\}_{x \in \Omega}$ inside $\Omega$, and set
+  $w_t := u_t^{T_n} - u_t^\Omega$ (with $u_t^\Omega|_{\Omega^c} \equiv 0$).
+  Inside $\Omega$, $w_t$ solves the noise-free equation
+  $\partial_t w_t + \bar{\mathscr H}_t w_t = 0$, where
+  $\bar{\mathscr H}_t := \int_0^1 D^2 H_\lambda((1-s)u_t^\Omega + s u_t^{T_n})\,ds$
+  satisfies $(1 - C_\alpha\delta)\mathscr H_0 \leqslant \bar{\mathscr H}_t \leqslant (1 + C_\alpha\delta)\mathscr H_0$.
+  By translation invariance of $u_t^{T_n}$, for every boundary pair
+  $x \in \Omega$, $y \in \Omega^c$, the $\log n$ bulk variance cancels
+  identically:
+  \begin{equation}\label{eq:langevin-cancel}
+    \E\bigl[|w_t(y)|^2\bigr] - \E\bigl[|w_t(x)|^2\bigr]
+    \;=\; 2\,\E\bigl[u_t^{T_n}(x) \cdot u_t^\Omega(x)\bigr] - \E\bigl[|u_t^\Omega(x)|^2\bigr].
+  \end{equation}
+  In particular, whenever the Dirichlet heat kernel $p_t^\Omega(x, \cdot)$ at
+  boundary sites $x \in \partial_{\rm in}\Omega$ obeys the standard planar
+  exit-time decay $\|p_t^\Omega(x, \cdot)\|_2 \leqslant C(1 + t)^{-1}$, the
+  coupled It\^o formula yields
+  $|\E[u_t^{T_n}(x) \cdot u_t^\Omega(x)]| \leqslant C\beta^{-1}\int_0^\infty (1 + t)^{-3/2}\,dt \leqslant C'\beta^{-1}$
+  uniformly in $n$ and $\operatorname{diam}\Omega$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~(1), for any nearest-neighbor dipole $w = (\delta_x - \delta_y) e_j$
+with $x \in \Omega$ at distance $d_x$ from $\partial\Omega$, completing the
+square gives
+$\langle w, \Delta G_E w\rangle = \inf_{\operatorname{supp} v \subset \Omega} \langle u_E - v, (E + \mathscr H_\infty)(u_E - v)\rangle$,
+where $u_E := (E + \mathscr H_\infty)^{-1} w$. Testing with the same radial
+cutoff $v = \chi u_E$ supported in $B(x, d_x/2) \subset \Omega$ as in the proof
+of Theorem~\ref{thm:trace-cov-anh}(1) bounds $\langle w, \Delta G_E w\rangle \leqslant C d_x^{-2}$
+uniformly in $E \geqslant 0$; summing over $x \in \Omega$ via
+Lemma~\ref{lem:dist-sq} ($p = 2$) proves \eqref{eq:unif-E-trace}.
+Part~(2) follows by subtracting the two Langevin SDEs inside $\Omega$ (cancelling
+$dB_t(x)$ identically), expanding $|w_t(x)|^2 = |u_t^{T_n}(x)|^2 - 2 u_t^{T_n}(x)\cdot u_t^\Omega(x) + |u_t^\Omega(x)|^2$,
+using $\E[|u_t^{T_n}(y)|^2] = \E[|u_t^{T_n}(x)|^2]$ by translation invariance
+on $T_n$, and applying Cauchy--Schwarz at each $t \geqslant 0$ in the coupled
+Malliavin covariance integral
+$\frac{2}{\beta}\int_0^\infty \sum_{z \in \Omega}\E[p_t^{T_n}(x, z)\cdot p_t^\Omega(x, z)]\,dt$
+together with $\|p_t^{T_n}(x, \cdot)\|_2 \leqslant C(1 + t)^{-1/2}$.
+\end{proof}
+
 In the strictly convex small-field Monge--Amp\`ere regime (Theorem~\ref{thm:ma-convexity}),
 this immediately upgrades the harmonic sandwich to exact surface order whenever
 the annealed gradient Green function obeys the standard uniform-ellipticity
@@ -4243,46 +4304,55 @@ convergent cluster expansion with Proposition~\ref{prop:hs-surface} proves
 \eqref{eq:lf-polymer-surface}.
 \end{proof}
 
-\subsection{Dyadic Fr\"ohlich--Spencer energy--entropy dominance for neutral dislocation clusters}
+\subsection{Dyadic Fr\"ohlich--Spencer energy--entropy dominance for mixed disclination and dislocation clusters}
 
 Finally, I record the exact multiscale energy--entropy bound unifying KTHNY
-dipoles, sharp grain boundaries, and diffuse tilt walls of arbitrary width $W$.
-Fix $M := 8$ and dyadic scales $L_k := M^k r_0$ ($k \geqslant 0$). Given $m \geqslant 2$
-dislocation cores $Z = \{z_1, \dots, z_m\}$ with $b_i \in A_2 \setminus \{0\}$
-and $\sum_{i=1}^m b_i = 0$, run the dyadic Fr\"ohlich--Spencer hierarchy: at
-scale $k = 0$ each core is an active charged cluster; at scale $k \to k + 1$,
-any neutral cluster separated by at least $L_{k+1}$ from all other clusters
-freezes, while active charged clusters expand to radius $L_{k+1}/2$ and touching
-clusters merge. Call $Z$ a \emph{single neutral cluster of scale $K$} if all
-$m$ cores freeze together at scale $K$.
+dipoles, disclination clusters, sharp grain boundaries, and diffuse tilt walls
+of arbitrary width $W$. Fix $M := 8$ and dyadic scales $L_k := M^k r_0$
+($k \geqslant 0$). Given $m \geqslant 2$ defect cores $Z = \{z_1, \dots, z_m\}$
+carrying either a nonzero disclination charge $s_i \in C_6 \setminus \{I_2\}$
+or a nonzero Burgers vector $b_i \in A_2 \setminus \{0\}$ with total
+neutrality (both $C_6$-neutral and Burgers-neutral), run the dyadic
+Fr\"ohlich--Spencer hierarchy: at scale $k = 0$ each core is an active charged
+cluster; at scale $k \to k + 1$, any totally neutral cluster separated by at
+least $L_{k+1}$ from all other clusters freezes, while every active
+($C_6$-charged or Burgers-charged) cluster expands to radius $L_{k+1}/2$ and
+touching clusters merge. Call $Z$ a \emph{single mixed neutral cluster of scale
+$K$} if all $m$ cores freeze together at scale $K$.
 
-\begin{theorem}[Area-weighted energy--entropy dominance across all scales and diffuse widths]\label{thm:fs-dominance}
-There exist universal constants $c_0, c_{\rm core}, C_2, C_3 > 0$ such that for
+\begin{theorem}[Area-weighted energy--entropy dominance for mixed disclination and dislocation clusters]\label{thm:fs-dominance}
+There exist universal constants $c_0, c_1, c_{\rm core}, C_3 > 0$ such that for
 all $\beta$ with $c_0 a^2\beta > 8$, summing the microscopic 2DOCP Boltzmann
-factor $e^{-\beta E(Z)}$ over all single neutral $m$-dislocation clusters $Z$
+factor $e^{-\beta E(Z)}$ over all single mixed neutral $m$-defect clusters $Z$
 anchored at $0$ across all scales $K \geqslant 1$ (and all diffuse tilt-wall
 widths) obeys
 \begin{equation}\label{eq:fs-dominance}
-  \sum_{K \geqslant 1} L_K^2 \sum_{\substack{Z \text{ neutral of scale } K \\ |Z| = m,\; 0 \in Z}}
+  \sum_{K \geqslant 1} L_K^2 \sum_{\substack{Z \text{ mixed neutral of scale } K \\ |Z| = m,\; 0 \in Z}}
     e^{-\beta E(Z)}
   \;\leqslant\; r_0^2\,\Bigl(C_3 M^6\,e^{-c_{\rm core}\beta E_{\rm min}}\Bigr)^m.
 \end{equation}
+Moreover, if $Z$ contains at least one $C_6$-charged subcluster surviving at
+scale $k_* \geqslant 0$, its contribution carries the additional Gaussian
+disclination factor $e^{-c_1\beta L_{k_*}^2}$.
 \end{theorem}
 
 \begin{proof}
 Let $m = s_0 \geqslant s_1 \geqslant \dots \geqslant s_{K-1} \geqslant 2 > s_K = 0$
 be the active-cluster counts at scales $k = 0, \dots, K$. Every core contributes
-at least $c_{\rm core} E_{\rm min}$ to $E(Z)$, and every active charged cluster
-at scale $k$ that does not merge at scale $k$ possesses a defect-free buffer
-annulus of radii $[L_k, L_{k+1}/2]$ (pairwise disjoint across all scales and
-clusters), contributing at least $c_0 a^2\log(M/2)$ to $E(Z)$. Reading the
-dyadic tree top-down from scale $K$ to scale $0$, each non-merging (surviving)
-cluster at scale $k$ has at most $C_1 M^2$ choices for its scale-$k$ sub-box,
-while each merge of $d \geqslant 2$ subclusters has at most $(C_1 M^2)^d$
-choices. Because $\sum (d - 1) = m - 1$, at most $2(m - 1)$ clusters participate
-in merges across all scales, and at least $K - m + 1$ scales experience no merge
-at all (each hosting at least $2$ surviving clusters, so $n_{\rm surv}(Z) \geqslant 2(K - m)_+$).
-Each surviving cluster contributes at most
+at least $c_{\rm core} E_{\rm min}$ to $E(Z)$, and every active cluster at scale
+$k$ that does not merge at scale $k$ possesses a defect-free buffer annulus of
+radii $[L_k, L_{k+1}/2]$ (pairwise disjoint across all scales and clusters): if
+it is Burgers-charged (and $C_6$-neutral), the annulus contributes at least
+$c_0 a^2\log(M/2)$ to $E(Z)$; if it is $C_6$-charged, Lemma~\ref{lem:thin-ring}
+gives at least $c_1 L_k^2 \geqslant c_0 a^2\log(M/2)$ (plus the extra Gaussian
+factor $e^{-c_1\beta L_{k_*}^2}$). Reading the dyadic tree top-down from scale
+$K$ to scale $0$, each surviving cluster at scale $k$ has at most $C_1 M^2$
+choices for its scale-$k$ sub-box, while each merge of $d \geqslant 2$
+subclusters has at most $(C_1 M^2)^d$ choices. Because $\sum(d - 1) = m - 1$,
+at most $2(m - 1)$ clusters participate in merges across all scales, and at
+least $K - m + 1$ scales experience no merge at all (each hosting at least $2$
+surviving clusters, so $n_{\rm surv}(Z) \geqslant 2(K - m)_+$). Each surviving
+cluster contributes at most
 $C_1 M^2 (M/2)^{-c_0 a^2\beta} \leqslant M^{2 - \frac12 c_0 a^2\beta}$, while
 the area weight $L_K^2 = r_0^2 M^{2K} = r_0^2 M^{2m} M^{2(K-m)}$ is absorbed by
 $M^{(4 - c_0 a^2\beta)(K - m)}$ for $c_0 a^2\beta > 8$. Summing the convergent
