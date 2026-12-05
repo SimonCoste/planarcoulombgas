@@ -246,6 +246,64 @@ noncomputable def jetEnvelope (k v n t : ℝ) (Q D : ℂ) : ℝ :=
   ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp k v t) * Real.sqrt (waveX k t) *
     Real.exp (-waveE k v t * n)
 
+lemma waveX_nonneg (k t : ℝ) : 0 ≤ waveX k t := by
+  unfold waveX
+  exact div_nonneg (by unfold minorantB; norm_num) (add_nonneg (sq_nonneg _) (sq_nonneg _))
+
+/-- The radicand of `d_{b,k,v}` is nonnegative when `B ≥ 2 k v`. -/
+lemma waveDamp_radicand_nonneg {k v : ℝ}
+    (hB : 2 * k * v ≤ (minorantB : ℝ)) (t : ℝ) :
+    0 ≤ v ^ 2 + ((minorantB : ℝ) - 2 * k * v) * waveX k t :=
+  add_nonneg (sq_nonneg _) (mul_nonneg (sub_nonneg.mpr hB) (waveX_nonneg _ _))
+
+lemma waveDamp_nonneg {k v : ℝ} (hB : 2 * k * v ≤ (minorantB : ℝ)) (t : ℝ) :
+    0 ≤ waveDamp k v t :=
+  mul_nonneg Real.pi_pos.le (Real.sqrt_nonneg _)
+
+/-- `d_{b,k,v}` decreases as `|t|` increases, once `B ≥ 2 k v`. -/
+theorem waveDamp_antitone {k v t₁ t₂ : ℝ} (hk : k ≠ 0)
+    (hB : 2 * k * v ≤ (minorantB : ℝ)) (h : |t₁| ≤ |t₂|) :
+    waveDamp k v t₂ ≤ waveDamp k v t₁ := by
+  unfold waveDamp
+  have hπ : 0 ≤ Real.pi := Real.pi_pos.le
+  have hX := waveX_antitone hk h
+  have hcoef : 0 ≤ (minorantB : ℝ) - 2 * k * v := sub_nonneg.mpr hB
+  have hrad : v ^ 2 + ((minorantB : ℝ) - 2 * k * v) * waveX k t₂ ≤
+      v ^ 2 + ((minorantB : ℝ) - 2 * k * v) * waveX k t₁ := by
+    simpa [add_comm] using
+      add_le_add_left (mul_le_mul_of_nonneg_left hX hcoef) (v ^ 2)
+  exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrad) hπ
+
+lemma waveDamp_hh_coef :
+    2 * (minorantH : ℝ) * minorantH ≤ (minorantB : ℝ) := by
+  unfold minorantH minorantB
+  norm_num
+
+lemma waveDamp_hH_coef :
+    2 * (minorantH : ℝ) * minorantHH ≤ (minorantB : ℝ) := by
+  unfold minorantH minorantHH minorantB
+  norm_num
+
+lemma waveDamp_Hh_coef :
+    2 * (minorantHH : ℝ) * minorantH ≤ (minorantB : ℝ) := by
+  unfold minorantH minorantHH minorantB
+  norm_num
+
+lemma waveDamp_HH_coef :
+    2 * (minorantHH : ℝ) * minorantHH ≤ (minorantB : ℝ) := by
+  unfold minorantHH minorantB
+  norm_num
+
+theorem waveDamp_Hh_le_zero {t : ℝ} (_ht0 : 0 ≤ t) :
+    waveDamp (minorantHH) (minorantH) t ≤ waveDamp (minorantHH) (minorantH) 0 :=
+  waveDamp_antitone (k := minorantHH) (by unfold minorantHH; norm_num) waveDamp_Hh_coef
+    (by simp [abs_zero])
+
+theorem waveDamp_HH_le_zero {t : ℝ} (_ht0 : 0 ≤ t) :
+    waveDamp (minorantHH) (minorantHH) t ≤ waveDamp (minorantHH) (minorantHH) 0 :=
+  waveDamp_antitone (k := minorantHH) (by unfold minorantHH; norm_num) waveDamp_HH_coef
+    (by simp [abs_zero])
+
 lemma waveE_pos_of_endpoint {k v t : ℝ} (hk : 0 < k) (ht0 : 0 ≤ t) (ht1 : t ≤ 5 / 6)
     (hend : 0 < k * waveX k (5 / 6) - v) : 0 < waveE k v t := by
   have h := wave_damping_lower (k := k) (v := v) (t := t) hk ht0 ht1

@@ -195,6 +195,11 @@ noncomputable def variationC (j : ℤ) : ℝ :=
 noncomputable def variationD (j : ℤ) : ℝ :=
   (2 * Real.pi / 18) * ∑ ℓ ∈ Finset.Icc j 15, ‖minorantPCoeff ℓ‖
 
+/-- Bracket `[g, W] = max_c ∑_j g_j W_{j,c}` against the two slot variations. -/
+noncomputable def spectralBracket (g : ℤ → ℝ) : ℝ :=
+  max (∑ j ∈ Finset.Icc (1 : ℤ) 15, g j * variationC j)
+    (∑ j ∈ Finset.Icc (1 : ℤ) 15, g j * variationD j)
+
 lemma foldWeight_norm_le (j : ℤ) : ‖foldWeight j‖ ≤ 2 := by
   unfold foldWeight
   split_ifs <;> simp
@@ -332,6 +337,41 @@ theorem columnCot_norm_le_variation {j : ℤ} (hj : j ∈ Finset.Icc 0 15) (n : 
     (by positivity : 0 ≤ 2 * (Real.pi / 36))
   refine hscale.trans (le_of_eq ?_)
   ring
+
+lemma variationC_nonneg (j : ℤ) : 0 ≤ variationC j := by
+  unfold variationC
+  refine mul_nonneg (by positivity) (Finset.sum_nonneg fun ℓ hℓ => ?_)
+  have hge : j ≤ ℓ := (Finset.mem_Icc.mp hℓ).1
+  have : 0 ≤ (ℓ - j : ℝ) := by exact_mod_cast Int.sub_nonneg_of_le hge
+  exact mul_nonneg (by linarith) (norm_nonneg _)
+
+lemma variationD_nonneg (j : ℤ) : 0 ≤ variationD j := by
+  unfold variationD
+  exact mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => norm_nonneg _)
+
+lemma spectralBracket_nonneg {g : ℤ → ℝ} (hg : ∀ j, 0 ≤ g j) :
+    0 ≤ spectralBracket g := by
+  unfold spectralBracket
+  refine le_max_iff.mpr (Or.inl ?_)
+  exact Finset.sum_nonneg fun j _ => mul_nonneg (hg j) (variationC_nonneg j)
+
+theorem spectralBracket_columnCsc {g : ℤ → ℝ} (hg : ∀ j, 0 ≤ g j) (n : ℝ) :
+    ∑ j ∈ Finset.Icc (1 : ℤ) 15, g j * ‖columnCsc j n‖ ≤ spectralBracket g := by
+  refine le_max_of_le_left ?_
+  refine Finset.sum_le_sum fun j hj => ?_
+  have hj0 : j ∈ Finset.Icc (0 : ℤ) 15 :=
+    Finset.mem_Icc.mpr ⟨le_trans (by norm_num : (0 : ℤ) ≤ 1) (Finset.mem_Icc.mp hj).1,
+      (Finset.mem_Icc.mp hj).2⟩
+  exact mul_le_mul_of_nonneg_left (columnCsc_norm_le_variation hj0 n) (hg j)
+
+theorem spectralBracket_columnCot {g : ℤ → ℝ} (hg : ∀ j, 0 ≤ g j) (n : ℝ) :
+    ∑ j ∈ Finset.Icc (1 : ℤ) 15, g j * ‖columnCot j n‖ ≤ spectralBracket g := by
+  refine le_max_of_le_right ?_
+  refine Finset.sum_le_sum fun j hj => ?_
+  have hj0 : j ∈ Finset.Icc (0 : ℤ) 15 :=
+    Finset.mem_Icc.mpr ⟨le_trans (by norm_num : (0 : ℤ) ≤ 1) (Finset.mem_Icc.mp hj).1,
+      (Finset.mem_Icc.mp hj).2⟩
+  exact mul_le_mul_of_nonneg_left (columnCot_norm_le_variation hj0 n) (hg j)
 
 lemma tailDensityC_norm_le (j : ℤ) (n t : ℝ) (ht : t ≤ minorantAtom j) :
     ‖tailDensityC j n t‖ ≤

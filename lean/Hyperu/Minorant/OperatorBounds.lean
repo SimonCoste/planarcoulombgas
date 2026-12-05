@@ -224,6 +224,34 @@ theorem wave_jet_le_envelope {k v t n : ℝ} (hk : 0 < k) (Q D : ℂ) (hQ : Q �
   rw [waveLambda_norm hk, wave_phase_curvature hk.ne'] at hjet
   simpa [jetEnvelope, mul_assoc, mul_left_comm, mul_comm] using hjet
 
+/-- Endpoint majorant of the jet envelope, keeping the curvature at `t`. -/
+theorem jetEnvelope_le_endpoint_damp {k v t n : ℝ} (hk : 0 < k) (ht0 : 0 ≤ t) (ht : t ≤ 5 / 6)
+    (hn : 1 ≤ n) (hkH : k = minorantH ∨ k = minorantHH)
+    (hB : 2 * k * v ≤ (minorantB : ℝ)) (Q D : ℂ) :
+    jetEnvelope k v n t Q D ≤
+      ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp k v t) *
+        (Real.sqrt (waveX k (5 / 6)) * Real.exp (-waveE k v (5 / 6) * n)) := by
+  unfold jetEnvelope
+  have hdamp := damping_factor_le_endpoint (k := k) (v := v) (t := t) (n := n)
+    hk ht0 ht hn hkH
+  have hpre : 0 ≤ ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp k v t) :=
+    mul_nonneg (inv_nonneg.mpr (norm_nonneg _))
+      (add_nonneg (add_nonneg (by norm_num) (norm_nonneg _)) (waveDamp_nonneg hB t))
+  have hmul := mul_le_mul_of_nonneg_left hdamp hpre
+  simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
+
+/-- On the own-side pair `(h,h)`, curvature is largest at the origin. -/
+theorem waveDamp_hh_le_zero {t : ℝ} (_ht0 : 0 ≤ t) :
+    waveDamp (minorantH) (minorantH) t ≤ waveDamp (minorantH) (minorantH) 0 :=
+  waveDamp_antitone (k := minorantH) (by unfold minorantH; norm_num) waveDamp_hh_coef
+    (by simp [abs_zero])
+
+/-- Same comparison for the mixed pair `(h,H)`. -/
+theorem waveDamp_hH_le_zero {t : ℝ} (_ht0 : 0 ≤ t) :
+    waveDamp (minorantH) (minorantHH) t ≤ waveDamp (minorantH) (minorantHH) 0 :=
+  waveDamp_antitone (k := minorantH) (by unfold minorantH; norm_num) waveDamp_hH_coef
+    (by simp [abs_zero])
+
 /-- A Fourier wave at any `t ∈ [0, 5/6]` is at most the endpoint envelope. -/
 theorem wave_jet_le_endpoint {k v t n : ℝ} (hk : 0 < k) (ht0 : 0 ≤ t) (ht : t ≤ 5 / 6)
     (hn : 1 ≤ n) (hkH : k = minorantH ∨ k = minorantHH) (Q D : ℂ) (hQ : Q ≠ 0) :
@@ -499,5 +527,64 @@ theorem coupling_CA_lt :
   refine lt_trans ownSide_factor_small ?_
   unfold schurBeta
   norm_num
+
+/-- Endpoint jet weight at a fixed curvature level. -/
+noncomputable def endpointJetWeight (k v n : ℝ) (Q D : ℂ) (d : ℝ) : ℝ :=
+  ‖Q‖⁻¹ * (1 + ‖D‖ + d) * Real.sqrt (waveX k (5 / 6)) *
+    Real.exp (-waveE k v (5 / 6) * n)
+
+/-- Own-side envelope dominated by the origin curvature and the endpoint damping. -/
+theorem jetEnvelope_hh_le_endpoint {t n : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ 5 / 6) (hn : 1 ≤ n)
+    (Q D : ℂ) :
+    jetEnvelope (minorantH) (minorantH) n t Q D ≤
+      endpointJetWeight (minorantH) (minorantH) n Q D
+        (waveDamp (minorantH) (minorantH) 0) := by
+  have h1 := jetEnvelope_le_endpoint_damp (k := minorantH) (v := minorantH)
+    (t := t) (n := n) (by unfold minorantH; norm_num) ht0 ht hn (Or.inl rfl)
+    waveDamp_hh_coef Q D
+  have hd := waveDamp_hh_le_zero ht0
+  have hscale : 0 ≤
+      Real.sqrt (waveX (minorantH) (5 / 6)) *
+        Real.exp (-waveE (minorantH) (minorantH) (5 / 6) * n) := by positivity
+  have h2 : ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp (minorantH) (minorantH) t) *
+      (Real.sqrt (waveX (minorantH) (5 / 6)) *
+        Real.exp (-waveE (minorantH) (minorantH) (5 / 6) * n)) ≤
+      endpointJetWeight (minorantH) (minorantH) n Q D
+        (waveDamp (minorantH) (minorantH) 0) := by
+    unfold endpointJetWeight
+    have hcoef : ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp (minorantH) (minorantH) t) ≤
+        ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp (minorantH) (minorantH) 0) := by
+      refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.mpr (norm_nonneg _))
+      linarith [hd]
+    refine (mul_le_mul_of_nonneg_right hcoef hscale).trans_eq ?_
+    ring
+  exact h1.trans h2
+
+/-- Mixed pair `(h,H)` with the same endpoint comparison. -/
+theorem jetEnvelope_hH_le_endpoint {t n : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ 5 / 6) (hn : 1 ≤ n)
+    (Q D : ℂ) :
+    jetEnvelope (minorantH) (minorantHH) n t Q D ≤
+      endpointJetWeight (minorantH) (minorantHH) n Q D
+        (waveDamp (minorantH) (minorantHH) 0) := by
+  have h1 := jetEnvelope_le_endpoint_damp (k := minorantH) (v := minorantHH)
+    (t := t) (n := n) (by unfold minorantH; norm_num) ht0 ht hn (Or.inl rfl)
+    waveDamp_hH_coef Q D
+  have hd := waveDamp_hH_le_zero ht0
+  have hscale : 0 ≤
+      Real.sqrt (waveX (minorantH) (5 / 6)) *
+        Real.exp (-waveE (minorantH) (minorantHH) (5 / 6) * n) := by positivity
+  have h2 : ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp (minorantH) (minorantHH) t) *
+      (Real.sqrt (waveX (minorantH) (5 / 6)) *
+        Real.exp (-waveE (minorantH) (minorantHH) (5 / 6) * n)) ≤
+      endpointJetWeight (minorantH) (minorantHH) n Q D
+        (waveDamp (minorantH) (minorantHH) 0) := by
+    unfold endpointJetWeight
+    have hcoef : ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp (minorantH) (minorantHH) t) ≤
+        ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp (minorantH) (minorantHH) 0) := by
+      refine mul_le_mul_of_nonneg_left ?_ (inv_nonneg.mpr (norm_nonneg _))
+      linarith [hd]
+    refine (mul_le_mul_of_nonneg_right hcoef hscale).trans_eq ?_
+    ring
+  exact h1.trans h2
 
 end Hyperu.Minorant

@@ -43,4 +43,22 @@ theorem finiteRow_from_spectralResolvent (h : SpectralResolventRowBridge)
     ∀ i, finiteJetsToVec certifiedComparator₁ i = spectralSlotLo 1 1 (a1Matrix.take (interiorRow i + 1)) :=
   fun i => by rw [certifiedComparator₁_row, h.a1 i]
 
+/-- If the spectral-slot assembly matches the matrix rows and equals the folded
+masses, the finite-row bridge follows. -/
+theorem MatrixRowSpectralBridge.of_spectralResolvent
+    (h : SpectralResolventRowBridge)
+    (hmass1 : ∀ i : Fin 20,
+      spectralSlotLo 1 1 (a1Matrix.take (interiorRow i + 1)) = columnMassInterpDirection i)
+    (hmass2 : ∀ i : Fin 20,
+      spectralSlotLo 1 1 (a2Matrix.take (interiorRow i + 1)) = columnMassInterpDirection i) :
+    MatrixRowSpectralBridge where
+  a1 := fun i => (h.a1 i).trans (hmass1 i)
+  a2 := fun i => (h.a2 i).trans (hmass2 i)
+
+theorem columnMassInterpDirection_eq_re (i : Fin 20) :
+    columnMassInterpDirection i =
+      if jetSlopeAt i then (columnCot (1 : ℤ) (jetNodeAt i)).re
+      else (columnCsc (1 : ℤ) (jetNodeAt i)).re := by
+  simp [columnMassInterpDirection, columnMassContribution]
+
 end Hyperu.Minorant

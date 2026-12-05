@@ -32,6 +32,13 @@ namespace Enclosure
 def holds (I : Enclosure) (x : ℝ) : Prop :=
   (I.lo : ℝ) / scale ≤ x ∧ x ≤ (I.hi : ℝ) / scale
 
+theorem holds_eq_of_lo_eq_hi {I : Enclosure} (h : I.lo = I.hi) {x : ℝ}
+    (hx : I.holds x) : x = (I.lo : ℝ) / scale := by
+  rcases hx with ⟨hle, hge⟩
+  rw [← h] at hge
+  exact le_antisymm hge hle
+
+
 lemma floor_div_le {n q : ℤ} (hq : 0 < q) : ((n / q : ℤ) : ℝ) ≤ (n : ℝ) / q := by
   have hid : n % q + q * (n / q) = n := Int.emod_add_mul_ediv n q
   have hnn : 0 ≤ n % q := Int.emod_nonneg n hq.ne'

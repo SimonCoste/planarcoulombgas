@@ -92,4 +92,22 @@ theorem finiteRowMassIdentification_of_bridge (h : MatrixRowSpectralBridge)
   interior_a1 := fun i => by rw [certifiedComparator₁_row, h.a1 i]
   interior_a2 := fun i => by rw [certifiedComparator₂_row, h.a2 i]
 
+
+
+/-- Reduce the row bridge to the single interpolation-direction entries. -/
+theorem MatrixRowSpectralBridge.of_encEntries
+    (h1 : ∀ i : Fin 20, encEntry a1Matrix (interiorRow i) 1 = columnMassInterpDirection i)
+    (h2 : ∀ i : Fin 20, encEntry a2Matrix (interiorRow i) 1 = columnMassInterpDirection i) :
+    MatrixRowSpectralBridge where
+  a1 := fun i => (matrixRowAgainstE_eq_enc a1Matrix (interiorRow i)).trans (h1 i)
+  a2 := fun i => (matrixRowAgainstE_eq_enc a2Matrix (interiorRow i)).trans (h2 i)
+
+theorem matrixRowAgainstE_a1 (i : Fin 20) :
+    matrixRowAgainstE a1Matrix (interiorRow i) = encEntry a1Matrix (interiorRow i) 1 :=
+  matrixRowAgainstE_eq_enc _ _
+
+theorem matrixRowAgainstE_a2 (i : Fin 20) :
+    matrixRowAgainstE a2Matrix (interiorRow i) = encEntry a2Matrix (interiorRow i) 1 :=
+  matrixRowAgainstE_eq_enc _ _
+
 end Hyperu.Minorant

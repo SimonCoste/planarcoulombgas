@@ -781,6 +781,13 @@ theorem minorantWNorm_lt : minorantWNorm < 119 := by
   unfold minorantWNorm
   exact max_lt variationC_sum_lt variationD_sum_lt
 
+/-- Constant weight `1` recovers the total variation majorant. -/
+theorem spectralBracket_one_lt :
+    spectralBracket (fun _ => (1 : ℝ)) < 119 := by
+  unfold spectralBracket
+  simp only [one_mul]
+  exact max_lt variationC_sum_lt variationD_sum_lt
+
 open scoped intervalIntegral
 
 /-- Uniformly in the tail node, the cosine density has total variation less than 119. -/

@@ -49,6 +49,9 @@ import Hyperu.Minorant.LemCert
 import Hyperu.Minorant.OmittedForcing
 import Hyperu.Minorant.BlockAssembly
 import Hyperu.Minorant.TailCoupling
+import Hyperu.Minorant.PsiBounds
+import Hyperu.Minorant.PsiBracket
+import Hyperu.Minorant.ProfileInterface
 import Hyperu.Minorant.FiniteColumnTargets
 import Hyperu.Minorant.FiniteColumnMasses
 import Hyperu.Minorant.CertFoldTight
@@ -57,3 +60,15 @@ import Hyperu.Minorant.ResolventRowTarget
 import Hyperu.Minorant.JetIdentification
 import Hyperu.Minorant.SpectralColumnJet
 import Hyperu.Minorant.Theorem
+import Hyperu.Minorant.FourierCoupling
+import Hyperu.Minorant.DensityBracket
+import Hyperu.Minorant.OwnSideMap
+import Hyperu.Minorant.OwnSideOperator
+import Hyperu.Minorant.RowWidthBounds
+import Hyperu.Minorant.OppositeSideOperator
+import Hyperu.Minorant.IdentificationPack
+import Hyperu.Minorant.EnvelopeDischarge
+import Hyperu.Minorant.CellPolynomialDischarge
+import Hyperu.Minorant.ColumnMassSoundness
+import Hyperu.Minorant.FourierOperators
+import Hyperu.Minorant.ProfileDischarge

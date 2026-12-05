@@ -128,4 +128,44 @@ theorem psi_fW_lt : (psiFW.hi : ℝ) / scale < (335 : ℝ) := by
   rw [div_lt_iff₀ hs]
   exact_mod_cast h
 
+private theorem jet_ok_parts :
+    psiFW.hi < 335 * scale ∧
+      psiTM.hi * (10 ^ 15 : ℤ) < 7 * scale ∧
+      psiTW.hi * (10 ^ 9 : ℤ) < 23 * scale ∧
+      psiTV.hi * (10 ^ 9 : ℤ) < 127 * scale ∧
+      repBound.hi * (10 ^ 11 : ℤ) < 25 * scale := by
+  have h := jet_ok
+  simpa only [jetOk, decide_eq_true_iff] using h
+
+theorem psi_TM_hi_lt : psiTM.hi * (10 ^ 15 : ℤ) < 7 * scale := jet_ok_parts.2.1
+theorem psi_TW_hi_lt : psiTW.hi * (10 ^ 9 : ℤ) < 23 * scale := jet_ok_parts.2.2.1
+theorem psi_TV_hi_lt : psiTV.hi * (10 ^ 9 : ℤ) < 127 * scale := jet_ok_parts.2.2.2.1
+theorem repBound_hi_lt : repBound.hi * (10 ^ 11 : ℤ) < 25 * scale := jet_ok_parts.2.2.2.2
+
+private lemma scale_pos_real : (0 : ℝ) < scale := by exact_mod_cast scale_pos
+
+theorem psi_TM_lt : (psiTM.hi : ℝ) / scale < (7 : ℝ) / 10 ^ 15 := by
+  have hcast : (psiTM.hi : ℝ) * (10 ^ 15 : ℝ) < 7 * scale := by exact_mod_cast psi_TM_hi_lt
+  have hs := scale_pos_real
+  rw [div_lt_div_iff₀ hs (by positivity : (0 : ℝ) < 10 ^ 15)]
+  linarith
+
+theorem psi_TW_lt : (psiTW.hi : ℝ) / scale < (23 : ℝ) / 10 ^ 9 := by
+  have hcast : (psiTW.hi : ℝ) * (10 ^ 9 : ℝ) < 23 * scale := by exact_mod_cast psi_TW_hi_lt
+  have hs := scale_pos_real
+  rw [div_lt_div_iff₀ hs (by positivity : (0 : ℝ) < 10 ^ 9)]
+  linarith
+
+theorem psi_TV_lt : (psiTV.hi : ℝ) / scale < (127 : ℝ) / 10 ^ 9 := by
+  have hcast : (psiTV.hi : ℝ) * (10 ^ 9 : ℝ) < 127 * scale := by exact_mod_cast psi_TV_hi_lt
+  have hs := scale_pos_real
+  rw [div_lt_div_iff₀ hs (by positivity : (0 : ℝ) < 10 ^ 9)]
+  linarith
+
+theorem repBound_lt : (repBound.hi : ℝ) / scale < (25 : ℝ) / 10 ^ 11 := by
+  have hcast : (repBound.hi : ℝ) * (10 ^ 11 : ℝ) < 25 * scale := by exact_mod_cast repBound_hi_lt
+  have hs := scale_pos_real
+  rw [div_lt_div_iff₀ hs (by positivity : (0 : ℝ) < 10 ^ 11)]
+  linarith
+
 end Hyperu.Minorant
