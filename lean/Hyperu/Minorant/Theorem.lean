@@ -1,0 +1,65 @@
+import Hyperu.Minorant.AccuracyBudget
+import Hyperu.Minorant.Assembly
+import Hyperu.Minorant.Interpolation
+
+/-!
+# Assembly of the sharp planar Gaussian minorant
+
+This is the final normalization step of Appendix C. The remaining analytic input
+is existence of coefficient lists with the stated interpolation and sign bounds.
+-/
+
+namespace Hyperu.Minorant
+
+/-- Normalize the actual infinite Fourier pair after the regional estimates
+have supplied its global signs. -/
+noncomputable def minorantOfLarge {α : ℝ} (hα : 1 ≤ α) (p : CoefficientPair)
+    (hj : MatchesJets p (minorantZ α hα)) (he : RegionEstimates p (minorantZ α hα)) :
+    MinorantAt α :=
+  Assembly.minorantOfLarge hα p hj (fun _ hs => j1_le_gz hj he hs) (fun _ hs => j2_nonneg hj he hs)
+
+/-- Reciprocal-temperature reduction of the remaining coefficient existence
+statement. It is not an unconditional existence theorem. -/
+theorem gaussian_minorant_of_profiles
+    (h : ∀ (α : ℝ) (hα : 1 ≤ α), ∃ p : CoefficientPair,
+      MatchesJets p (minorantZ α hα) ∧ RegionEstimates p (minorantZ α hα))
+    {α : ℝ} (hα : 0 < α) : Nonempty (MinorantAt α) := by
+  apply minorant_reduction _ hα
+  intro β hβ
+  obtain ⟨p,hj,he⟩ := h β hβ
+  exact ⟨minorantOfLarge hβ p hj he⟩
+
+/-- Interface between the numerical/spectral estimates and the finished
+interpolation, sign and normalization steps. It asks for no minorant, global
+signs or solution of the node equations. The last field is uniform over the
+finite and tail errors allowed by the Schur estimates. -/
+structure LargeBlockInput {α : ℝ} (hα : 1 ≤ α) where
+  plus : JetBlocks
+  minus : JetBlocks
+  a₁ : FiniteJets
+  a₂ : FiniteJets
+  hplus : plus.Bounds true
+  hminus : minus.Bounds false
+  jets : ∀ v w, MatchesJets (restoreNodes a₁ a₂ v w) (minorantZ α hα) ↔
+    plus.Equations v ∧ minus.Equations w
+  accuracy : ∀ v w : FiniteJets × TailJets,
+    (∀ ε : ℝ, |ε| = 1 →
+      ‖(1/2 : ℝ) • (v.1 + ε • w.1)‖ < 1 / 10^5 ∧
+      ‖(1/2 : ℝ) • (v.2 + ε • w.2)‖ < 3 / 10^9) →
+    ProfileAccuracy hα (restoreNodes a₁ a₂ v w)
+
+theorem LargeBlockInput.exists_profiles {α : ℝ} {hα : 1 ≤ α} (d : LargeBlockInput hα) :
+    ∃ p : CoefficientPair, MatchesJets p (minorantZ α hα) ∧ RegionEstimates p (minorantZ α hα) := by
+  obtain ⟨⟨v,w⟩,hj,_⟩ := prop_infinite_of_jet_equations _ _ _ _ _ d.hplus d.hminus d.jets
+  obtain ⟨hv,hw⟩ := (d.jets v w).mp hj
+  exact ⟨_,hj,(d.accuracy v w (prop_infinite_errors _ _ d.hplus d.hminus hv hw)).regionEstimates⟩
+
+/-- Conditional only on the identification and estimates for the concrete
+Fourier columns. In particular all fourteen finite comparison rows, the tail
+comparison and the reciprocal-temperature reduction are discharged here. -/
+theorem gaussian_minorant_of_block_inputs
+    (d : ∀ (β : ℝ) (hβ : 1 ≤ β), Nonempty (LargeBlockInput hβ))
+    {α : ℝ} (hα : 0 < α) : Nonempty (MinorantAt α) :=
+  gaussian_minorant_of_profiles (fun β hβ => (d β hβ).elim LargeBlockInput.exists_profiles) hα
+
+end Hyperu.Minorant

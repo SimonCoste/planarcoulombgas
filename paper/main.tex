@@ -2452,25 +2452,28 @@ finite-volume fluctuations, global thermodynamics, and crystallization.
 \section{Spectral transfer from one smooth statistic}\label{app:spectral}
 
 
-In this appendix, we extract some facts on the spectral statistics of stationary point processes. The presentation is inspired by \cite{LRsurvey} or my own, old, unfinished survey \cite{simon}. Let $X$ be a stationary point process $X$ with finite local second moments; write $S$ for its covariance spectral measure. The Fourier representation of the covariance of the linear statistic $X(f) = \sum_{x\in X}f(x)$ for a Schwartz function $f$ is
-\begin{equation}\label{eq:spectralrep}
- \Var(X(f))=\int |\widehat f(k)|^2\,dS(k),\qquad
- \widehat f(k)=\int e^{-ik\cdot x}f(x)\,dx .
+
+Let $X$ be a stationary point process with finite local second moments, with linear statistics $X(f) = \sum_{x \in X}f(x)$. For any Schwartz functions $f,g$, we note $f \circledast g(x) = \int f(u)g(x+u)du$ the ``tilted convolution'' and we recall our Fourier convention $\hat{f}(k) = \int f(x)e^{-i k\cdot x}dx$. If $\lambda>0$ is the intensity of $X$, then 
+\begin{equation}\label{eq:tilted-convolution}
+  \Var(X(f)) = \lambda \int f\circledast f(x) C(dx)
 \end{equation}
-This is known as Bochner's theorem. Two facts will be used in Section \ref{sec:variational} and Appendix \ref{app:palm}.
+where $C = \delta_0 + \lambda (D - 1)$ is the correlation measure. The (tempered) measure $D-1$ is often called the \emph{total correlation function}. Let $S$ be its Fourier transform. Then, by duality, 
+\begin{equation}\label{eq:spectralrep}
+  \Var(X(f)) = \lambda \int |\hat{f}(k)|^2 dS(k),
+\end{equation}
+and $S$ is a positive measure (Bochner's theorem). 
+These facts are well known in the theory of point processes. You can refer to the excellent survey \cite{LRsurvey} on the topic, or to my own, old, unfinished work \cite{simon}. From now on we suppose that $\lambda=1$. We will use that for any real even Schwartz function $f$, 
+\begin{equation}\label{eq:palm-cov}
+  f(0)+D(f)-\int f=\int\widehat f(k)\,dS(k).
+ \end{equation}
+ \begin{proof}
+  Apply \eqref{eq:tilted-convolution} and \eqref{eq:spectralrep} to some $h$; then \eqref{eq:palm-cov} holds for $f  = h \circledast h$, since we have $\hat{f} = |\hat{h}|^2$. Polarization and convolution with a smooth approximate identity give the formula for general real even $f$. 
+ \end{proof}
+
+Two extra facts will be used in Section \ref{sec:variational} and Appendix \ref{app:palm}.
 First, $S$ has uniformly bounded mass on unit balls. Indeed, for a nonnegative smooth bump $\varphi$ of positive integral, applying
 \eqref{eq:spectralrep} to $e^{iz\cdot x}\varphi(x)$ bounds $\int|\widehat\varphi(k-z)|^2\,dS(k)$ by $\E[X(\varphi)^2]$, uniformly
-in $z$. Since $|\widehat\varphi|$ is bounded below near zero, a finite
-cover gives the claim. Second, at unit intensity the same covariance in
-displacement coordinates is $\delta_0+D-dx$. In particular, for real even Schwartz $f$,
-\begin{equation}\label{eq:palm-cov}
- f(0)+D(f)-\int f=\int\widehat f(k)\,dS(k).
-\end{equation}
-Indeed, for $f=h*\widetilde h$, $\widetilde h(x)=\overline{h(-x)}$,
-Campbell's formula and \eqref{eq:spectralrep} give the two expressions for
-$\Var(X(h))$. Polarization and convolution with a smooth approximate identity
-give the formula for general real even $f$. The pair measure is also bounded
-on translates of $Q=[0,1)^2$, by Cauchy--Schwarz and
+in $z$. Since $|\widehat\varphi|$ is bounded below near zero, a finite cover gives the claim. The pair measure is also bounded on translates of $Q=[0,1)^2$, by Cauchy--Schwarz and
 $D(z+Q)\leqslant\E[X(Q)X(z+Q+Q)]$.
 
 \begin{theorem}[Transfer from one smooth statistic]\label{thm:spectral}
