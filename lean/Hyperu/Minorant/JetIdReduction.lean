@@ -1,4 +1,5 @@
 import Hyperu.Minorant.FourierOperators
+import Hyperu.Minorant.TrueFourierB
 import Hyperu.Minorant.JetIdentification
 import Hyperu.Minorant.ExactPair
 
@@ -16,16 +17,17 @@ namespace Hyperu.Minorant
 /-- Matrix form of the Fourier Schur equations at one sign. -/
 def fourierMatrixEquations (plus : Bool) (u : FiniteJets) (w : TailJets) : Prop :=
   jetMatrix (certifiedShiftedMatrix plus) u =
-      omittedFiniteForcing + (fourierCoupling plus).B w ∧
-    w = omittedTailForcing + (fourierCoupling plus).C u + (fourierCoupling plus).D w
+      ((fourierCoupling plus).toJetBlocks plus).r +
+        ((fourierCoupling plus).toJetBlocks plus).B w ∧
+    w = ((fourierCoupling plus).toJetBlocks plus).s +
+      ((fourierCoupling plus).toJetBlocks plus).C u +
+        ((fourierCoupling plus).toJetBlocks plus).D w
 
 theorem fourierEquations_iff_matrix (plus : Bool) (u : FiniteJets) (w : TailJets) :
     fourierEquations plus ⟨u, w⟩ ↔ fourierMatrixEquations plus u w := by
   have hL : ((fourierCoupling plus).toJetBlocks plus).L = certifiedResolventLM plus := rfl
-  simpa [fourierEquations, fourierMatrixEquations, OwnSideEnvelopeCoupling.toJetBlocks,
-    OwnSideEnvelopeCoupling.toSigned, jetBlocksOfCoupling, SignedTailCoupling.of_ownSide_and_psi,
-    fourierCoupling] using
-    (jetBlock_equations_iff_matrix plus ((fourierCoupling plus).toJetBlocks plus) u w hL)
+  simpa [fourierEquations, fourierMatrixEquations] using
+    jetBlock_equations_iff_matrix plus ((fourierCoupling plus).toJetBlocks plus) u w hL
 
 theorem FourierJetIdentification.of_matrix {α : ℝ} {hα : 1 ≤ α}
     (h :
@@ -35,27 +37,23 @@ theorem FourierJetIdentification.of_matrix {α : ℝ} {hα : 1 ≤ α}
           (fourierMatrixEquations true v.1 v.2 ∧
             fourierMatrixEquations false w.1 w.2)) :
     FourierJetIdentification α hα where
-  jets := fun v w => by
-    constructor
-    · intro hj
-      have ⟨h1, h2⟩ := (h v w).mp hj
-      exact ⟨(fourierEquations_iff_matrix true v.1 v.2).mpr h1,
-        (fourierEquations_iff_matrix false w.1 w.2).mpr h2⟩
-    · intro ⟨hv, hw⟩
-      exact (h v w).mpr ⟨(fourierEquations_iff_matrix true v.1 v.2).mp hv,
-        (fourierEquations_iff_matrix false w.1 w.2).mp hw⟩
+  jets := fun v w =>
+    (h v w).trans
+      ⟨fun ⟨h1, h2⟩ => ⟨(fourierEquations_iff_matrix true v.1 v.2).mpr h1,
+          (fourierEquations_iff_matrix false w.1 w.2).mpr h2⟩,
+        fun ⟨hv, hw⟩ => ⟨(fourierEquations_iff_matrix true v.1 v.2).mp hv,
+          (fourierEquations_iff_matrix false w.1 w.2).mp hw⟩⟩
 
-/-- Unfolded Fourier equations using the concrete operators. -/
+/-- Unfolded Fourier equations via the JetBlocks API. -/
 theorem fourierEquations_explicit (plus : Bool) (v : FiniteJets × TailJets) :
     fourierEquations plus v ↔
-      v.1 = certifiedResolventLM plus
-          (omittedFiniteForcing + fourierOppositeB v.2) ∧
-        v.2 = omittedTailForcing + ownSideOperator v.1 + fourierOppositeD v.2 := by
-  constructor <;> intro h <;>
-    simpa [fourierEquations, OwnSideEnvelopeCoupling.toJetBlocks,
-      OwnSideEnvelopeCoupling.toSigned, jetBlocksOfCoupling, JetBlocks.Equations,
-      SignedTailCoupling.of_ownSide_and_psi, fourierCoupling,
-      fourierOppositeB, fourierOppositeD] using h
+      v.1 = ((fourierCoupling plus).toJetBlocks plus).L
+          (((fourierCoupling plus).toJetBlocks plus).r +
+            ((fourierCoupling plus).toJetBlocks plus).B v.2) ∧
+        v.2 = ((fourierCoupling plus).toJetBlocks plus).s +
+          ((fourierCoupling plus).toJetBlocks plus).C v.1 +
+            ((fourierCoupling plus).toJetBlocks plus).D v.2 :=
+  Iff.rfl
 
 /-- Pair form of the Fourier identification. -/
 theorem FourierJetIdentification.of_explicit {α : ℝ} {hα : 1 ≤ α}
@@ -63,12 +61,18 @@ theorem FourierJetIdentification.of_explicit {α : ℝ} {hα : 1 ≤ α}
       ∀ v w,
         MatchesJets (restoreNodes certifiedComparator₁ certifiedComparator₂ v w)
             (minorantZ α hα) ↔
-          (v.1 = certifiedResolventLM true
-              (omittedFiniteForcing + fourierOppositeB v.2) ∧
-            v.2 = omittedTailForcing + ownSideOperator v.1 + fourierOppositeD v.2) ∧
-          (w.1 = certifiedResolventLM false
-              (omittedFiniteForcing + fourierOppositeB w.2) ∧
-            w.2 = omittedTailForcing + ownSideOperator w.1 + fourierOppositeD w.2)) :
+          (v.1 = ((fourierCoupling true).toJetBlocks true).L
+              (((fourierCoupling true).toJetBlocks true).r +
+                ((fourierCoupling true).toJetBlocks true).B v.2) ∧
+            v.2 = ((fourierCoupling true).toJetBlocks true).s +
+              ((fourierCoupling true).toJetBlocks true).C v.1 +
+                ((fourierCoupling true).toJetBlocks true).D v.2) ∧
+          (w.1 = ((fourierCoupling false).toJetBlocks false).L
+              (((fourierCoupling false).toJetBlocks false).r +
+                ((fourierCoupling false).toJetBlocks false).B w.2) ∧
+            w.2 = ((fourierCoupling false).toJetBlocks false).s +
+              ((fourierCoupling false).toJetBlocks false).C w.1 +
+                ((fourierCoupling false).toJetBlocks false).D w.2)) :
     FourierJetIdentification α hα where
   jets := fun v w => by
     simpa [fourierEquations_explicit] using h v w
@@ -95,18 +99,17 @@ theorem restore_residuals_eq (v w : FiniteJets × TailJets) :
     (restoreNodes_tail_average _ _ _ _).1,
     (restoreNodes_tail_average _ _ _ _).2⟩
 
-/-- Candidate matrix elements of the true opposite-side finite map. Closing
-`FourierColumnRealization` means promoting these entries to a continuous linear
-map under the Ψ envelope and proving `MatchesJets ↔` the resulting Schur
-system. -/
+/-- Candidate matrix elements of the true opposite-side finite map. The CLM
+`trueFourierOppositeB` (in `FourierBCLM`) realises the columns with norm
+`≤ uniformBGainMax`. Closing `FourierColumnRealization` means comparing that
+gain to the Ψ envelope and proving `MatchesJets ↔` the resulting Schur system.
+-/
 structure FourierColumnRealization : Prop where
-  /-- Absolute convergence of each Fourier B-column. -/
-  B_summable :
-    ∀ dst : minorantNodes × Bool,
-      Summable fun src : minorantTail × Bool => |fourierBEntry src dst|
-  /-- Column ℓ¹ masses sit under the certified Ψ finite envelope. -/
-  B_mass_le :
-    (∑ dst : minorantNodes × Bool, fourierBColumnMass (oppositeSideAnchor)) ≤
-      (psiFW.hi : ℝ) / scale
+  /-- Weighted absolute convergence of each Fourier B-row against ℓ¹ jets. -/
+  B_weighted_summable :
+    ∀ dst : minorantNodes × Bool, ∀ w : TailJets,
+      Summable fun src : minorantTail × Bool => |fourierBEntry src dst * w src|
+  /-- Uniform column gain sits under the certified Ψ finite envelope. -/
+  B_gain_le : uniformBGainMax ≤ (psiFW.hi : ℝ) / scale
 
 end Hyperu.Minorant

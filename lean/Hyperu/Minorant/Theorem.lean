@@ -125,7 +125,12 @@ theorem gaussian_minorant_of_spectral_data
 
 /-- Public name for Theorem~\ref{thm:minorant} at $\alpha \geqslant 1$ after
 reduction. Unconditionality is exactly existence of `LargeBlockInput` at every
-$\beta \geqslant 1$. -/
+$\beta \geqslant 1$. Preferred discharge paths:
+* `gaussian_minorant_of_density` (`TrueFourierId`): `DensityColumnJetBound` +
+  `PsiFinite_le_psiFW`, true-Fourier identification, and
+  `ProfileResidualStability`;
+* `gaussian_minorant_of_bridges`: discrete `uniformBGainMax ≤ psiFW/scale`
+  (strictly harder, since that gain still carries the `j = 0` atom). -/
 theorem gaussian_minorant
     (largeBlockInput : ∀ (β : ℝ) (hβ : 1 ≤ β), Nonempty (LargeBlockInput hβ))
     {α : ℝ} (hα : 0 < α) : Nonempty (MinorantAt α) :=

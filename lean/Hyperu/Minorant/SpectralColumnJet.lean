@@ -9,29 +9,39 @@ import Hyperu.Minorant.Profiles
 with the picked matrices `jetMatrix (certifiedShiftedMatrix _)`. What remains is the
 analytic identification of the concrete folded Fourier columns with those operators.
 
-## Status toward Theorem C.1 (~98%)
+## Status toward Theorem C.1
 
 * Discrete masses ≤ slot variations, and the spectral bracket against `W` (done).
 * Continuous densities ≤ the same bracket (done in `DensityBracket`).
 * Certified Ψ envelopes `< schurB`, `< schurDelta`, own-side `< schurBeta` (done).
-* Any operators under those envelopes form a valid Schur pack (`PsiBounds`,
-  `FourierCoupling`, `OwnSideMap`).
-* Profile accuracy reduces to cell envelopes + exterior budgets (`ProfileInterface`).
 * Own-side operator `ownSideOperator` with `‖C‖ ≤ ownSideGain` (done).
-* Opposite-side envelope operators `oppositeSideOperatorB` / `D` under
-  `psiFW` / `psiTW`, packaged as `envelopeCoupling` /
-  `certifiedBlockPack_envelope` (done).
-* Row widths `< 10⁻⁸`, enclosure bridge API, ℓ¹ / Schur-ball transfer (done).
-* Envelope equations unfolded; uniqueness and `LargeBlockInput.of_envelope` (done).
-* Vanishing-residual profile accuracy = comparator accuracy; Schur solutions
-  obey `schurResidualBound`; pack assembly `of_parts` (done in `EnvelopeDischarge`).
+* Fourier entry formulas `fourierBEntry` / `columnCscJetRe` / `columnCotJetRe`
+  (done); true continuous map `trueFourierOppositeB` with
+  `‖·‖ ≤ uniformBGainMax` (done in `FourierBCLM`); Ψ-majorant pack still used
+  pending `uniformBGainMax ≤ psiFW/scale`.
+* `J1_decomp` / `J2_decomp`, weighted finite nodal jets, and
+  `MatchesJets` finite residuals (done in `J1FiniteHalf` / `J2FiniteHalf` /
+  `JetNodalBridge` / `FourierIdBridge`).
+* Profile ball API + half-budget Lipschitz reduction
+  (`ProfileDischarge` / `ProfileLipschitz`).
+* Jet ID reductions: matrix form, explicit equations, signed recovery
+  (`JetIdReduction`); true-Fourier identification interface
+  (`TrueFourierJetIdentification` / `gaussian_minorant_of_true_fourier`).
 
-Still open (≈2%):
-* Discharge `MatrixRowEnclosureBridge` (holds of folded masses in interior entries).
-* Prove `EnvelopeFourierIdentification` (Fourier jets ↔ envelope Schur equations).
-* Ordinary jet proximity / exceptional cell / exterior curvature for the
-  comparator, and `ProfileResidualLipschitz` transfer. Ordinary
-  `CellPolynomials` are discharged (`CellPolynomialDischarge`).
+Still open:
+* `PsiFinite_le_psiFW` / `DensityColumnJetBound` (jetRow / `jetEnvSum`
+  soundness; continuous-density column ID). Slot variations and
+  `encMax` upper bounds are in `JetEnvSoundness`; `densityBGain = PsiFinite`
+  and density admissibility scaffolding in `FourierIdBridge`.
+  Prefer density gain (`W_0 = 0`) over discrete `uniformBGainMax`.
+* `TrueFourierJetIdentification` — `MatchesJets ↔ trueFourierEquations`
+  (algebraic restore residuals in `RestoreJetEq`; Fourier column ID open).
+* `ComparatorJetNearTaylor` / exceptional / exterior /
+  `ProfileResidualLipschitz` (`ComparatorProximity`); note
+  `ComparatorTaylorHalf` (`trem ≤ nodeBudget/2`) fails numerically — use
+  the full-budget `of_envelopes` / `of_comparator_near_taylor` path.
+* Unconditional `gaussian_minorant` (via `gaussian_minorant_of_bridges`
+  or density-admissible true-Fourier assembly once the bullets close).
 -/
 
 namespace Hyperu.Minorant
