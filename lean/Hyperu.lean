@@ -6,6 +6,7 @@ import Hyperu.Minorant.Ansatz
 import Hyperu.Minorant.Spectral
 import Hyperu.Minorant.FourierP
 import Hyperu.Minorant.Waves
+import Hyperu.Minorant.WaveProfile
 import Hyperu.Minorant.Tail
 import Hyperu.Minorant.Columns
 import Hyperu.Minorant.OwnSide
@@ -32,6 +33,7 @@ import Hyperu.Minorant.CertQD
 import Hyperu.Minorant.CertR
 import Hyperu.Minorant.ResolventBound
 import Hyperu.Minorant.Interpolation
+import Hyperu.Minorant.OperatorBounds
 import Hyperu.Minorant.WaveColumns
 import Hyperu.Minorant.CertJet
 import Hyperu.Minorant.CertOmitted
@@ -44,4 +46,14 @@ import Hyperu.Minorant.AnsatzUI
 import Hyperu.Minorant.SignsGlobal
 import Hyperu.Minorant.Profiles
 import Hyperu.Minorant.LemCert
+import Hyperu.Minorant.OmittedForcing
+import Hyperu.Minorant.BlockAssembly
+import Hyperu.Minorant.TailCoupling
+import Hyperu.Minorant.FiniteColumnTargets
+import Hyperu.Minorant.FiniteColumnMasses
+import Hyperu.Minorant.CertFoldTight
+import Hyperu.Minorant.CertColumnSoundness
+import Hyperu.Minorant.ResolventRowTarget
+import Hyperu.Minorant.JetIdentification
+import Hyperu.Minorant.SpectralColumnJet
 import Hyperu.Minorant.Theorem

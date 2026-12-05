@@ -40,7 +40,7 @@ urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
 \numberwithin{equation}{section}
 
 \begin{document}
-\title[La M\'enagerie du Coulomb]{La Ménagerie du Gas de Coulomb}
+\title[The planar Coulomb gas]{The Planar Coulomb Gas}
 \author{Simon Coste}
 \address{Laboratoire de Probabilit\'es, Statistique et Mod\'elisation,
 Universit\'e Paris Cit\'e, Paris, France}
@@ -2467,7 +2467,7 @@ These facts are well known in the theory of point processes. You can refer to th
   f(0)+D(f)-\int f=\int\widehat f(k)\,dS(k).
  \end{equation}
  \begin{proof}
-  Apply \eqref{eq:tilted-convolution} and \eqref{eq:spectralrep} to some $h$; then \eqref{eq:palm-cov} holds for $f  = h \circledast h$, since we have $\hat{f} = |\hat{h}|^2$. Polarization and convolution with a smooth approximate identity give the formula for general real even $f$. 
+  Apply \eqref{eq:tilted-convolution} and \eqref{eq:spectralrep} to some $h$; then \eqref{eq:palm-cov} holds for $f  = h \circledast h$, since $\hat{f} = |\hat{h}|^2$. Polarization and convolution with an approximation of identity give the formula for general real even $f$. 
  \end{proof}
 
 Two extra facts will be used in Section \ref{sec:variational} and Appendix \ref{app:palm}.
@@ -3246,6 +3246,12 @@ Finally, on a Polish space, regularity gives continuous approximations to
 each bounded test in $L^1(P+Q)$ with the same uniform bound. Both terms
 in \eqref{eq:dv-entropy} converge along these approximations.
 \end{proof}
+
+
+
+\noindent\textbf{(H) Bessel asymptotics}For $r>0$, the Fourier transform of $\mathbf{1}_{B(0,r)}$ is given by the formula
+$$\widehat{\mathbf{1}_{B(0,r)}}(k) = \frac{2\pi r}{|k|}J_1(r|k|)$$
+where $J_1$ is the Bessel function of the first kind of order 1, known to have $J_1(t) \sim 1/2t$ when $t$ is large, hence for $k$ large $|\widehat{\mathbf{1}_{B(0,r)}}(k)| \sim 2\pi/|k|^2$.
 
 \noindent\hrulefill
 

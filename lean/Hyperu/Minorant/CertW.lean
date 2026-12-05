@@ -781,4 +781,80 @@ theorem minorantWNorm_lt : minorantWNorm < 119 := by
   unfold minorantWNorm
   exact max_lt variationC_sum_lt variationD_sum_lt
 
+open scoped intervalIntegral
+
+/-- Uniformly in the tail node, the cosine density has total variation less than 119. -/
+theorem tailDensityC_total_lt (n : ℝ) :
+    ∑ j ∈ Icc (1 : ℤ) 15,
+        ∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j n t‖ < 119 := by
+  refine lt_of_le_of_lt ?_ variationC_sum_lt
+  refine sum_le_sum ?_
+  intro j _
+  exact tailDensityC_variation j n
+
+/-- Uniformly in the tail node, the cotangent density has total variation less than 119. -/
+theorem tailDensityD_total_lt (n : ℝ) :
+    ∑ j ∈ Icc (1 : ℤ) 15,
+        ∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j n t‖ < 119 := by
+  refine lt_of_le_of_lt ?_ variationD_sum_lt
+  refine sum_le_sum ?_
+  intro j _
+  exact tailDensityD_variation j n
+
+/-- Uniformly in the node, the discrete cosine masses sum to less than 119. -/
+theorem columnCsc_sum_lt (n : ℝ) :
+    ∑ j ∈ Icc (1 : ℤ) 15, ‖columnCsc j n‖ < 119 := by
+  refine lt_of_le_of_lt ?_ variationC_sum_lt
+  refine sum_le_sum ?_
+  intro j hj
+  have hj0 : j ∈ Finset.Icc (0 : ℤ) 15 := by
+    exact Finset.mem_Icc.mpr ⟨le_trans (by norm_num : (0 : ℤ) ≤ 1) (Finset.mem_Icc.mp hj).1,
+      (Finset.mem_Icc.mp hj).2⟩
+  exact columnCsc_norm_le_variation hj0 n
+
+/-- Uniformly in the node, the discrete cotangent masses sum to less than 119. -/
+theorem columnCot_sum_lt (n : ℝ) :
+    ∑ j ∈ Icc (1 : ℤ) 15, ‖columnCot j n‖ < 119 := by
+  refine lt_of_le_of_lt ?_ variationD_sum_lt
+  refine sum_le_sum ?_
+  intro j hj
+  have hj0 : j ∈ Finset.Icc (0 : ℤ) 15 := by
+    exact Finset.mem_Icc.mpr ⟨le_trans (by norm_num : (0 : ℤ) ≤ 1) (Finset.mem_Icc.mp hj).1,
+      (Finset.mem_Icc.mp hj).2⟩
+  exact columnCot_norm_le_variation hj0 n
+
+private lemma sum_range_Icc_zero_fifteen (f : ℤ → ℝ) :
+    ∑ j ∈ Finset.range 16, f (j : ℤ) = ∑ j ∈ Finset.Icc (0 : ℤ) 15, f j := by
+  refine Finset.sum_bij (fun j _ => (j : ℤ)) ?_ ?_ ?_ ?_
+  · intro j hj
+    exact Finset.mem_Icc.mpr ⟨Nat.cast_nonneg _, by
+      exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)⟩
+  · intro a _ b _ h
+    exact_mod_cast h
+  · intro j hj
+    refine ⟨j.toNat, ?_, ?_⟩
+    · have hj0 : 0 ≤ j := (Finset.mem_Icc.mp hj).1
+      have hj15 : j ≤ 15 := (Finset.mem_Icc.mp hj).2
+      have : j.toNat ≤ 15 := by
+        have := Int.toNat_le_toNat hj15
+        simpa [Int.toNat_of_nonneg (by norm_num : (0 : ℤ) ≤ 15)] using this
+      exact Finset.mem_range.mpr (Nat.lt_succ_of_le this)
+    · exact Int.toNat_of_nonneg (Finset.mem_Icc.mp hj).1
+  · intro j _
+    rfl
+
+/-- All sixteen discrete cosine atoms, including the origin, sit under the slot variations. -/
+theorem columnCsc_sum_range_le (n : ℝ) :
+    ∑ j ∈ Finset.range 16, ‖columnCsc (j : ℤ) n‖ ≤
+      ∑ j ∈ Finset.Icc (0 : ℤ) 15, variationC j := by
+  rw [sum_range_Icc_zero_fifteen fun j => ‖columnCsc j n‖]
+  refine Finset.sum_le_sum fun j hj => columnCsc_norm_le_variation hj n
+
+/-- All sixteen discrete cotangent atoms sit under the slot variations. -/
+theorem columnCot_sum_range_le (n : ℝ) :
+    ∑ j ∈ Finset.range 16, ‖columnCot (j : ℤ) n‖ ≤
+      ∑ j ∈ Finset.Icc (0 : ℤ) 15, variationD j := by
+  rw [sum_range_Icc_zero_fifteen fun j => ‖columnCot j n‖]
+  refine Finset.sum_le_sum fun j hj => columnCot_norm_le_variation hj n
+
 end Hyperu.Minorant

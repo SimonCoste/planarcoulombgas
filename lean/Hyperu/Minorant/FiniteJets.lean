@@ -137,4 +137,32 @@ theorem finiteProfile_jet_copy (p : NodeList) (m : minorantNodes) (k : ℤ) :
     simpa only [Function.comp_apply, sub_add_cancel] using per (x-k*36)
   · ring
 
+/-- Multiplication by `exp(-π v s)` shifts the slope by `-π v` times the value. -/
+theorem damped_hasDerivAt {f : ℝ → ℝ} {s₀ f' v : ℝ} (hf : HasDerivAt f f' s₀) :
+    HasDerivAt (fun s => Real.exp (-(Real.pi * v) * s) * f s)
+      (Real.exp (-(Real.pi * v) * s₀) * (f' - Real.pi * v * f s₀)) s₀ := by
+  have hlin : HasDerivAt (fun t : ℝ => -(Real.pi * v) * t) (-(Real.pi * v)) s₀ := by
+    simpa [id] using (hasDerivAt_id s₀).const_mul (-(Real.pi * v))
+  have hexp := (Real.hasDerivAt_exp (-(Real.pi * v) * s₀)).comp s₀ hlin
+  exact (hexp.mul hf).congr_deriv (by simp [Function.comp_apply]; ring)
+
+/-- A damped local column has jet `e^{-π v n} Q_n (c, d + (D_n - π v) c)`. -/
+theorem finiteProfileColumn_damped_jet {n : ℕ} (hn : n ∈ shellResidues) (c d v : ℝ) :
+    HasDerivAt (fun s => Real.exp (-(Real.pi * v) * s) * finiteProfileColumn n c d s)
+      (Real.exp (-(Real.pi * v) * (n : ℝ)) * minorantQN n *
+        (d + (minorantDN n - Real.pi * v) * c)) n := by
+  have h := damped_hasDerivAt (finiteProfileColumn_jet hn c d) (v := v)
+  rw [finiteProfileColumn_value hn c d] at h
+  exact h.congr_deriv (by ring)
+
+/-- The damped finite profile keeps only the central column, shifted by `-π v`. -/
+theorem finiteProfile_damped_jet (p : NodeList) (m : minorantNodes) (v : ℝ) :
+    HasDerivAt (fun s => Real.exp (-(Real.pi * v) * s) * finiteProfile p s)
+      (Real.exp (-(Real.pi * v) * (m : ℝ)) * minorantQN m *
+        (p.d m + (minorantDN m - Real.pi * v) * p.c m)) m := by
+  have h := finiteProfile_jet p m
+  have hd := damped_hasDerivAt h.2 (v := v)
+  rw [h.1] at hd
+  exact hd.congr_deriv (by ring)
+
 end Hyperu.Minorant

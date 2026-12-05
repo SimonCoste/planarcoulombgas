@@ -15,41 +15,46 @@ noncomputable def finiteJetOrder : Fin 20 ≃ minorantNodes × Bool :=
   finProdFinEquiv.symm.trans
     ((minorantNodes.orderIsoOfFin minorantNodes_card).toEquiv.prodCongr finTwoEquiv)
 
-private noncomputable def unpack (v : J) (i : Fin 20) := v (finiteJetOrder i)
+noncomputable def finiteJetsToVec (v : J) (i : Fin 20) := v (finiteJetOrder i)
 
-private noncomputable def pack (v : Fin 20 → ℝ) : J :=
+noncomputable def finiteJetsOfVec (v : Fin 20 → ℝ) : J :=
   ⟨fun i => v (finiteJetOrder.symm i), Memℓp.all _⟩
 
-private lemma unpack_pack (v : Fin 20 → ℝ) : unpack (pack v) = v := by
+theorem finiteJets_vec_roundtrip (v : Fin 20 → ℝ) : finiteJetsToVec (finiteJetsOfVec v) = v := by
   funext i
   change v (finiteJetOrder.symm (finiteJetOrder i)) = v i
   rw [Equiv.symm_apply_apply]
 
-private lemma pack_unpack (v : J) : pack (unpack v) = v := by
+theorem finiteJets_roundtrip (v : J) : finiteJetsOfVec (finiteJetsToVec v) = v := by
   apply lp.ext
   funext i
   change v (finiteJetOrder (finiteJetOrder.symm i)) = v i
   rw [Equiv.apply_symm_apply]
 
-private lemma finiteJetNorm (v : J) : ‖v‖ = ∑ i, |unpack v i| := by
+private lemma finiteJetNorm (v : J) : ‖v‖ = ∑ i, |finiteJetsToVec v i| := by
   rw [lp.norm_eq_tsum_rpow (by norm_num : 0 < (1:ENNReal).toReal)]
-  simpa [tsum_fintype, Real.norm_eq_abs, unpack] using
+  simpa [tsum_fintype, Real.norm_eq_abs, finiteJetsToVec, one_div_one] using
     (finiteJetOrder.sum_comp (fun j => |v j|)).symm
 
+theorem norm_finiteJetsOfVec (v : Fin 20 → ℝ) :
+    ‖finiteJetsOfVec v‖ = ∑ i, |v i| := by
+  rw [← finiteJets_roundtrip (finiteJetsOfVec v), finiteJetNorm]
+  simp [finiteJets_vec_roundtrip]
+
 private noncomputable def jetMatrixLinear (A : Mat) : J →ₗ[ℝ] J where
-  toFun x := pack (A *ᵥ unpack x)
+  toFun x := finiteJetsOfVec (A *ᵥ finiteJetsToVec x)
   map_add' x y := by
-    have h : unpack (x+y) = unpack x + unpack y := rfl
+    have h : finiteJetsToVec (x+y) = finiteJetsToVec x + finiteJetsToVec y := rfl
     rw [h, Matrix.mulVec_add]; rfl
   map_smul' r x := by
-    have h : unpack (r • x) = r • unpack x := rfl
+    have h : finiteJetsToVec (r • x) = r • finiteJetsToVec x := rfl
     rw [h, Matrix.mulVec_smul]; rfl
 
 private lemma jetMatrix_bound (A : Mat) (v : J) :
     ‖jetMatrixLinear A v‖ ≤ colSumNorm A * ‖v‖ := by
   rw [finiteJetNorm, finiteJetNorm]
-  change ∑ i, |unpack (pack (A *ᵥ unpack v)) i| ≤ _
-  rw [unpack_pack]
+  change ∑ i, |finiteJetsToVec (finiteJetsOfVec (A *ᵥ finiteJetsToVec v)) i| ≤ _
+  rw [finiteJets_vec_roundtrip]
   exact colSumNorm_mulVec A _
 
 noncomputable def jetMatrix (A : Mat) : J →L[ℝ] J :=
@@ -60,13 +65,14 @@ theorem jetMatrix_norm_le (A : Mat) : ‖jetMatrix A‖ ≤ colSumNorm A :=
 
 theorem jetMatrix_mul (A B : Mat) : jetMatrix (A*B) = (jetMatrix A).comp (jetMatrix B) := by
   ext1 v
-  change pack ((A*B) *ᵥ unpack v) = pack (A *ᵥ unpack (pack (B *ᵥ unpack v)))
-  rw [unpack_pack, Matrix.mulVec_mulVec]
+  change finiteJetsOfVec ((A*B) *ᵥ finiteJetsToVec v) =
+      finiteJetsOfVec (A *ᵥ finiteJetsToVec (finiteJetsOfVec (B *ᵥ finiteJetsToVec v)))
+  rw [finiteJets_vec_roundtrip, Matrix.mulVec_mulVec]
 
 theorem jetMatrix_one : jetMatrix 1 = 1 := by
   ext1 v
-  change pack ((1:Mat) *ᵥ unpack v) = v
-  rw [Matrix.one_mulVec, pack_unpack]
+  change finiteJetsOfVec ((1:Mat) *ᵥ finiteJetsToVec v) = v
+  rw [Matrix.one_mulVec, finiteJets_roundtrip]
 
 private lemma jet_inverse_of_matrix {A : Mat} {N : ℝ}
     (h : ∃ B, A*B = 1 ∧ B*A = 1 ∧ colSumNorm B < N) :

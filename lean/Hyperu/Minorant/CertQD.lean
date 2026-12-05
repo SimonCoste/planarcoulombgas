@@ -26,6 +26,10 @@ theorem tightReady : ∀ m ∈ tightAngles,
     0 ≤ (quarterAngle m 30 8).lo ∧ (quarterAngle m 30 8).hi * 4 ≤ scale := by
   native_decide
 
+set_option maxHeartbeats 0 in
+theorem tightAngles_pos : ∀ m ∈ tightAngles, 0 < m := by
+  native_decide
+
 def pairDirectT (m : ℕ) (hm : m ∈ tightAngles) : CEnclosure × CEnclosure :=
   let sc := sinCosPi36 m 30 8 8 (tightReady m hm).1
   (⟨sc.cosEnc, sc.sinEnc.neg⟩, ⟨sc.cosEnc, sc.sinEnc⟩)

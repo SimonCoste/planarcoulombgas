@@ -199,6 +199,53 @@ theorem fourier_wave_damped {k v t : ℝ} (hk : 0 < k) (ξ : Plane) :
 /-- Damping `E_{b,k,v}(t) = π (k X_k(t) - v)`. -/
 noncomputable def waveE (k v t : ℝ) : ℝ := Real.pi * (k * waveX k t - v)
 
+/-- Curvature factor `d_{b,k,v}(t) = π √(v² + (B - 2 k v) X_k(t))`. -/
+noncomputable def waveDamp (k v t : ℝ) : ℝ :=
+  Real.pi * Real.sqrt (v ^ 2 + ((minorantB : ℝ) - 2 * k * v) * waveX k t)
+
+/-- `|i π ζ_{k,v}(t)| = d_{b,k,v}(t)`. -/
+theorem wave_phase_curvature {k : ℝ} (hk : k ≠ 0) (v t : ℝ) :
+    ‖Complex.I * Real.pi * waveZeta k v t‖ = waveDamp k v t := by
+  set X : ℝ := waveX k t
+  have hζre : (waveZeta k v t).re = -t * X := by
+    simp [waveZeta, X]
+  have hζim : (waveZeta k v t).im = k * X - v := by
+    simp [waveZeta, X]
+  have hmul : Complex.I * Real.pi * waveZeta k v t =
+      (-(Real.pi * (waveZeta k v t).im) : ℂ) + Complex.I * (Real.pi * (waveZeta k v t).re) := by
+    apply Complex.ext <;> simp [mul_re, mul_im, Complex.I_re, Complex.I_im] <;> ring
+  rw [hmul, Complex.norm_def]
+  have hsq :
+      Complex.normSq
+          ((-(Real.pi * (waveZeta k v t).im) : ℂ) + Complex.I * (Real.pi * (waveZeta k v t).re)) =
+        Real.pi ^ 2 * ((waveZeta k v t).im ^ 2 + (waveZeta k v t).re ^ 2) := by
+    simp [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im,
+      Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re,
+      Complex.ofReal_im]
+    ring
+  rw [hsq, hζre, hζim]
+  have hden : k ^ 2 + t ^ 2 ≠ 0 := by
+    exact ne_of_gt (lt_of_lt_of_le (sq_pos_of_ne_zero hk) (by linarith [sq_nonneg t]))
+  have hXB : (k ^ 2 + t ^ 2) * X = (minorantB : ℝ) := by
+    unfold X waveX
+    field_simp [hden]
+  have hiden : (k * X - v) ^ 2 + (-t * X) ^ 2 =
+      v ^ 2 + ((minorantB : ℝ) - 2 * k * v) * X := by
+    calc
+      (k * X - v) ^ 2 + (-t * X) ^ 2
+          = v ^ 2 + (k ^ 2 + t ^ 2) * X ^ 2 - 2 * k * v * X := by ring
+      _ = v ^ 2 + ((k ^ 2 + t ^ 2) * X) * X - 2 * k * v * X := by ring
+      _ = v ^ 2 + (minorantB : ℝ) * X - 2 * k * v * X := by rw [hXB]
+      _ = v ^ 2 + ((minorantB : ℝ) - 2 * k * v) * X := by ring
+  have hπ : 0 ≤ Real.pi := Real.pi_pos.le
+  rw [hiden, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hπ]
+  rfl
+
+/-- Jet envelope `ψ_{k,v,n}(t)`. -/
+noncomputable def jetEnvelope (k v n t : ℝ) (Q D : ℂ) : ℝ :=
+  ‖Q‖⁻¹ * (1 + ‖D‖ + waveDamp k v t) * Real.sqrt (waveX k t) *
+    Real.exp (-waveE k v t * n)
+
 lemma waveE_pos_of_endpoint {k v t : ℝ} (hk : 0 < k) (ht0 : 0 ≤ t) (ht1 : t ≤ 5 / 6)
     (hend : 0 < k * waveX k (5 / 6) - v) : 0 < waveE k v t := by
   have h := wave_damping_lower (k := k) (v := v) (t := t) hk ht0 ht1

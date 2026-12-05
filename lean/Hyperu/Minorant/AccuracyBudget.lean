@@ -74,6 +74,16 @@ theorem far_budget_lt : exteriorBudget 4 < 0.000081 := by
   norm_num [lower,lLim,cLim,tLim,scale,ofInt,ofRat,exteriorBudget] at hl hc hw ⊢
   linarith
 
+theorem defect_middle_of_budget {f : ℝ → ℝ} {t : ℝ}
+    (ht : -2 * exteriorBudget 3 ≤ iteratedDeriv 2 f t) :
+    -2 * 0.0138 ≤ iteratedDeriv 2 f t := by
+  linarith [middle_budget_lt, ht]
+
+theorem defect_far_of_budget {f : ℝ → ℝ} {t : ℝ}
+    (ht : -2 * exteriorBudget 4 ≤ iteratedDeriv 2 f t) :
+    -2 * 0.000081 ≤ iteratedDeriv 2 f t := by
+  linarith [far_budget_lt, ht]
+
 end Hyperu.Minorant.SignCertificate
 
 namespace Hyperu.Minorant
@@ -105,5 +115,31 @@ theorem ProfileAccuracy.of_envelopes {α : ℝ} {hα : 1 ≤ α} {p : Coefficien
     obtain ⟨h₁,h₂⟩ := exterior 4 (by decide) 23
       (by norm_num [threshold,sPts,holds,ofInt,scale]) t ht
     constructor <;> linarith only [h₁,h₂,far_budget_lt]
+
+/-- Profile accuracy from the cell envelopes and the two exterior curvature budgets. -/
+theorem ProfileAccuracy.of_region_curvature {α : ℝ} {hα : 1 ≤ α} {p : CoefficientPair}
+    (finite : ∀ (m : ℕ) Y, (m,Y) ∈ cells → ∀ y, Y.holds y → ∀ t ∈ Icc 0 1, y*t ≠ 0 →
+      ∃ T₁ T₂ q₁ q₂, CellPolynomials (gaussianParameters hα) (minorantZ α hα) m Y t T₁ T₂ ∧
+        |jetQuot (J1 p) m (m+y*t) - q₁| ≤ nodeBudget (cellStep m Y) ∧
+        |jetQuot (J2 p) m (m+y*t) - q₂| ≤ nodeBudget (cellStep m Y) ∧
+        |q₁-T₁| ≤ upper (trem m Y) ∧ |q₂-T₂| ≤ upper (trem m Y))
+    (middle : ∀ t ∈ Icc 14.5 23,
+      -2 * exteriorBudget 3 ≤ iteratedDeriv 2 (lowerDefect p (minorantZ α hα)) t ∧
+      -2 * exteriorBudget 3 ≤ iteratedDeriv 2 (upperDefect p) t)
+    (far : ∀ t ∈ Ici 23,
+      -2 * exteriorBudget 4 ≤ iteratedDeriv 2 (lowerDefect p (minorantZ α hα)) t ∧
+      -2 * exteriorBudget 4 ≤ iteratedDeriv 2 (upperDefect p) t) : ProfileAccuracy hα p := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro m Y hrow y hy t ht hv
+    obtain ⟨T₁,T₂,q₁,q₂,hp,h₁,h₂,h₃,h₄⟩ := finite m Y hrow y hy t ht hv
+    have h := (cell_budget_lt hrow).le
+    exact ⟨_,_,hp,(abs_sub_le _ q₁ _).trans ((add_le_add h₁ h₃).trans h),
+      (abs_sub_le _ q₂ _).trans ((add_le_add h₂ h₄).trans h)⟩
+  · intro t ht
+    obtain ⟨h₁,h₂⟩ := middle t ht
+    exact ⟨defect_middle_of_budget h₁, defect_middle_of_budget h₂⟩
+  · intro t ht
+    obtain ⟨h₁,h₂⟩ := far t ht
+    exact ⟨defect_far_of_budget h₁, defect_far_of_budget h₂⟩
 
 end Hyperu.Minorant

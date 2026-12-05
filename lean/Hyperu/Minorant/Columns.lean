@@ -195,6 +195,144 @@ noncomputable def variationC (j : ℤ) : ℝ :=
 noncomputable def variationD (j : ℤ) : ℝ :=
   (2 * Real.pi / 18) * ∑ ℓ ∈ Finset.Icc j 15, ‖minorantPCoeff ℓ‖
 
+lemma foldWeight_norm_le (j : ℤ) : ‖foldWeight j‖ ≤ 2 := by
+  unfold foldWeight
+  split_ifs <;> simp
+
+lemma columnPhase_norm (ℓ j : ℤ) (n : ℝ) : ‖columnPhase ℓ j n‖ = 1 := by
+  unfold columnPhase
+  have harg : I * Real.pi * ((ℓ - j : ℤ) : ℝ) / 18 * n =
+      I * ((Real.pi * ((ℓ - j : ℤ) : ℝ) / 18 * n : ℝ) : ℂ) := by
+    push_cast
+    ring
+  rw [harg]
+  exact norm_phase _
+
+/-- Discrete cosine masses sit under the continuous slot variation. -/
+theorem columnCsc_norm_le_variation {j : ℤ} (hj : j ∈ Finset.Icc 0 15) (n : ℝ) :
+    ‖columnCsc j n‖ ≤ variationC j := by
+  unfold columnCsc variationC
+  have hsum : ‖∑ ℓ ∈ Finset.Icc (j + 1) 15,
+      ((ℓ - j : ℤ) : ℂ) * minorantPCoeff ℓ * columnPhase ℓ j n‖ ≤
+      ∑ ℓ ∈ Finset.Icc (j + 1) 15, ((ℓ - j : ℝ) * ‖minorantPCoeff ℓ‖) := by
+    refine (norm_sum_le _ _).trans ?_
+    refine Finset.sum_le_sum ?_
+    intro ℓ hℓ
+    have hge : j ≤ ℓ := le_trans (Int.le_add_of_nonneg_right (by norm_num))
+      (Finset.mem_Icc.mp hℓ).1
+    have hpos : 0 ≤ (ℓ - j : ℝ) := by exact_mod_cast Int.sub_nonneg_of_le hge
+    have hcast : ‖((ℓ - j : ℤ) : ℂ)‖ = (ℓ - j : ℝ) := by
+      have : ((ℓ - j : ℤ) : ℂ) = ((ℓ - j : ℝ) : ℂ) := by push_cast; rfl
+      rw [this, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hpos]
+    rw [norm_mul, norm_mul, columnPhase_norm, mul_one, hcast]
+  have hκ : ‖(minorantKappa : ℂ) ^ 2‖ = (Real.pi / 36) ^ 2 := by
+    rw [norm_pow, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (by unfold minorantKappa; positivity)]
+    unfold minorantKappa
+    rfl
+  have hpre :
+      ‖foldWeight j * (minorantKappa : ℂ) ^ 2 *
+          (-4 * ∑ ℓ ∈ Finset.Icc (j + 1) 15,
+            ((ℓ - j : ℤ) : ℂ) * minorantPCoeff ℓ * columnPhase ℓ j n)‖ ≤
+        2 * (Real.pi / 36) ^ 2 *
+          (4 * ∑ ℓ ∈ Finset.Icc (j + 1) 15, ((ℓ - j : ℝ) * ‖minorantPCoeff ℓ‖)) := by
+    rw [norm_mul, norm_mul, norm_mul]
+    have h4 : ‖(-4 : ℂ)‖ = (4 : ℝ) := by norm_num
+    rw [h4]
+    refine mul_le_mul (mul_le_mul (foldWeight_norm_le j) (le_of_eq hκ)
+        (norm_nonneg _) (by positivity))
+      (mul_le_mul_of_nonneg_left hsum (by positivity)) (by positivity) (by positivity)
+  have hrewrite :
+      2 * (Real.pi / 36) ^ 2 *
+          (4 * ∑ ℓ ∈ Finset.Icc (j + 1) 15, ((ℓ - j : ℝ) * ‖minorantPCoeff ℓ‖)) =
+        2 * (Real.pi / 18) ^ 2 *
+          ∑ ℓ ∈ Finset.Icc (j + 1) 15, ((ℓ - j : ℝ) * ‖minorantPCoeff ℓ‖) := by
+    ring
+  have hterms : ∑ ℓ ∈ Finset.Icc (j + 1) 15, ((ℓ - j : ℝ) * ‖minorantPCoeff ℓ‖) ≤
+      ∑ ℓ ∈ Finset.Icc j 15, (((ℓ - j : ℝ) + 1 / 2) * ‖minorantPCoeff ℓ‖) := by
+    have hpoint : ∀ ℓ ∈ Finset.Icc (j + 1) 15,
+        (ℓ - j : ℝ) * ‖minorantPCoeff ℓ‖ ≤
+          ((ℓ - j : ℝ) + 1 / 2) * ‖minorantPCoeff ℓ‖ := by
+      intro ℓ _
+      exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
+    have hsub : Finset.Icc (j + 1) 15 ⊆ Finset.Icc j 15 := by
+      intro ℓ hℓ
+      exact Finset.mem_Icc.mpr ⟨le_trans (Int.le_add_of_nonneg_right (by norm_num))
+        (Finset.mem_Icc.mp hℓ).1, (Finset.mem_Icc.mp hℓ).2⟩
+    refine (Finset.sum_le_sum hpoint).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg hsub ?_)
+    intro ℓ hℓ _
+    have hge : j ≤ ℓ := (Finset.mem_Icc.mp hℓ).1
+    have : 0 ≤ (ℓ - j : ℝ) := by exact_mod_cast Int.sub_nonneg_of_le hge
+    exact mul_nonneg (by linarith) (norm_nonneg _)
+  refine hpre.trans ?_
+  rw [hrewrite]
+  exact mul_le_mul_of_nonneg_left hterms (by positivity)
+
+/-- Discrete cotangent masses sit under the continuous slot variation. -/
+theorem columnCot_norm_le_variation {j : ℤ} (hj : j ∈ Finset.Icc 0 15) (n : ℝ) :
+    ‖columnCot j n‖ ≤ variationD j := by
+  unfold columnCot variationD
+  have hj15 : j ≤ 15 := (Finset.mem_Icc.mp hj).2
+  have htail : ‖∑ ℓ ∈ Finset.Icc (j + 1) 15, minorantPCoeff ℓ * columnPhase ℓ j n‖ ≤
+      ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ := by
+    refine (norm_sum_le _ _).trans ?_
+    refine Finset.sum_le_sum fun ℓ _ => ?_
+    rw [norm_mul, columnPhase_norm, mul_one]
+  have hparen : ‖minorantPCoeff j + 2 * ∑ ℓ ∈ Finset.Icc (j + 1) 15,
+        minorantPCoeff ℓ * columnPhase ℓ j n‖ ≤
+      ‖minorantPCoeff j‖ + 2 * ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ := by
+    refine (norm_add_le _ _).trans ?_
+    have h2 : ‖(2 : ℂ) * ∑ ℓ ∈ Finset.Icc (j + 1) 15,
+        minorantPCoeff ℓ * columnPhase ℓ j n‖ ≤
+        2 * ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ := by
+      rw [norm_mul]
+      have h2n : ‖(2 : ℂ)‖ = (2 : ℝ) := by norm_num
+      rw [h2n]
+      exact mul_le_mul_of_nonneg_left htail (by norm_num)
+    simpa [add_comm] using add_le_add_left h2 ‖minorantPCoeff j‖
+  have hκ : ‖(minorantKappa : ℂ)‖ = Real.pi / 36 := by
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by unfold minorantKappa; positivity)]
+    unfold minorantKappa
+    rfl
+  have hpre :
+      ‖foldWeight j * (minorantKappa : ℂ) *
+          (I * (minorantPCoeff j + 2 * ∑ ℓ ∈ Finset.Icc (j + 1) 15,
+            minorantPCoeff ℓ * columnPhase ℓ j n))‖ ≤
+        2 * (Real.pi / 36) *
+          (‖minorantPCoeff j‖ + 2 * ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖) := by
+    rw [norm_mul, norm_mul, norm_mul, norm_I, one_mul]
+    refine mul_le_mul (mul_le_mul (foldWeight_norm_le j) (le_of_eq hκ)
+        (norm_nonneg _) (by positivity)) hparen (by positivity) (by positivity)
+  have hsplit : ∑ ℓ ∈ Finset.Icc j 15, ‖minorantPCoeff ℓ‖ =
+      ‖minorantPCoeff j‖ + ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ := by
+    have hdisj : j ∉ Finset.Icc (j + 1) 15 := by
+      simp [Finset.mem_Icc]
+    have hinsert : Finset.Icc j 15 = insert j (Finset.Icc (j + 1) 15) := by
+      ext ℓ
+      simp only [Finset.mem_insert, Finset.mem_Icc]
+      constructor
+      · intro ⟨h1, h2⟩
+        rcases eq_or_lt_of_le h1 with h | h
+        · exact Or.inl h.symm
+        · exact Or.inr ⟨Int.add_one_le_of_lt h, h2⟩
+      · rintro (rfl | ⟨h1, h2⟩)
+        · exact ⟨le_rfl, hj15⟩
+        · exact ⟨le_trans (Int.le_add_of_nonneg_right (by norm_num)) h1, h2⟩
+    rw [hinsert, Finset.sum_insert hdisj]
+  have hterms : ‖minorantPCoeff j‖ + 2 * ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ ≤
+      2 * ∑ ℓ ∈ Finset.Icc j 15, ‖minorantPCoeff ℓ‖ := by
+    rw [hsplit]
+    have htail' : ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ ≤
+        ‖minorantPCoeff j‖ + ∑ ℓ ∈ Finset.Icc (j + 1) 15, ‖minorantPCoeff ℓ‖ := by
+      linarith [norm_nonneg (minorantPCoeff j)]
+    linarith
+  refine hpre.trans ?_
+  have hscale := mul_le_mul_of_nonneg_left hterms
+    (by positivity : 0 ≤ 2 * (Real.pi / 36))
+  refine hscale.trans (le_of_eq ?_)
+  ring
+
 lemma tailDensityC_norm_le (j : ℤ) (n t : ℝ) (ht : t ≤ minorantAtom j) :
     ‖tailDensityC j n t‖ ≤
       2 * Real.pi ^ 2 * ∑ ℓ ∈ Finset.Icc j 15,
