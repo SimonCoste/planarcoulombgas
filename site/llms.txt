@@ -15,6 +15,7 @@ Crystallization notes: Simon Coste, "Finite-Temperature Crystallization for the 
 - [The planar Coulomb gas](https://coulombgas-794b31.gitlab.io/): the project and the survey. Results covered: local laws, hyperuniformity, number rigidity, Gaussian free field fluctuations, the free-energy expansion, the Leblé–Serfaty principle, and crystallization on the triangular lattice at zero temperature.
 - [Crystallization](https://coulombgas-794b31.gitlab.io/crystallization.html): progress toward the crystallization conjecture in two dimensions.
 - [Simulation](https://coulombgas-794b31.gitlab.io/simulation.html): a 256-point Langevin simulation of the gas, with a temperature slider.
+- [Lean formalization](https://coulombgas-794b31.gitlab.io/lean.html): location and audit of the unconditional Lean 4 formalization of Theorem C.1.
 
 ## Documents
 

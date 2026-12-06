@@ -5,7 +5,7 @@ pages:
   image: busybox
   script:
     - mkdir -p public
-    - cp site/index.html site/simulation.html site/crystallization.html site/style.css site/robots.txt site/sitemap.xml site/llms.txt public/
+    - cp site/index.html site/simulation.html site/crystallization.html site/lean.html site/style.css site/robots.txt site/sitemap.xml site/llms.txt public/
     - cp site/crystallization.pdf public/crystallization.pdf
     - cp paper/main.pdf public/main.pdf
     - cp paper/arithmetic_certificate.pdf public/arithmetic_certificate.pdf

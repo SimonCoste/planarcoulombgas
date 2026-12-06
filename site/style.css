@@ -79,6 +79,11 @@ li {
   margin: 0.15rem 0;
 }
 
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+
 a {
   color: var(--link);
   text-decoration-thickness: 1px;

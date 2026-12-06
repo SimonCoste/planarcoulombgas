@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean formalization — Simon Coste</title>
+  <meta name="description" content="Where to find the Lean 4 formalization of Theorem C.1 (sharp planar Gaussian minorants) and how it has been audited.">
+  <meta name="author" content="Simon Coste">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://coulombgas-794b31.gitlab.io/lean.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The planar Coulomb gas">
+  <meta property="og:title" content="Lean formalization — Simon Coste">
+  <meta property="og:description" content="Lean 4 formalization and audit of Theorem C.1 for the planar Coulomb gas, by Simon Coste.">
+  <meta property="og:url" content="https://coulombgas-794b31.gitlab.io/lean.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lean formalization — Simon Coste">
+  <meta name="twitter:description" content="Lean 4 formalization and audit of Theorem C.1 for the planar Coulomb gas, by Simon Coste.">
+  <link rel="author" href="https://gitlab.com/SimonCoste">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Lean formalization of Theorem C.1",
+    "url": "https://coulombgas-794b31.gitlab.io/lean.html",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://coulombgas-794b31.gitlab.io/#website" },
+    "author": {
+      "@type": "Person",
+      "@id": "https://coulombgas-794b31.gitlab.io/#simon-coste",
+      "name": "Simon Coste",
+      "affiliation": "Laboratoire de Probabilités, Statistique et Modélisation, Université Paris Cité"
+    },
+    "description": "Location and audit of the unconditional Lean 4 formalization of Theorem C.1 (sharp planar Gaussian minorants)."
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,560;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
+</head>
+<body>
+  <main>
+    <h1>lean</h1>
+
+    <p>
+      Theorem C.1 in Appendix C of <a class="paper" href="main.pdf">the survey</a> (existence of sharp planar Gaussian minorants on the triangular lattice \(A_2\) for every inverse temperature \(\alpha > 0\)) has an unconditional Lean 4 formalization, built on Lean 4.35.0 and Mathlib 4.35.0. It accompanies the <a class="paper" href="arithmetic_certificate.pdf">arithmetic certificate</a>.
+    </p>
+
+    <p>
+      The entire Lean project lives in the <a href="https://gitlab.com/SimonCoste/coulombgas/-/tree/main/lean"><code>lean/</code> directory of the repository</a>. The key entry points are:
+    </p>
+
+    <ul>
+      <li><a href="https://gitlab.com/SimonCoste/coulombgas/-/blob/main/lean/Hyperu/Minorant/Reduction.lean"><code>lean/Hyperu/Minorant/Reduction.lean</code></a>, which defines the structure <code>MinorantAt α</code> stating the exact conclusion of Theorem C.1 (a radial, real-valued Schwartz function \(f \in \mathscr{S}(\mathbb{R}^2)\) with real nonnegative Fourier transform \(\widehat{f}\), satisfying \(f(x) \leqslant e^{-\pi \alpha |x|^2}\) everywhere, \(f(a) = e^{-\pi \alpha |a|^2}\) on \(A_2 \setminus \{0\}\), and \(\widehat{f}(w) = 0\) on \(A_2^* \setminus \{0\}\)).</li>
+      <li><a href="https://gitlab.com/SimonCoste/coulombgas/-/blob/main/lean/Hyperu/Minorant/TheoremC1Unconditional.lean"><code>lean/Hyperu/Minorant/TheoremC1Unconditional.lean</code></a>, which proves the unconditional theorem <code>Hyperu.Minorant.theorem_C1 : ∀ {α : ℝ}, 0 < α → Nonempty (MinorantAt α)</code>.</li>
+      <li><a href="https://gitlab.com/SimonCoste/coulombgas/-/blob/main/lean/Hyperu.lean"><code>lean/Hyperu.lean</code></a>, the root library file importing all modules, including the finite rational interval-arithmetic certificates (<code>Cert*.lean</code>) and their analytic soundness proofs.</li>
+    </ul>
+
+    <p>
+      The formalization has been audited in four ways:
+    </p>
+
+    <ul>
+      <li><strong>Full compilation.</strong> Running <code>cd lean &amp;&amp; lake build Hyperu</code> builds the entire library cleanly with exit code 0 (3,931 jobs).</li>
+      <li><strong>No gaps or custom axioms.</strong> A source-wide check across <code>lean/Hyperu/</code> confirms zero occurrences of <code>sorry</code> and zero user-declared <code>axiom</code>s.</li>
+      <li><strong>Kernel axiom inspection.</strong> Running <code>#print axioms Hyperu.Minorant.theorem_C1</code> verifies that the theorem depends solely on Lean's standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) together with Lean's <code>native_decide</code> evaluations for the finite rational interval-arithmetic certificates in <code>Cert*.lean</code>.</li>
+      <li><strong>Statement check.</strong> The target type <code>MinorantAt α</code> in <code>Reduction.lean</code> is written directly against Mathlib's <code>SchwartzMap</code>, Fourier transform, and planar lattice definitions, independent of the internal certificate machinery.</li>
+    </ul>
+
+    <footer>
+      <p><a href="index.html">back to the coulomb gas</a></p>
+      <p>
+        Simon Coste<br>
+        Laboratoire de Probabilités, Statistique et Modélisation<br>
+        Université Paris Cité
+      </p>
+      <p><a href="https://gitlab.com/SimonCoste/coulombgas">the repository</a></p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js"></script>
+  <script>
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  </script>
+</body>
+</html>
