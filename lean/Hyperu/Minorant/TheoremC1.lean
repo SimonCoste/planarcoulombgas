@@ -13,7 +13,12 @@ one package. Proving `TheoremC1Obligations` yields
 
 namespace Hyperu.Minorant
 
-/-- Everything still open for an unconditional proof of Theorem~\ref{thm:minorant}. -/
+/-- Everything still open for an unconditional proof of Theorem~\ref{thm:minorant}.
+
+Preferred gain path: continuous-density columns under atom-level `(h,H)` envelopes
+(`JetRowAtomHolds` → `AtomPsi_le_psiFW`, matching `Ψ_{f,h,H}(W)` / `psiFW`).
+The `PsiFinite_le_psiFW` field packages the continuous-density comparison used by
+`gaussian_minorant_of_density`. -/
 structure TheoremC1Obligations where
   /-- Cosine B-columns under continuous slot densities. -/
   csc_le_mass : DensityCscColumn_le_mass

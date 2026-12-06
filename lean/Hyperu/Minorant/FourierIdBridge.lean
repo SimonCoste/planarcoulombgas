@@ -34,15 +34,16 @@ theorem FourierColumnRealization.of_gain
   B_weighted_summable := FourierColumnRealization.weighted_holds
   B_gain_le := hgain
 
-/-- Continuous-density gain under Ψ yields the same comparison for the `Icc`
-part of the discrete gain. -/
-theorem uniformBGainIcc_le_psiFW (h : PsiFinite_le_psiFW) :
+/-- Discrete `Icc` cosine gain under Ψ, once it sits under the atom bracket. -/
+theorem uniformBGainIcc_le_psiFW
+    (hle : uniformBGainIcc ≤ densityBGain) (h : PsiFinite_le_psiFW) :
     uniformBGainIcc ≤ (psiFW.hi : ℝ) / scale :=
-  (uniformBGainIcc_le_densityBGain).trans (densityBGain_le_psiFW h)
+  hle.trans (densityBGain_le_psiFW h)
 
-theorem uniformBGainCotIcc_le_psiFW (h : PsiFinite_le_psiFW) :
+theorem uniformBGainCotIcc_le_psiFW
+    (hle : uniformBGainCotIcc ≤ densityBGain) (h : PsiFinite_le_psiFW) :
     uniformBGainCotIcc ≤ (psiFW.hi : ℝ) / scale :=
-  (uniformBGainCotIcc_le_densityBGain).trans (densityBGain_le_psiFW h)
+  hle.trans (densityBGain_le_psiFW h)
 
 /-- Once the uniform gain sits under Ψ, the true Fourier B is an admissible
 opposite-side operator for the own-side envelope coupling. -/
@@ -109,24 +110,24 @@ theorem trueFourierOppositeB_admissible_of_density
 /-- Atom-level `(h,H)` gain under `psiFW` (exact certificate counterpart). -/
 theorem trueFourierOppositeB_admissible_of_atom
     (hcol : DensityColumnJetBound)
-    (hatom : AtomPsi_le_psiFW)
-    (hle : densityBGain ≤ atomBGain) :
+    (hatom : AtomPsi_le_psiFW) :
     ‖trueFourierOppositeB‖ ≤ (psiFW.hi : ℝ) / scale :=
-  (trueFourierOppositeB_norm_le_density hcol).trans (hle.trans (atomBGain_le_psiFW hatom))
+  (trueFourierOppositeB_norm_le_density hcol).trans
+    (by simpa [atomBGain] using atomBGain_le_psiFW hatom)
 
 /-- Node-pair mass of a cosine Fourier column under continuous densities. -/
 noncomputable def densityColumnMassC (src : ℕ) : ℝ :=
   ∑ n : minorantNodes,
     ∑ j ∈ Finset.Icc (1 : ℤ) 15,
       (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) *
-        nodeEndpointWeight n j.toNat
+        atomEndpointWeight n j
 
 /-- Node-pair mass of a cotangent Fourier column under continuous densities. -/
 noncomputable def densityColumnMassD (src : ℕ) : ℝ :=
   ∑ n : minorantNodes,
     ∑ j ∈ Finset.Icc (1 : ℤ) 15,
       (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) *
-        nodeEndpointWeight n j.toNat
+        atomEndpointWeight n j
 
 theorem densityColumnMassC_le_gain (src : ℕ) :
     densityColumnMassC src ≤ densityBGain :=

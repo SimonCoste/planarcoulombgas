@@ -1,6 +1,7 @@
 import Hyperu.Minorant.FourierP
 import Hyperu.Minorant.SineBarrier
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -591,6 +592,111 @@ lemma hasDerivAt_trigEval (c : ℤ → ℂ) (s : ℝ) :
   have hconst : HasDerivAt (fun _ : ℝ => c j) (0 : ℂ) s := hasDerivAt_const s (c j)
   convert hconst.mul (hasDerivAt_freqChar j s) using 1
   ring
+
+/-- Differentiating a Fourier moment increases its order by one. -/
+theorem hasDerivAt_trigMoment (c : ℤ → ℂ) (k : ℕ) (s : ℝ) :
+    HasDerivAt
+      (fun t => ∑ j ∈ Finset.Icc (-15 : ℤ) 15,
+        c j * freqChar j t * (I * (Real.pi : ℂ) * (j : ℂ) / 18) ^ k)
+      (∑ j ∈ Finset.Icc (-15 : ℤ) 15,
+        c j * freqChar j s * (I * (Real.pi : ℂ) * (j : ℂ) / 18) ^ (k + 1)) s := by
+  refine HasDerivAt.fun_sum ?_
+  intro j _
+  convert ((hasDerivAt_freqChar j s).const_mul (c j)).mul_const
+    ((I * (Real.pi : ℂ) * (j : ℂ) / 18) ^ k) using 1
+  rw [pow_succ]
+  ring
+
+/-- The derivative of the real interpolation polynomial is its first Fourier moment. -/
+theorem deriv_minorantP_eq_fourier (s : ℝ) :
+    deriv minorantP s =
+      (∑ j ∈ Finset.Icc (-15 : ℤ) 15,
+        minorantPCoeff j * freqChar j s * (I * (Real.pi : ℂ) * (j : ℂ) / 18)).re := by
+  have h := Complex.reCLM.hasFDerivAt.comp_hasDerivAt s
+    (hasDerivAt_trigEval minorantPCoeff s)
+  have hfun : (fun t => (trigEval minorantPCoeff t).re) = minorantP := by
+    funext t
+    change (trigEval (foldCoeff residueList) t).re = _
+    rw [← minorantP_fourier]
+    simp
+  change HasDerivAt (fun t => (trigEval minorantPCoeff t).re) _ s at h
+  rw [hfun] at h
+  exact h.deriv
+
+/-- The second derivative is the real part of the quadratic Fourier moment. -/
+theorem deriv_deriv_minorantP_eq_fourier (s : ℝ) :
+    deriv (deriv minorantP) s =
+      (∑ j ∈ Finset.Icc (-15 : ℤ) 15,
+        minorantPCoeff j * freqChar j s * (I * (Real.pi : ℂ) * (j : ℂ) / 18) ^ 2).re := by
+  rw [funext deriv_minorantP_eq_fourier]
+  have h := hasDerivAt_trigMoment minorantPCoeff 1 s
+  rw [show (1 : ℕ) + 1 = 2 by decide] at h
+  simp only [pow_one] at h
+  exact (Complex.reCLM.hasFDerivAt.comp_hasDerivAt s h).deriv
+
+/-- The third derivative is the real part of the cubic Fourier moment. -/
+theorem deriv_third_minorantP_eq_fourier (s : ℝ) :
+    deriv (deriv (deriv minorantP)) s =
+      (∑ j ∈ Finset.Icc (-15 : ℤ) 15,
+        minorantPCoeff j * freqChar j s * (I * (Real.pi : ℂ) * (j : ℂ) / 18) ^ 3).re := by
+  rw [funext deriv_deriv_minorantP_eq_fourier]
+  exact (Complex.reCLM.hasFDerivAt.comp_hasDerivAt s
+    (hasDerivAt_trigMoment minorantPCoeff 2 s)).deriv
+
+/-- The double zero isolates the local sine factor in the second derivative. -/
+theorem deriv_deriv_minorantP_node {n : ℕ} (hn : n ∈ shellResidues) :
+    deriv (deriv minorantP) (n : ℝ) = 2 * minorantQN n := by
+  let k := minorantKappa
+  let localSin : ℝ → ℝ := fun s => Real.sin (k * (s - n))
+  let localCos : ℝ → ℝ := fun s => Real.cos (k * (s - n))
+  let rest : ℝ → ℝ := fun s => ∏ a ∈ shellResidues.erase n,
+    (2 * Real.sin (k * (s - a))) ^ 2
+  have hsin (s : ℝ) : HasDerivAt localSin (k * localCos s) s := by
+    unfold localSin localCos
+    simpa [mul_comm] using (((hasDerivAt_id s).sub_const (n : ℝ)).const_mul k).sin
+  have hcos (s : ℝ) : HasDerivAt localCos (-k * localSin s) s := by
+    unfold localSin localCos
+    simpa [mul_assoc, mul_comm, mul_left_comm] using
+      (((hasDerivAt_id s).sub_const (n : ℝ)).const_mul k).cos
+  have hrest : ContDiff ℝ 2 rest := by
+    unfold rest
+    fun_prop
+  have hrest' : Differentiable ℝ (deriv rest) :=
+    (ContDiff.deriv' (n := 1) hrest).differentiable (by norm_num)
+  have hP : minorantP = fun s => 4 * localSin s ^ 2 * rest s := by
+    funext s
+    unfold minorantP localSin rest k
+    rw [← Finset.mul_prod_erase _ _ hn]
+    ring
+  have hderiv : deriv minorantP = fun s =>
+      (8 * k * (localSin s * localCos s)) * rest s +
+        (4 * localSin s ^ 2) * deriv rest s := by
+    funext s
+    rw [hP]
+    have h := (((hsin s).pow 2).const_mul 4).mul
+      ((hrest.differentiable (by norm_num)) s).hasDerivAt
+    convert h.deriv using 1
+    simp only [Pi.pow_apply]
+    ring
+  rw [hderiv]
+  have hzero : localSin n = 0 := by simp [localSin]
+  have hone : localCos n = 1 := by simp [localCos]
+  have h := ((((hsin n).mul (hcos n)).const_mul (8 * k)).mul
+      ((hrest.differentiable (by norm_num)) n).hasDerivAt).add
+    ((((hsin n).pow 2).const_mul 4).mul (hrest' n).hasDerivAt)
+  change deriv ((fun y => 8 * k * (localSin * localCos) y) * rest +
+    (fun y => 4 * (localSin ^ 2) y) * deriv rest) n = _
+  rw [h.deriv, minorantQN_eq_factors hn]
+  change _ = 2 * ((2 * k) ^ 2 * rest n)
+  simp [Pi.mul_apply, Pi.pow_apply, hzero, hone]
+  ring
+
+/-- The two-sided Fourier sum at a shell node gives twice its nodal coefficient. -/
+theorem minorantQN_two_sided {n : ℕ} (hn : n ∈ shellResidues) :
+    (∑ j ∈ Finset.Icc (-15 : ℤ) 15,
+      minorantPCoeff j * freqChar j (n : ℝ) *
+        (I * (Real.pi : ℂ) * (j : ℂ) / 18) ^ 2).re = 2 * minorantQN n := by
+  rw [← deriv_deriv_minorantP_eq_fourier, deriv_deriv_minorantP_node hn]
 
 /-- At a shell node the first moment vanishes, because `P` has a double zero there. -/
 lemma column_moment_zero {n : ℕ} (hn : n ∈ shellResidues) :

@@ -15,10 +15,10 @@ open scoped intervalIntegral ENNReal lp
 
 namespace Hyperu.Minorant
 
-/-- Slotwise density mass against the endpoint weight at one finite node. -/
+/-- Slotwise density mass against the atom `(h,H)` weight at one finite node. -/
 noncomputable def slotDensityMassC (src : ℕ) (n : minorantNodes) (j : ℤ) : ℝ :=
   (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) *
-    nodeEndpointWeight n j.toNat
+    atomEndpointWeight n j
 
 theorem slotDensityMassC_sum_le (src : ℕ) :
     ∑ n : minorantNodes, ∑ j ∈ Finset.Icc (1 : ℤ) 15, slotDensityMassC src n j ≤
@@ -37,7 +37,7 @@ def DensityCotColumn_le_mass : Prop :=
     |columnCotJetRe src (n, false)| + |columnCotJetRe src (n, true)| ≤
       ∑ j ∈ Finset.Icc (1 : ℤ) 15,
         (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) *
-          nodeEndpointWeight n j.toNat
+          atomEndpointWeight n j
 
 private lemma sum_pair_abs (f : minorantNodes × Bool → ℝ) :
     (∑ dst : minorantNodes × Bool, |f dst|) =
@@ -68,7 +68,7 @@ theorem DiscreteColumn_le_densityMass.of_slot_bounds
   · let g : minorantNodes → ℝ := fun n =>
       ∑ j ∈ Finset.Icc (1 : ℤ) 15,
         (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src.1.val t‖) *
-          nodeEndpointWeight n j.toNat
+          atomEndpointWeight n j
     have hsum : ∑ n : minorantNodes,
         (|fourierBEntry src (n, false)| + |fourierBEntry src (n, true)|) ≤
           ∑ n : minorantNodes, g n := by

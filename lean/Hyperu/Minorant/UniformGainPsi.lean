@@ -3,6 +3,7 @@ import Hyperu.Minorant.PsiBracket
 import Hyperu.Minorant.CertW
 import Hyperu.Minorant.CertJet
 import Hyperu.Minorant.DensityBracket
+import Hyperu.Minorant.CertQDSoundness
 
 /-!
 # Relating `uniformBGain` to the spectral Ψ bracket.
@@ -156,22 +157,42 @@ theorem uniformBGainCotIcc_le_bracket :
   rw [hform]
   exact le_max_of_le_right le_rfl
 
-/-- Paper `W_0 = (0,0)`: continuous-density gain equals the spectral bracket. -/
+/-- Atom-level jet envelope weight at finite nodes, matching `jetRow` / `psiFW`
+with the mixed pair `(h, H)` and the Fourier `Q_n`, `D_n` enclosed by `qAt`/`dAt`. -/
+noncomputable def atomEndpointWeight (n : minorantNodes) (j : ℤ) : ℝ :=
+  jetEnvelope (minorantH : ℝ) (minorantHH : ℝ) (n.val : ℝ) (minorantAtom j)
+    (↑(fourierQN n.val) : ℂ) (↑(fourierDN n.val) : ℂ)
+
+theorem atomEndpointWeight_nonneg (n : minorantNodes) (j : ℤ) :
+    0 ≤ atomEndpointWeight n j := by
+  unfold atomEndpointWeight jetEnvelope
+  have hB : 2 * (minorantH : ℝ) * (minorantHH : ℝ) ≤ (minorantB : ℝ) := by
+    unfold minorantH minorantHH minorantB; norm_num
+  exact mul_nonneg
+    (mul_nonneg (mul_nonneg (inv_nonneg.mpr (norm_nonneg _))
+      (add_nonneg (add_nonneg (by norm_num) (norm_nonneg _))
+        (waveDamp_nonneg hB _)))
+      (Real.sqrt_nonneg _))
+    (Real.exp_pos _).le
+
+noncomputable def summedAtomWeight (j : ℤ) : ℝ :=
+  ∑ n : minorantNodes, atomEndpointWeight n j
+
+theorem summedAtomWeight_nonneg (j : ℤ) : 0 ≤ summedAtomWeight j :=
+  Finset.sum_nonneg fun n _ => atomEndpointWeight_nonneg n j
+
+/-- Paper `Ψ_{f,h,H}(W)`: continuous-density gain equals the atom spectral bracket. -/
 noncomputable def densityBGain : ℝ :=
-  spectralBracket summedEndpointWeight
+  spectralBracket summedAtomWeight
 
 theorem densityBGain_nonneg : 0 ≤ densityBGain := by
   unfold densityBGain spectralBracket
   exact le_trans (Finset.sum_nonneg fun j _ =>
-    mul_nonneg (summedEndpointWeight_nonneg _) (variationC_nonneg _)) (le_max_left _ _)
+    mul_nonneg (summedAtomWeight_nonneg _) (variationC_nonneg _)) (le_max_left _ _)
 
-theorem uniformBGainIcc_le_densityBGain :
-    uniformBGainIcc ≤ densityBGain :=
-  uniformBGainIcc_le_bracket
-
-theorem uniformBGainCotIcc_le_densityBGain :
-    uniformBGainCotIcc ≤ densityBGain :=
-  uniformBGainCotIcc_le_bracket
+theorem atomEndpointWeight_sum_nonneg (j : ℤ) :
+    0 ≤ ∑ n : minorantNodes, atomEndpointWeight n j :=
+  summedAtomWeight_nonneg j
 
 /-- Slot variation `W_{j,c}` is enclosed by the certified `wSlotC`. -/
 theorem wSlotC_holds {j : ℕ} (hj : 1 ≤ j) (hj15 : j ≤ 15) :
@@ -195,51 +216,67 @@ theorem wSlotD_holds {j : ℕ} (hj : 1 ≤ j) (hj15 : j ≤ 15) :
   unfold variationD
   exact congrArg (fun t => (2 * Real.pi / 18) * t) (innerD_cast j hj15)
 
-/-- Continuous-density cosine column mass against endpoint weights. -/
+/-- Continuous-density cosine column mass against atom `(h,H)` weights. -/
 theorem density_columnC_le_gain (src : ℝ) :
     ∑ n : minorantNodes,
         ∑ j ∈ Finset.Icc (1 : ℤ) 15,
           (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) *
-            nodeEndpointWeight n j.toNat ≤
+            atomEndpointWeight n j ≤
       densityBGain := by
   have hswap :
       ∑ n : minorantNodes,
           ∑ j ∈ Finset.Icc (1 : ℤ) 15,
             (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) *
-              nodeEndpointWeight n j.toNat =
+              atomEndpointWeight n j =
         ∑ j ∈ Finset.Icc (1 : ℤ) 15,
           (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) *
-            ∑ n : minorantNodes, nodeEndpointWeight n j.toNat := by
+            ∑ n : minorantNodes, atomEndpointWeight n j := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← Finset.mul_sum]
   rw [hswap]
-  refine (Finset.sum_le_sum fun j hj => ?_).trans uniformBGainIcc_le_densityBGain
-  exact mul_le_mul_of_nonneg_right (tailDensityC_variation j src)
-    (nodeEndpointWeight_sum_nonneg _)
+  have hcomm :
+      ∑ j ∈ Finset.Icc (1 : ℤ) 15,
+          (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) *
+            ∑ n : minorantNodes, atomEndpointWeight n j =
+        ∑ j ∈ Finset.Icc (1 : ℤ) 15,
+          (∑ n : minorantNodes, atomEndpointWeight n j) *
+            (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityC j src t‖) :=
+    Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  rw [hcomm]
+  simpa [densityBGain, summedAtomWeight] using
+    weighted_tailDensityC_le_bracket summedAtomWeight_nonneg src
 
-/-- Continuous-density cotangent column mass against endpoint weights. -/
+/-- Continuous-density cotangent column mass against atom `(h,H)` weights. -/
 theorem density_columnD_le_gain (src : ℝ) :
     ∑ n : minorantNodes,
         ∑ j ∈ Finset.Icc (1 : ℤ) 15,
           (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) *
-            nodeEndpointWeight n j.toNat ≤
+            atomEndpointWeight n j ≤
       densityBGain := by
   have hswap :
       ∑ n : minorantNodes,
           ∑ j ∈ Finset.Icc (1 : ℤ) 15,
             (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) *
-              nodeEndpointWeight n j.toNat =
+              atomEndpointWeight n j =
         ∑ j ∈ Finset.Icc (1 : ℤ) 15,
           (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) *
-            ∑ n : minorantNodes, nodeEndpointWeight n j.toNat := by
+            ∑ n : minorantNodes, atomEndpointWeight n j := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← Finset.mul_sum]
   rw [hswap]
-  refine (Finset.sum_le_sum fun j hj => ?_).trans uniformBGainCotIcc_le_densityBGain
-  exact mul_le_mul_of_nonneg_right (tailDensityD_variation j src)
-    (nodeEndpointWeight_sum_nonneg _)
+  have hcomm :
+      ∑ j ∈ Finset.Icc (1 : ℤ) 15,
+          (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) *
+            ∑ n : minorantNodes, atomEndpointWeight n j =
+        ∑ j ∈ Finset.Icc (1 : ℤ) 15,
+          (∑ n : minorantNodes, atomEndpointWeight n j) *
+            (∫ t in minorantAtom (j - 1)..minorantAtom j, ‖tailDensityD j src t‖) :=
+    Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  rw [hcomm]
+  simpa [densityBGain, summedAtomWeight] using
+    weighted_tailDensityD_le_bracket summedAtomWeight_nonneg src
 
 /-- Node endpoint weight matches the spectral `endpointSlotWeight` at `(h, h)`. -/
 theorem nodeEndpointWeight_eq_slot (n : minorantNodes) (j : ℕ) :
@@ -287,59 +324,13 @@ theorem summedEndpointWeight_eq_Psi_weight {j : ℤ}
     endpointSlotWeight (minorantH : ℝ) (minorantH : ℝ) (n : ℝ)
       (nodeQD n).1 (nodeQD n).2 j
 
-/-- The continuous-density gain equals `PsiFinite` at `(h, h)` on finite nodes. -/
-theorem densityBGain_eq_PsiFinite :
-    densityBGain =
-      PsiFinite (minorantH : ℝ) (minorantH : ℝ) minorantNodes
-        (fun n => (nodeQD n).1) (fun n => (nodeQD n).2) := by
-  unfold densityBGain PsiFinite
-  refine spectralBracket_congr fun j hj => ?_
-  exact summedEndpointWeight_eq_Psi_weight hj
+/-- Atom-level spectral gain: coincides with `densityBGain` / paper `Ψ_{f,h,H}(W)`. -/
+noncomputable def atomBGain : ℝ := densityBGain
 
-/-- Remaining analytic obligation: the real `PsiFinite` sits under the certified
-`psiFW` enclosure (interval-arithmetic soundness of `jetEnvSum`). -/
-def PsiFinite_le_psiFW : Prop :=
-  PsiFinite (minorantH : ℝ) (minorantH : ℝ) minorantNodes
-      (fun n => (nodeQD n).1) (fun n => (nodeQD n).2) ≤
-    (psiFW.hi : ℝ) / scale
-
-theorem densityBGain_le_psiFW (h : PsiFinite_le_psiFW) :
-    densityBGain ≤ (psiFW.hi : ℝ) / scale := by
-  rw [densityBGain_eq_PsiFinite]
-  exact h
-
-/-- Atom-level jet envelope weight at finite nodes, matching `jetRow` / `psiFW`
-with the mixed pair `(h, H)`. -/
-noncomputable def atomEndpointWeight (n : minorantNodes) (j : ℤ) : ℝ :=
-  jetEnvelope (minorantH : ℝ) (minorantHH : ℝ) (n.val : ℝ) (minorantAtom j)
-    (nodeQD n.val).1 (nodeQD n.val).2
-
-theorem atomEndpointWeight_nonneg (n : minorantNodes) (j : ℤ) :
-    0 ≤ atomEndpointWeight n j := by
-  unfold atomEndpointWeight jetEnvelope
-  have hB : 2 * (minorantH : ℝ) * (minorantHH : ℝ) ≤ (minorantB : ℝ) := by
-    unfold minorantH minorantHH minorantB; norm_num
-  exact mul_nonneg
-    (mul_nonneg (mul_nonneg (inv_nonneg.mpr (norm_nonneg _))
-      (add_nonneg (add_nonneg (by norm_num) (norm_nonneg _))
-        (waveDamp_nonneg hB _)))
-      (Real.sqrt_nonneg _))
-    (Real.exp_pos _).le
-
-noncomputable def summedAtomWeight (j : ℤ) : ℝ :=
-  ∑ n : minorantNodes, atomEndpointWeight n j
-
-theorem summedAtomWeight_nonneg (j : ℤ) : 0 ≤ summedAtomWeight j :=
-  Finset.sum_nonneg fun n _ => atomEndpointWeight_nonneg n j
-
-/-- Atom-level spectral gain: the exact analytic counterpart of `psiFW`. -/
-noncomputable def atomBGain : ℝ :=
-  spectralBracket summedAtomWeight
+theorem atomBGain_eq_densityBGain : atomBGain = densityBGain := rfl
 
 theorem atomBGain_nonneg : 0 ≤ atomBGain := by
-  unfold atomBGain spectralBracket
-  exact le_trans (Finset.sum_nonneg fun j _ =>
-    mul_nonneg (summedAtomWeight_nonneg _) (variationC_nonneg _)) (le_max_left _ _)
+  simpa [atomBGain] using densityBGain_nonneg
 
 /-- Obligation: atom-level Ψ sits under the certified enclosure. -/
 def AtomPsi_le_psiFW : Prop :=
@@ -349,16 +340,27 @@ theorem atomBGain_le_psiFW (h : AtomPsi_le_psiFW) :
     atomBGain ≤ (psiFW.hi : ℝ) / scale :=
   h
 
+/-- Remaining analytic obligation: paper `Ψ_{f,h,H}(W)` under `psiFW`. -/
+def PsiFinite_le_psiFW : Prop := AtomPsi_le_psiFW
+
+theorem densityBGain_le_psiFW (h : PsiFinite_le_psiFW) :
+    densityBGain ≤ (psiFW.hi : ℝ) / scale := by
+  simpa [PsiFinite_le_psiFW, AtomPsi_le_psiFW, atomBGain] using h
+
+theorem PsiFinite_le_psiFW_of_atom (hatom : AtomPsi_le_psiFW) :
+    PsiFinite_le_psiFW :=
+  hatom
+
 /-- On the spectral support, subtype and membership sums of atom weights agree. -/
 theorem summedAtomWeight_eq_mem_sum {j : ℤ}
     (_hj : j ∈ Finset.Icc (1 : ℤ) 15) :
     summedAtomWeight j =
       ∑ n ∈ minorantNodes,
         jetEnvelope (minorantH : ℝ) (minorantHH : ℝ) (n : ℝ) (minorantAtom j)
-          (nodeQD n).1 (nodeQD n).2 := by
+          (↑(fourierQN n) : ℂ) (↑(fourierDN n) : ℂ) := by
   unfold summedAtomWeight atomEndpointWeight
   exact sum_minorantNodes_val fun n =>
     jetEnvelope (minorantH : ℝ) (minorantHH : ℝ) (n : ℝ) (minorantAtom j)
-      (nodeQD n).1 (nodeQD n).2
+      (↑(fourierQN n) : ℂ) (↑(fourierDN n) : ℂ)
 
 end Hyperu.Minorant

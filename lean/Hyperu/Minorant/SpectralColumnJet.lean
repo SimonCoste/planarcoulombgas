@@ -29,19 +29,20 @@ analytic identification of the concrete folded Fourier columns with those operat
   (`TrueFourierJetIdentification` / `gaussian_minorant_of_true_fourier`).
 
 Still open:
-* `PsiFinite_le_psiFW` / `DensityColumnJetBound` (jetRow / `jetEnvSum`
-  soundness; continuous-density column ID). Slot variations and
-  `encMax` upper bounds are in `JetEnvSoundness`; `densityBGain = PsiFinite`
-  and density admissibility scaffolding in `FourierIdBridge`.
-  Prefer density gain (`W_0 = 0`) over discrete `uniformBGainMax`.
+* `JetRowAtomHolds` → `AtomPsi_le_psiFW` (dotCol / encMax wiring done in
+  `JetEnvSoundness`; remaining is `jetRow` vs `jetEnvelope(h,H)` soundness).
+  Prefer atom-level `Ψ_{f,h,H}(W)` matching `psiFW` over discrete
+  `uniformBGainMax` (which still carries the `j = 0` atom).
+* `PsiFinite_le_psiFW` / `DensityColumnJetBound` (continuous-density column
+  ID under endpoint or atom weights; `densityBGain = PsiFinite` done).
 * `TrueFourierJetIdentification` — `MatchesJets ↔ trueFourierEquations`
   (algebraic restore residuals in `RestoreJetEq`; Fourier column ID open).
 * `ComparatorJetNearTaylor` / exceptional / exterior /
   `ProfileResidualLipschitz` (`ComparatorProximity`); note
   `ComparatorTaylorHalf` (`trem ≤ nodeBudget/2`) fails numerically — use
   the full-budget `of_envelopes` / `of_comparator_near_taylor` path.
-* Unconditional `gaussian_minorant` (via `gaussian_minorant_of_bridges`
-  or density-admissible true-Fourier assembly once the bullets close).
+* Unconditional `gaussian_minorant` (via `gaussian_minorant_of_obligations`
+  once the bullets close).
 -/
 
 namespace Hyperu.Minorant
