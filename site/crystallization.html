@@ -77,6 +77,20 @@
   <main>
     <h1>crystallization</h1>
 
+    <h3>Crystallization at zero temperature and the Cohn-Kumar conjecture</h3>
+
+
+
+    <p>The zero-temperature crystallization conjecture states that the minimizers of a certain energy functional are the triangular lattices. This conjecture was solved in the OpenAI dump, with not one, not two, but THREE proofs. 
+    </p>
+
+    <p>The first proof is geometric in nature, and specific to the Coulomb gas. Thomas Leblé read it and said that the method is quite normal and readable, see his <a href="https://serfatysylvia.github.io/AI-proofs-commentary/leble-crystallization.html">this commentary</a> on Sylvia Serfaty's interviews about the OpenAI dump. However, this proof seems specific to the Coulomb gas. I didn't read it. </p>
+
+    <p>The other proofs seem deeper. Sylvia Serfaty and Mircea Petrache <a href="https://arxiv.org/pdf/1908.09714">showed in 2019</a> that zero-temperature crystallization is indeed a consequence of the Cohn-Kumar conjecture in dimension 2. This conjecture was solved in dimensions 8 and 24 by <a href="https://arxiv.org/pdf/1902.05438">Cohn-Kumar-Miller-Radchenko-Viazovska (2019)</a>. OpenAI provided two different proofs of this conjecture in 2d, which are Fourier-analytic in nature and imply more things than the geometric argument above. In my document, I presented one of them (Theorem C.1). I am currently trying to understand it, but anyways the <a href="lean.html">Lean formalization of Thm C.1</a> is fully done. The proof is numerical in nature, but still rigorous thanks to the use of <a class="paper" href="arithmetic_certificate.pdf">arithmetic certificates</a>, which I included in the Lean formalization. I feel like no human could ever have found such a construction, but I might be an impressionnable child. </p>
+    </p>
+
+
+    <h3>Crystallization at finite temperature</h3>
     <p>
       I think that, for the AI agents, having a complete and principled presentation of the whole literature on the 2DOCP can be useful to get a full proof of the crystallization conjecture. Maybe it will be done in two weeks, considering the current pace (and probably by someone with better access to frontier models than me). 
 
@@ -85,8 +99,7 @@
      <p><em>Vendredi 4 décembre.</em> Gemini found a proof, but Astra declared it was false. 
     </p>
 
-    <p>For the crystallization at zero temperature (OpenAI's result), the crux of the proof is Theorem C.1 in Appendix C of the main survey. It is a natural argument which searches for a test function with specific properties; but the proof in itself is not readable for me. At the moment, it's purely AI slop, I don't understand it, but the <a href="lean.html">Lean formalization of Thm C.1</a> is fully done. The proof is numerical in nature, but still rigorous thanks to the use of <a class="paper" href="arithmetic_certificate.pdf">arithmetic certificates</a>, which I included in the Lean formalization. </p>
-
+   
     <footer>
       <p><a href="index.html">back to the coulomb gas</a></p>
       <p>
