@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulation of the planar Coulomb gas — Simon Coste</title>
-  <meta name="description" content="An interactive simulation of 256 points in the planar Coulomb gas, from a warm fluid down to the triangular crystal.">
+  <meta name="description" content="An interactive simulation of 512 points in the planar Coulomb gas, from a warm fluid down to the triangular crystal.">
   <meta name="author" content="Simon Coste">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://coulombgas-794b31.gitlab.io/simulation.html">
@@ -33,7 +33,7 @@
       "name": "Simon Coste",
       "affiliation": "Laboratoire de Probabilités, Statistique et Modélisation, Université Paris Cité"
     },
-    "description": "An interactive Langevin simulation of 256 points of the planar Coulomb gas."
+    "description": "An interactive Langevin simulation of 512 points of the planar Coulomb gas."
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,13 +46,13 @@
     <h1>simulation of the 2D Coulomb gas</h1>
 
     <p>
-      This is a simulation of a 256-points planar Coulomb gas, evolving under the natural Langevin dynamics (with reflections at the boundary). </p>
+      This is a simulation of a 512-points planar Coulomb gas, evolving under the natural Langevin dynamics (with reflections at the boundary). </p>
       <p>The slider allows to change the temperature.</p> 
       <p>Drag T to zero to see the crystallization around the triangular lattice!</p>
     </p>
 
     <div class="stage">
-      <canvas id="disk" width="720" height="720" role="img" aria-label="Simulation of 256 points of the planar Coulomb gas inside a disk"></canvas>
+      <canvas id="disk" width="720" height="720" role="img" aria-label="Simulation of 512 points of the planar Coulomb gas inside a disk"></canvas>
       <div class="controls">
         <label>
           temperature
@@ -74,7 +74,7 @@
   </main>
 
   <script>
-    const N = 256;
+    const N = 512;
     const RADIUS = Math.sqrt(N / Math.PI);
     const DT = 0.0025;
     const STEPS = 8;
