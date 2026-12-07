@@ -17,6 +17,7 @@ urlcolor=UrlPurple,pdfborder={0 0 0}]{hyperref}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
 %\usepackage{newpxtext}
 %\usepackage{eulervm}
 %\usepackage{mathptmx}
@@ -444,39 +445,26 @@ This nonnegative quantity measures how much statistical order $P$ carries per
 unit area compared to a completely independent Poisson cloud; it vanishes if
 and only if $P = \Pi$.
 
-To measure the energy I look out from a typical particle. Suppose $P$ has
-intensity one and finite second moments for the number of particles in bounded
-sets. Under its \emph{reduced Palm law} $P^!$, I place the chosen particle at
+To measure the energy, we consider the cloud seen from a typical particle. Suppose $P$ has
+intensity 1 and finite second moments for the number of particles in bounded
+sets. Under its \emph{reduced Palm distribution} $P^!$, we place the chosen particle at
 the origin and erase it. Write $Y$ for the configuration of its neighbors and
 $D(f)=\E^{!}\sum_{y\in Y}f(y)$. Campbell's formula
 \cite[Theorem~9.1]{LP} says that $D(f)$ is the expected sum of $f(x_j-x_i)$
 over $x_i$ in the unit square and all $j\ne i$. For a uniformly translated
-lattice, $Y$ is simply the lattice with its origin removed.
+lattice, $Y$ is simply the lattice with its origin removed. The (tempered) measure $D-1$ is often called the \emph{total correlation function} of the configuration. We will note $p_s(z)=(4\pi s)^{-1}\exp(-|z|^2/(4s))$ the planar heat kernel. Then, the quantity $(D-1)(p_s) = D(p_s) - \int p_s = D(p_s)-1$ measures the excess density of neighbors over the uniform
+background at scale $\sqrt{s}$. 
 
-Let $p_s(z)=(4\pi s)^{-1}\exp(-|z|^2/(4s))$ be the planar heat kernel.
-Then $D(p_s)-1$ measures the excess density of neighbors over the uniform
-background at scale $\sqrt{s}$. I define the \emph{expected Coulombian
-renormalized energy} by
+
+\begin{definition}
+  The \emph{expected Coulombian renormalized energy} is 
 \begin{equation}\label{eq:W-def}
- \mathbb W(P)=\lim_{T\to\infty}
- \left\{\pi\int_0^T \bigl[D(p_s)-1\bigr]\,ds
-                 +\frac{\log(4T)-\gamma}{4}\right\},
+ \mathbb W(P)=\lim_{T\to\infty}\left\{\pi\int_0^T \bigl[D(p_s)-1\bigr] ds+\frac{\log(4T)-\gamma}{4}\right\},
 \end{equation}
-where $\gamma$ is Euler's constant. I set $\mathbb W(P)=+\infty$ outside the
-stated domain. To see why the limit exists, smooth the configuration at a
-uniform spatial origin and expand the square. The equal indices contribute
-$p_s(0)$ and the distinct indices contribute $D(p_s)$, since
-$p_{s/2}*p_{s/2}=p_s$. Thus
-\[
- V(s):=\Var\bigl((p_{s/2}*X)(0)\bigr)=p_s(0)+D(p_s)-1 .
-\]
-Between times $a$ and $T>a$, the expression in braces increases by
-$\pi\int_a^T V(s)\,ds$, since $\pi p_s(0)=1/(4s)$.
-Close pairs determine the cost at small scales. Density fluctuations determine
-the additional cost at large scales. Appendix~\ref{app:palm}, page~\pageref{eq:palm-field},
-derives the constant in \eqref{eq:W-def} by matching the circle self-energy
-of Section~\ref{sec:screening}. In the convention of~\cite{LS-LDP},
-$H_N^{\rm LS}=2H_N$ and $\mathbb W^{\rm LS}=2\mathbb W$.
+where $\gamma \approx 0.5772\dots$ is Euler's constant. If $P$ is not in the domain we set $\mathbb{W}(P)=+\infty$. 
+\end{definition}
+
+The limit in \eqref{eq:W-def} always exists in $(-\infty,+\infty]$ whenever $P$ has intensity 1 and finite local second moments (see Lemma~\ref{lem:W-props}, page~\pageref{lem:W-props}). Close pairs determine the cost at small scales, while density fluctuations determine the additional cost at large scales. Appendix~\ref{app:palm}, page~\pageref{eq:palm-field}, derives the constant in \eqref{eq:W-def}. In the convention of~\cite{LS-LDP}, $H_N^{\rm LS}=2H_N$ and $\mathbb W^{\rm LS}=2\mathbb W$.
 
 Combining energy and entropy gives Lebl\'e and Serfaty's \emph{microscopic
 free-energy functional} on $\mathscr{P}_s(\Conf(\R^2))$:
@@ -1371,32 +1359,32 @@ with $f_1(\beta)=-s^*$. The expansion for $\log Z_{N,\beta}$ follows from $Z_{N,
 
 \subsection{Equivalence with the electric-field energy and ground states}
 
-The heat-kernel definition \eqref{eq:W-def} of $\mathbb W(P)$ depends only on the point process $X$ through its reduced Palm measure, which makes it ideally suited for comparing $P$ with the triangular lattice. To connect $\mathbb W(P)$ to the finite-volume Coulomb energy $H_N$ and to the collar-screening machinery of Section~\ref{sec:screening}, however, I need to relate it to the electric-field renormalized energy of Sandier and Serfaty~\cite{SS,LS-LDP}.
+The heat-kernel definition \eqref{eq:W-def} of $\mathbb W(P)$ depends only on the point process $X$ through its reduced Palm measure, which makes it ideally suited for comparing $P$ with the triangular lattice. To connect $\mathbb W(P)$ to the finite-volume Coulomb energy $H_N$ and to the collar-screening machinery of Section~\ref{sec:screening}, however, it needs to be related to the electric-field renormalized energy of Sandier and Serfaty, from \cite{SS,LS-LDP}.
 
 Write $Q=[0,1)^2$. For a smearing radius $\eta > 0$, an \emph{$\eta$-smeared extension} of a stationary point process $P \in \mathscr{P}_s(\Conf(\R^2))$ is a jointly stationary pair $(X,E)$ where $X$ has distribution $P$, $\E\int_Q |E|^2 < \infty$, and, in the sense of distributions,
 \begin{equation}\label{eq:smeared-ext}
   -\operatorname{div} E = 2\pi(X * \sigma_\eta - 1), \qquad \operatorname{curl} E = 0.
 \end{equation}
 The \emph{$\eta$-smeared electric energy} of $P$ is defined as
-\[
+\begin{equation}\label{eq:smeared_eletric_energy}
   \mathbb W_\eta(P) := \inf_{(X,E)} \biggl\{\frac{1}{4\pi}\E\int_Q |E|^2 - \frac12\log\frac1\eta\biggr\},
-\]
-taking the infimum over all $\eta$-smeared extensions of $P$ (with $\mathbb W_\eta(P) = +\infty$ if none exists). In the Sandier--Serfaty formulation, the renormalized energy is obtained by letting the smearing radius $\eta \downarrow 0$. The following lemma justifies that this electric-field limit coincides identically with our Palm energy $\mathbb W(P)$, gives the exact finite-radius bridge \eqref{eq:recover-pairs} needed for screening, and establishes the compactness and lower-semicontinuity properties of $\mathbb W$.
+\end{equation}
+taking the infimum over all $\eta$-smeared extensions of $P$. In the Sandier-Serfaty formulation, the renormalized energy is obtained in the limit $\eta \downarrow 0$. The following lemma justifies that this limit recovers our Palm energy $\mathbb W(P)$, gives the exact finite-radius bridge \eqref{eq:recover-pairs} needed for screening, and establishes the compactness and lower-semicontinuity properties of $\mathbb W$.
 
 \begin{lemma}[Equivalence with the electric-field renormalized energy]\label{lem:W-props}
 Let $P \in \mathscr{P}_s(\Conf(\R^2))$ be a stationary point process.
 \begin{enumerate}
-  \item \emph{Intensity, local moments, and optimal field.} If $\mathbb W_\eta(P) < \infty$ for some $\eta > 0$, then $P$ has intensity one and finite local second moments; in particular, $\E[X(B_1)^2] \leqslant C(1 + \mathbb W_1(P))$. Moreover, the infimum defining $\mathbb W_\eta(P)$ is attained by a unique zero-mean gradient field $E_\eta$, characterised spectrally in \eqref{eq:palm-field}.
-  \item \emph{Exact recovery of the point charges.} Let $d_\eta := g - g * \sigma_\eta * \sigma_\eta$ be the nonnegative pair smearing defect (which vanishes outside $\overline{B_{2\eta}}$). Whenever $\mathbb W_\eta(P) < \infty$,
+  \item \emph{Existence of the limit.} Whenever $P$ has intensity 1 and finite local second moments, the limit defining $\mathbb W(P)$ in \eqref{eq:W-def} exists in $(-\infty,+\infty]$.
+  \item \emph{Intensity, local moments, and optimal field.} If $\mathbb W_\eta(P) < \infty$ for some $\eta > 0$, then $P$ has intensity 1 and finite local second moments; in particular, $\E[X(B_1)^2] \leqslant C(1 + \mathbb W_1(P))$. Moreover, the infimum in \eqref{eq:smeared_eletric_energy} is attained by a unique zero-mean gradient field $E_\eta$. 
+  \item \emph{Exact recovery of the point charges.} Let $d_\eta := g - g * \sigma_\eta * \sigma_\eta$ be the nonnegative pair smearing defect (it vanishes outside $\overline{B_{2\eta}}$). Whenever $\mathbb W_\eta(P) < \infty$,
   \begin{equation}\label{eq:recover-pairs}
-    \mathbb W(P) = \mathbb W_\eta(P) - \frac{\pi}{2}\eta^2 + \frac12 D(d_\eta),
+    \mathbb W(P) = \mathbb W_\eta(P) - \frac{\pi}{2}\eta^2 + \frac12 D(d_\eta) \in [0,+\infty]. 
   \end{equation}
-  where both sides may equal $+\infty$.
   \item \emph{Equivalence, monotonicity, and lower semicontinuity.} As $\eta \downarrow 0$, the corrected field energies $\mathbb W_\eta(P) - \frac{\pi}{2}\eta^2$ increase monotonically to $\mathbb W(P)$ (including when $\mathbb W(P) = +\infty$), so in particular $\mathbb W(P) = \lim_{\eta \downarrow 0} \mathbb W_\eta(P)$. The functional $\mathbb W$ is lower semicontinuous on $\mathscr{P}_s(\Conf(\R^2))$ and bounded below by $-\frac12\log 2 - \frac{\pi}{8}$.
 \end{enumerate}
 \end{lemma}
 
-The complete, self-contained proof of Lemma~\ref{lem:W-props} is given in Appendix~\ref{app:palm} (page~\pageref{app:palm}). The key idea is that both the heat-kernel energy $\mathbb W(P)$ and the smeared field energy $\mathbb W_\eta(P)$ can be written in terms of the same heat-kernel variance integral, so their difference at a finite cutoff $T$ cancels the background and logarithmic divergences and isolates the local pair defect $\frac12 D(d_\eta)$.
+The complete proof of Lemma \ref{lem:W-props} is in Appendix~\ref{app:palm} (page~\pageref{app:palm}). The key idea is that both the heat-kernel energy $\mathbb W(P)$ and the smeared field energy $\mathbb W_\eta(P)$ can be written in terms of the same heat-kernel variance integral. 
 
 We now compare the neighbors of a typical particle with those of the
 triangular lattice, at various Gaussian scales. We recall that $d = (2/\sqrt 3)^{1/2}$ and $A_2 = d(\Z(1,0) \oplus \Z(\frac12, \frac{\sqrt 3}{2}))$ is the triangular lattice and $R_\theta$ is the rotation of angle $\theta$. 
@@ -2493,12 +2481,29 @@ quantity $\E X(f_m)-\int_{A^c} f_m\,dX$ converges to $X(A)$.
 
 \section{Electric normalization of the Palm energy}\label{app:palm}
 
-In this appendix, I give the complete proof of Lemma~\ref{lem:W-props} (page~\pageref{lem:W-props}), showing that our Palm heat-kernel energy $\mathbb W(P)$ of \eqref{eq:W-def} coincides identically with the Sandier--Serfaty electric-field limit $\lim_{\eta\downarrow 0} \mathbb W_\eta(P)$ and establishing the exact point-charge recovery identity \eqref{eq:recover-pairs}.
+In this appendix, I give the complete proof of Lemma~\ref{lem:W-props} (page~\pageref{lem:W-props}), showing that the limit defining $\mathbb W(P)$ in \eqref{eq:W-def} exists, that it coincides identically with the Sandier--Serfaty electric-field limit $\lim_{\eta\downarrow 0} \mathbb W_\eta(P)$, and establishing the exact point-charge recovery identity \eqref{eq:recover-pairs}. We first verify the existence of the limit, and then divide the rest of the proof into five steps.
 
-\begin{proof}[Proof of Lemma~\ref{lem:W-props}]
-We divide the proof into five steps.
+\subsection*{Existence of the limit in \eqref{eq:W-def}.}
+Suppose that $P \in \mathscr{P}_s(\Conf(\R^2))$ has intensity $1$ and finite local second moments. For any $s > 0$, consider the heat-kernel smoothed density $(p_{s/2}*X)(0) = \sum_{x\in X} p_{s/2}(x)$. Since $P$ has intensity $1$ and $\int p_{s/2} = 1$, its expectation is $1$. Expanding the second moment by splitting the double sum over $x,y\in X$ into diagonal terms ($x=y$) and off-diagonal terms ($x\neq y$), and using stationarity together with Campbell's formula, we obtain
+\[
+  \E\bigl[(p_{s/2}*X)(0)^2\bigr]
+  = \int_{\R^2} p_{s/2}(x)^2\,dx
+    + \int_{\R^2}\!\int_{\R^2} p_{s/2}(x)\,p_{s/2}(x+z)\,dx\,dD(z)
+  = p_s(0) + D(p_s),
+\]
+where we used the symmetry of $p_{s/2}$ and the semigroup property $p_{s/2}*p_{s/2} = p_s$. Subtracting the square of the mean yields the nonnegative variance
+\[
+  V(s) := \Var\bigl((p_{s/2}*X)(0)\bigr) = p_s(0) + D(p_s) - 1 \geqslant 0.
+\]
+Let $F(T) := \pi\int_0^T [D(p_s)-1]\,ds + \frac14(\log(4T)-\gamma)$ denote the expression inside the limit \eqref{eq:W-def}. Since $D(p_s) \geqslant 0$, if $\int_0^1 D(p_s)\,ds = +\infty$, then $F(T) = +\infty$ for all $T \geqslant 1$ and the limit is $+\infty$. Otherwise, $F(1)$ is finite, and for every $T > 1$, using $\pi p_s(0) = \frac{1}{4s} = \frac{d}{ds}\bigl(\frac14\log(4s)\bigr)$, we have
+\[
+  F(T) - F(1)
+  = \pi\int_1^T \bigl[D(p_s) - 1 + p_s(0)\bigr]\,ds
+  = \pi\int_1^T V(s)\,ds.
+\]
+Because $V(s) \geqslant 0$, the function $F(T)$ is nondecreasing on $[1,\infty)$, so $\lim_{T\to\infty} F(T)$ exists in $[F(1),+\infty] \subset (-\infty,+\infty]$.
 
-\emph{Step 1: Intensity, local moments, and fixed-radius lower semicontinuity.}
+\subsection*{Step 1. Intensity, local moments, and fixed-radius lower semicontinuity.}
 Suppose that $\mathbb W_\eta(P) < \infty$ for some $\eta > 0$, and let $(X,E)$ be any $\eta$-smeared extension of $P$. For any radius $R > 0$, choose a nonnegative smooth cutoff $\chi \in \mathscr{C}_c^\infty(\R^2)$ equal to one on $B_{R+\eta}$ and supported in $B_{R+\eta+1}$. Every point of $X$ inside $B_R$ has its $\eta$-circle contained in $B_{R+\eta}$, so testing Gauss's law $-\operatorname{div} E = 2\pi(X*\sigma_\eta - 1)$ against $\chi$ gives
 \[
   X(B_R) \leqslant \int \chi\,d(X*\sigma_\eta)
@@ -2508,7 +2513,7 @@ By Cauchy--Schwarz and stationarity of $E$, this bounds $\E[X(B_R)^2]$ by $C_{\e
 
 Next, we check that $\mathbb W_\eta$ is lower semicontinuous at any fixed $\eta > 0$. Let $P_n \to P$ weakly in $\mathscr{P}_s(\Conf(\R^2))$ with $\liminf_{n\to\infty}\mathbb W_\eta(P_n) < \infty$. Passing to a subsequence, we may pick $\eta$-smeared extensions $(X_n, E_n)$ with uniformly bounded $\E\int_Q |E_n|^2$. By the Banach--Alaoglu theorem and diagonal extraction, the laws of $(X_n, E_n)$ are tight in the product of the vague topology on $\Conf(\R^2)$ and the weak $L^2_{\rm loc}(\R^2;\R^2)$ topology on fields. Any subsequential limit $(X,E)$ is jointly stationary with point marginal $P$, and the linear distributional equations \eqref{eq:smeared-ext} pass directly to the limit. By lower semicontinuity of the squared $L^2(Q)$ norm under weak convergence, $\mathbb W_\eta(P) \leqslant \liminf_{n\to\infty}\mathbb W_\eta(P_n)$.
 
-\emph{Step 2: Spectral formula for the smeared electric energy.}
+\subsection*{Step 2: Spectral formula for the smeared electric energy.}
 Assume now that $P$ is stationary of intensity one with finite local second moments, and let $S$ be its spectral measure from Appendix~\ref{app:spectral} (equation~\eqref{eq:spectralrep}). For $r > 0$, write $m_r := \sigma_r * \sigma_r$ and $g_r := g * m_r$, and define the smoothed variance
 \[
   V_r(s) := \Var\bigl((p_{s/2} * \sigma_r * X)(0)\bigr) \qquad (s > 0).
@@ -2537,7 +2542,7 @@ as $R \to \infty$, whereas by \eqref{eq:spectralrep} the left-hand side converge
 \]
 Letting $\psi \uparrow \mathbf{1}_{\R^2\setminus\{0\}}$ gives the lower bound in \eqref{eq:palm-field}. Conversely, when the right-hand side of \eqref{eq:palm-field} is finite, applying smooth annular cutoffs $\psi_n \uparrow \mathbf{1}_{\R^2\setminus\{0\}}$ of the multiplier $2\pi i k\,\widehat\sigma_r(k)/|k|^2$ to $X - dx$ produces a Cauchy sequence in $L^2(\Pp \times Q)$ of jointly stationary zero-mean gradient fields. Their limit $E_r$ satisfies \eqref{eq:smeared-ext} by testing against smooth functions and attains equality in \eqref{eq:palm-field}. Any other $r$-smeared extension $(X,E)$ differs from $E_r$ by a stationary harmonic field of finite $L^2(Q)$ energy, hence by a constant random vector, which strictly increases $\E\int_Q |E|^2$ unless it vanishes. This proves \eqref{eq:palm-field} (see also~\cite{HL,Leble}).
 
-\emph{Step 3: Exact change-of-radius identity.}
+\subsection*{Step 3: Exact change-of-radius identity.}
 Still assuming intensity one and finite local second moments, we prove that for every $0 \leqslant r < \eta$, whenever $\mathbb W_\eta(P) < \infty$,
 \begin{equation}\label{eq:palm-change}
   \mathbb W_r(P) - \frac{\pi}{2} r^2
@@ -2594,7 +2599,7 @@ Combining these three facts, we have
 \]
 Notice that for $r = 0$, if $D(J) = +\infty$, then since $D(K_T * m_\eta)$ and $D(p_T * J)$ are both finite (because $D$ has uniformly bounded mass on unit squares and both kernels are bounded with Gaussian decay), we have $D(K_T) = +\infty$ for every $T > 0$ and hence $\mathbb W(P) = +\infty$. In all cases, letting $T \to \infty$ proves \eqref{eq:palm-change}.
 
-\emph{Step 4: Finiteness domains and monotone convergence as $\eta \downarrow 0$.}
+\subsection*{Step 4: Finiteness domains and monotone convergence as $\eta \downarrow 0$.}
 We first check that all positive radii have the same finiteness domain. By Step~1, if $\mathbb W_\eta(P) < \infty$ for some $\eta > 0$, then $P$ has intensity one and finite local second moments. For any $r > 0$, splitting the integral in \eqref{eq:palm-field} at $s = 1$ gives a finite short-time part $\pi\int_0^1 V_r(s)\,ds$ (since $K_1 * m_r$ is bounded with Gaussian decay and $D$ has uniformly bounded mass on unit squares), while the long-time part $\pi\int_1^\infty V_r(s)\,ds = \pi\int e^{-|k|^2}|\widehat\sigma_r(k)|^2|k|^{-2}\,dS(k)$ is finite if and only if $\int_{|k|\leqslant 1}|k|^{-2}\,dS(k) < \infty$ (because $\widehat\sigma_r(0) = 1$ and $|\widehat\sigma_r| \leqslant 1$). This condition is independent of $r > 0$.
 
 Now let $P \in \mathscr{P}_s(\Conf(\R^2))$ be arbitrary.
@@ -2609,9 +2614,9 @@ Now let $P \in \mathscr{P}_s(\Conf(\R^2))$ be arbitrary.
   as $r \downarrow 0$. In particular, $\lim_{r\downarrow 0} \mathbb W_r(P) = \mathbb W(P)$.
 \end{itemize}
 
-\emph{Step 5: Lower semicontinuity and uniform lower bound.}
+\subsection*{Step 5: Lower semicontinuity and uniform lower bound.}
 By Step~4, $\mathbb W(P) = \sup_{\eta > 0}\bigl(\mathbb W_\eta(P) - \frac{\pi}{2}\eta^2\bigr)$ on all of $\mathscr{P}_s(\Conf(\R^2))$. Since each $\mathbb W_\eta$ is lower semicontinuous by Step~1, their supremum $\mathbb W$ is lower semicontinuous. Finally, taking $\eta = 1/2$ and using $\E\int_Q |E|^2 \geqslant 0$ gives $\mathbb W(P) \geqslant \mathbb W_{1/2}(P) - \frac{\pi}{8} \geqslant -\frac12\log 2 - \frac{\pi}{8}$.
-\end{proof}
+
 
 
 
@@ -2643,7 +2648,7 @@ together with the contact and vanishing conditions
 \end{theorem}
 
 \subsection{Overview of the strategy}
-Before diving into the formulas, I outline the conceptual plan of the proof and explain how it compares with the celebrated resolution of the Cohn--Kumar conjecture in dimensions $8$ and $24$.
+Before diving into the formulas, let us outline the conceptual plan of the proof and explain how it compares with the celebrated resolution of the Cohn--Kumar conjecture in dimensions $8$ and $24$.
 
 \emph{Why double contacts are forced.}
 As seen in Proposition~\ref{prop:cryst} (page~\pageref{prop:cryst}), any radial Schwartz function $f_\alpha$ obeying \eqref{eq:minorant-ineq} yields a lower bound on the Gaussian energy of every unit-density configuration via Poisson summation, and the bound is sharp for the triangular lattice $A_2$ precisely when the contact and vanishing conditions \eqref{eq:minorant-contact} hold. Because $k_\alpha - f_\alpha \geqslant 0$ and $\widehat f_\alpha \geqslant 0$ are smooth radial functions on $\R^2$, any zero away from the origin must be at least of \emph{second order}: not only the values, but also the \emph{first radial derivatives} must match at every nonzero shell of $A_2$ (for $k_\alpha - f_\alpha$) and of $A_2^*$ (for $\widehat f_\alpha$).
