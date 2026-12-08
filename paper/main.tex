@@ -565,7 +565,7 @@ parameter. Testing the divergence against cutoffs gives the discrepancy bounds.
 \emph{Thermodynamics and zero-temperature crystallization
 (Sections~\ref{sec:free-energy}--\ref{sec:variational} and Appendices~\ref{app:palm}--\ref{app:minorant}).}
 Section~\ref{sec:free-energy} proves Theorem~\ref{thm:free-energy} with no
-electrostatic screening: on any integer-area disk, rotational symmetry and
+electrostatic screening\footnote{Electrostatic screening is a well-known construction in Coulomb gas theory. It consists in dividing the domain in small regions; but even if each region has zero total charge, the randomness in the arrangement of particles can still produce an electric field outside of the small region. Screening consists in modifying the particles near the boundary in order to kill the flux at the boundary. }: on any integer-area disk, rotational symmetry and
 Newton's circle identity force the expected exterior potential to vanish
 identically, giving exact Swiss-cheese superadditivity (Lemma~\ref{lem:swiss}).
 Greedily packing disks at separated scales inside a domain $\Omega_N$ and inside
@@ -667,10 +667,7 @@ the entire main theory to roughly thirty pages (before the appendices). Six spec
   to run at a fixed exponential parameter.
   \item \emph{Shape-independent free energy before the variational principle.}
   Establishing the shape-independent limit $f_1(\beta)$ first via Swiss-cheese
-  packing (Section~\ref{sec:free-energy}) decouples global thermodynamics from
-  electrostatic screening. In Section~\ref{sec:variational}, I calibrate the
-  Lebl\'e--Serfaty functional on one square. Retaining the interior process
-  preserves its specific entropy, and the collar has subextensive cost.
+  packing (Section~\ref{sec:free-energy}) decouples global thermodynamics from electrostatic screening. In Section~\ref{sec:variational}, we calibrate the Leblé-Serfaty functional on one square. Retaining the interior process preserves its specific entropy, and the collar has subextensive cost.
   \item \emph{Exact stress measure and Plancherel averaging for the GFF.}
   Representing the first Coulomb variation identically as $\int Dv : d\mathscr{S}_N$
   (with no second-derivative Taylor remainder) and applying Plancherel's theorem
@@ -2338,7 +2335,7 @@ finite-volume fluctuations, global thermodynamics, and crystallization.
   \end{itemize}
   What do the two Fourier routes imply for the Cohn--Kumar conjecture~\cite{CK}?
   By Bernstein--Widder's theorem, every smooth nonnegative completely monotone
-  function of squared distance is a positive Laplace mixture of Gaussians.
+  function of the square distance $|\cdot|^2$ is a positive Laplace mixture of Gaussians.
   Integrating the sharp Gaussian energy bounds therefore proves
   \emph{universal optimality} of $A_2$ among all unit-density planar
   configurations for every such interaction (including all inverse-power
@@ -2353,13 +2350,7 @@ finite-volume fluctuations, global thermodynamics, and crystallization.
 
   Proposition~\ref{prop:cryst} on page~\pageref{prop:cryst} uses the self-contained
   Gaussian minorant of Appendix~\ref{app:minorant} to prove \emph{uniqueness}
-  among stationary point processes---stationarity turns a zero expected count of
-  defects into almost-sure exclusion in every window---identifying
-  $\mathscr{M}_\infty$ completely and yielding zero-temperature crystallization
-  in Theorem~\ref{thm:crystallization} (the limiting orientation law $\mu$ on
-  $\R/(\pi/3)\Z$ may still depend on the subsequence). Rescaling the Kronecker
-  limit formula \cite[Eq.~(3.10)]{SS} to covolume one evaluates the ground-state
-  energy to
+  among stationary point processes, identifying $\mathscr{M}_\infty$ completely and yielding zero-temperature crystallization in Theorem~\ref{thm:crystallization} (the limiting orientation law $\mu$ on $\R/(\pi/3)\Z$ may still depend on the subsequence). Rescaling the Kronecker limit formula \cite[Eq.(3.10)]{SS} to covolume one evaluates the ground-state energy to
   \[
     W_{\min} = w_\triangle
     = -\frac12\log\Bigl(2\pi\sqrt{\sqrt 3/2}\,|\eta_{\rm D}(e^{i\pi/3})|^2\Bigr)
