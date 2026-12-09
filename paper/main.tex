@@ -407,46 +407,29 @@ on $\R^2$, and for an integer-area domain $\Omega$ of area $n$, write
 $\Pi_\Omega$ for its restriction to $\Omega$. In the $n$-point sector,
 $\Pi_\Omega$ has density $e^{-n}\,dx_1\cdots dx_n / n!$.
 For probability densities $q$ and $p$ on the same support, I write
-$\dKL(q\mid p)=\int q\log(q/p)$ for their relative entropy.
-The Gibbs form of Donsker--Varadhan duality \eqref{eq:dv-gibbs}
-(page~\pageref{eq:dv-gibbs}) gives
+$\dKL(q\mid p)=\int q\log(q/p)$ for their relative entropy. The Gibbs form of Donsker-Varadhan duality \eqref{eq:dv-gibbs} gives
 \begin{equation}\label{eq:finite-gibbs-var}
  -\log\bigl(e^{-n}K_\beta(\Omega)\bigr)
  = \min_q\Bigl\{\beta\,\E_q H_\Omega + \dKL(q \mid \Pi_\Omega)\Bigr\}.
 \end{equation}
-Here the weight is $e^{-\beta H_\Omega}$ on the $n$-point sector and zero
-elsewhere. Its integral under $\Pi_\Omega$ is $e^{-n}K_\beta(\Omega)$,
-and normalizing it gives the unique minimizer, the Gibbs law.
+%Here the weight is $e^{-\beta H_\Omega}$ on the $n$-point sector and zero elsewhere. Its integral under $\Pi_\Omega$ is $e^{-n}K_\beta(\Omega)$,and normalizing it gives the unique minimizer, the Gibbs law.
 
-I now want to pass the variational principle \eqref{eq:finite-gibbs-var} to the
-infinite plane as $N \to \infty$. Given a finite configuration
-$X \in \Sigma_N^N$, I can probe its local microscopic structure around a
-randomly chosen point $z \in \Sigma_N$ by recentering the configuration at $z$.
-Averaging these spatial shifts across $\Sigma_N$ produces the \emph{empirical
+We would like to to transfer the variational formulation in \eqref{eq:finite-gibbs-var} to the infinite limit, $N \to \infty$. This is not obvious to do! The construction goes as follows. First, given a finite configuration $X \in \Sigma_N^N$, we can probe its local microscopic structure around a randomly chosen point $z \in \Sigma_N$ by recentering the configuration at $z$. Averaging these shifts across the whole domain $\Sigma_N$ produces the \emph{empirical
 stationary process}
-\begin{equation}\label{eq:F-beta-P}
-  P_N(X) := \frac{1}{N}\int_{\Sigma_N} \delta_{\theta_z X_N}\,dz,
-\end{equation}
+\begin{equation}\label{eq:F-beta-P} P_N(X) := \frac{1}{N}\int_{\Sigma_N} \delta_{\theta_z X_N} dz,\end{equation}
 which is a random probability measure in $\mathscr{P}(\Conf(\R^2))$. As
 $N \to \infty$, any limit point of $P_N(X)$ belongs to the space
-$\mathscr{P}_s(\Conf(\R^2))$ of translation-invariant (stationary) point
-processes on $\R^2$. To evaluate the free energy per particle of a stationary
-point process $P \in \mathscr{P}_s(\Conf(\R^2))$, I need infinite-volume
-counterparts of the two terms in \eqref{eq:finite-gibbs-var}: an entropy per
-unit area and an electrostatic energy per unit area.
+$\mathscr{P}_s(\Conf(\R^2))$ of translation-invariant (we will also use the word \emph{stationary}) point processes on $\R^2$. Now, to evaluate the free energy per particle of any stationary point process $P \in \mathscr{P}_s(\Conf(\R^2))$, we need the infinite-volume counterparts of the two terms in \eqref{eq:finite-gibbs-var}: an entropy per unit area, and an electrostatic energy per unit area. This is what we describe now.
 
-The entropy term is straightforward. It is the \emph{specific relative entropy}
-of $P$ with respect to the unit-intensity Poisson process $\Pi$, defined by
+The entropy term is straightforward: we simply choose the \emph{specific relative entropy} of $P$ with respect to the unit-intensity Poisson process $\Pi$, defined by
 \[
-  \ent(P \mid \Pi) := \sup_{R > 0} \frac{1}{|Q_R|}\,
-  \dKL\bigl(P|_{Q_R} \mid \Pi|_{Q_R}\bigr).
+  \ent(P \mid \Pi) := \sup_{R > 0} \frac{1}{|Q_R|}\dKL\bigl(P|_{Q_R} \mid \Pi|_{Q_R}\bigr).
 \]
 This nonnegative quantity measures how much statistical order $P$ carries per
 unit area compared to a completely independent Poisson cloud; it vanishes if
 and only if $P = \Pi$.
 
-To measure the energy, we consider the cloud seen from a typical particle. Suppose $P$ has
-intensity 1 and finite second moments for the number of particles in bounded
+The energy term is much more tricky. Let us consider the cloud seen from a typical particle. Suppose $P$ has intensity 1 and finite second moments for the number of particles in bounded
 sets. Under its \emph{reduced Palm distribution} $P^!$, we place the chosen particle at
 the origin and erase it. Write $Y$ for the configuration of its neighbors and
 $D(f)=\E^{!}\sum_{y\in Y}f(y)$. Campbell's formula
@@ -464,7 +447,8 @@ background at scale $\sqrt{s}$.
 where $\gamma \approx 0.5772\dots$ is Euler's constant. If $P$ is not in the domain we set $\mathbb{W}(P)=+\infty$. 
 \end{definition}
 
-The limit in \eqref{eq:W-def} always exists in $(-\infty,+\infty]$ whenever $P$ has intensity 1 and finite local second moments (see Lemma~\ref{lem:W-props}, page~\pageref{lem:W-props}). Close pairs determine the cost at small scales, while density fluctuations determine the additional cost at large scales. Appendix~\ref{app:palm}, page~\pageref{eq:palm-field}, derives the constant in \eqref{eq:W-def}. In the convention of~\cite{LS-LDP}, $H_N^{\rm LS}=2H_N$ and $\mathbb W^{\rm LS}=2\mathbb W$.
+The limit in \eqref{eq:W-def} always exists in $(-\infty,+\infty]$ whenever $P$ has intensity 1 and finite local second moments (see Lemma~\ref{lem:W-props}, page~\pageref{lem:W-props}). %Close pairs determine the cost at small scales, while density fluctuations determine the additional cost at large scales. 
+Appendix \ref{app:palm} derives the constant in \eqref{eq:W-def} and gives more details on this definition, including another formulation. In the convention of \cite{LS-LDP}, $H_N^{\rm LS}=2H_N$ and $\mathbb W^{\rm LS}=2\mathbb W$.
 
 Combining energy and entropy gives Lebl\'e and Serfaty's \emph{microscopic
 free-energy functional} on $\mathscr{P}_s(\Conf(\R^2))$:
@@ -841,9 +825,7 @@ and define the circle-smeared electric field
   E_{\mathbf r} = \nabla g * \biggl(\sum_{i=1}^N \sigma_{r_i,i} - \mathbf{1}_{\Sigma_N}\biggr)
                 = \nabla(g * \nu_N) - \sum_{i=1}^N \nabla f_{r_i}(\,\cdot - x_i).
 \]
-I write $E_\eta$ for a common radius, fix $\alpha=1/4$, and put
-$E=E_\alpha$, $W(A)=\int_A|E|^2$. For any $\eta>0$ denote the interaction
-lost by smearing both endpoints by $d_\eta=g-g*\sigma_\eta*\sigma_\eta$.
+We will note $E_\eta$ for a common radius $\alpha$. In the sequel, we fix $\alpha=1/4$, and put $E=E_\alpha$, $W(A)=\int_A|E|^2$. For any $\eta>0$ denote the pair interaction lost by smearing the two points by $d_\eta=g-g*\sigma_\eta*\sigma_\eta$.
 By Newton's identity it is nonnegative, vanishes outside $B_{2\eta}$, and
 dominates $\log_+(\eta/|x|)$. Charging each endpoint half its pair defect gives
 the nonnegative additive measure
@@ -852,22 +834,17 @@ the nonnegative additive measure
        +\frac12\sum_{x_i\in A}\sum_{j\ne i}d_\alpha(x_i-x_j).
 \end{equation}
 
-I use two electrostatic identities.
+We will need to use two electrostatic identities.
 \begin{enumerate}
   \item \emph{Thomson's principle.} Let $P_\nabla$ denote orthogonal projection
   in $L^2(\R^2;\R^2)$ onto the closure of compactly supported smooth gradients.
   By Plancherel its orthogonal complement consists of divergence-free fields.
-  For a compactly supported neutral charge $\mu$ with $E_*=\nabla g*\mu\in L^2$,
-  integration by parts gives $\norm{E_*}_2^2/(4\pi)=\frac12\iint g\,d\mu\,d\mu$.
+  For a compactly supported neutral charge $\mu$ with $E_*=\nabla g*\mu\in L^2$, integration by parts gives $\norm{E_*}_2^2/(4\pi)=\frac12\iint g\,d\mu\,d\mu$.
   Any $U\in L^2$ of the same divergence satisfies
   \begin{equation}\label{eq:thomson}
     P_\nabla U=E_*,\qquad \norm{U}_2^2-\norm{E_*}_2^2=\norm{U-E_*}_2^2 .
   \end{equation}
-  \item \emph{Exact circle-smearing energy expansion:} By Newton's circle
-  identity \eqref{eq:newton} on page~\pageref{eq:newton}, the self-energy
-  $\frac12\iint g\,d\sigma_r\,d\sigma_r$ equals $\frac12\log(1/r)$, while the
-  two-circle defect $g - g * \sigma_{r_i} * \sigma_{r_j}$ is nonnegative
-  everywhere and vanishes whenever $|x_i - x_j| \geqslant r_i + r_j$. Expanding
+  \item \emph{Exact circle-smearing energy expansion:} By Newton's identity \eqref{eq:newton}, the self-energy $\frac12\iint g\,d\sigma_r\,d\sigma_r$ equals $\frac12\log(1/r)$, while the pair defect $g - g * \sigma_{r_i} * \sigma_{r_j}$ is nonnegative everywhere and vanishes whenever $|x_i - x_j| \geqslant r_i + r_j$. Expanding
   $\frac1{4\pi}\int |E_{\mathbf r}|^2$ therefore gives
   \begin{equation}\label{eq:smearexpand}
     \frac1{4\pi}\int_{\R^2} |E_{\mathbf r}|^2
@@ -902,8 +879,8 @@ neighbor, then $\log(\alpha/r_i)=\log(1/|x_i-x_j|)
 adding the reference field proves \eqref{eq:targetcompare}.
 \end{proof}
 
-I will use the following partition both to start the descent and to account
-for the unused area in the thermodynamic limit.
+The following partition lemma will be of great use. The proof is left to the human reader. 
+
 \begin{lemma}[Unit-area partition]\label{lem:dyadic-cells}
 If a measurable set of integer area $m\geqslant1$ lies in a square of area
 $S$, it has a partition into unit-area cells satisfying
@@ -911,14 +888,9 @@ $S$, it has a partition into unit-area cells satisfying
  \sum_{j=1}^m\log_+(\diam C_j)\leqslant C m\bigl(1+\log(S/m)\bigr).
 \]
 \end{lemma}
-\begin{proof}
-Enclose the square in one of dyadic side and area at most $4S$.
-Starting at side one, cut as many whole unit masses as possible in each
-square and pass its fractional remainder to its parent. At the root the
-remaining mass is integral. After side $2^k$ the unassigned mass is at most
-$\min(m,4S\,4^{-k})$, and every cell already cut has diameter at most
-$\sqrt2\,2^k$. Summing these bounds over $k\geqslant0$ gives the claim.
-\end{proof}
+%\begin{proof} Enclose the square in one of dyadic side and area at most $4S$. Starting at side one, cut as many whole unit masses as possible in each square and pass its fractional remainder to its parent. At the root the remaining mass is integral. After side $2^k$ the unassigned mass is at most $\min(m,4S\,4^{-k})$, and every cell already cut has diameter at most $\sqrt2\,2^k$. Summing these bounds over $k\geqslant0$ gives the claim.\end{proof}
+
+Using this partition is the key to the following technical lemma, which will be used repeatedly, notably in the proof of the thermodynamic limit in a later section. 
 
 \begin{lemma}[Mass-one cell sampling and global starting bound]\label{lem:cells-global}
 \leavevmode
@@ -953,9 +925,7 @@ Stability gives $\log Z_{\beta-\tau}\leqslant C_\beta N$.
 Taking the ratio bounds $\E e^{\tau V(\R^2)}$ as claimed.
 \end{proof}
 
-The same collar construction serves two purposes. For local replacement
-I extend a boundary flux into a square. To recover a stationary process in
-Section~\ref{sec:variational} I extend the flux outward to zero.
+We finally present the collar construction, which will also be used several times in the sequel. 
 
 \begin{lemma}[Continuum collar filling]\label{lem:filling}
 There exists a universal constant $c_0 > 0$ such that the following hold.
@@ -1025,8 +995,7 @@ bounded diameter.
 \end{proof}
 
 For the smeared charges $\sum_{i=1}^N\sigma_{\alpha,i}$ against the unit background on
-$\Sigma_N$, the weak form of Gauss's law \eqref{eq:gauss-weak} on
-page~\pageref{eq:gauss-weak} gives, for every compactly supported Lipschitz function $\phi$,
+$\Sigma_N$, the weak form of Gauss's law \eqref{eq:gauss-weak} gives, for every compactly supported Lipschitz function $\phi$,
 \begin{equation}\label{eq:divtest}
   \sum_{i=1}^N \int \phi\,d\sigma_{\alpha,i} - \int_{\Sigma_N} \phi
   = \frac1{2\pi}\int \nabla\phi \cdot E.
@@ -1039,7 +1008,7 @@ rough particle-count bound
   \qquad\text{for } r \geqslant 2\text{ with } Q_{6r/5} \subset \Sigma_N.
 \end{equation}
 
-When the surrounding annulus has area-order energy I can choose a square
+When the surrounding annulus has area-order energy we can choose a square
 cut on which only $O(R)$ circles need shrinking. Replacement then gains both
 the field energy and the deep interior pair defects.
 
@@ -1470,39 +1439,31 @@ every limit point of $P_N(X^{(N)})$ or of $\E_{\Pp_{N,\beta}}[P_N(X)]$ is
 stationary.
 
 To show that any subsequential limit $P^*$ of $\E_{\Pp_{N,\beta}}[P_N(X)]$
-satisfies $\mathscr{F}_\beta(P^*) \leqslant 1 + f_1(\beta)$, I start from the
-exact finite-volume Gibbs identity \eqref{eq:finite-gibbs-var} on $\Sigma_N$:
+satisfies $\mathscr{F}_\beta(P^*) \leqslant 1 + f_1(\beta)$, we  start from the exact finite-volume Gibbs identity from \eqref{eq:finite-gibbs-var} on the domain $\Sigma_N$:
 \[
   -\frac{1}{N}\log\bigl(e^{-N}K_\beta(\Sigma_N)\bigr)
   = \frac{\beta}{N}\E_{\Pp_{N,\beta}}[H_N]
     + \frac{1}{N}\dKL(\Pp_{N,\beta} \mid \Pi_{\Sigma_N}).
 \]
-The left side converges to $1+f_1(\beta)$ by Theorem~\ref{thm:free-energy}.
-I bound the two terms on the right separately.
+The LHS converges to $1+f_1(\beta)$ thanks to Theorem \ref{thm:free-energy}. Now we only have to bound the two terms on the RHS separately. 
 
 \emph{Entropy lower bound.} Take $R > 0$ and a bounded continuous local
 observable $V$ on $\Conf(\R^2)$ depending only on the points in $Q_R$. Averaging
-over grid offsets $u \in [0,2R)^2$ tiles $\Sigma_N$ by pairwise disjoint
-squares $\{z + Q_R : z \in \Lambda_N(u)\}$ up to a boundary strip of area
-$O_R(\sqrt N)$:
+over grid offsets $u \in [0,2R)^2$ tiles $\Sigma_N$ by pairwise disjoint squares $\{z + Q_R : z \in \Lambda_N(u)\}$ up to a boundary strip of area $O_R(\sqrt N)$:
 \[
-  \frac{N}{|Q_R|}\int V\,dP_N(X)
-  = \frac{1}{|Q_R|}\int_{\Sigma_N} V(\theta_z X_N)\,dz
-  = \frac{1}{|Q_R|}\int_{[0,2R)^2}\sum_{z \in \Lambda_N(u)} V(\theta_z X_N)\,du
-    + O_R(\sqrt N).
+  \frac{N}{|Q_R|}\int V dP_N(X)
+  = \frac{1}{|Q_R|}\int_{ \Sigma_N} V(\theta_z X_N)\,dz
+  =\frac{1}{|Q_R|}\int_{[0,2R)^2}\sum_{z \in \Lambda_N( u)}V(\theta_z X_N)\,du
+    +O_R(\sqrt N).
 \]
 Under the Poisson process $\Pi_{\Sigma_N}$, the variables
-$\{V(\theta_z X)\}_{z \in \Lambda_N(u)}$ on disjoint squares inside
-$\Sigma_N$ are independent and identically distributed with law $\Pi$, and
-$|\Lambda_N(u)| = N/|Q_R| + O_R(\sqrt N)$. Jensen's inequality in $u$ therefore
+$\{V(\theta_z X)\}_{z \in \Lambda_N(u)}$ on disjoint squares inside $\Sigma_N$ are independent and identically distributed with law $\Pi$, and $|\Lambda_N(u)| = N/|Q_R| + O_R(\sqrt N)$. Jensen's inequality in $u$ therefore
 gives the cumulant bound
 \begin{equation}\label{eq:poisson-cgf}
-  \E_{\Pi_{\Sigma_N}}\biggl[\exp\biggl(\frac{N}{|Q_R|}\int V\,dP_N(X)\biggr)\biggr]
-  \leqslant \exp\biggl(\frac{N}{|Q_R|}\log\E_\Pi[e^V] + O_R(\sqrt N)\biggr).
+  \E_{\Pi_{\Sigma_N}}\left[\exp\biggl(\frac{N}{|Q_R|}\int V\,dP_N(X)\biggr)\right]
+  \leqslant \exp\left(\frac{N}{|Q_R|}\log\E_\Pi[e^V] + O_R(\sqrt N)\right).
 \end{equation}
-Applying Donsker--Varadhan duality \eqref{eq:dv-entropy} with
-$F = \frac{N}{|Q_R|}\int V\,dP_N(X)$, using \eqref{eq:poisson-cgf}, dividing by $N$, and sending
-$N \to \infty$ along $\E_{\Pp_{N,\beta}}[P_N(X)] \to P^*$ yields
+Applying the Donsker-Varadhan duality \eqref{eq:dv-entropy} with $F = \frac{N}{|Q_R|}\int V dP_N(X)$, using \eqref{eq:poisson-cgf}, then dividing by $N$, then sending $N \to \infty$ along $\E_{\Pp_{N,\beta}}[P_N(X)] \to P^*$ yields the inequality
 \[
   \liminf_{N\to\infty}\frac{1}{N}\dKL(\Pp_{N,\beta} \mid \Pi_{\Sigma_N})
   \geqslant \frac{1}{|Q_R|}\biggl(\int V\,dP^* - \log\E_\Pi[e^V]\biggr).
@@ -1832,9 +1793,7 @@ remain disjoint. For each moved circle the background correction in
 is quadratic there. Thus the change in $H_N$ equals the change in the
 squared Coulomb field divided by $4\pi$.
 
-The Piola field $U=(AE)\circ\Psi^{-1}$ has the divergence of the new
-charges, by change of variables and $\det A=1$. When $U\in L^2$, its
-projection $P_\nabla U$ is the new Coulomb field by \eqref{eq:thomson}.
+The Piola field $U=(AE)\circ\Psi^{-1}$ has the dvergence of the new charges, by change of variables and $\det A=1$. When $U \in L^2$, its projection $P_\nabla U$ is the new Coulomb field by \eqref{eq:thomson}.
 The transported potential has gradient $G=\nabla(h_{\mathbf r}\circ\Psi^{-1})
 =(A^{-T}E)\circ\Psi^{-1}$, so
 \[
@@ -3258,8 +3217,8 @@ on a measurable space,
 \begin{equation}\label{eq:dv-entropy}
  \dKL(P\mid Q)=\sup_F\bigl\{\E_P F-\log\E_Q[e^F]\bigr\},
 \end{equation}
-where $F$ ranges over bounded measurable functions. For Borel laws on a
-Polish space, bounded continuous functions suffice. The Gibbs form uses a
+where $F$ ranges over bounded measurable functions. For Borel measures on a
+Polish space, it is enough to take the sup with respect to bounded continuous functions. The Gibbs form uses a
 bounded measurable weight $w\geqslant0$ with $Z=\E_Q w>0$:
 \begin{equation}\label{eq:dv-gibbs}
  -\log Z=\min_P\bigl\{\dKL(P\mid Q)-\E_P[\log w]\bigr\},
