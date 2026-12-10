@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Planar Coulomb Gas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,560;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #4e1010;
+      --link: #4e1010;
+      --dot: rgb(240, 240, 240);
+      --lattice: 34px;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      left: 50%;
+      top: 50%;
+      width: 180vmax;
+      height: 180vmax;
+      transform: translate(-50%, -50%) rotate(11deg);
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, var(--dot) 3.8px, transparent 4.05px),
+        radial-gradient(circle, var(--dot) 3.8px, transparent 4.05px);
+      background-size: var(--lattice) calc(var(--lattice) * 1.7320508);
+      background-position: 0 0, calc(var(--lattice) / 2) calc(var(--lattice) * 0.8660254);
+    }
+
+    ::selection {
+      background: #f0d4d4;
+      color: var(--ink);
+    }
+
+    .deck {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      box-sizing: border-box;
+      padding: 5vh 4vw 4vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .slide-hero {
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 560;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-size: 4.2rem;
+    }
+
+    .slide > h2,
+    .slide-split > h2 {
+      font-size: 3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.65rem;
+    }
+
+    .katex,
+    .katex-display {
+      color: var(--ink);
+    }
+
+    .by, .when {
+      margin: 0.35rem 0 0;
+      font-size: 1.55rem;
+      white-space: nowrap;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .katex-display {
+      margin: 0.25em 0;
+      font-size: 2.3rem;
+      white-space: nowrap;
+    }
+
+    .katex-display > .katex {
+      font-size: 1em;
+    }
+
+    .half .katex-display {
+      font-size: 1.95rem;
+    }
+
+    .fit .katex-display {
+      font-size: 1.65rem;
+    }
+
+    p .katex {
+      font-size: 1.08em;
+    }
+
+    .slide-sim {
+      padding: 4vh 6vw;
+    }
+
+    .stage {
+      width: min(46rem, 62vh, 70vw);
+    }
+
+    .stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      background: #fff;
+    }
+
+    .newton {
+      display: block;
+      width: min(40rem, 40vh);
+      height: auto;
+      aspect-ratio: 5 / 3;
+      background: #fff;
+    }
+
+    .potential {
+      display: block;
+      width: min(100%, 40rem);
+      height: auto;
+      aspect-ratio: 5 / 4;
+      background: #fff;
+    }
+
+    .potential-side {
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 0.35rem;
+    }
+
+    .potential-side p {
+      white-space: normal;
+      text-align: left;
+      font-size: 1.4rem;
+      line-height: 1.4;
+    }
+
+    .potential-side .potential {
+      width: auto;
+      max-width: 100%;
+      max-height: 48vh;
+      margin: 0 auto;
+    }
+
+    .ginibre-side .code {
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 0.92rem;
+    }
+
+    .ginibre-side .ginibre {
+      width: min(100%, 26rem, 40vh);
+    }
+
+    .halves {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .half {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 0 2vw;
+    }
+
+    .half + .half {
+      border-left: 1px solid #ead8d8;
+    }
+
+    .half h2 {
+      font-size: 2.35rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .half p {
+      font-size: 1.38rem;
+    }
+
+    .half p.note {
+      white-space: normal;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .half .slide-body {
+      align-items: center;
+    }
+
+    .papers {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1.2rem 1.4rem;
+    }
+
+    .papers img {
+      flex: 0 1 calc(50% - 1.4rem);
+      width: calc(50% - 1.4rem);
+      height: auto;
+      background: #fff;
+      border: 1px solid #ead8d8;
+    }
+
+    .explain {
+      align-items: stretch;
+    }
+
+    .explain p {
+      white-space: normal;
+      text-align: left;
+      font-size: 1.42rem;
+      line-height: 1.45;
+    }
+
+    .figure {
+      width: min(100%, 40rem);
+      height: auto;
+      background: #fff;
+    }
+
+    .prose {
+      width: min(62rem, 100%);
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .prose p {
+      white-space: normal;
+      text-align: left;
+      font-size: 1.48rem;
+      line-height: 1.5;
+    }
+
+    .lead p {
+      white-space: normal;
+      text-align: center;
+      font-size: 1.48rem;
+      line-height: 1.45;
+      max-width: 64rem;
+    }
+
+    .page {
+      justify-content: center;
+    }
+
+    .page img {
+      max-height: 100%;
+      max-width: min(100%, 42rem);
+      width: auto;
+      height: auto;
+      border: 1px solid #ead8d8;
+      background: #fff;
+    }
+
+    .authors {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .authors figure {
+      flex: 1 1 0;
+      min-width: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .authors img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 1px solid #ead8d8;
+    }
+
+    .authors figcaption {
+      font-size: 1.15rem;
+      line-height: 1.2;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .cert {
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0.8rem;
+    }
+
+    .cert img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #ead8d8;
+      background: #fff;
+    }
+
+    .cert img.theorem {
+      max-height: 56vh;
+    }
+
+    .cert img.log {
+      max-height: 24vh;
+    }
+
+    .thm {
+      padding: 0.7rem 1rem 0.85rem;
+      border: 1px solid var(--ink);
+    }
+
+    .code {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      border: 1px solid #ead8d8;
+      background: #fff;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--ink);
+      white-space: pre;
+    }
+
+    .ginibre {
+      display: block;
+      width: min(32rem, 58vh);
+      margin: 0 auto;
+      background: #fff;
+      aspect-ratio: 1;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 0.6rem;
+      font-size: 1.45rem;
+    }
+
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .controls input[type="range"] {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--ink);
+    }
+
+    button.text {
+      font: inherit;
+      font-size: 1.15rem;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--link);
+      padding: 0 0 0.08em;
+      cursor: pointer;
+    }
+
+    .readout {
+      margin: 0.4rem 0 0;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .laws {
+      width: min(68rem, 100%);
+      margin: 0 auto;
+      align-items: stretch;
+      justify-content: space-evenly;
+      gap: 0.15rem;
+    }
+
+    .law {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.15rem;
+    }
+
+    .law + .law {
+      border-top: 1px solid #ead8d8;
+      padding-top: 0.55rem;
+    }
+
+    .law p {
+      white-space: normal;
+      text-align: left;
+      font-size: 1.38rem;
+      line-height: 1.45;
+    }
+
+    .laws .katex-display {
+      font-size: 1.72rem;
+      margin: 0.08em 0;
+    }
+
+    .laws .tight .katex-display {
+      font-size: 1.5rem;
+    }
+
+    .resample {
+      display: block;
+      width: min(54rem, 82vw);
+      height: auto;
+      aspect-ratio: 16 / 7;
+      background: #fff;
+    }
+
+    .blurb {
+      width: min(66rem, 100%);
+      gap: 0.55rem;
+      justify-content: center;
+    }
+
+    .blurb p {
+      white-space: normal;
+      text-align: center;
+      font-size: 1.42rem;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <!-- Each section is one slide, in order. Math uses \( inline \) and \[ display \]. -->
+  <div class="deck">
+
+    <section class="slide slide-hero">
+      <h1>The Planar Coulomb Gas</h1>
+      <p class="by">Simon Coste</p>
+      <p class="when">10 December 2026</p>
+    </section>
+
+    <section class="slide slide-sim">
+      <h2>The gas</h2>
+      <div class="slide-body">
+        <div class="stage">
+          <canvas id="disk" width="720" height="720" role="img" aria-label="Simulation of 512 points of the planar Coulomb gas inside a disk"></canvas>
+          <div class="controls">
+            <label>
+              temperature
+              <input id="temperature" type="range" min="0.001" max="1" step="0.01" value="0.5">
+            </label>
+            <button class="text" id="restart" type="button">restart</button>
+          </div>
+          <p class="readout" id="readout"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>The survey</h2>
+      <div class="slide-body page">
+        <img src="openai/survey-page.png" alt="First page of The Planar Coulomb Gas">
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>The interaction</h2>
+      <div class="halves">
+        <div class="half">
+          <div class="slide-body potential-side">
+            <p>By Gauss's law, \(\Delta g=\delta_0\).</p>
+            <p>In dimension 2, the fundamental solution is \(g(x)=-\log|x|\).</p>
+            <canvas class="potential" id="potential" width="800" height="640" role="img" aria-label="The surface of minus log of the distance around a point charge"></canvas>
+          </div>
+        </div>
+        <div class="half">
+          <div class="slide-body explain">
+            <p>We put a negatively charged background of density one on the disk \(\Sigma_N\).</p>
+            <p>A point at \(x\) receives</p>
+            \[
+              \int_{\Sigma_N}\log|x-y|\,dy.
+            \]
+            <p>Place charges \(x_1,\ldots,x_N\). Their total interaction energy, between themselves and the background, simplifies to the following.</p>
+            <p>The computation gives</p>
+            <div class="fit">
+            \[
+              H_N=\sum_{i&lt;j}-\log|x_i-x_j|+\frac{\pi}{2}\sum_i|x_i|^2.
+            \]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>The Coulomb gas distribution</h2>
+      <div class="halves">
+        <div class="half">
+          <div class="slide-body explain">
+            \[
+              p_N(x_1,\ldots,x_N)=\frac{1}{Z_{N,\beta}}e^{-\beta H_N(x_1,\ldots,x_N)}.
+            \]
+            \[
+              p_N \propto\prod_{i&lt;j}|x_i-x_j|^\beta\exp\Bigl(-\frac{\pi\beta}{2}\sum_i|x_i|^2\Bigr).
+            \]
+          </div>
+        </div>
+        <div class="half">
+          <div class="slide-body ginibre-side">
+            <p>At \(\beta=2\), this is the Ginibre ensemble, i.e. eigenvalues of complex Gaussian matrices.</p>
+
+            <pre class="code">import numpy as np
+
+np.random.seed(0)
+n = 128
+g = np.random.randn(n, n) + 1j * np.random.randn(n, n)
+z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
+            <canvas class="ginibre" id="ginibre" width="640" height="640" role="img" aria-label="128 eigenvalues of a complex Ginibre matrix"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Local laws</h2>
+      <div class="slide-body laws">
+        <article class="law">
+          <p>\(Q_R\) is a square of half-side \(R\) in the bulk. Its discrepancy \(\Delta_R\) is the number of particles in \(Q_R\), minus the area of \(Q_R\).</p>
+          \[
+            \mathbb{E}\, e^{c\Delta_R^2/R^2}\leqslant C.
+          \]
+        </article>
+        <article class="law">
+          <p>The measure \(\nu_N\) puts a charge \(+1\) on each particle and a background of density \(-1\). The test function \(f\) is supported in \(Q_R\), and \(L\) is its Lipschitz constant.</p>
+          \[
+            \log\mathbb{E}\exp\Bigl(\frac{c}{R^2 L^2}\Bigl|\int f\,d\nu_N\Bigr|^2\Bigr)\leqslant C R^2.
+          \]
+        </article>
+        <article class="law tight">
+          <p>The radius \(r_i\) is one quarter of the distance from \(x_i\) to its nearest neighbour, and at most \(1/4\). Below, \(0&lt;s&lt;\beta+2\) and \(0&lt;\varepsilon&lt;1\).</p>
+          \[
+            \begin{aligned}
+              \mathbb{E}\sum_{x_i\in Q_R} r_i^{-s} &\leqslant C_s R^2,\\
+              \mathbb{P}\bigl(\exists\, i\neq j:\ x_i\in Q_R,\ |x_i-x_j|&lt;\varepsilon\bigr)
+              &\leqslant C R^2\varepsilon^{\beta+2}.
+            \end{aligned}
+          \]
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Newton's Circle/Shell theorem</h2>
+      <div class="slide-body">
+        \[
+          \frac{1}{2\pi}\int_0^{2\pi}-\log\bigl|y-se^{it}\bigr|\,dt=-\log\max(|y|,s).
+        \]
+        <canvas class="newton" id="newton" width="800" height="480" role="img" aria-label="A circle of radius s and a point y moving from outside the circle to inside it"></canvas>
+        <p>Proof: the map\(z\mapsto -\log|y-z|\) is harmonic away from \(y\) and thus has the mean value property.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Radial resampling technique</h2>
+      <div class="slide-body blurb">
+        <canvas class="resample" id="resample" width="960" height="420" role="img" aria-label="Particles inside a window move radially onto annuli, and a close pair is separated"></canvas>
+        <p>Radial resampling moves every particle in a window independently, by a random vector that is uniform in angle and supported in an annulus.</p>
+        <p>For (2.5), Newton's identity caps the averaged interaction of a pair at distance \(d&lt;1\) by \(-\log\max(d,2)\). The pair therefore loses at least \(\log(2/d)\) of energy, and the Gibbs weight produces the factor \(d^\beta\).</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="halves">
+        <div class="half">
+          <h2>Partition function</h2>
+          <div class="slide-body">
+            <p>For \(n\) points in a domain \(\Omega\) of area \(n\),</p>
+            \[
+              K_\beta(\Omega)=\frac1{n!}\int_{\Omega^n}e^{-\beta H_\Omega(X)}\,dX.
+            \]
+            <div class="thm">
+              <p>Theorem D. The limit is independent of the shape.</p>
+              \[
+                \lim_{N\to\infty}\frac1N\log K_\beta(\Omega_N)=-f_1(\beta).
+              \]
+            </div>
+          </div>
+        </div>
+        <div class="half">
+          <h2>Thermodynamic limit</h2>
+          <div class="slide-body">
+            <h3>Renormalized energy</h3>
+            <p class="note">\(D\) is the correlation measure. It gives the law of the cloud seen from a typical point at the origin.</p>
+            \[
+              \mathbb{W}(P)=\lim_{T\to\infty}\Bigl\{\pi\int_0^T\bigl[D(p_s)-1\bigr]\,ds+\frac{\log(4T)-\gamma}{4}\Bigr\}.
+            \]
+            <div class="thm">
+              <p>Theorem E.</p>
+              \[
+                1+f_1(\beta)=\min_P \beta\,\mathbb{W}(P)+\operatorname{ent}(P\mid\Pi)
+              \]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>The Cohn-Kumar conjecture</h2>
+      <div class="slide-body lead">
+        <p>The triangular lattice is a ground state among all configurations of density one, for a large class of monotone potentials of the squared distance.</p>
+        <p>In dimensions \(8\) and \(24\) this is a theorem: the minimizers are \(E_8\) and the Leech lattice.</p>
+        <div class="authors">
+          <figure>
+            <img src="authors/cohn.png" alt="Henry Cohn">
+            <figcaption>Henry Cohn</figcaption>
+          </figure>
+          <figure>
+            <img src="authors/kumar.png" alt="Abhinav Kumar">
+            <figcaption>Abhinav Kumar</figcaption>
+          </figure>
+          <figure>
+            <img src="authors/miller.png" alt="Stephen D. Miller">
+            <figcaption>Stephen D. Miller</figcaption>
+          </figure>
+          <figure>
+            <img src="authors/radchenko.png" alt="Danylo Radchenko">
+            <figcaption>Danylo Radchenko</figcaption>
+          </figure>
+          <figure>
+            <img src="authors/viazovska.png" alt="Maryna Viazovska">
+            <figcaption>Maryna Viazovska</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Cohn–Kumar</h2>
+      <div class="slide-body">
+        \[
+          A_2=d\Bigl(\Z(1,0)\oplus\Z\bigl(\tfrac12,\tfrac{\sqrt3}{2}\bigr)\Bigr),
+          \qquad P_\theta=R_\theta A_2.
+        \]
+        \[
+          W_{\min}=\mathbb{W}(P_0),
+          \qquad
+          \mathscr{M}_\infty=\Bigl\{\int P_\theta\,d\mu(\theta)\Bigr\}.
+        \]
+        <h3>The minimum</h3>
+        <p>A Gaussian minorant touches \(A_2\) and has nonnegative Fourier transform.</p>
+        \[
+          D(p_s)\geqslant D_\triangle(p_s).
+        \]
+        \[
+          \mathbb{W}(P)-\mathbb{W}(P_0)=\pi\int_0^\infty\bigl(D(p_s)-D_\triangle(p_s)\bigr)\,ds\geqslant 0.
+        \]
+        <p>\(H\) is the smooth part of the periodic potential, and \(\mathbb{W}(P_0)=\frac12 H(0)\).</p>
+        <h3>Gaussian minorant</h3>
+        <p>For every \(\alpha>0\), with \(k_\alpha(x)=e^{-\pi\alpha|x|^2}\),</p>
+        \[
+          f_\alpha(x)\leqslant k_\alpha(x),\qquad \widehat f_\alpha(\xi)\geqslant 0,
+        \]
+        \[
+          f_\alpha(a)=k_\alpha(a)\ (a\in A_2\setminus\{0\}),\qquad \widehat f_\alpha(w)=0\ (w\in A_2^*\setminus\{0\}).
+        \]
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>OpenAI's proofs</h2>
+      <div class="slide-body papers">
+        <img src="openai/universal.png" alt="Title and abstract of Universal optimality of the triangular lattice, OpenAI, September 23, 2026">
+        <img src="openai/coulomb.png" alt="Title and abstract of Triangular minimality for planar Coulomb renormalized energy, OpenAI, September 23, 2026">
+        <img src="openai/atomic.png" alt="Title and abstract of An atomic certificate for triangular-lattice universal optimality, OpenAI, September 26, 2026">
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>The superset</h2>
+      <div class="halves">
+        <div class="half">
+          <div class="slide-body explain">
+            <p>The shells of \(A_2\) are the values of \(m^2+mn+n^2\). They are sparse.</p>
+            <p>Every shell falls into one of fifteen residue classes modulo \(36\).</p>
+            \[
+              \mathscr{N}=(36\Z+I)\cap(0,\infty).
+            \]
+            <p>The product \(P\) is nonnegative, \(36\)-periodic, and vanishes to order two on \(\mathscr{N}\).</p>
+            \[
+              P(s)=\prod_{a\in I}\Bigl(2\sin\frac{\pi}{36}(s-a)\Bigr)^2.
+            \]
+          </div>
+        </div>
+        <div class="half">
+          <div class="slide-body">
+            <img class="figure" src="openai/superset.svg" alt="Lattice shells embedded in the modulo 36 superset, and one period of the barrier P">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Matching</h2>
+      <div class="slide-body prose">
+        <p>Dividing \(P\) by \((s-n)^2\), or by \((s-n)\), isolates the value or the derivative at one node.</p>
+        \[
+          F_1=U_1+\widehat U_2,\qquad F_2=U_2+\widehat U_1.
+        \]
+        <p>The first ten nodes give a \(20\times 20\) system. For every \(\alpha\geqslant 1\), the Gaussian data stays in one convex set.</p>
+        <p>The rest of \(\mathscr{N}\) is a contractive tail, solved by a Neumann series.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Integer certificate</h2>
+      <div class="slide-body prose">
+        <p>Each real number is an integer interval \([\ell,\ell']/10^{60}\). Every operation rounds outward, so the enclosure contains the true value.</p>
+        <p>The finite atomic certificate is a list of such inequalities: the resolvents of \(I\pm R\), the nodes \(Q_n\) and \(D_n\), and the envelopes.</p>
+        <p>On \([0,14.5]\), degree-\(20\) Taylor polynomials become Bernstein rows. One integer comparison makes a row positive on the whole polytope. There are \(659\) rows.</p>
+        <p>For \(s\geqslant 14.5\), the barrier \(P\) dominates the tails.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Certification</h2>
+      <div class="slide-body cert">
+        <img class="theorem" src="openai/lean-theorem.png" alt="Lean statement of Theorem C.1, the sharp planar Gaussian minorant">
+        <img class="log" src="openai/lean-log.png" alt="lake build of Hyperu.Minorant.TheoremC1Unconditional, completed successfully">
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js"></script>
+  <script>
+    const DURATION = 450;
+    const slides = [...document.querySelectorAll(".slide")];
+    let index = 0;
+    let busy = false;
+
+    function place(slide, x, animate) {
+      slide.style.transition = animate ? `transform ${DURATION}ms ease` : "none";
+      slide.style.transform = `translateX(${x}%)`;
+    }
+
+    function show(i) {
+      slides.forEach((slide, k) => {
+        place(slide, k === i ? 0 : -100, false);
+        slide.setAttribute("aria-hidden", k === i ? "false" : "true");
+      });
+      index = i;
+    }
+
+    function go(dir) {
+      if (busy || (dir !== 1 && dir !== -1)) return;
+      const next = (index + dir + slides.length) % slides.length;
+      const from = dir === 1 ? -100 : 100;
+      const to = dir === 1 ? 100 : -100;
+      busy = true;
+      place(slides[next], from, false);
+      slides[next].getBoundingClientRect();
+      place(slides[index], to, true);
+      place(slides[next], 0, true);
+      slides[index].setAttribute("aria-hidden", "true");
+      slides[next].setAttribute("aria-hidden", "false");
+
+      const outgoing = slides[index];
+      let settled = false;
+      const finish = (event) => {
+        if (event && event.target !== outgoing) return;
+        if (settled) return;
+        settled = true;
+        outgoing.removeEventListener("transitionend", finish);
+        index = next;
+        busy = false;
+      };
+      outgoing.addEventListener("transitionend", finish);
+      setTimeout(finish, DURATION + 60);
+    }
+
+    const start = Number(new URLSearchParams(location.search).get("slide"));
+    show(Number.isInteger(start) && start >= 0 && start < slides.length ? start : 0);
+    if (typeof renderMathInElement === "function") {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+    document.addEventListener("click", (event) => {
+      if (event.target.closest(".stage")) return;
+      go(1);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        go(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(-1);
+      }
+    });
+  </script>
+  <script>
+    const N = 512;
+    const RADIUS = Math.sqrt(N / Math.PI);
+    const DT = 0.0025;
+    const STEPS = 8;
+    const STEP_CAP = 0.12;
+
+    const canvas = document.getElementById("disk");
+    const ctx = canvas.getContext("2d");
+    const temperatureInput = document.getElementById("temperature");
+    const readout = document.getElementById("readout");
+    const ink = getComputedStyle(document.body).color || "#4e1010";
+
+    const x = new Float64Array(2 * N);
+    let energy = 0;
+
+    function temperature() {
+      return Number(temperatureInput.value);
+    }
+
+    function gaussian() {
+      let u = 0;
+      let v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function reflect(px, py) {
+      for (let k = 0; k < 4; k++) {
+        const radial = Math.hypot(px, py);
+        if (radial <= RADIUS) return [px, py];
+        const scale = (2 * RADIUS - radial) / radial;
+        px *= scale;
+        py *= scale;
+      }
+      const radial = Math.hypot(px, py);
+      if (radial > RADIUS) {
+        const scale = (RADIUS * (1 - 1e-12)) / radial;
+        px *= scale;
+        py *= scale;
+      }
+      return [px, py];
+    }
+
+    function generate() {
+      let minimum = 0.35;
+      let filled = 0;
+      let guard = 0;
+      while (filled < N) {
+        const theta = 2 * Math.PI * Math.random();
+        const radial = RADIUS * Math.sqrt(Math.random()) * 0.96;
+        const px = radial * Math.cos(theta);
+        const py = radial * Math.sin(theta);
+        let clear = true;
+        for (let i = 0; i < filled; i++) {
+          const dx = px - x[2 * i];
+          const dy = py - x[2 * i + 1];
+          if (dx * dx + dy * dy < minimum * minimum) {
+            clear = false;
+            break;
+          }
+        }
+        if (clear) {
+          x[2 * filled] = px;
+          x[2 * filled + 1] = py;
+          filled += 1;
+        }
+        guard += 1;
+        if (guard > 20000 && minimum > 0.2) {
+          minimum *= 0.9;
+          guard = 0;
+        }
+      }
+      energy = pairEnergy();
+    }
+
+    function pairEnergy() {
+      let pairs = 0;
+      let well = 0;
+      for (let i = 0; i < N; i++) {
+        well += x[2 * i] * x[2 * i] + x[2 * i + 1] * x[2 * i + 1];
+        for (let j = i + 1; j < N; j++) {
+          const dx = x[2 * i] - x[2 * j];
+          const dy = x[2 * i + 1] - x[2 * j + 1];
+          pairs += -Math.log(Math.hypot(dx, dy));
+        }
+      }
+      return pairs + (Math.PI / 2) * well;
+    }
+
+    function step() {
+      const beta = 1 / temperature();
+      const noise = Math.sqrt((2 / beta) * DT);
+      const next = new Float64Array(2 * N);
+      for (let i = 0; i < N; i++) {
+        let gx = Math.PI * x[2 * i];
+        let gy = Math.PI * x[2 * i + 1];
+        for (let j = 0; j < N; j++) {
+          if (i === j) continue;
+          const dx = x[2 * i] - x[2 * j];
+          const dy = x[2 * i + 1] - x[2 * j + 1];
+          const dist2 = Math.max(dx * dx + dy * dy, 1e-8);
+          gx -= dx / dist2;
+          gy -= dy / dist2;
+        }
+        let driftX = -gx * DT;
+        let driftY = -gy * DT;
+        const length = Math.hypot(driftX, driftY);
+        if (length > STEP_CAP) {
+          driftX *= STEP_CAP / length;
+          driftY *= STEP_CAP / length;
+        }
+        const moved = reflect(
+          x[2 * i] + driftX + noise * gaussian(),
+          x[2 * i + 1] + driftY + noise * gaussian(),
+        );
+        next[2 * i] = moved[0];
+        next[2 * i + 1] = moved[1];
+      }
+      x.set(next);
+    }
+
+    function draw() {
+      const width = canvas.clientWidth;
+      const scale = window.devicePixelRatio || 1;
+      const pixels = Math.max(1, Math.round(width * scale));
+      if (canvas.width !== pixels || canvas.height !== pixels) {
+        canvas.width = pixels;
+        canvas.height = pixels;
+      }
+      const span = RADIUS * 1.12;
+      const toCanvas = (value) => ((value + span) / (2 * span)) * pixels;
+      ctx.clearRect(0, 0, pixels, pixels);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, pixels, pixels);
+
+      ctx.beginPath();
+      ctx.arc(pixels / 2, pixels / 2, (RADIUS / (2 * span)) * pixels, 0, 2 * Math.PI);
+      ctx.strokeStyle = "#e4d4d4";
+      ctx.lineWidth = Math.max(1, scale);
+      ctx.stroke();
+
+      ctx.fillStyle = ink;
+      const point = Math.max(1.6, 1.7 * scale);
+      for (let i = 0; i < N; i++) {
+        ctx.beginPath();
+        ctx.arc(toCanvas(x[2 * i]), toCanvas(x[2 * i + 1]), point, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+
+    let frame = 0;
+    function tick() {
+      for (let k = 0; k < STEPS; k++) step();
+      frame += 1;
+      if (frame % 8 === 0) energy = pairEnergy();
+      const temp = temperature();
+      readout.textContent =
+        "T = " + temp.toFixed(2) +
+        "    β = " + (1 / temp).toFixed(2);
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById("restart").addEventListener("click", generate);
+    generate();
+    requestAnimationFrame(tick);
+  </script>
+  <script>
+    const newton = document.getElementById("newton");
+    const nctx = newton.getContext("2d");
+    const newtonInk = getComputedStyle(document.body).color || "#4e1010";
+
+    function newtonArrow(x0, y0, x1, y1, scale) {
+      const angle = Math.atan2(y1 - y0, x1 - x0);
+      const head = 6.5 * scale;
+      nctx.beginPath();
+      nctx.moveTo(x0, y0);
+      nctx.lineTo(x1, y1);
+      nctx.stroke();
+      nctx.beginPath();
+      nctx.moveTo(x1, y1);
+      nctx.lineTo(x1 - head * Math.cos(angle - 0.42), y1 - head * Math.sin(angle - 0.42));
+      nctx.lineTo(x1 - head * Math.cos(angle + 0.42), y1 - head * Math.sin(angle + 0.42));
+      nctx.closePath();
+      nctx.fill();
+    }
+
+    function drawNewton(time) {
+      const width = newton.clientWidth;
+      const scale = window.devicePixelRatio || 1;
+      const pixelsW = Math.max(1, Math.round(width * scale));
+      const pixelsH = Math.max(1, Math.round(width * scale * 3 / 5));
+      if (newton.width !== pixelsW || newton.height !== pixelsH) {
+        newton.width = pixelsW;
+        newton.height = pixelsH;
+      }
+      const radius = 0.22 * pixelsH;
+      const cx = pixelsW * 0.46;
+      const cy = pixelsH * 0.52;
+      const ratio = 0.28 + 1.85 * (0.5 + 0.5 * Math.sin(time * 0.00055));
+      const outside = ratio > 1;
+
+      nctx.clearRect(0, 0, pixelsW, pixelsH);
+      nctx.fillStyle = "#ffffff";
+      nctx.fillRect(0, 0, pixelsW, pixelsH);
+
+      if (!outside) {
+        nctx.beginPath();
+        nctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+        nctx.fillStyle = "#f0d4d4";
+        nctx.fill();
+      }
+
+      if (outside) {
+        nctx.beginPath();
+        nctx.arc(cx, cy, ratio * radius, 0, 2 * Math.PI);
+        nctx.strokeStyle = "#e4d4d4";
+        nctx.lineWidth = Math.max(1, scale);
+        nctx.setLineDash([5 * scale, 5 * scale]);
+        nctx.stroke();
+        nctx.setLineDash([]);
+      }
+
+      nctx.beginPath();
+      nctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+      nctx.strokeStyle = "#d4b4b4";
+      nctx.lineWidth = Math.max(1.25, 1.4 * scale);
+      nctx.stroke();
+
+      const label = 15 * scale;
+      nctx.fillStyle = newtonInk;
+      nctx.font = "italic " + label + "px \"Source Serif 4\", Palatino, serif";
+      nctx.textAlign = "center";
+      nctx.textBaseline = "middle";
+      nctx.fillText("s", cx, cy - radius - 13 * scale);
+
+      nctx.lineWidth = Math.max(1, scale);
+      nctx.strokeStyle = newtonInk;
+      nctx.fillStyle = newtonInk;
+      if (outside) {
+        for (let k = 0; k < 8; k++) {
+          const theta = (2 * Math.PI * k) / 8 + Math.PI / 8;
+          const inner = 1.18;
+          const reach = inner + 0.34 / inner;
+          newtonArrow(
+            cx + Math.cos(theta) * inner * radius,
+            cy + Math.sin(theta) * inner * radius,
+            cx + Math.cos(theta) * reach * radius,
+            cy + Math.sin(theta) * reach * radius,
+            scale,
+          );
+        }
+        nctx.beginPath();
+        nctx.arc(cx, cy, 3.2 * scale, 0, 2 * Math.PI);
+        nctx.fill();
+      }
+
+      const spin = time * 0.00035;
+      for (let k = 0; k < 20; k++) {
+        const theta = spin + (2 * Math.PI * k) / 20;
+        nctx.beginPath();
+        nctx.arc(cx + radius * Math.cos(theta), cy + radius * Math.sin(theta), 2.5 * scale, 0, 2 * Math.PI);
+        nctx.fill();
+      }
+
+      const px = cx + ratio * radius;
+      const py = cy;
+      nctx.beginPath();
+      nctx.arc(px, py, 4.2 * scale, 0, 2 * Math.PI);
+      nctx.fill();
+      nctx.fillText("y", px, py - 16 * scale);
+      requestAnimationFrame(drawNewton);
+    }
+
+    requestAnimationFrame(drawNewton);
+  </script>
+  <script>
+    const resample = document.getElementById("resample");
+    const rctx = resample.getContext("2d");
+    const resampleInk = getComputedStyle(document.body).color || "#4e1010";
+    const movers = [
+      { x: -0.52, y: 0.50, ang: 2.5, rad: 0.16 },
+      { x: 0.50, y: 0.46, ang: 0.45, rad: 0.15 },
+      { x: -0.55, y: -0.46, ang: 0.85, rad: 0.16 },
+      { x: 0.54, y: -0.48, ang: 2.35, rad: 0.15 },
+      { x: 0.02, y: 0.52, ang: -1.35, rad: 0.14 },
+      { x: -0.07, y: -0.04, ang: (3 * Math.PI) / 4, rad: 0.20, close: true },
+      { x: 0.08, y: 0.05, ang: -Math.PI / 4, rad: 0.18, close: true },
+    ];
+    const fixedPoints = [
+      [-1.72, 0.22],
+      [1.68, 0.28],
+      [1.58, -0.48],
+      [-1.62, -0.38],
+    ];
+    const shellInner = 0.11;
+    const shellOuter = 0.22;
+
+    function smoothstep(t) {
+      const x = Math.min(1, Math.max(0, t));
+      return x * x * (3 - 2 * x);
+    }
+
+    function resamplePhase(time) {
+      const u = (time % 8600) / 8600;
+      let move = 0;
+      let ring = 0;
+      if (u < 0.16) {
+        move = 0;
+        ring = 0;
+      } else if (u < 0.26) {
+        move = 0;
+        ring = smoothstep((u - 0.16) / 0.10);
+      } else if (u < 0.40) {
+        move = smoothstep((u - 0.26) / 0.14);
+        ring = 1;
+      } else if (u < 0.68) {
+        move = 1;
+        ring = 1;
+      } else if (u < 0.82) {
+        move = 1 - smoothstep((u - 0.68) / 0.14);
+        ring = 1;
+      } else if (u < 0.92) {
+        move = 0;
+        ring = 1 - smoothstep((u - 0.82) / 0.10);
+      }
+      return { move, ring };
+    }
+
+    function drawResample(time) {
+      const width = resample.clientWidth;
+      const scale = window.devicePixelRatio || 1;
+      const pixelsW = Math.max(1, Math.round(width * scale));
+      const pixelsH = Math.max(1, Math.round(width * scale * 7 / 16));
+      if (resample.width !== pixelsW || resample.height !== pixelsH) {
+        resample.width = pixelsW;
+        resample.height = pixelsH;
+      }
+      const xMin = -2.35;
+      const xMax = 2.35;
+      const ySpan = (xMax - xMin) * (pixelsH / pixelsW);
+      const yMin = -ySpan / 2;
+      const yMax = ySpan / 2;
+      const unit = pixelsW / (xMax - xMin);
+      const X = (x) => (x - xMin) * unit;
+      const Y = (y) => (yMax - y) * unit;
+      const { move, ring } = resamplePhase(time);
+
+      rctx.clearRect(0, 0, pixelsW, pixelsH);
+      rctx.fillStyle = "#ffffff";
+      rctx.fillRect(0, 0, pixelsW, pixelsH);
+
+      const half = 0.90;
+      rctx.beginPath();
+      rctx.rect(X(-half), Y(half), 2 * half * unit, 2 * half * unit);
+      rctx.fillStyle = "rgba(240, 212, 212, 0.45)";
+      rctx.fill();
+      rctx.strokeStyle = "#d7b4b4";
+      rctx.lineWidth = Math.max(1.25, 1.3 * scale);
+      rctx.stroke();
+
+      const label = 15 * scale;
+      rctx.fillStyle = resampleInk;
+      rctx.font = "italic " + label + "px \"Source Serif 4\", Palatino, serif";
+      rctx.textAlign = "left";
+      rctx.textBaseline = "top";
+      rctx.fillText("U", X(-half) + 8 * scale, Y(half) + 6 * scale);
+
+      if (ring > 0.02) {
+        rctx.save();
+        rctx.globalAlpha = ring;
+        movers.forEach((p) => {
+          rctx.beginPath();
+          rctx.arc(X(p.x), Y(p.y), shellOuter * unit, 0, 2 * Math.PI);
+          rctx.arc(X(p.x), Y(p.y), shellInner * unit, 0, 2 * Math.PI, true);
+          rctx.fillStyle = "rgba(240, 212, 212, 0.85)";
+          rctx.fill();
+          rctx.beginPath();
+          rctx.arc(X(p.x), Y(p.y), shellOuter * unit, 0, 2 * Math.PI);
+          rctx.strokeStyle = "#d4b4b4";
+          rctx.lineWidth = Math.max(1, scale);
+          rctx.stroke();
+          rctx.beginPath();
+          rctx.arc(X(p.x), Y(p.y), shellInner * unit, 0, 2 * Math.PI);
+          rctx.stroke();
+          if (p.close) for (let j = 0; j < 8; j++) {
+            const theta = (2 * Math.PI * j) / 8 + Math.PI / 8;
+            if (Math.abs(Math.atan2(Math.sin(theta - p.ang), Math.cos(theta - p.ang))) < 0.2) continue;
+            const radius = j % 2 === 0 ? shellInner + 0.03 : shellOuter - 0.025;
+            rctx.beginPath();
+            rctx.arc(
+              X(p.x + radius * Math.cos(theta)),
+              Y(p.y + radius * Math.sin(theta)),
+              1.8 * scale,
+              0,
+              2 * Math.PI,
+            );
+            rctx.fillStyle = "rgba(78, 16, 16, 0.38)";
+            rctx.fill();
+          }
+        });
+        rctx.restore();
+      }
+
+      const anchor = movers[0];
+      if (ring > 0.45) {
+        rctx.fillStyle = resampleInk;
+        rctx.textAlign = "right";
+        rctx.textBaseline = "middle";
+        rctx.fillText("s", X(anchor.x - shellOuter) - 7 * scale, Y(anchor.y));
+      }
+
+      const pair = movers.filter((p) => p.close);
+      if (move < 0.45) {
+        const ax = X(pair[0].x);
+        const ay = Y(pair[0].y);
+        const bx = X(pair[1].x);
+        const by = Y(pair[1].y);
+        rctx.save();
+        rctx.globalAlpha = 1 - move / 0.45;
+        rctx.strokeStyle = resampleInk;
+        rctx.lineWidth = Math.max(1, scale);
+        rctx.beginPath();
+        rctx.moveTo(ax, ay);
+        rctx.lineTo(bx, by);
+        rctx.stroke();
+        rctx.textAlign = "right";
+        rctx.textBaseline = "middle";
+        rctx.fillStyle = resampleInk;
+        rctx.fillText("d", Math.min(ax, bx) - 12 * scale, (ay + by) / 2);
+        rctx.restore();
+      }
+
+      const dot = 4.1 * scale;
+      fixedPoints.forEach(([x, y]) => {
+        rctx.beginPath();
+        rctx.arc(X(x), Y(y), dot, 0, 2 * Math.PI);
+        rctx.fillStyle = resampleInk;
+        rctx.fill();
+      });
+
+      movers.forEach((p) => {
+        const nx = p.x + p.rad * Math.cos(p.ang);
+        const ny = p.y + p.rad * Math.sin(p.ang);
+        const cx = p.x + move * (nx - p.x);
+        const cy = p.y + move * (ny - p.y);
+        if (move > 0.04) {
+          rctx.save();
+          rctx.globalAlpha = Math.min(1, move) * 0.9;
+          rctx.strokeStyle = "#c49898";
+          rctx.lineWidth = Math.max(1, scale);
+          rctx.beginPath();
+          rctx.moveTo(X(p.x), Y(p.y));
+          rctx.lineTo(X(cx), Y(cy));
+          rctx.stroke();
+          rctx.restore();
+          rctx.beginPath();
+          rctx.arc(X(p.x), Y(p.y), 2.3 * scale, 0, 2 * Math.PI);
+          rctx.strokeStyle = resampleInk;
+          rctx.lineWidth = Math.max(1, scale);
+          rctx.stroke();
+        }
+        rctx.beginPath();
+        rctx.arc(X(cx), Y(cy), dot, 0, 2 * Math.PI);
+        rctx.fillStyle = resampleInk;
+        rctx.fill();
+      });
+
+      requestAnimationFrame(drawResample);
+    }
+
+    requestAnimationFrame(drawResample);
+  </script>
+  <script>
+    const ginibre = document.getElementById("ginibre");
+    const gctx = ginibre.getContext("2d");
+    const ginibreInk = getComputedStyle(document.body).color || "#4e1010";
+    const ginibrePoints = [0.620,-6.676,5.532,-3.543,-6.213,2.014,-5.106,-3.819,-5.485,-2.902,-1.141,-6.025,-6.106,-0.428,3.952,-4.815,4.764,4.083,-2.922,5.498,-1.862,5.899,-5.988,0.197,1.100,-5.921,1.935,5.937,-4.358,4.152,3.854,-4.566,0.155,5.991,-3.403,4.723,3.492,4.824,-4.053,-4.096,2.996,-4.939,3.060,5.039,5.728,-1.324,-3.011,-4.819,-5.568,1.492,-1.193,5.617,5.714,1.485,1.437,5.561,5.610,-0.984,-5.450,1.220,5.606,0.052,-4.056,3.701,4.784,-3.047,-4.550,-3.169,0.038,-5.425,5.326,1.552,-4.864,2.252,4.640,2.765,1.436,-5.143,2.585,4.737,0.717,5.290,-0.983,-4.997,0.185,-5.018,4.641,-2.399,4.840,2.059,-1.738,-4.610,1.406,-4.701,3.746,-3.278,-3.869,3.249,-4.537,-2.384,-1.357,4.853,4.436,-2.022,-2.318,-4.189,3.858,-2.754,4.482,1.917,4.760,0.068,-4.725,-0.575,-3.567,-3.027,2.949,3.826,-2.319,4.002,-4.300,-1.823,-2.852,-3.575,3.903,2.354,1.660,4.273,-3.069,3.331,-4.155,2.022,2.740,-3.539,4.275,0.808,2.978,3.158,2.197,3.761,-0.147,4.453,-3.663,-2.277,-3.237,2.822,4.095,0.024,2.188,-3.464,-4.166,0.539,3.736,-1.268,-2.779,-2.311,0.097,3.911,-0.802,3.788,-0.000,-3.827,-3.687,-0.964,-3.752,-0.555,-2.440,-2.599,-3.458,1.375,3.200,1.668,-0.803,-3.403,0.635,-3.539,-1.061,-3.262,-2.667,2.023,0.925,3.401,-1.594,2.982,3.015,-1.389,2.689,1.584,-3.146,-0.822,2.184,2.317,2.964,0.643,-3.031,0.763,0.987,-3.023,-1.750,-2.164,0.329,3.131,0.923,-2.665,2.277,-1.662,0.640,-2.682,0.580,2.822,-0.579,2.719,-0.580,-2.330,-2.503,0.314,-2.123,1.494,-2.162,-0.779,1.611,-1.743,2.162,-0.942,-1.127,1.996,-1.590,1.339,-1.860,0.044,1.116,-1.443,1.422,1.327,1.660,0.616,0.843,1.681,-0.391,-0.988,-0.543,1.542,1.535,-0.176,0.644,-1.089,-0.106,0.845,-0.697,-0.277,0.600,-0.090,0.943,0.221,-0.587,0.328];
+    const ginibreCount = 128;
+    const ginibreRadius = Math.sqrt(ginibreCount / Math.PI);
+
+    function drawGinibre() {
+      const width = ginibre.clientWidth;
+      const scale = window.devicePixelRatio || 1;
+      const pixels = Math.max(1, Math.round(width * scale));
+      if (ginibre.width !== pixels || ginibre.height !== pixels) {
+        ginibre.width = pixels;
+        ginibre.height = pixels;
+      }
+      const span = ginibreRadius * 1.16;
+      const toCanvas = (value) => ((value + span) / (2 * span)) * pixels;
+      gctx.fillStyle = "#ffffff";
+      gctx.fillRect(0, 0, pixels, pixels);
+      gctx.beginPath();
+      gctx.arc(pixels / 2, pixels / 2, (ginibreRadius / (2 * span)) * pixels, 0, 2 * Math.PI);
+      gctx.strokeStyle = "#e4d4d4";
+      gctx.lineWidth = Math.max(1, scale);
+      gctx.stroke();
+      gctx.fillStyle = ginibreInk;
+      const point = Math.max(1.7, 2.1 * scale);
+      for (let i = 0; i < ginibreCount; i++) {
+        gctx.beginPath();
+        gctx.arc(toCanvas(ginibrePoints[2 * i]), toCanvas(ginibrePoints[2 * i + 1]), point, 0, 2 * Math.PI);
+        gctx.fill();
+      }
+    }
+
+    drawGinibre();
+    window.addEventListener("resize", drawGinibre);
+  </script>
+  <script>
+    const potential = document.getElementById("potential");
+    const pctx = potential.getContext("2d");
+
+    function drawPotential() {
+      const scale = window.devicePixelRatio || 1;
+      const width = potential.clientWidth;
+      const height = potential.clientHeight;
+      const pixelsW = Math.max(1, Math.round(width * scale));
+      const pixelsH = Math.max(1, Math.round(height * scale));
+      if (potential.width !== pixelsW || potential.height !== pixelsH) {
+        potential.width = pixelsW;
+        potential.height = pixelsH;
+      }
+      const ink = getComputedStyle(document.body).color || "#4e1010";
+      pctx.fillStyle = "#ffffff";
+      pctx.fillRect(0, 0, pixelsW, pixelsH);
+
+      const nR = 40;
+      const nA = 56;
+      const radius = 2.3;
+      const core = 0.018;
+      const rs = [];
+      for (let k = 0; k < nR; k++) {
+        rs.push(radius * Math.pow(core / radius, k / (nR - 1)));
+      }
+      const heightAt = (r) => -Math.log(r / radius);
+      const zMax = heightAt(core);
+      const s = Math.min(pixelsW, pixelsH);
+      const xyScale = s * 0.24;
+      const zScale = s * 0.58 / zMax;
+      const cx = pixelsW * 0.50;
+      const cy = pixelsH * 0.74;
+      const project = (x, y, z) => [
+        cx + (x - y) * Math.cos(Math.PI / 6) * xyScale,
+        cy + (x + y) * Math.sin(Math.PI / 6) * xyScale - z * zScale
+      ];
+      const point = (r, a) => {
+        const [px, py] = project(r * Math.cos(a), r * Math.sin(a), heightAt(r));
+        return [px, py];
+      };
+      const angles = [];
+      for (let a = 0; a < nA; a++) angles.push((2 * Math.PI * a) / nA);
+      angles.sort((a, b) => Math.sin(a) - Math.sin(b));
+
+      pctx.lineWidth = Math.max(0.6, scale * 0.4);
+      pctx.strokeStyle = ink;
+      pctx.fillStyle = "#fffdfd";
+      for (let k = 0; k < nR - 1; k++) {
+        for (const a of angles) {
+          const b = a + (2 * Math.PI) / nA;
+          const corners = [point(rs[k], a), point(rs[k], b), point(rs[k + 1], b), point(rs[k + 1], a)];
+          pctx.beginPath();
+          corners.forEach(([px, py], i) => {
+            if (i === 0) pctx.moveTo(px, py);
+            else pctx.lineTo(px, py);
+          });
+          pctx.closePath();
+          pctx.fill();
+          pctx.stroke();
+        }
+      }
+
+      const [qx, qy] = project(0, 0, zMax);
+      pctx.beginPath();
+      pctx.arc(qx, qy, 5.5 * scale, 0, 2 * Math.PI);
+      pctx.fillStyle = ink;
+      pctx.fill();
+    }
+
+    drawPotential();
+    window.addEventListener("resize", drawPotential);
+  </script>
+</body>
+</html>
