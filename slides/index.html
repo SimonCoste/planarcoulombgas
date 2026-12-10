@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Planar Coulomb Gas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,600..800;1,9..144,100,1,400..700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
   <style>
     :root {
@@ -13,7 +16,8 @@
       --rule: #ead8d8;
       --dot: rgb(241, 241, 241);
       --lattice: 34px;
-      --font: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
+      --font: "Bricolage Grotesque", sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
     }
 
     *, *::before, *::after {
@@ -78,6 +82,8 @@
 
     h1, h2, h3 {
       margin: 0;
+      font-family: var(--font-display);
+      font-variation-settings: "SOFT" 100, "WONK" 1;
       font-weight: 700;
       letter-spacing: -0.015em;
       line-height: 1.15;
@@ -186,10 +192,6 @@
       align-items: stretch;
       padding: 0 clamp(1.2rem, 2.5vw, 2.6rem);
       gap: 0.8rem;
-    }
-
-    .half + .half {
-      border-left: 1px solid var(--rule);
     }
 
     .half p {
@@ -398,7 +400,6 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      border-left: 1px solid var(--rule);
       padding: 0 0 0 2rem;
     }
 
@@ -473,7 +474,6 @@
 
     .two-col > div:last-child {
       padding-right: 0;
-      border-left: 1px solid var(--rule);
     }
 
     .two-col p {
@@ -538,6 +538,18 @@
     .papers-row img {
       width: 100%;
       height: auto;
+      background: #fff;
+      border: 1px solid var(--rule);
+    }
+
+    .papers-row.pending img {
+      visibility: hidden;
+    }
+
+    .crystal {
+      display: block;
+      width: min(68rem, 100%);
+      height: 11rem;
       background: #fff;
       border: 1px solid var(--rule);
     }
@@ -621,7 +633,6 @@
       row-gap: 0.05rem;
       align-items: baseline;
       padding-top: 0.38rem;
-      border-top: 1px solid var(--rule);
     }
 
     .ref-what {
@@ -748,7 +759,9 @@
           <p class="soft">Large \(\beta\) = small temperature = cold, frozen</p>
         </div>
         <div class="half">
-          <p>At \(\beta = 2\), this is the complex Ginibre ensemble, ie the distribution of the eigenvalues of i.i.d. complex Gaussian matrices, where exact determinantal formulas are available. We can compute everything exactly! Ask Guillaume Dubach. </p>
+          <p>At \(\beta = 2\), this is almost the complex Ginibre ensemble, ie the distribution of the eigenvalues of i.i.d. complex Gaussian matrices, where exact determinantal formulas are available. </p>
+            
+          <p>We can compute everything exactly! Ask Guillaume Dubach. </p>
           <pre class="code">import numpy as np
 
 n = 128
@@ -762,19 +775,19 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 6. LOCAL LAWS -->
     <section class="slide">
       <h2>Local laws for the Coulomb gas at any \(\beta\)</h2>
-      <p class="lead-line">The LL were first proved by Armstrong–Serfaty (2021) and Thoma (2024); see also Leblé–Serfaty (2018) and BBNY (2019). Hard papers. </p>
+      <p class="lead-line">The LL were first proved by Armstrong–Serfaty (2021) and Thoma (2024); see also Leblé–Serfaty (2018) and BBNY (2019). </p>
     </p>
       <div class="halves">
         <div class="local-side">
           <svg viewBox="0 0 280 280" role="img" aria-label="A bulk square Q_R of side 2R inside the disk Sigma_N">
             <circle cx="140" cy="140" r="118" fill="#ffffff" stroke="#d4b4b4" stroke-width="1.6"/>
-            <text x="226" y="54" fill="#4e1010" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="16">&#x3a3;<tspan dy="4" font-size="11">N</tspan></text>
+            <text x="226" y="54" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="16">&#x3a3;<tspan dy="4" font-size="11">N</tspan></text>
             <rect x="118" y="96" width="68" height="68" fill="rgba(240,212,212,0.45)" stroke="#4e1010" stroke-width="1.5"/>
-            <text x="192" y="114" fill="#4e1010" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="15">Q<tspan dy="4" font-size="11">R</tspan></text>
+            <text x="192" y="114" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="15">Q<tspan dy="4" font-size="11">R</tspan></text>
             <line x1="118" y1="176" x2="186" y2="176" stroke="#7f4b4b" stroke-width="1.1"/>
             <line x1="118" y1="172" x2="118" y2="180" stroke="#7f4b4b" stroke-width="1.1"/>
             <line x1="186" y1="172" x2="186" y2="180" stroke="#7f4b4b" stroke-width="1.1"/>
-            <text x="152" y="194" text-anchor="middle" fill="#7f4b4b" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="13">2R</text>
+            <text x="152" y="194" text-anchor="middle" fill="#7f4b4b" font-family="Bricolage Grotesque, sans-serif" font-size="13">2R</text>
             <circle cx="134" cy="112" r="2.7" fill="#4e1010"/>
             <circle cx="164" cy="116" r="2.7" fill="#4e1010"/>
             <circle cx="148" cy="134" r="2.7" fill="#4e1010"/>
@@ -820,7 +833,6 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 7. NEWTON'S CIRCLE THEOREM -->
     <section class="slide">
       <h2>Newton's circle theorem</h2>
-      <p class="lead-line">This is the key identity in almost all the proofs. </p>
       <div class="slide-body">
         \[
           \frac{1}{2\pi}\int_0^{2\pi} -\log\bigl|y - s e^{it}\bigr|\,dt = -\log\max(|y|, s).
@@ -833,16 +845,36 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 8. RADIAL RESAMPLING -->
     <section class="slide">
       <h2>Radial resampling</h2>
+      <p class="lead-line">Goal: prove that a close pair at distance \(d \ll 1\) has probability at most \(O(d^{\beta+2})\).</p>
       <div class="slide-body">
         <canvas class="resample" id="resample" width="960" height="420" role="img" aria-label="Particles inside a window move radially onto annuli, and a close pair is separated"></canvas>
-        <p style="max-width: 62rem; text-align: left;">How do we see that a close pair at distance \(d \ll 1\) has probability at most \(O(d^{\beta+2})\)? Take every particle inside a window \(U\) and resample it independently onto a random circle of radius \(s \sim 1\).</p>
-        <p style="max-width: 62rem; text-align: left;">By Newton's theorem, averaging over the circle can only lower each pairwise interaction, since \(-\log\max(r, s) \leqslant -\log r\). For a close pair at distance \(d\), the energy decreases by at least \(\log(1/d)\). Plugging this into \(e^{-\beta H_N}\) via Jensen's inequality gives a penalty \(d^\beta\), times area \(d^2\).</p>
+        <div class="two-col">
+          <div>
+            <p><strong>IDEA 1 — Radial move \(T\):</strong> move each particle in a window \(U\) independently by a random radial step of size \(s \sim 1\), producing a new configuration \(Y\).</p>
+            <p style="margin-top: 0.65rem;"><strong>IDEA 2 — Energy drops (Newton's theorem):</strong> averaging over the circle lowers every pair (\(-\log\max(r, s) \leqslant -\log r\)), and separates the close pair by \(\sim 1\):</p>
+            <div class="fit">
+              \[
+                H_N(X) - \mathbb{E}_T[H_N(Y)] \geqslant \log(1/d) - O(1).
+              \]
+            </div>
+          </div>
+          <div>
+            <p><strong>IDEA 3 — Jensen + volume:</strong> plugging this drop into the Gibbs density \(p_N(X) \propto e^{-\beta H_N(X)}\) via Jensen's inequality gives</p>
+            <div class="fit">
+              \[
+                p_N(X) \leqslant C\,d^\beta\,\mathbb{E}_T[p_N(Y)].
+              \]
+            </div>
+            <p style="margin-top: 0.55rem;">Integrating over the close-pair disk (area \(\pi d^2\)) while \(T\) preserves Lebesgue measure yields total probability \(\leqslant C\,d^{\beta+2}\).</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 9. FREE ENERGY & VARIATIONAL PRINCIPLE -->
     <section class="slide">
       <h2>Free energy and variational principle</h2>
+      <p class="lead-line">Lieb–Narnhofer (1975), Sari–Merlini (1976), Sandier–Serfaty (2012), Leblé–Serfaty (2017), Serfaty (2023).</p>
       <div class="halves">
         <div class="half">
           <h3>Partition function</h3>
@@ -856,10 +888,18 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               \lim_{N\to\infty}\frac{1}{N}\log K_\beta(\Omega_N) = -f_1(\beta).
             \]
           </div>
+          <p>In finite dimension, with \(\Pi_{\Omega_N}\) the unit Poisson process on \(\Omega_N\), the Donsker–Varadhan variational formula gives:</p>
+          <div class="fit">
+            \[
+              1 - \frac{1}{N}\log K_\beta(\Omega_N) = \min_{q} \Bigl\{ \underbrace{\frac{\beta}{N}\,\mathbb{E}_q[H_{\Omega_N}]}_{\text{mean energy}} + \underbrace{\frac{1}{N}\,\mathrm{d}_{\mathrm{KL}}(q \mid \Pi_{\Omega_N})}_{\text{entropy}} \Bigr\}.
+            \]
+          </div>
+          <p>How do you define such a formula for the "limit" of the \(N\)-particle partition function?</p>
         </div>
         <div class="half">
           <h3>Variational principle</h3>
-          <p>Place a typical particle at \(0\), let \(D\) be the mean density of its neighbours, and \(p_t\) the planar heat kernel. The renormalized energy is</p>
+          <p>Let \(P\) be the law of a stationary point process in \(\mathbb{R}^2\) and note \(p_t(x) = (4\pi t)^{-1} e^{-|x|^2/(4t)}\).</p>
+          <p>Place a typical particle at \(0\), let \(D\) be the mean density of its neighbours (this is called the Palm distribution). The renormalized energy of \(P\) is defined as</p>
           <div class="fit">
             \[
               \mathbb{W}(P) = \lim_{T\to\infty}\Bigl\{\pi\int_0^T\bigl[D(p_t) - 1\bigr]\,dt + \frac{\log(4T) - \gamma}{4}\Bigr\}.
@@ -869,30 +909,34 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           <div class="thm">
             <p>With \(\Pi\) the unit Poisson process (Leblé–Serfaty),</p>
             \[
-              1 + f_1(\beta) = \min_P \Bigl(\beta\,\mathbb{W}(P) + \operatorname{ent}(P\mid\Pi)\Bigr).
+              1 + f_1(\beta) = \min_P \Bigl(\beta\,\mathbb{W}(P) + \operatorname{entropy}(P\mid\Pi)\Bigr).
             \]
           </div>
         </div>
       </div>
-      <p class="foot-note">Dividing by \(\beta\) and letting \(\beta \to \infty\) kills the entropy term: at zero temperature, the gas has to minimize \(\mathbb{W}(P)\) alone.</p>
     </section>
 
     <!-- 10. ZERO-TEMPERATURE CRYSTALLIZATION -->
     <section class="slide">
       <h2>Zero-temperature crystallization</h2>
       <div class="slide-body">
+        <p>\(A_2\) =  the triangular lattice with density 1</p>
+
+        <p> \(P_\theta\) = law of the randomly rotated \(A_2\) shifted uniformly on its cell. </p>
+
+        <canvas class="crystal" id="crystal" width="1100" height="160" role="img" aria-label="shift rotate"></canvas>
         <div class="thm" style="max-width: 68rem; width: 100%;">
-          <p>Let \(A_2 = d\bigl(\mathbb{Z}(1,0) \oplus \mathbb{Z}(\frac{1}{2}, \frac{\sqrt{3}}{2})\bigr)\) be the unit-density triangular lattice, and \(P_\theta\) the rotated lattice \(R_\theta A_2\) shifted uniformly on its cell. The global minimizers of \(\mathbb{W}\) are precisely the mixtures of rotated triangular lattices:</p>
+          
+          <p>The global minimizers of \(\mathbb{W}\) are precisely the mixtures of rotated triangular lattices:</p>
           <div class="fit">
             \[
-              W_{\min} = \mathbb{W}(P_0), \qquad
-              \mathscr{M}_\infty = \Bigl\{\int P_\theta\,d\mu(\theta)\Bigr\}.
+              \min \mathbb{W} = \mathbb{W}(P_\theta), \qquad
+              \text{argmin} \mathbb{W} = \Bigl\{\text{mixtures of } P_\theta\Bigr\}.
             \]
           </div>
-          <p>As \(\beta \to \infty\), every equilibrium state \(P_\beta^* \in \mathscr{M}_\beta\) clusters on \(\mathscr{M}_\infty\), and cooling a finite-\(N\) gas with \(N, \beta_N \to \infty\) concentrates exponentially on \(\mathscr{M}_\infty\).</p>
+          <p>In the "cooling regime" \(N, \beta_N \to \infty\) the configurations  of a Coulomb gas concentrate exponentially on \(\mathscr{M}_\infty\).</p>
         </div>
-        <p class="soft" style="max-width: 68rem;">This was a long-standing open problem (the Sandier–Serfaty conjecture), finally proved in September 2026 by OpenAI:</p>
-        <div class="papers-row">
+        <div class="papers-row pending">
           <img src="openai/universal.png" alt="Title and abstract of Universal optimality of the triangular lattice, OpenAI, September 23, 2026">
           <img src="openai/coulomb.png" alt="Title and abstract of Triangular minimality for planar Coulomb renormalized energy, OpenAI, September 23, 2026">
           <img src="openai/atomic.png" alt="Title and abstract of An atomic certificate for triangular-lattice universal optimality, OpenAI, September 26, 2026">
@@ -904,8 +948,17 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <section class="slide">
       <h2>The Cohn–Kumar conjecture</h2>
       <div class="slide-body">
-        <p style="max-width: 62rem;">In 2007, Cohn and Kumar conjectured that \(A_2\) is <em>universally optimal</em>: among all unit-density configurations in \(\mathbb{R}^2\), it minimizes the energy for every Gaussian heat kernel \(p_t(x) = (4\pi t)^{-1} e^{-|x|^2/(4t)}\) (\(t &gt; 0\)), and therefore also for the Coulomb energy \(\mathbb{W}\).</p>
-        <p class="soft" style="max-width: 62rem;">In dimensions \(8\) and \(24\), this was proved in 2019 for the \(E_8\) and Leech lattices using modular forms:</p>
+        <div class="thm" style="max-width: 68rem; width: 100%;">
+          <p>In 2007, Cohn and Kumar conjectured that the triangular lattice \(A_2\) is <em>universally optimal</em>: among all unit-density point configurations \(X \subset \mathbb{R}^2\), it minimizes the average pairwise energy</p>
+          <div class="fit">
+            \[
+              E_\alpha(X) = \lim_{R\to\infty}\frac{1}{|B_R|}\sum_{\substack{x \neq y \in X \cap B_R}} e^{-\alpha |x - y|^2}
+            \]
+          </div>
+          <p>simultaneously for every \(\alpha &gt; 0\) — equivalently, for every Gaussian heat kernel \(p_t(x) = (4\pi t)^{-1} e^{-|x|^2/(4t)}\) (\(t &gt; 0\)).</p>
+        </div>
+        <p style="max-width: 68rem; text-align: left;">Minimizing every Gaussian at once is extraordinarily strong: sending \(\alpha \to \infty\) penalizes only the closest pairs and recovers the <strong>densest sphere packing</strong> (disk packing in \(\mathbb{R}^2\)), while integrating over \(\alpha\) covers every completely monotone potential of \(|x|^2\) — including <strong>Riesz potentials</strong> \(|x|^{-s}\) and the <strong>Coulomb energy</strong> \(\mathbb{W}\).</p>
+        <p class="soft" style="max-width: 68rem;">In dimensions \(8\) and \(24\), universal optimality was proved in 2019 for the \(E_8\) and Leech lattices using modular forms:</p>
         <div class="authors">
           <figure>
             <img src="authors/cohn.png" alt="Henry Cohn">
@@ -973,9 +1026,10 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               |a|^2 = d^2\bigl(m^2 + mn + n^2\bigr), \qquad d^2 = \frac{2}{\sqrt{3}}.
             \]
           </div>
-          <p>In the rescaled squared-radius coordinate \(s = |x|^2 / d^2\), the radii where lattice points sit (the <em>shells</em>) are the positive integers \(m^2 + mn + n^2\): \(1, 3, 4, 7, 9, 12, 13, \ldots\)</p>
-          <p>This set is irregular, so we look at remainders modulo \(36\): every \(m^2 + mn + n^2\) lands in the 15-element set \(I = \{0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31\}\). Taking all positive integers with remainder in \(I\) gives a \(36\)-periodic superset \(\mathscr{N} = (36\mathbb{Z} + I) \cap (0,\infty) \subset \mathbb{N}\).</p>
-          <p>Then the \(36\)-periodic product</p>
+          <p>In the rescaled coordinate \(s = |x|^2 / d^2\), the radii where lattice points sit (the <em>shells</em>) are the positive integers \(m^2 + mn + n^2\): \(1, 3, 4, 7, 9, 12, 13, \ldots\)</p>
+          <p>This set is irregular, so we look at remainders modulo \(36\): every \(m^2 + mn + n^2\) belongs in the 15-element set \(I = \{0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31\}\). </p>
+          <p>BIG IDEA: Take all the positive integers with remainder in \(I\). You get a \(36\)-periodic superset \(\mathscr{N} = (36\mathbb{Z} + I) \cap (0,\infty) \subset \mathbb{N}\) which contains the radii of \(A_2\) (and more).</p>
+          <p>BIG TOOL: the \(36\)-periodic product</p>
           <div class="fit">
             \[
               P(s) = \prod_{a\in I}\Bigl(2\sin\frac{\pi}{36}(s - a)\Bigr)^2 \geqslant 0
@@ -1010,7 +1064,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               <circle cx="220" cy="120" r="88" fill="none" stroke="#b98a8a" stroke-width="1.2" stroke-dasharray="2.5 3"/>
               <!-- Origin -->
               <circle cx="220" cy="120" r="4.2" fill="#4e1010"/>
-              <text x="206" y="135" fill="#4e1010" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="13">0</text>
+              <text x="206" y="135" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="13">0</text>
               <!-- Shell s = 1 points -->
               <g fill="#4e1010">
                 <circle cx="264" cy="120" r="3.4"/>
@@ -1048,12 +1102,12 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
                 <line x1="315" y1="120" x2="338" y2="120"/>
                 <line x1="268" y1="126" x2="338" y2="178"/>
               </g>
-              <g fill="#4e1010" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="13.5">
+              <g fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="13.5">
                 <text x="344" y="62">(1, 1) &#x2192; s = 3</text>
                 <text x="344" y="124">(2, 0) &#x2192; s = 4</text>
                 <text x="344" y="182">(1, 0) &#x2192; s = 1</text>
               </g>
-              <text x="16" y="26" fill="#4e1010" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="14">first three shells of A&#x2082;</text>
+              <text x="16" y="26" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="14">first three shells of A&#x2082;</text>
             </svg>
             <img class="figure" src="openai/superset.svg" alt="Lattice shells embedded in the modulo 36 superset, and one period of the barrier P">
           </div>
@@ -1066,14 +1120,14 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       <h2>Second step: matching every node</h2>
       <div class="halves">
         <div class="half">
-          <p>We want a radial minorant \(f\) whose values and slopes match \(p_t\) at every node \(n \in \mathscr{N}\), while \(\widehat{f}\) and \(\widehat{f}'\) vanish at every \(n \in \mathscr{N}\).</p>
-          <p>Instead of guessing \(f\) alone and hoping \(\widehat{f}\) behaves nicely, we pick two radial building blocks \(U_1, U_2\) and set</p>
+          <p>PRELIMINARY GOAL: find \(f\) such that \(f(n) = p_t(n)\) and \(\hat{f}(n) = 0\) + second order conditions, for every \(n \in \mathscr{N}\).</p>
+          <p>IDEA 1: search for two radial functions \(U_1, U_2\) and set</p>
           \[
             f = U_1 + \widehat{U}_2, \qquad \widehat{f} = U_2 + \widehat{U}_1.
           \]
-          <p>We build \(U_1\) and \(U_2\) as linear combinations of the functions \(P_n:x\to P(x)/(x - n)^2\) and \(Q_n:x \to P(x)/(x - n)\). For example, \(P_n\) and \(P'_n\) cancels at every \(m \neq n\) but we have two degrees of freedom at \(n\) (value+derivative).</p>
+          <p>IDEA 2: search for \(U_1\) and \(U_2\) as linear combinations of the functions \(P_n:x\to P(x)/(x - n)^2\) and \(Q_n:x \to P(x)/(x - n)\). For example, \(P_n\) and \(P'_n\) cancels at every \(m \neq n\) but we have two degrees of freedom at \(n\) (value+derivative).</p>
           <p>Now we must match every node \(n\) as requested. The system becomes an infinite linear system for all the coefficients.</p>
-          <p class="soft">To solve it, we split \(\mathscr{N}\) in two: the first ten nodes \((s \leqslant 21)\) give a \(20\times 20\) linear system that we invert explicitly, while the far-away tail \((s \geqslant 25)\) is exponentially small (a contraction of norm \(&lt; 2\cdot 10^{-6}\)) and solved by perturbation.</p>
+          <p class="soft">To solve it, we split \(\mathscr{N}\) in two: the first ten nodes \((s \leqslant 21)\) give a \(20\times 20\) linear system that we invert explicitly, while the remainders \((s \geqslant 25)\) are exponentially small (a contraction of norm \(&lt; 2\cdot 10^{-6}\)) and solved by perturbation.</p>
         </div>
         <div class="half">
           <canvas class="diagram pole-canvas" id="poleCanvas" width="720" height="600" role="img" aria-label="The barrier P(s) vanishing quadratically at all nodes, compared with a damped pole column peaking at one node while staying tangent to zero at all other nodes"></canvas>
@@ -1084,17 +1138,17 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 15. THIRD STEP: CHECKING THE SIGNS EVERYWHERE -->
     <section class="slide">
       <h2>Third step: checking the signs everywhere</h2>
-      <p class="lead-line">Now \(f\) and \(\widehat{f}\) touch their targets tangentially at every node. We still have to prove \(p_t - f \geqslant 0\) and \(\widehat{f} \geqslant 0\) <em>between</em> the nodes, for all \(s \geqslant 0\) and all \(t\).</p>
+      <p class="lead-line">Now \(p_t - f\) and \(\widehat{f}\) vanish to order \(2\) at every node. Goal: prove they stay \(\geqslant 0\) <em>everywhere</em>, for all \(s \geqslant 0\) and all \(t &gt; 0\).</p>
       <div class="slide-body">
         <canvas class="diagram regime-canvas" id="regimeCanvas" width="1120" height="290" role="img" aria-label="Two regimes on the squared-radius axis: fourteen Bernstein half-cells on [0, 14.5], and the periodic barrier P dominating the exponentially small tail on [14.5, infinity)"></canvas>
         <div class="two-col">
           <div>
-            <p><strong>Far away (\(s \geqslant 14.5\)):</strong> we add a small positive multiple of \(e^{-\pi h s}P(s)\) to our functions (this leaves all node values and slopes unchanged). The bumps at the first nodes decay faster, like \(e^{-\pi H s}\) with \(H &gt; h\), so past \(s = 14.5\) they are too tiny to make the sum negative.</p>
-            <p style="margin-top: 0.55rem;"><strong>Near the origin (\(0 \leqslant s \leqslant 14.5\)):</strong> around each node \(m\), divide out \((s - m)^2\) so the function becomes strictly positive. Replace it by its degree-\(20\) Taylor polynomial and write it in the <em>Bernstein basis</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\): positive coefficients guarantee positivity on the whole interval.</p>
+            <p><strong>IDEA 1 — Far away (\(s \geqslant 14.5\)):</strong> add a tiny positive barrier \(+\varepsilon e^{-\pi h s} P(s)\) (zero value &amp; slope at every node). The Step 2 bumps decay strictly faster, so past \(14.5\) the barrier wins.</p>
+            <p style="margin-top: 0.7rem;"><strong>IDEA 2 — Near \(0\) (\(0 \leqslant s \leqslant 14.5\)):</strong> divide out \((s - m)^2\) at each node and write the degree-\(20\) Taylor polynomial in the <em>Bernstein basis</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\) on \([0,1]\). Positive coefficients (above the Taylor error) \(\implies\) positive everywhere on the interval.</p>
           </div>
           <div>
-            <p><strong>Why does this cover all \(t\) at once?</strong> The minorant \(f\) only depends on \(t\) through the target values and slopes of \(p_t\) at the nodes, \(p_t(1), p_t'(1), p_t(3), \ldots\) Because Step 2 is linear, the Bernstein coefficients are linear functions of these numbers.</p>
-            <p style="margin-top: 0.55rem;">As \(t\) varies, this vector of target numbers stays inside one fixed convex polytope \(E\). A linear function is positive on \(E\) as soon as it is positive at its finitely many <em>corners</em> (659 checks total, all done in exact integer intervals \([\ell, \ell']/10^{60}\)).</p>
+            <p><strong>IDEA 3 — All \(t &gt; 0\) at once (convexity):</strong> Step 2 is linear in the node data \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\), so every Bernstein coefficient is linear in \(v(t)\). Since \(v(t)\) stays inside one fixed <strong>convex polytope</strong> \(E\), checking its finitely many corners suffices.</p>
+            <p style="margin-top: 0.7rem;"><strong>IDEA 4 — Arithmetic certificates:</strong> enclose every real number in an exact integer interval \([\ell, u]/10^{60}\) and propagate bounds in pure integer arithmetic (no floating-point error). Checking \(\ell &gt; 0\) on all 659 corners turns the proof into a finite, machine-verifiable certificate.</p>
           </div>
         </div>
       </div>
@@ -1103,7 +1157,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 16. LEAN CERTIFICATION -->
     <section class="slide">
       <h2>Lean certification</h2>
-      <p class="lead-line">The entire proof, from interval arithmetic to the 659 Bernstein checks and the Neumann tail, compiles from scratch in Lean 4.</p>
+      
       <div class="slide-body">
         <div class="cert">
           <img class="theorem" src="openai/lean-theorem.png" alt="Lean statement of Theorem C.1, the sharp planar Gaussian minorant">
@@ -1114,8 +1168,8 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     <!-- 17. FINITE-TEMPERATURE CRYSTALLIZATION CONJECTURE -->
     <section class="slide">
-      <h2>What about finite temperature?</h2>
-      <p class="lead-line">At finite \(\beta &lt; \infty\), thermal fluctuations wash out long-range positional order in 2D. What should survive at low temperature is the <em>orientation</em> of the triangles.</p>
+      <h2>What about finite temperature? The full crystallization conjecture</h2>
+      <p class="lead-line">At finite \(\beta &lt; \infty\), there are thermal fluctuations and we can suspect some randomness in the minimizers of \(\beta \mathbb{W}+\mathrm{entropy}\) but still with some kind of "triangularity". </p>
       <div class="halves">
         <div class="half">
           <p>Around any point \(z\), look at the local nearest-neighbour bonds \(y - x\) and average their sixfold direction \(e^{6i\arg(y - x)}\). Call this local complex number \(B(z)\) (normalized so \(|B(z)| \leqslant 1\)).</p>
@@ -1128,7 +1182,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             <line x1="140" y1="86" x2="182" y2="122" stroke="#d4b4b4" stroke-width="1.3"/>
             <line x1="140" y1="86" x2="210" y2="86" stroke="#ead8d8" stroke-width="1.1" stroke-dasharray="4 3"/>
             <path d="M 168 86 A 28 28 0 0 0 166 76" fill="none" stroke="#4e1010" stroke-width="1.3"/>
-            <text x="176" y="83" fill="#4e1010" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="13">&#x3b8;</text>
+            <text x="176" y="83" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="13">&#x3b8;</text>
             <circle cx="140" cy="86" r="4" fill="#4e1010"/>
             <circle cx="192" cy="66" r="3.4" fill="#4e1010"/>
             <circle cx="150" cy="30" r="3.4" fill="#4e1010"/>
@@ -1136,7 +1190,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             <circle cx="88" cy="106" r="3.4" fill="#4e1010"/>
             <circle cx="130" cy="142" r="3.4" fill="#4e1010"/>
             <circle cx="182" cy="122" r="3.4" fill="#4e1010"/>
-            <text x="140" y="158" text-anchor="middle" fill="#7f4b4b" font-family="Comic Sans MS, Comic Sans, Comic Neue, cursive" font-size="12">on R&#x3b8;A&#x2082;, every bond gives e^(6i&#x3b8;)</text>
+            <text x="140" y="158" text-anchor="middle" fill="#7f4b4b" font-family="Bricolage Grotesque, sans-serif" font-size="12">on R&#x3b8;A&#x2082;, every bond gives e^(6i&#x3b8;)</text>
           </svg>
           <p>Now average \(B(z)\) over a huge box \(Q_L = [0, L)^2\), setting \(A_L = L^{-2}\int_{Q_L} B(z)\,dz\), and define the global sixfold order parameter</p>
           <div class="fit">
@@ -1161,8 +1215,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     <!-- 18. REFERENCES -->
     <section class="slide">
-      <h2>References</h2>
-      <p class="lead-line">The seven papers behind the main results of the survey.</p>
+      <h2>Original human papers</h2>
       <ol class="refs">
         <li>
           <span class="ref-what">Local laws</span>
@@ -1194,17 +1247,35 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           <a href="https://arxiv.org/abs/1502.02970">Large deviation principle for empirical fields of log and Riesz gases</a>
           <span class="ref-meta">Thomas Leblé, Sylvia Serfaty, 2017, 80 pages</span>
         </li>
-        <li>
-          <span class="ref-what">Zero-temperature crystallization</span>
-          <a href="https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026">An atomic certificate for triangular-lattice universal optimality</a>
-          <span class="ref-meta">OpenAI, 26 September 2026, 31 pages. Preprint, not on arXiv.</span>
-        </li>
+        
       </ol>
+    </section>
+
+    <!-- 19. TEACHINGS -->
+    <section class="slide">
+      <h2>Teachings</h2>
+      <p class="lead-line">How I worked: fully with AI. I read no paper.</p>
+      <div class="halves">
+        <div class="half">
+          <h3>Cons</h3>
+          <p>I did not read. I did not chat with the people who wrote the proofs, and I did not talk the mathematics through with anyone.</p>
+          <p>The understanding I have is shallow. It is not at the level it would have reached if I had done the work myself.</p>
+          <p>There is a disintermediation of the humans.</p>
+          <p>Co-writing the survey is still a lot of work, but it is a different kind of work.</p>
+        </div>
+        <div class="half">
+          <h3>Pros</h3>
+          <p>It was fast, and it stayed clear. Access to the understanding was far easier and smoother. No friction.</p>
+          <p>The knowledge was condensed and cleaned. Human production needs much more cleaning than what comes out of the models.</p>
+          <p>This presentation was done in about four hours yesterday.</p>
+          <p>I hope the survey, with its well-organized bricks of knowledge, will be useful for future agentic systems.</p>
+        </div>
+      </div>
     </section>
 
   </div>
 
-  <div class="counter" id="counter">1 / 18</div>
+  <div class="counter" id="counter">1 / 19</div>
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js"></script>
@@ -1286,11 +1357,26 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       });
     }
 
+    function revealPapers() {
+      const row = slides[index].querySelector(".papers-row.pending");
+      if (!row) return false;
+      row.classList.remove("pending");
+      return true;
+    }
+
+    window.addEventListener("slidechange", () => {
+      document.querySelectorAll(".papers-row").forEach((row) => {
+        if (row.closest(".slide").getAttribute("aria-hidden") === "true") {
+          row.classList.add("pending");
+        }
+      });
+    });
+
     document.addEventListener("click", (event) => {
       if (event.target.closest(".stage, button, input, a, pre")) return;
       if (event.clientX < window.innerWidth * 0.16) {
         go(-1);
-      } else {
+      } else if (!revealPapers()) {
         go(1);
       }
     });
@@ -1299,7 +1385,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       if (event.target.matches("input, textarea")) return;
       if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
         event.preventDefault();
-        go(1);
+        if (!revealPapers()) go(1);
       } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
         event.preventDefault();
         go(-1);
@@ -1550,7 +1636,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
           const label = 15 * scale;
           nctx.fillStyle = newtonInk;
-          nctx.font = `${label}px "Comic Sans MS", "Comic Sans", "Comic Neue", cursive`;
+          nctx.font = `${label}px "Bricolage Grotesque", sans-serif`;
           nctx.textAlign = "center";
           nctx.textBaseline = "middle";
           nctx.fillText("s", cx, cy - radius - 13 * scale);
@@ -1684,7 +1770,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
           const label = 15 * scale;
           rctx.fillStyle = resampleInk;
-          rctx.font = `${label}px "Comic Sans MS", "Comic Sans", "Comic Neue", cursive`;
+          rctx.font = `${label}px "Bricolage Grotesque", sans-serif`;
           rctx.textAlign = "left";
           rctx.textBaseline = "top";
           rctx.fillText("U", X(-half) + 8 * scale, Y(half) + 6 * scale);
@@ -1911,7 +1997,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#e2cccc";
-      const font = '"Comic Sans MS", "Comic Sans", "Comic Neue", cursive';
+      const font = '"Bricolage Grotesque", sans-serif';
 
       function draw() {
         const w = canvas.clientWidth;
@@ -2062,7 +2148,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#e2cccc";
-      const font = '"Comic Sans MS", "Comic Sans", "Comic Neue", cursive';
+      const font = '"Bricolage Grotesque", sans-serif';
       const I = [0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31];
       const kappa = Math.PI / 36;
 
@@ -2234,7 +2320,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#dfc8c8";
-      const font = '"Comic Sans MS", "Comic Sans", "Comic Neue", cursive';
+      const font = '"Bricolage Grotesque", sans-serif';
 
       function draw() {
         const w = canvas.clientWidth;
@@ -2355,6 +2441,202 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       draw();
       window.addEventListener("resize", draw);
       window.addEventListener("slidechange", draw);
+    })();
+  </script>
+
+  <!-- Triangular lattice: rotate, then shift onto the cell -->
+  <script>
+    (() => {
+      const crystal = document.getElementById("crystal");
+      const slideEl = crystal.closest(".slide");
+      const ctx = crystal.getContext("2d");
+      const ink = "#4e1010";
+      const soft = "#7f4b4b";
+      const font = '"Bricolage Grotesque", sans-serif';
+      const T_REST = 850;
+      const T_ROT = 1400;
+      const T_HOLD_R = 500;
+      const T_SHIFT = 1400;
+      const T_HOLD_S = 1200;
+      const T_UNSHIFT = 750;
+      const T_UNROT = 850;
+      const TOTAL = T_REST + T_ROT + T_HOLD_R + T_SHIFT + T_HOLD_S + T_UNSHIFT + T_UNROT;
+      let rafId = null;
+      let start = 0;
+      let cycle = -1;
+      let thetaTarget = 0.7;
+      let aTarget = 0.45;
+      let bTarget = 0.35;
+
+      function ease(u) {
+        return u * u * (3 - 2 * u);
+      }
+
+      function pickTargets() {
+        const sign = Math.random() < 0.5 ? -1 : 1;
+        thetaTarget = sign * (0.4 + Math.random() * 0.9);
+        aTarget = 0.2 + Math.random() * 0.6;
+        bTarget = 0.2 + Math.random() * 0.6;
+      }
+
+      function pose(local) {
+        let t = local;
+        if (t < T_REST) return { th: 0, a: 0, b: 0, label: "triangular lattice" };
+        t -= T_REST;
+        if (t < T_ROT) {
+          const u = ease(t / T_ROT);
+          return { th: u * thetaTarget, a: 0, b: 0, label: "rotated" };
+        }
+        t -= T_ROT;
+        if (t < T_HOLD_R) return { th: thetaTarget, a: 0, b: 0, label: "rotated" };
+        t -= T_HOLD_R;
+        if (t < T_SHIFT) {
+          const u = ease(t / T_SHIFT);
+          return { th: thetaTarget, a: u * aTarget, b: u * bTarget, label: "shifted on the cell" };
+        }
+        t -= T_SHIFT;
+        if (t < T_HOLD_S) return { th: thetaTarget, a: aTarget, b: bTarget, label: "shifted on the cell" };
+        t -= T_HOLD_S;
+        if (t < T_UNSHIFT) {
+          const u = ease(t / T_UNSHIFT);
+          return { th: thetaTarget, a: (1 - u) * aTarget, b: (1 - u) * bTarget, label: "shifted on the cell" };
+        }
+        t -= T_UNSHIFT;
+        const u = ease(Math.min(1, t / T_UNROT));
+        return { th: (1 - u) * thetaTarget, a: 0, b: 0, label: u > 0.85 ? "triangular lattice" : "rotated" };
+      }
+
+      function drawCrystal(now) {
+        const width = crystal.clientWidth;
+        const height = crystal.clientHeight;
+        if (width && height) {
+          const elapsed = Math.max(0, now - start);
+          const cyc = Math.floor(elapsed / TOTAL);
+          if (cyc !== cycle) {
+            cycle = cyc;
+            pickTargets();
+          }
+          const { th, a, b, label } = pose(elapsed - cyc * TOTAL);
+          const dpr = window.devicePixelRatio || 1;
+          const W = Math.max(1, Math.round(width * dpr));
+          const H = Math.max(1, Math.round(height * dpr));
+          if (crystal.width !== W || crystal.height !== H) {
+            crystal.width = W;
+            crystal.height = H;
+          }
+          const s = (H - 32 * dpr) * 0.34;
+          const cx = W * 0.5;
+          const cy = (H - 26 * dpr) * 0.5;
+          const cos = Math.cos(th);
+          const sin = Math.sin(th);
+          const ox = s * 0.75;
+          const oy = s * Math.sqrt(3) / 4;
+          const place = (i, j, shiftA, shiftB) => {
+            const px = (i + shiftA) * s + (j + shiftB) * s * 0.5 - ox;
+            const py = (j + shiftB) * s * Math.sqrt(3) / 2 - oy;
+            return [cx + cos * px - sin * py, cy - (sin * px + cos * py)];
+          };
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, H);
+
+          const n = Math.ceil(Math.hypot(W, H) / s) + 2;
+          ctx.strokeStyle = "#ead8d8";
+          ctx.lineWidth = Math.max(1, dpr);
+          ctx.beginPath();
+          for (let j = -n; j <= n; j++) {
+            for (let i = -n; i <= n; i++) {
+              const p = place(i, j, a, b);
+              const neighbors = [place(i + 1, j, a, b), place(i, j + 1, a, b), place(i + 1, j - 1, a, b)];
+              for (const q of neighbors) {
+                if (p[0] < -s && q[0] < -s) continue;
+                if (p[0] > W + s && q[0] > W + s) continue;
+                if (p[1] < -s && q[1] < -s) continue;
+                if (p[1] > H + s && q[1] > H + s) continue;
+                ctx.moveTo(p[0], p[1]);
+                ctx.lineTo(q[0], q[1]);
+              }
+            }
+          }
+          ctx.stroke();
+
+          const cell = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([i, j]) => place(i, j, 0, 0));
+          ctx.beginPath();
+          ctx.moveTo(cell[0][0], cell[0][1]);
+          for (let k = 1; k < 4; k++) ctx.lineTo(cell[k][0], cell[k][1]);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(240, 212, 212, 0.72)";
+          ctx.fill();
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.4 * dpr;
+          ctx.stroke();
+
+          const dot = 2.7 * dpr;
+          ctx.fillStyle = soft;
+          for (let j = -n; j <= n; j++) {
+            for (let i = -n; i <= n; i++) {
+              if (i === 0 && j === 0) continue;
+              const [x, y] = place(i, j, a, b);
+              if (x < -dot || x > W + dot || y < -dot || y > H - 18 * dpr) continue;
+              ctx.beginPath();
+              ctx.arc(x, y, dot, 0, 2 * Math.PI);
+              ctx.fill();
+            }
+          }
+
+          const origin = place(0, 0, 0, 0);
+          const moved = place(0, 0, a, b);
+          if (a * a + b * b > 1e-4) {
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 1.15 * dpr;
+            ctx.setLineDash([4 * dpr, 3 * dpr]);
+            ctx.beginPath();
+            ctx.moveTo(origin[0], origin[1]);
+            ctx.lineTo(moved[0], moved[1]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(origin[0], origin[1], 2.2 * dpr, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.strokeStyle = soft;
+          ctx.lineWidth = dpr;
+          ctx.stroke();
+
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.arc(moved[0], moved[1], 4.3 * dpr, 0, 2 * Math.PI);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, H - 24 * dpr, W, 24 * dpr);
+          ctx.fillStyle = soft;
+          ctx.font = `${13 * dpr}px ${font}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText(label, W / 2, H - 7 * dpr);
+        }
+        if (slideEl.getAttribute("aria-hidden") === "false") {
+          rafId = requestAnimationFrame(drawCrystal);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function sync() {
+        if (slideEl.getAttribute("aria-hidden") === "false") {
+          start = performance.now();
+          cycle = -1;
+          if (!rafId) rafId = requestAnimationFrame(drawCrystal);
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener("slidechange", sync);
+      sync();
     })();
   </script>
 </body>
