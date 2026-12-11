@@ -542,6 +542,27 @@
       text-align: left;
     }
 
+    .minorant-steps {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 1.15rem;
+      row-gap: 0.42rem;
+      align-items: baseline;
+      text-align: left;
+      font-size: clamp(0.94rem, 1.2vw, 1.12rem);
+      line-height: 1.42;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .minorant-steps .cond {
+      color: var(--soft);
+    }
+
+    .minorant-steps .ineq {
+      white-space: nowrap;
+    }
+
     /* Two-column plain prose (no cards) */
     .two-col {
       display: flex;
@@ -1093,6 +1114,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         <div class="half">
           <ul style="margin: 0; padding-left: 1.15em; text-align: left; display: flex; flex-direction: column; gap: 0.55rem;">
             <li>\(D\) = Palm distribution of the point process P</li>
+            <li>\(D_\triangle = \sum_{x \in A_2\setminus\{0\}} \delta_x\), Palm distribution of \(A_2\)</li>
             <li>correlation measure: \(C = D - 1 + \delta_0\)</li>
             <li>structure factor: \(S = \widehat{C}\), a positive measure (Bochner: \(\operatorname{Var}(X(h)) = \int |\widehat{h}|^2\,dS \geqslant 0\))</li>
           </ul>
@@ -1102,16 +1124,26 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               f(0) + D(f) - \int f = \int \widehat{f}\,dS.
             \]
           </div>
-          <div class="proof-box pending">
-            <p>Fix \(t &gt; 0\) and take a radial Schwartz minorant \(f \leqslant p_t\) with \(\widehat{f} \geqslant 0,\) such that \(f = p_t\) on \(A_2\setminus\{0\}\) and \(\widehat{f} = 0\) on \(A_2^*\setminus\{0\}\).</p>
-            <p>Then \(D(f) \geqslant \int f - f(0) = \widehat{f}(0) - f(0)\). </p>
-            <p>On the other hand, Poisson summation gives \(S_\triangle = \sum_{w \in A_2^*\setminus\{0\}} \delta_w\), so \(\int \widehat{f}\,dS_\triangle = 0\) and equality holds for \(A_2\):</p>
-            <div class="fit">
-              \[
-                D(p_t) \geqslant D(f) \geqslant \widehat{f}(0) - f(0) = D_\triangle(f) = D_\triangle(p_t).
-              \]
+          <div class="reveal pending" style="display: flex; flex-direction: column; gap: 0.55rem;">
+            <div class="minorant-steps">
+              <div class="cond">If \(f \leqslant p_t\)</div>
+              <div class="ineq">\(D(p_t) \geqslant D(f)\)</div>
+
+              <div class="cond">Variance identity</div>
+              <div class="ineq">\(\phantom{D(p_t)} = \widehat{f}(0) - f(0) + \int \widehat{f}\,dS\)</div>
+
+              <div class="cond">If \(\widehat{f} \geqslant 0\)</div>
+              <div class="ineq">\(\phantom{D(p_t)} \geqslant \widehat{f}(0) - f(0)\)</div>
+
+              <div class="cond"></div>
+              <div class="ineq">\(\phantom{D(p_t)} = D_\triangle(f) - \sum_{w \in A_2^*\setminus\{0\}} \widehat{f}(w)\)</div>
+
+              <div class="cond">If \(\widehat{f} = 0\) on \(A_2^*\setminus\{0\}\)</div>
+              <div class="ineq">\(\phantom{D(p_t)} = D_\triangle(f)\)</div>
+
+              <div class="cond">If \(f = p_t\) on \(A_2\setminus\{0\}\)</div>
+              <div class="ineq">\(\phantom{D(p_t)} = D_\triangle(p_t)\)</div>
             </div>
-            <p>Subtracting the two definitions of \(\mathbb{W}\) cancels the background and \(\log(4T)\) terms:</p>
             <div class="fit">
               \[
                 \mathbb{W}(P) - \mathbb{W}(P_\triangle) = \lim_{T\to\infty}\pi\int_0^T \bigl[D(p_t) - D_\triangle(p_t)\bigr]\,dt \geqslant 0.
@@ -1124,19 +1156,98 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     <!-- 12. WHAT WE SEARCH -->
     <section class="slide">
-      <h2>What we search</h2>
-      <div class="slide-body">
+      <h2>Summary of what we search</h2>
+      <div class="slide-body" style="gap: 1.15rem;">
         <div class="thm" style="max-width: 58rem; width: 100%;">
-          <p>Fix \(t &gt; 0\). Find a radial Schwartz function \(f\) such that</p>
+          <p>Fix \(t &gt; 0\). Find a Schwartz function \(f\) on \(\mathbb{R}^2\) such that</p>
           \[
             f \leqslant p_t, \qquad \widehat{f} \geqslant 0,
           \]
           \[
             f = p_t \text{ on } A_2\setminus\{0\}, \qquad
-            \widehat{f} = 0 \text{ on } A_2^*\setminus\{0\},
+            \widehat{f} = 0 \text{ on } A_2^*\setminus\{0\}.
           \]
         </div>
-        <p>Note that if such a function \(f\) exists then \(f'(n)=p'_t(n)\) at every point \(n\) of the lattice, and also \(\hat{f}'(n)=0\). </p>
+        <div class="halves" style="max-width: 58rem; flex: 0 1 auto; gap: 2rem;">
+          <div class="half" style="gap: 0.65rem;">
+            <p><strong>Reduce to 1D:</strong> we can search \(f\) radial.</p>
+            <p><strong>Shells:</strong> the concentric circles of radii \(r = |a|\) (\(a \in A_2\setminus\{0\}\)).  Same for the dual.</p>
+            <p><strong>Tangency:</strong> at every shell \(r\), \(f'(r) = p_t'(r)\) and \(\widehat{f}'(r) = 0\).</p>
+          </div>
+          <div class="half" style="align-items: center;">
+            <svg viewBox="0 0 420 210" style="width: min(100%, 28rem); height: auto; background: #fff; border: 1px solid var(--rule);" role="img" aria-label="Triangular lattice A2 with its first three concentric shells projected by radius r = |x| to points on the positive real line">
+              <!-- Faint triangular lattice edges centered at (105, 105), step 34 -->
+              <g stroke="#f0e2e2" stroke-width="1">
+                <line x1="37" y1="105" x2="173" y2="105"/>
+                <line x1="54" y1="75.6" x2="156" y2="75.6"/>
+                <line x1="54" y1="134.4" x2="156" y2="134.4"/>
+                <line x1="71" y1="46.1" x2="139" y2="46.1"/>
+                <line x1="71" y1="163.9" x2="139" y2="163.9"/>
+                <line x1="54" y1="134.4" x2="105" y2="46.1"/>
+                <line x1="71" y1="163.9" x2="139" y2="46.1"/>
+                <line x1="105" y1="163.9" x2="156" y2="75.6"/>
+                <line x1="54" y1="75.6" x2="105" y2="163.9"/>
+                <line x1="71" y1="46.1" x2="139" y2="163.9"/>
+                <line x1="105" y1="46.1" x2="156" y2="134.4"/>
+              </g>
+              <!-- Concentric shells: r1=34, r2=58.9, r3=68 -->
+              <circle cx="105" cy="105" r="34" fill="none" stroke="#4e1010" stroke-width="1.35"/>
+              <circle cx="105" cy="105" r="58.9" fill="none" stroke="#8c5757" stroke-width="1.2" stroke-dasharray="4.5 3"/>
+              <circle cx="105" cy="105" r="68" fill="none" stroke="#b98a8a" stroke-width="1.2" stroke-dasharray="2.5 3"/>
+              <!-- Origin -->
+              <circle cx="105" cy="105" r="3.6" fill="#4e1010"/>
+              <!-- Shell 1 points -->
+              <g fill="#4e1010">
+                <circle cx="139" cy="105" r="2.8"/>
+                <circle cx="122" cy="75.6" r="2.8"/>
+                <circle cx="88" cy="75.6" r="2.8"/>
+                <circle cx="71" cy="105" r="2.8"/>
+                <circle cx="88" cy="134.4" r="2.8"/>
+                <circle cx="122" cy="134.4" r="2.8"/>
+              </g>
+              <!-- Shell 2 points -->
+              <g fill="#7f4b4b">
+                <circle cx="156" cy="75.6" r="2.6"/>
+                <circle cx="105" cy="46.1" r="2.6"/>
+                <circle cx="54" cy="75.6" r="2.6"/>
+                <circle cx="54" cy="134.4" r="2.6"/>
+                <circle cx="105" cy="163.9" r="2.6"/>
+                <circle cx="156" cy="134.4" r="2.6"/>
+              </g>
+              <!-- Shell 3 points -->
+              <g fill="#9e6d6d">
+                <circle cx="173" cy="105" r="2.4"/>
+                <circle cx="139" cy="46.1" r="2.4"/>
+                <circle cx="71" cy="46.1" r="2.4"/>
+                <circle cx="37" cy="105" r="2.4"/>
+                <circle cx="71" cy="163.9" r="2.4"/>
+                <circle cx="139" cy="163.9" r="2.4"/>
+              </g>
+              <text x="105" y="196" text-anchor="middle" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="13.5">A&#x2082; in &#x211D;&#x00B2;</text>
+
+              <!-- Projection arrow -->
+              <line x1="190" y1="105" x2="232" y2="105" stroke="#4e1010" stroke-width="1.3"/>
+              <polyline points="226,100.5 233,105 226,109.5" fill="none" stroke="#4e1010" stroke-width="1.3"/>
+              <text x="211" y="95" text-anchor="middle" fill="#7f4b4b" font-family="Latin Modern Roman, serif" font-style="italic" font-size="13">r = |x|</text>
+
+              <!-- 1D half-line R_+ -->
+              <line x1="252" y1="105" x2="398" y2="105" stroke="#4e1010" stroke-width="1.3"/>
+              <polyline points="392,100.5 399,105 392,109.5" fill="none" stroke="#4e1010" stroke-width="1.3"/>
+              <line x1="252" y1="99" x2="252" y2="111" stroke="#4e1010" stroke-width="1.3"/>
+              <text x="252" y="127" text-anchor="middle" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="13">0</text>
+              <!-- Shell points on R_+ (scale 44px per unit r) -->
+              <circle cx="296" cy="105" r="3.8" fill="#4e1010"/>
+              <text x="296" y="127" text-anchor="middle" fill="#4e1010" font-family="Latin Modern Roman, serif" font-style="italic" font-size="13">r&#x2081;</text>
+              <circle cx="328.2" cy="105" r="3.6" fill="#7f4b4b"/>
+              <text x="328.2" y="91" text-anchor="middle" fill="#7f4b4b" font-family="Latin Modern Roman, serif" font-style="italic" font-size="13">r&#x2082;</text>
+              <circle cx="340" cy="105" r="3.4" fill="#9e6d6d"/>
+              <text x="340" y="127" text-anchor="middle" fill="#9e6d6d" font-family="Latin Modern Roman, serif" font-style="italic" font-size="13">r&#x2083;</text>
+              <circle cx="368.4" cy="105" r="2.8" fill="#b98a8a"/>
+              <text x="383" y="96" text-anchor="middle" fill="#7f4b4b" font-family="Latin Modern Roman, serif" font-size="14">&#x2026;</text>
+              <text x="325" y="196" text-anchor="middle" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="13.5">shells on &#x211D;&#x208A;</text>
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1145,10 +1256,10 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       <h2>First step: the modulo-36 grid</h2>
       <div class="halves">
         <div class="half">
-          <p>Every point of \(A_2\) has the form \(a = d\bigl(m + \frac{n}{2},\, \frac{\sqrt{3}}{2}n\bigr)\) with \(m, n \in \mathbb{Z}\), so its squared distance from the origin is</p>
+          <p>Every point of \(A_2\) has the form \(a = d\bigl(m + \frac{n}{2},\, \frac{\sqrt{3}}{2}n\bigr)\) with \(m, n \in \mathbb{Z}\) and \(d^2 = 2/\sqrt{3}\), so</p>
           <div class="fit">
             \[
-              |a|^2 = d^2\bigl(m^2 + mn + n^2\bigr), \qquad d^2 = \frac{2}{\sqrt{3}}.
+              |a|^2 = d^2\bigl(m^2 + mn + n^2\bigr).
             \]
           </div>
           <p>In the rescaled coordinate \(s = |x|^2 / d^2\), the radii where lattice points sit (the <em>shells</em>) are the positive integers \(m^2 + mn + n^2\): \(1, 3, 4, 7, 9, 12, 13, \ldots\)</p>
@@ -1160,7 +1271,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               P(s) = \prod_{a\in I}\Bigl(2\sin\frac{\pi}{36}(s - a)\Bigr)^2 \geqslant 0
             \]
           </div>
-          <p class="soft">vanishes to order two at every point of \(\mathscr{N}\), and nowhere else.</p>
+          <p class="soft">vanishes to order two at every point of \(\mathscr{N}\) and only there.</p>
         </div>
         <div class="half">
           <div class="rhs-stack">
