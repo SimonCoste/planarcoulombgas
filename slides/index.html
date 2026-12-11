@@ -108,6 +108,19 @@
       gap: 0.45rem;
     }
 
+    .slide-field {
+      padding: 0;
+    }
+
+    .field-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #fff;
+    }
+
     h1, h2, h3 {
       margin: 0;
       font-family: var(--font);
@@ -486,6 +499,24 @@
     }
 
     .thm p {
+      text-align: left;
+    }
+
+    .proof-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.75rem 1.1rem 0.8rem;
+      border: 1px solid var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+
+    .proof-box.pending {
+      visibility: hidden;
+    }
+
+    .proof-box p {
       text-align: left;
     }
 
@@ -1026,30 +1057,38 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     <!-- 11. THE MAGIC MINORANT -->
     <section class="slide">
-      <h2>How to prove optimality: the magic minorant</h2>
+      <h2>The minorant argument</h2>
       <div class="halves">
         <div class="half">
           <canvas class="diagram minorant-canvas" id="minorantCanvas" width="720" height="600" role="img" aria-label="A Gaussian potential and its radial minorant touching tangentially at the lattice shells of A2, with nonnegative Fourier transform vanishing tangentially at dual shells"></canvas>
         </div>
         <div class="half">
-          <p>For any unit-density stationary process \(P\), the correlation measure is \(C = D - 1 + \delta_0\). Its Fourier transform is the <em>structure factor</em> \(S\), a positive measure (by Bochner, since \(\operatorname{Var}(X(h)) = \int |\widehat{h}|^2\,dS \geqslant 0\)), so for any real even Schwartz \(f\):</p>
+          <ul style="margin: 0; padding-left: 1.15em; text-align: left; display: flex; flex-direction: column; gap: 0.55rem;">
+            <li>\(P\) = Palm distribution of the point process P</li>
+            <li>correlation measure: \(C = D - 1 + \delta_0\)</li>
+            <li>structure factor: \(S = \widehat{C}\), a positive measure (Bochner: \(\operatorname{Var}(X(h)) = \int |\widehat{h}|^2\,dS \geqslant 0\))</li>
+          </ul>
+          <p>FACT: for any real even Schwartz \(f\):</p>
           <div class="fit">
             \[
               f(0) + D(f) - \int f = \int \widehat{f}\,dS.
             \]
           </div>
-          <p>Fix \(t &gt; 0\) and take a radial Schwartz minorant \(f \leqslant p_t\) with \(\widehat{f} \geqslant 0,\) such that \(f = p_t\) on \(A_2\setminus\{0\}\) and \(\widehat{f} = 0\) on \(A_2^*\setminus\{0\}\).</p>
-          <p>Since \(\widehat{f} \geqslant 0\) and \(S \geqslant 0\), we get \(D(f) \geqslant \int f - f(0) = \widehat{f}(0) - f(0)\). On the other hand, Poisson summation gives \(S_\triangle = \sum_{w \in A_2^*\setminus\{0\}} \delta_w\), so \(\int \widehat{f}\,dS_\triangle = 0\) and equality holds for \(A_2\):</p>
-          <div class="fit">
-            \[
-              D(p_t) \geqslant D(f) \geqslant \widehat{f}(0) - f(0) = D_\triangle(f) = D_\triangle(p_t).
-            \]
-          </div>
-          <p>Subtracting the two definitions of \(\mathbb{W}\) cancels the background and \(\log(4T)\) terms:</p>
-          <div class="fit">
-            \[
-              \mathbb{W}(P) - \mathbb{W}(P_\triangle) = \lim_{T\to\infty}\pi\int_0^T \bigl[D(p_t) - D_\triangle(p_t)\bigr]\,dt \geqslant 0.
-            \]
+          <div class="proof-box pending">
+            <p>Fix \(t &gt; 0\) and take a radial Schwartz minorant \(f \leqslant p_t\) with \(\widehat{f} \geqslant 0,\) such that \(f = p_t\) on \(A_2\setminus\{0\}\) and \(\widehat{f} = 0\) on \(A_2^*\setminus\{0\}\).</p>
+            <p>Since \(\widehat{f} \geqslant 0\) and \(S \geqslant 0\), we get \(D(f) \geqslant \int f - f(0) = \widehat{f}(0) - f(0)\). </p>
+            <p>On the other hand, Poisson summation gives \(S_\triangle = \sum_{w \in A_2^*\setminus\{0\}} \delta_w\), so \(\int \widehat{f}\,dS_\triangle = 0\) and equality holds for \(A_2\):</p>
+            <div class="fit">
+              \[
+                D(p_t) \geqslant D(f) \geqslant \widehat{f}(0) - f(0) = D_\triangle(f) = D_\triangle(p_t).
+              \]
+            </div>
+            <p>Subtracting the two definitions of \(\mathbb{W}\) cancels the background and \(\log(4T)\) terms:</p>
+            <div class="fit">
+              \[
+                \mathbb{W}(P) - \mathbb{W}(P_\triangle) = \lim_{T\to\infty}\pi\int_0^T \bigl[D(p_t) - D_\triangle(p_t)\bigr]\,dt \geqslant 0.
+              \]
+            </div>
           </div>
         </div>
       </div>
@@ -1157,17 +1196,23 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     <!-- 14. SECOND STEP: MATCHING EVERY NODE -->
     <section class="slide">
-      <h2>Second step: matching every node</h2>
+      <h2>Second step: contact conditions</h2>
       <div class="halves">
         <div class="half">
           <p>PRELIMINARY GOAL: find \(f\) such that \(f(n) = p_t(n)\) and \(\hat{f}(n) = 0\) + second order conditions, for every \(n \in \mathscr{N}\).</p>
-          <p>IDEA 1: search for two radial functions \(U_1, U_2\) and set</p>
+          <p>We search for two radial functions \(U_1, U_2\) and set</p>
           \[
             f = U_1 + \widehat{U}_2, \qquad \widehat{f} = U_2 + \widehat{U}_1.
           \]
-          <p>IDEA 2: search for \(U_1\) and \(U_2\) as linear combinations of the functions \(P_n:x\to P(x)/(x - n)^2\) and \(Q_n:x \to P(x)/(x - n)\). For example, \(P_n\) and \(P'_n\) cancels at every \(m \neq n\) but we have two degrees of freedom at \(n\) (value+derivative).</p>
+          <p>IDEA: search for \(U_1\) and \(U_2\) as linear combinations of</p>
+          \[
+            P_n = \frac{P(x)}{(x - n)^2}, \qquad Q_n = \frac{P(x)}{x - n}.
+          \]
           <p>Now we must match every node \(n\) as requested. The system becomes an infinite linear system for all the coefficients.</p>
-          <p class="soft">To solve it, we split \(\mathscr{N}\) in two: the first ten nodes \((s \leqslant 21)\) give a \(20\times 20\) linear system that we invert explicitly, while the remainders \((s \geqslant 25)\) are exponentially small (a contraction of norm \(&lt; 2\cdot 10^{-6}\)) and solved by perturbation.</p>
+          <ul style="margin: 0; padding-left: 1.15em; text-align: left; display: flex; flex-direction: column; gap: 0.55rem;">
+            <li>first ten nodes \((s \leqslant 21)\): invert a \(20\times 20\) system</li>
+            <li>tail \((s \geqslant 25)\): contraction of norm \(&lt; 2\cdot 10^{-6}\), solved by perturbation</li>
+          </ul>
         </div>
         <div class="half">
           <canvas class="diagram pole-canvas" id="poleCanvas" width="720" height="600" role="img" aria-label="The barrier P(s) vanishing quadratically at all nodes, compared with a damped pole column peaking at one node while staying tangent to zero at all other nodes"></canvas>
@@ -1177,8 +1222,8 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     <!-- 15. THIRD STEP: CHECKING THE SIGNS EVERYWHERE -->
     <section class="slide">
-      <h2>Third step: checking the signs everywhere</h2>
-      <p class="lead-line">Now \(p_t - f\) and \(\widehat{f}\) vanish to order \(2\) at every node. Goal: prove they stay \(\geqslant 0\) <em>everywhere</em>, for all \(s \geqslant 0\) and all \(t &gt; 0\).</p>
+      <h2>Third step: checking the inequalities </h2>
+      <p class="lead-line">Now \(p_t(n) - f(n)=0\) and \(\widehat{f}(n) = 0\) for every \(n \in \mathscr{N}\). We still need to prove they stay \(\geqslant 0\) <em>everywhere</em>.</p>
       <div class="slide-body">
         <canvas class="diagram regime-canvas" id="regimeCanvas" width="1120" height="290" role="img" aria-label="Two regimes on the squared-radius axis: fourteen Bernstein half-cells on [0, 14.5], and the periodic barrier P dominating the exponentially small tail on [14.5, infinity)"></canvas>
         <div class="two-col">
@@ -1187,8 +1232,8 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             <p style="margin-top: 0.7rem;"><strong>IDEA 2 — Near \(0\) (\(0 \leqslant s \leqslant 14.5\)):</strong> divide out \((s - m)^2\) at each node and write the degree-\(20\) Taylor polynomial in the <em>Bernstein basis</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\) on \([0,1]\). Positive coefficients (above the Taylor error) \(\implies\) positive everywhere on the interval.</p>
           </div>
           <div>
-            <p><strong>IDEA 3 — All \(t &gt; 0\) at once (convexity):</strong> Step 2 is linear in the node data \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\), so every Bernstein coefficient is linear in \(v(t)\). Since \(v(t)\) stays inside one fixed <strong>convex polytope</strong> \(E\), checking its finitely many corners suffices.</p>
-            <p style="margin-top: 0.7rem;"><strong>IDEA 4 — Arithmetic certificates:</strong> enclose every real number in an exact integer interval \([\ell, u]/10^{60}\) and propagate bounds in pure integer arithmetic (no floating-point error). Checking \(\ell &gt; 0\) on all 659 corners turns the proof into a finite, machine-verifiable certificate.</p>
+            <p><strong>IDEA 3 — Linear programming:</strong> Step 2 is linear in the node data \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\), so every Bernstein coefficient is linear in \(v(t)\). Since \(v(t)\) stays inside one fixed <strong>convex polytope</strong> \(E\), checking its finitely many corners suffices.</p>
+            <p style="margin-top: 0.7rem;"><strong>IDEA 4 — Arithmetic certificates:</strong> enclose every real number in an exact integer interval \([\ell, u]/10^{60}\) and propagate bounds in pure integer arithmetic (no floating-point error). Then check \(\ell &gt; 0\) on all 659 corners!</p>
           </div>
         </div>
       </div>
@@ -1232,13 +1277,13 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             <circle cx="182" cy="122" r="3.4" fill="#4e1010"/>
             <text x="140" y="158" text-anchor="middle" fill="#7f4b4b" font-family="Latin Modern Roman, serif" font-size="12">on R&#x3b8;A&#x2082;, every bond gives e^(6i&#x3b8;)</text>
           </svg>
-          <p>Now average \(B(z)\) over a huge box \(Q_L = [0, L)^2\), setting \(A_L = L^{-2}\int_{Q_L} B(z)\,dz\), and define the global sixfold order parameter</p>
+          <p>Average over a big box: \(A_L = L^{-2}\int_{Q_L} B(z)\,dz\), and define the global sixfold order parameter</p>
           <div class="fit">
             \[
               m_6^2(P) := \lim_{L\to\infty} \mathbb{E}_P |A_L|^2 \in [0, 1].
             \]
           </div>
-          <p class="soft">In a rotation-invariant fluid, directions cancel out and \(m_6^2(P) = 0\). On a triangular crystal, \(m_6^2(P) = 1\).</p>
+          <p class="soft">In a fully disordered system, directions cancel out and \(m_6^2(P) = 0\). On the triangular lattice, \(m_6^2(P) = 1\).</p>
         </div>
         <div class="half">
           <div class="thm">
@@ -1248,7 +1293,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             \]
           </div>
           <p>In particular, rotational symmetry is broken at low enough temperature (numerically around \(\beta \approx 140\)), whereas at high temperature the gas is a unique isotropic fluid.</p>
-          <p class="soft">This is still wide open. Even with zero-temperature crystallization proved, showing that thermal dislocations do not destroy the orientation across macroscopic distances is the next big mountain.</p>
+          <p class="soft">This is still wide open. </p>
         </div>
       </div>
     </section>
@@ -1305,7 +1350,8 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         <div class="half">
           <h3>I liked</h3>
           <p>It was fast, and it stayed clear. Access to the understanding was far easier and smoother. No friction.</p>
-          <p>The knowledge was condensed and cleaned. Human production needs much more cleaning than what comes out of the models.</p>
+          <p>The knowledge was condensed and cleaned. </p>
+          <p>The past human production needs a lot of cleaning.</p>
           <p>This presentation was done in about four hours yesterday.</p>
           <p>I hope the survey, with its well-organized bricks of knowledge, will be useful for future agentic systems.</p>
         </div>
@@ -1313,9 +1359,14 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       <p>NOW IT's YOUR TURN WITH YOUR FAVORITE LINE OF RESEARCH</p>
     </section>
 
+    <!-- 20. LIVE FIELD -->
+    <section class="slide slide-field">
+      <canvas class="field-canvas" id="field" width="1280" height="720" role="img" aria-label="Sixty-four particles of the planar Coulomb gas under Langevin dynamics, with level lines of the electrostatic potential"></canvas>
+    </section>
+
   </div>
 
-  <div class="counter" id="counter">1 / 19</div>
+  <div class="counter" id="counter">1 / 20</div>
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js"></script>
@@ -1398,17 +1449,17 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       });
     }
 
-    function revealPapers() {
-      const row = slides[index].querySelector(".papers-row.pending");
-      if (!row) return false;
-      row.classList.remove("pending");
+    function revealPending() {
+      const pending = slides[index].querySelector(".papers-row.pending, .proof-box.pending");
+      if (!pending) return false;
+      pending.classList.remove("pending");
       return true;
     }
 
     window.addEventListener("slidechange", () => {
-      document.querySelectorAll(".papers-row").forEach((row) => {
-        if (row.closest(".slide").getAttribute("aria-hidden") === "true") {
-          row.classList.add("pending");
+      document.querySelectorAll(".papers-row, .proof-box").forEach((el) => {
+        if (el.closest(".slide").getAttribute("aria-hidden") === "true") {
+          el.classList.add("pending");
         }
       });
     });
@@ -1417,7 +1468,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       if (event.target.closest(".stage, button, input, a, pre")) return;
       if (event.clientX < window.innerWidth * 0.16) {
         go(-1);
-      } else if (!revealPapers()) {
+      } else if (!revealPending()) {
         go(1);
       }
     });
@@ -1426,7 +1477,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       if (event.target.matches("input, textarea")) return;
       if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
         event.preventDefault();
-        if (!revealPapers()) go(1);
+        if (!revealPending()) go(1);
       } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
         event.preventDefault();
         go(-1);
@@ -2677,6 +2728,272 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       }
 
       window.addEventListener("slidechange", sync);
+      sync();
+    })();
+  </script>
+
+  <!-- Full-screen Coulomb gas with potential level lines -->
+  <script>
+    (() => {
+      const N = 64;
+      const RADIUS = Math.sqrt(N / Math.PI);
+      const DT = 0.004;
+      const STEPS = 4;
+      const STEP_CAP = 0.18;
+      const BETA = 600;
+      const GRID = 160;
+      const LEVELS = 16;
+      const EPS2 = 1e-4;
+
+      const canvas = document.getElementById("field");
+      const slideEl = canvas.closest(".slide");
+      const ctx = canvas.getContext("2d");
+      const ink = "#4e1010";
+      const soft = "#c9a0a0";
+      const x = new Float64Array(2 * N);
+      const pot = new Float64Array(GRID * GRID);
+      let rafId = null;
+
+      function gaussian() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      }
+
+      function reflect(px, py) {
+        for (let k = 0; k < 4; k++) {
+          const r = Math.hypot(px, py);
+          if (r <= RADIUS) return [px, py];
+          const scale = (2 * RADIUS - r) / r;
+          px *= scale;
+          py *= scale;
+        }
+        const r = Math.hypot(px, py);
+        if (r > RADIUS) {
+          const scale = (RADIUS * (1 - 1e-12)) / r;
+          px *= scale;
+          py *= scale;
+        }
+        return [px, py];
+      }
+
+      function generate() {
+        let minimum = 0.45;
+        let filled = 0;
+        let guard = 0;
+        while (filled < N) {
+          const theta = 2 * Math.PI * Math.random();
+          const radial = RADIUS * Math.sqrt(Math.random()) * 0.95;
+          const px = radial * Math.cos(theta);
+          const py = radial * Math.sin(theta);
+          let clear = true;
+          for (let i = 0; i < filled; i++) {
+            const dx = px - x[2 * i];
+            const dy = py - x[2 * i + 1];
+            if (dx * dx + dy * dy < minimum * minimum) {
+              clear = false;
+              break;
+            }
+          }
+          if (clear) {
+            x[2 * filled] = px;
+            x[2 * filled + 1] = py;
+            filled += 1;
+          }
+          guard += 1;
+          if (guard > 12000 && minimum > 0.18) {
+            minimum *= 0.9;
+            guard = 0;
+          }
+        }
+      }
+
+      function step() {
+        const noise = Math.sqrt((2 / BETA) * DT);
+        const next = new Float64Array(2 * N);
+        for (let i = 0; i < N; i++) {
+          let gx = Math.PI * x[2 * i];
+          let gy = Math.PI * x[2 * i + 1];
+          for (let j = 0; j < N; j++) {
+            if (i === j) continue;
+            const dx = x[2 * i] - x[2 * j];
+            const dy = x[2 * i + 1] - x[2 * j + 1];
+            const dist2 = Math.max(dx * dx + dy * dy, 1e-8);
+            gx -= dx / dist2;
+            gy -= dy / dist2;
+          }
+          let driftX = -gx * DT;
+          let driftY = -gy * DT;
+          const length = Math.hypot(driftX, driftY);
+          if (length > STEP_CAP) {
+            driftX *= STEP_CAP / length;
+            driftY *= STEP_CAP / length;
+          }
+          const moved = reflect(
+            x[2 * i] + driftX + noise * gaussian(),
+            x[2 * i + 1] + driftY + noise * gaussian(),
+          );
+          next[2 * i] = moved[0];
+          next[2 * i + 1] = moved[1];
+        }
+        x.set(next);
+      }
+
+      function potentialAt(px, py) {
+        let u = 0.5 * Math.PI * (px * px + py * py);
+        for (let i = 0; i < N; i++) {
+          const dx = px - x[2 * i];
+          const dy = py - x[2 * i + 1];
+          u -= 0.5 * Math.log(Math.max(dx * dx + dy * dy, EPS2));
+        }
+        return u;
+      }
+
+      function fillPotential(span) {
+        let minU = Infinity;
+        let maxU = -Infinity;
+        for (let j = 0; j < GRID; j++) {
+          const py = span * (1 - 2 * (j + 0.5) / GRID);
+          for (let i = 0; i < GRID; i++) {
+            const px = span * (2 * (i + 0.5) / GRID - 1);
+            if (px * px + py * py > RADIUS * RADIUS * 1.002) {
+              pot[j * GRID + i] = NaN;
+              continue;
+            }
+            const u = potentialAt(px, py);
+            pot[j * GRID + i] = u;
+            if (u < minU) minU = u;
+            if (u > maxU) maxU = u;
+          }
+        }
+        return [minU, maxU];
+      }
+
+      function contour(level, toX, toY) {
+        const seg = (x0, y0, x1, y1) => {
+          ctx.moveTo(toX(x0), toY(y0));
+          ctx.lineTo(toX(x1), toY(y1));
+        };
+        const interp = (a, b, ua, ub) => {
+          const t = (level - ua) / (ub - ua || 1e-12);
+          return a + t * (b - a);
+        };
+        const above = (u) => u >= level;
+        ctx.beginPath();
+        for (let j = 0; j < GRID - 1; j++) {
+          for (let i = 0; i < GRID - 1; i++) {
+            const i00 = j * GRID + i;
+            const u00 = pot[i00];
+            const u10 = pot[i00 + 1];
+            const u01 = pot[i00 + GRID];
+            const u11 = pot[i00 + GRID + 1];
+            if (Number.isNaN(u00) || Number.isNaN(u10) || Number.isNaN(u01) || Number.isNaN(u11)) continue;
+            const a = above(u00);
+            const b = above(u10);
+            const c = above(u11);
+            const d = above(u01);
+            if (a === b && b === c && c === d) continue;
+            const x0 = i;
+            const x1 = i + 1;
+            const y0 = j;
+            const y1 = j + 1;
+            const bottom = [interp(x0, x1, u00, u10), y0];
+            const right = [x1, interp(y0, y1, u10, u11)];
+            const top = [interp(x0, x1, u01, u11), y1];
+            const left = [x0, interp(y0, y1, u00, u01)];
+            const edges = [];
+            if (a !== b) edges.push(bottom);
+            if (b !== c) edges.push(right);
+            if (c !== d) edges.push(top);
+            if (d !== a) edges.push(left);
+            if (edges.length >= 2) seg(edges[0][0], edges[0][1], edges[1][0], edges[1][1]);
+            if (edges.length === 4) seg(edges[2][0], edges[2][1], edges[3][0], edges[3][1]);
+          }
+        }
+        ctx.stroke();
+      }
+
+      function draw() {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!width || !height) return;
+        const dpr = window.devicePixelRatio || 1;
+        const W = Math.max(1, Math.round(width * dpr));
+        const H = Math.max(1, Math.round(height * dpr));
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+        const span = RADIUS * 1.08;
+        const side = Math.min(W, H);
+        const ox = (W - side) / 2;
+        const oy = (H - side) / 2;
+        const toCanvasX = (px) => ox + ((px + span) / (2 * span)) * side;
+        const toCanvasY = (py) => oy + ((span - py) / (2 * span)) * side;
+        const gX = (gi) => toCanvasX(span * (2 * (gi + 0.5) / GRID - 1));
+        const gY = (gj) => toCanvasY(span * (1 - 2 * (gj + 0.5) / GRID));
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        const [minU, maxU] = fillPotential(span);
+        const lo = minU + 0.08 * (maxU - minU);
+        const hi = maxU - 0.02 * (maxU - minU);
+        ctx.strokeStyle = soft;
+        ctx.lineWidth = Math.max(0.9, dpr);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.imageSmoothingEnabled = true;
+        for (let k = 0; k < LEVELS; k++) {
+          const level = lo + (hi - lo) * (k + 0.5) / LEVELS;
+          contour(level, (gi) => gX(gi), (gj) => gY(gj));
+        }
+
+        ctx.beginPath();
+        ctx.arc(toCanvasX(0), toCanvasY(0), (RADIUS / (2 * span)) * side, 0, 2 * Math.PI);
+        ctx.strokeStyle = "#ead8d8";
+        ctx.lineWidth = Math.max(1.2, 1.4 * dpr);
+        ctx.stroke();
+
+        const point = Math.max(4.2, 0.011 * side);
+        for (let i = 0; i < N; i++) {
+          const cx = toCanvasX(x[2 * i]);
+          const cy = toCanvasY(x[2 * i + 1]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, point, 0, 2 * Math.PI);
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, point * 0.72, 0, 2 * Math.PI);
+          ctx.fillStyle = ink;
+          ctx.fill();
+        }
+      }
+
+      function tick() {
+        if (slideEl.getAttribute("aria-hidden") === "true") {
+          rafId = null;
+          return;
+        }
+        for (let k = 0; k < STEPS; k++) step();
+        draw();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function sync() {
+        if (slideEl.getAttribute("aria-hidden") === "false") {
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener("slidechange", sync);
+      window.addEventListener("resize", draw);
+      generate();
+      draw();
       sync();
     })();
   </script>
