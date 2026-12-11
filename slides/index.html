@@ -4,11 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Planar Coulomb Gas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,600..800;1,9..144,100,1,400..700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css">
   <style>
+    @font-face {
+      font-family: "Latin Modern Roman";
+      src: url("fonts/lmroman10-regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Latin Modern Roman";
+      src: url("fonts/lmroman10-italic.otf") format("opentype");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Latin Modern Roman";
+      src: url("fonts/lmroman10-bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Latin Modern Roman";
+      src: url("fonts/lmroman10-bolditalic.otf") format("opentype");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
     :root {
       --bg: #ffffff;
       --ink: #4e1010;
@@ -16,8 +45,7 @@
       --rule: #ead8d8;
       --dot: rgb(241, 241, 241);
       --lattice: 34px;
-      --font: "Bricolage Grotesque", sans-serif;
-      --font-display: "Fraunces", Georgia, serif;
+      --font: "Latin Modern Roman", "Computer Modern", serif;
     }
 
     *, *::before, *::after {
@@ -82,8 +110,7 @@
 
     h1, h2, h3 {
       margin: 0;
-      font-family: var(--font-display);
-      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-family: var(--font);
       font-weight: 700;
       letter-spacing: -0.015em;
       line-height: 1.15;
@@ -285,16 +312,23 @@
 
     .survey-notes {
       flex: 1;
-      max-width: 30rem;
+      max-width: 32rem;
+      margin: 0;
+      padding-left: 1.15em;
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 0.85rem;
       text-align: left;
+      list-style: disc;
     }
 
-    .survey-notes p {
+    .survey-notes li {
       font-size: clamp(1.1rem, 1.45vw, 1.3rem);
-      line-height: 1.58;
+      line-height: 1.5;
+    }
+
+    .survey-notes li::marker {
+      color: var(--ink);
     }
 
     /* Potential & Ginibre */
@@ -682,7 +716,6 @@
 
     <!-- 2. LIVE SIMULATION -->
     <section class="slide">
-      <h2>The gas</h2>
       
       <div class="slide-body">
         <div class="stage">
@@ -705,11 +738,13 @@
       <div class="slide-body">
         <div class="survey-grid">
           <img src="openai/survey-page.png" alt="First page of The Planar Coulomb Gas">
-          <div class="survey-notes">
-            <p>I wanted a short, self-contained account of the planar Coulomb gas, from local laws to zero-temperature crystallization.</p>
-            <p class="soft">I must confess that in preparing this work, I did not read any paper on the Coulomb gas. I built the whole thing by working through the proofs with AI models.</p>
-          <p>The project started at the end of September 2026 and I decided to focus more on it at the end of October. It is somehow experimental, the goal is to see how far we could go with AI models.</p>
-        </div>
+          <ul class="survey-notes">
+            <li>Goal: a short, self-contained account of the planar Coulomb gas, from local laws to zero-temperature crystallization.</li>
+            <li>readable by me</li>
+            <li>started at the end of September 2026, but I decided to focus more on it at the end of October.</li>
+            <li>"Can AI produce human understanding?" \(\Rightarrow\) see how far I could go with AI models.</li>
+            <li class="soft">I must confess that in preparing this work, I did not read any paper on the Coulomb gas. I built the whole thing by working through the proofs with AI models.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -781,13 +816,13 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         <div class="local-side">
           <svg viewBox="0 0 280 280" role="img" aria-label="A bulk square Q_R of side 2R inside the disk Sigma_N">
             <circle cx="140" cy="140" r="118" fill="#ffffff" stroke="#d4b4b4" stroke-width="1.6"/>
-            <text x="226" y="54" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="16">&#x3a3;<tspan dy="4" font-size="11">N</tspan></text>
+            <text x="226" y="54" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="16">&#x3a3;<tspan dy="4" font-size="11">N</tspan></text>
             <rect x="118" y="96" width="68" height="68" fill="rgba(240,212,212,0.45)" stroke="#4e1010" stroke-width="1.5"/>
-            <text x="192" y="114" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="15">Q<tspan dy="4" font-size="11">R</tspan></text>
+            <text x="192" y="114" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="15">Q<tspan dy="4" font-size="11">R</tspan></text>
             <line x1="118" y1="176" x2="186" y2="176" stroke="#7f4b4b" stroke-width="1.1"/>
             <line x1="118" y1="172" x2="118" y2="180" stroke="#7f4b4b" stroke-width="1.1"/>
             <line x1="186" y1="172" x2="186" y2="180" stroke="#7f4b4b" stroke-width="1.1"/>
-            <text x="152" y="194" text-anchor="middle" fill="#7f4b4b" font-family="Bricolage Grotesque, sans-serif" font-size="13">2R</text>
+            <text x="152" y="194" text-anchor="middle" fill="#7f4b4b" font-family="Latin Modern Roman, serif" font-size="13">2R</text>
             <circle cx="134" cy="112" r="2.7" fill="#4e1010"/>
             <circle cx="164" cy="116" r="2.7" fill="#4e1010"/>
             <circle cx="148" cy="134" r="2.7" fill="#4e1010"/>
@@ -850,7 +885,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 8. RADIAL RESAMPLING -->
     <section class="slide">
       <h2>Radial resampling</h2>
-      <p class="lead-line">Goal: prove the correlation bound \(\rho_{N,k} \leqslant C_k \prod_{i&lt;j}\min\{1,|y_i-y_j|\}^\beta\), then deduce the \(O(R^2 \varepsilon^{\beta+2})\) pair bound.</p>
+      <p>The goal is to prove that an \(\varepsilon\)-close pair in \(Q_R\) has probability at most \(O(R^2\varepsilon^{\beta+2})\).</p>
       <div class="slide-body">
         <canvas class="resample" id="resample" width="960" height="420" role="img" aria-label="Particles inside a window move radially onto annuli, and a close pair is separated"></canvas>
         <div class="two-col">
@@ -962,7 +997,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           </div>
           <p>simultaneously for every \(\alpha &gt; 0\) — equivalently, for every Gaussian heat kernel \(p_t(x) = (4\pi t)^{-1} e^{-|x|^2/(4t)}\) (\(t &gt; 0\)).</p>
         </div>
-        <p style="max-width: 68rem; text-align: left;">Minimizing every Gaussian at once is extraordinarily strong: sending \(\alpha \to \infty\) penalizes only the closest pairs and recovers the <strong>densest sphere packing</strong> (disk packing in \(\mathbb{R}^2\)), while integrating over \(\alpha\) covers every completely monotone potential of \(|x|^2\) — including <strong>Riesz potentials</strong> \(|x|^{-s}\) and the <strong>Coulomb energy</strong> \(\mathbb{W}\).</p>
+        
         <p class="soft" style="max-width: 68rem;">In dimensions \(8\) and \(24\), universal optimality was proved in 2019 for the \(E_8\) and Leech lattices using modular forms:</p>
         <div class="authors">
           <figure>
@@ -1069,7 +1104,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               <circle cx="220" cy="120" r="88" fill="none" stroke="#b98a8a" stroke-width="1.2" stroke-dasharray="2.5 3"/>
               <!-- Origin -->
               <circle cx="220" cy="120" r="4.2" fill="#4e1010"/>
-              <text x="206" y="135" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="13">0</text>
+              <text x="206" y="135" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="13">0</text>
               <!-- Shell s = 1 points -->
               <g fill="#4e1010">
                 <circle cx="264" cy="120" r="3.4"/>
@@ -1107,12 +1142,12 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
                 <line x1="315" y1="120" x2="338" y2="120"/>
                 <line x1="268" y1="126" x2="338" y2="178"/>
               </g>
-              <g fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="13.5">
+              <g fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="13.5">
                 <text x="344" y="62">(1, 1) &#x2192; s = 3</text>
                 <text x="344" y="124">(2, 0) &#x2192; s = 4</text>
                 <text x="344" y="182">(1, 0) &#x2192; s = 1</text>
               </g>
-              <text x="16" y="26" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="14">first three shells of A&#x2082;</text>
+              <text x="16" y="26" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="14">first three shells of A&#x2082;</text>
             </svg>
             <img class="figure" src="openai/superset.svg" alt="Lattice shells embedded in the modulo 36 superset, and one period of the barrier P">
           </div>
@@ -1187,7 +1222,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             <line x1="140" y1="86" x2="182" y2="122" stroke="#d4b4b4" stroke-width="1.3"/>
             <line x1="140" y1="86" x2="210" y2="86" stroke="#ead8d8" stroke-width="1.1" stroke-dasharray="4 3"/>
             <path d="M 168 86 A 28 28 0 0 0 166 76" fill="none" stroke="#4e1010" stroke-width="1.3"/>
-            <text x="176" y="83" fill="#4e1010" font-family="Bricolage Grotesque, sans-serif" font-size="13">&#x3b8;</text>
+            <text x="176" y="83" fill="#4e1010" font-family="Latin Modern Roman, serif" font-size="13">&#x3b8;</text>
             <circle cx="140" cy="86" r="4" fill="#4e1010"/>
             <circle cx="192" cy="66" r="3.4" fill="#4e1010"/>
             <circle cx="150" cy="30" r="3.4" fill="#4e1010"/>
@@ -1195,7 +1230,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             <circle cx="88" cy="106" r="3.4" fill="#4e1010"/>
             <circle cx="130" cy="142" r="3.4" fill="#4e1010"/>
             <circle cx="182" cy="122" r="3.4" fill="#4e1010"/>
-            <text x="140" y="158" text-anchor="middle" fill="#7f4b4b" font-family="Bricolage Grotesque, sans-serif" font-size="12">on R&#x3b8;A&#x2082;, every bond gives e^(6i&#x3b8;)</text>
+            <text x="140" y="158" text-anchor="middle" fill="#7f4b4b" font-family="Latin Modern Roman, serif" font-size="12">on R&#x3b8;A&#x2082;, every bond gives e^(6i&#x3b8;)</text>
           </svg>
           <p>Now average \(B(z)\) over a huge box \(Q_L = [0, L)^2\), setting \(A_L = L^{-2}\int_{Q_L} B(z)\,dz\), and define the global sixfold order parameter</p>
           <div class="fit">
@@ -1259,23 +1294,23 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 19. TEACHINGS -->
     <section class="slide">
       <h2>Teachings</h2>
-      <p class="lead-line">How I worked: fully with AI. I read no paper.</p>
       <div class="halves">
         <div class="half">
-          <h3>Cons</h3>
+          <h3>I didnt like</h3>
           <p>I did not read. I did not chat with the people who wrote the proofs, and I did not talk the mathematics through with anyone.</p>
           <p>The understanding I have is shallow. It is not at the level it would have reached if I had done the work myself.</p>
           <p>There is a disintermediation of the humans.</p>
           <p>Co-writing the survey is still a lot of work, but it is a different kind of work.</p>
         </div>
         <div class="half">
-          <h3>Pros</h3>
+          <h3>I liked</h3>
           <p>It was fast, and it stayed clear. Access to the understanding was far easier and smoother. No friction.</p>
           <p>The knowledge was condensed and cleaned. Human production needs much more cleaning than what comes out of the models.</p>
           <p>This presentation was done in about four hours yesterday.</p>
           <p>I hope the survey, with its well-organized bricks of knowledge, will be useful for future agentic systems.</p>
         </div>
       </div>
+      <p>NOW IT's YOUR TURN WITH YOUR FAVORITE LINE OF RESEARCH</p>
     </section>
 
   </div>
@@ -1344,6 +1379,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
     const start = Number(new URLSearchParams(location.search).get("slide"));
     show(Number.isInteger(start) && start >= 0 && start < slides.length ? start : 0);
+    document.fonts.ready.then(() => window.dispatchEvent(new Event("resize")));
 
     if (typeof renderMathInElement === "function") {
       renderMathInElement(document.body, {
@@ -1641,7 +1677,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
           const label = 15 * scale;
           nctx.fillStyle = newtonInk;
-          nctx.font = `${label}px "Bricolage Grotesque", sans-serif`;
+          nctx.font = `${label}px "Latin Modern Roman", serif`;
           nctx.textAlign = "center";
           nctx.textBaseline = "middle";
           nctx.fillText("s", cx, cy - radius - 13 * scale);
@@ -1775,7 +1811,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
 
           const label = 15 * scale;
           rctx.fillStyle = resampleInk;
-          rctx.font = `${label}px "Bricolage Grotesque", sans-serif`;
+          rctx.font = `${label}px "Latin Modern Roman", serif`;
           rctx.textAlign = "left";
           rctx.textBaseline = "top";
           rctx.fillText("U", X(-half) + 8 * scale, Y(half) + 6 * scale);
@@ -2002,7 +2038,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#e2cccc";
-      const font = '"Bricolage Grotesque", sans-serif';
+      const font = '"Latin Modern Roman", serif';
 
       function draw() {
         const w = canvas.clientWidth;
@@ -2153,7 +2189,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#e2cccc";
-      const font = '"Bricolage Grotesque", sans-serif';
+      const font = '"Latin Modern Roman", serif';
       const I = [0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31];
       const kappa = Math.PI / 36;
 
@@ -2325,7 +2361,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#dfc8c8";
-      const font = '"Bricolage Grotesque", sans-serif';
+      const font = '"Latin Modern Roman", serif';
 
       function draw() {
         const w = canvas.clientWidth;
@@ -2457,7 +2493,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       const ctx = crystal.getContext("2d");
       const ink = "#4e1010";
       const soft = "#7f4b4b";
-      const font = '"Bricolage Grotesque", sans-serif';
+      const font = '"Latin Modern Roman", serif';
       const T_REST = 850;
       const T_ROT = 1400;
       const T_HOLD_R = 500;
