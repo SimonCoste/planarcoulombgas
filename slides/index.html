@@ -121,6 +121,20 @@
       background: #fff;
     }
 
+    .field-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(1.6rem, 4vh, 2.8rem);
+      z-index: 2;
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
     h1, h2, h3 {
       margin: 0;
       font-family: var(--font);
@@ -779,8 +793,8 @@
           <img src="openai/survey-page.png" alt="First page of The Planar Coulomb Gas">
           <ul class="survey-notes">
             <li>Goal: a short, self-contained account of the planar Coulomb gas, from local laws to zero-temperature crystallization.</li>
-            <li>readable by me</li>
-            <li>started at the end of September 2026, but I decided to focus more on it at the end of October.</li>
+            <li>readable</li>
+            <li>started in october.</li>
             <li>"Can AI produce human understanding?" \(\Rightarrow\) see how far I could go with AI models.</li>
             <li class="soft">I must confess that in preparing this work, I did not read any paper on the Coulomb gas. I built the whole thing by working through the proofs with AI models.</li>
           </ul>
@@ -882,7 +896,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         <div class="local-main">
           <div class="laws">
             <article class="law tight">
-              <p>1. Count concentration: the excess \(\Delta_R = \#(X_N \cap Q_R) - |Q_R|\) is sub-Gaussian at scale \(R\), and large deviations (\(\Delta_R \sim R^2\), e.g. an empty square) suffer an \(e^{-cR^4}\) penalty (vs. \(e^{-cR^2}\) for PPP):</p>
+              <p>1. Count concentration: the excess \(\Delta_R = \#(X_N \cap Q_R) - |Q_R|\) is sub-Gaussian at scale \(R\), and large deviations (\(\Delta_R \sim R^2\), e.g. an empty square) happen wp \(e^{-cR^4}\)  (instead of  \(e^{-cR^2}\) for PPP):</p>
               \[
                 \mathbb{E}\,e^{c\Delta_R^2 / R^2} \leqslant C,
                 \qquad
@@ -929,19 +943,25 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         <canvas class="resample" id="resample" width="960" height="420" role="img" aria-label="Particles inside a window move radially onto annuli, and a close pair is separated"></canvas>
         <div class="two-col">
           <div>
-            <p><strong>1. Radial move \(T_k\):</strong> shift the first \(k\) particles independently by \(\kappa_0\) uniform on \(\{2 &lt; |u| &lt; 3\}\). Keep the other \(N - k\) particles fixed.</p>
+            <p><strong>1. Radial move \(\widetilde{\mathbb{E}}\):</strong> shift the first \(k\) particles independently by \(\kappa_0\) uniform on \(\{2 &lt; |u| &lt; 3\}\). Keep the other \(N - k\) particles fixed.</p>
             <p style="margin-top: 0.65rem;"><strong>2. Energy drop (Newton's theorem):</strong> pair energies never increase on average. Moved pairs at distance \(d &lt; 1\) drop by \(\geqslant \log(1/d)\); background costs \(O(k)\):</p>
             <div class="fit">
               \[
-                H_N(X) - T_k H_N(X) \geqslant \sum_{1 \leqslant i &lt; j \leqslant k} \log_+\frac{1}{|y_i - y_j|} - Ck.
+                H_N(X) - \widetilde{\mathbb{E}}[H_N(X)] \geqslant \sum_{1 \leqslant i &lt; j \leqslant k} \log_+\frac{1}{|y_i - y_j|} - Ck.
               \]
             </div>
           </div>
           <div>
-            <p><strong>3. Jensen on \(e^{-\beta u}\):</strong> since \(e^{-\beta T_k H_N} \leqslant T_k(e^{-\beta H_N})\),</p>
+            <p><strong>3. Jensen on \(e^{-\beta u}\):</strong></p>
             <div class="fit">
               \[
-                p_N(X) \leqslant e^{\beta Ck} \prod_{i &lt; j} \min\{1, |y_i - y_j|\}^\beta\, (T_k p_N)(X).
+                p_N = \frac{1}{Z}\,e^{-\beta(H_N - \widetilde{\mathbb{E}}[H_N])}
+                e^{-\beta\widetilde{\mathbb{E}}[H_N]}.
+              \]
+            </div>
+            <div class="fit">
+              \[
+                p_N(X) \leqslant e^{\beta Ck} \prod_{i &lt; j} \min\{1, |y_i - y_j|\}^\beta\, \widetilde{\mathbb{E}}[p_N](X).
               \]
             </div>
             <p style="margin-top: 0.55rem;"><strong>4. Marginalize &amp; integrate:</strong> integrating out the \(N - k\) fixed points gives the \(\rho_{N,k}\) bound (via local count moments). For \(k = 2\), integrating over \(Q_R \times B(y_1,\varepsilon)\) bounds expected close pairs by \(C R^2 \varepsilon^{\beta+2}\).</p>
@@ -964,18 +984,18 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           <div class="thm">
             <p>The free energy per particle exists and does not depend on the shape of \(\Omega_N\):</p>
             \[
-              \lim_{N\to\infty}\frac{1}{N}\log K_\beta(\Omega_N) = -f_1(\beta).
+              \lim_{N\to\infty}-\frac{1}{N}\log K_\beta(\Omega_N) = f_1(\beta).
             \]
           </div>
           <p>In finite dimension, with \(\Pi_{\Omega_N}\) the unit Poisson process on \(\Omega_N\), the Donsker–Varadhan variational formula gives:</p>
           <div class="fit">
             \[
-              1 - \frac{1}{N}\log K_\beta(\Omega_N) = \min_{q} \Bigl\{ \underbrace{\frac{\beta}{N}\,\mathbb{E}_q[H_{\Omega_N}]}_{\text{mean energy}} + \underbrace{\frac{1}{N}\,\mathrm{d}_{\mathrm{KL}}(q \mid \Pi_{\Omega_N})}_{\text{entropy}} \Bigr\}.
+               - \frac{1}{N}\log K_\beta(\Omega_N) = -1+\min_{q} \Bigl\{ \underbrace{\frac{\beta}{N}\,\mathbb{E}_q[H_{\Omega_N}]}_{\text{mean energy}} + \underbrace{\frac{1}{N}\,\mathrm{d}_{\mathrm{KL}}(q \mid \Pi_{\Omega_N})}_{\text{entropy}} \Bigr\}.
             \]
           </div>
           <p>How do you define such a formula for the "limit" of the \(N\)-particle partition function?</p>
         </div>
-        <div class="half">
+        <div class="half reveal pending">
           <h3>Variational principle</h3>
           <p>Let \(P\) be the law of a stationary point process in \(\mathbb{R}^2\) and note \(p_t(x) = (4\pi t)^{-1} e^{-|x|^2/(4t)}\).</p>
           <p>Place a typical particle at \(0\), let \(D\) be the mean density of its neighbours (this is called the Palm distribution). The renormalized energy of \(P\) is defined as</p>
@@ -984,11 +1004,11 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               \mathbb{W}(P) = \lim_{T\to\infty}\Bigl\{\pi\int_0^T\bigl[D(p_t) - 1\bigr]\,dt + \frac{\log(4T) - \gamma}{4}\Bigr\}.
             \]
           </div>
-          <p class="soft">In Sandier–Serfaty, \(\mathbb{W}\) is instead defined via the renormalized \(L^2\) energy of the electric field; the two expressions coincide, and this heat-kernel one is much handier for Cohn–Kumar.</p>
+          
           <div class="thm">
             <p>With \(\Pi\) the unit Poisson process (Leblé–Serfaty),</p>
             \[
-              1 + f_1(\beta) = \min_P \Bigl(\beta\,\mathbb{W}(P) + \operatorname{entropy}(P\mid\Pi)\Bigr).
+              f_1(\beta) = -1 + \min_P \Bigl(\beta\,\mathbb{W}(P) + \operatorname{entropy}(P\mid\Pi)\Bigr).
             \]
           </div>
         </div>
@@ -1072,7 +1092,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         </div>
         <div class="half">
           <ul style="margin: 0; padding-left: 1.15em; text-align: left; display: flex; flex-direction: column; gap: 0.55rem;">
-            <li>\(P\) = Palm distribution of the point process P</li>
+            <li>\(D\) = Palm distribution of the point process P</li>
             <li>correlation measure: \(C = D - 1 + \delta_0\)</li>
             <li>structure factor: \(S = \widehat{C}\), a positive measure (Bochner: \(\operatorname{Var}(X(h)) = \int |\widehat{h}|^2\,dS \geqslant 0\))</li>
           </ul>
@@ -1084,7 +1104,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           </div>
           <div class="proof-box pending">
             <p>Fix \(t &gt; 0\) and take a radial Schwartz minorant \(f \leqslant p_t\) with \(\widehat{f} \geqslant 0,\) such that \(f = p_t\) on \(A_2\setminus\{0\}\) and \(\widehat{f} = 0\) on \(A_2^*\setminus\{0\}\).</p>
-            <p>Since \(\widehat{f} \geqslant 0\) and \(S \geqslant 0\), we get \(D(f) \geqslant \int f - f(0) = \widehat{f}(0) - f(0)\). </p>
+            <p>Then \(D(f) \geqslant \int f - f(0) = \widehat{f}(0) - f(0)\). </p>
             <p>On the other hand, Poisson summation gives \(S_\triangle = \sum_{w \in A_2^*\setminus\{0\}} \delta_w\), so \(\int \widehat{f}\,dS_\triangle = 0\) and equality holds for \(A_2\):</p>
             <div class="fit">
               \[
@@ -1099,6 +1119,24 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 12. WHAT WE SEARCH -->
+    <section class="slide">
+      <h2>What we search</h2>
+      <div class="slide-body">
+        <div class="thm" style="max-width: 58rem; width: 100%;">
+          <p>Fix \(t &gt; 0\). Find a radial Schwartz function \(f\) such that</p>
+          \[
+            f \leqslant p_t, \qquad \widehat{f} \geqslant 0,
+          \]
+          \[
+            f = p_t \text{ on } A_2\setminus\{0\}, \qquad
+            \widehat{f} = 0 \text{ on } A_2^*\setminus\{0\},
+          \]
+        </div>
+        <p>Note that if such a function \(f\) exists then \(f'(n)=p'_t(n)\) at every point \(n\) of the lattice, and also \(\hat{f}'(n)=0\). </p>
       </div>
     </section>
 
@@ -1353,32 +1391,10 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       </ol>
     </section>
 
-    <!-- 19. TEACHINGS -->
-    <section class="slide">
-      <h2>Teachings</h2>
-      <div class="halves">
-        <div class="half">
-          <h3>I didnt like</h3>
-          <p>I did not read. I did not chat with the people who wrote the proofs, and I did not talk the mathematics through with anyone.</p>
-          <p>The understanding I have is shallow. It is not at the level it would have reached if I had done the work myself.</p>
-          <p>There is a disintermediation of the humans.</p>
-          <p>Co-writing the survey is still a lot of work, but it is a different kind of work.</p>
-        </div>
-        <div class="half">
-          <h3>I liked</h3>
-          <p>It was fast, and it stayed clear. Access to the understanding was far easier and smoother. No friction.</p>
-          <p>The knowledge was condensed and cleaned. </p>
-          <p>The past human production needs a lot of cleaning.</p>
-          <p>This presentation was done in about four hours yesterday.</p>
-          <p>I hope the survey, with its well-organized bricks of knowledge, will be useful for future agentic systems.</p>
-        </div>
-      </div>
-      <p>NOW IT's YOUR TURN WITH YOUR FAVORITE LINE OF RESEARCH</p>
-    </section>
-
-    <!-- 20. LIVE FIELD -->
+    <!-- 19. FIELD + QUESTIONS -->
     <section class="slide slide-field">
-      <canvas class="field-canvas" id="field" width="1280" height="720" role="img" aria-label="Sixty-four particles of the planar Coulomb gas under Langevin dynamics, with level lines of the electrostatic potential"></canvas>
+      <canvas class="field-canvas" id="field" width="1280" height="720" role="img" aria-label="Sixty-four particles of the planar Coulomb gas with level lines of the electrostatic potential"></canvas>
+      <p class="field-caption">Questions ?</p>
     </section>
 
   </div>
@@ -3375,34 +3391,24 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     })();
   </script>
 
-  <!-- Full-screen Coulomb gas with potential level lines -->
+  <!-- Static Coulomb gas with potential level lines -->
   <script>
     (() => {
       const N = 64;
       const RADIUS = Math.sqrt(N / Math.PI);
       const DT = 0.004;
-      const STEPS = 4;
-      const STEP_CAP = 0.18;
-      const BETA = 600;
-      const GRID = 160;
-      const LEVELS = 16;
+      const RELAX = 80;
+      const STEP_CAP = 0.12;
+      const GRID = 240;
+      const LEVELS = 18;
       const EPS2 = 1e-4;
 
       const canvas = document.getElementById("field");
-      const slideEl = canvas.closest(".slide");
       const ctx = canvas.getContext("2d");
       const ink = "#4e1010";
       const soft = "#c9a0a0";
       const x = new Float64Array(2 * N);
       const pot = new Float64Array(GRID * GRID);
-      let rafId = null;
-
-      function gaussian() {
-        let u = 0, v = 0;
-        while (u === 0) u = Math.random();
-        while (v === 0) v = Math.random();
-        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-      }
 
       function reflect(px, py) {
         for (let k = 0; k < 4; k++) {
@@ -3450,37 +3456,32 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
             guard = 0;
           }
         }
-      }
-
-      function step() {
-        const noise = Math.sqrt((2 / BETA) * DT);
-        const next = new Float64Array(2 * N);
-        for (let i = 0; i < N; i++) {
-          let gx = Math.PI * x[2 * i];
-          let gy = Math.PI * x[2 * i + 1];
-          for (let j = 0; j < N; j++) {
-            if (i === j) continue;
-            const dx = x[2 * i] - x[2 * j];
-            const dy = x[2 * i + 1] - x[2 * j + 1];
-            const dist2 = Math.max(dx * dx + dy * dy, 1e-8);
-            gx -= dx / dist2;
-            gy -= dy / dist2;
+        for (let s = 0; s < RELAX; s++) {
+          const next = new Float64Array(2 * N);
+          for (let i = 0; i < N; i++) {
+            let gx = Math.PI * x[2 * i];
+            let gy = Math.PI * x[2 * i + 1];
+            for (let j = 0; j < N; j++) {
+              if (i === j) continue;
+              const dx = x[2 * i] - x[2 * j];
+              const dy = x[2 * i + 1] - x[2 * j + 1];
+              const dist2 = Math.max(dx * dx + dy * dy, 1e-8);
+              gx -= dx / dist2;
+              gy -= dy / dist2;
+            }
+            let driftX = -gx * DT;
+            let driftY = -gy * DT;
+            const length = Math.hypot(driftX, driftY);
+            if (length > STEP_CAP) {
+              driftX *= STEP_CAP / length;
+              driftY *= STEP_CAP / length;
+            }
+            const moved = reflect(x[2 * i] + driftX, x[2 * i + 1] + driftY);
+            next[2 * i] = moved[0];
+            next[2 * i + 1] = moved[1];
           }
-          let driftX = -gx * DT;
-          let driftY = -gy * DT;
-          const length = Math.hypot(driftX, driftY);
-          if (length > STEP_CAP) {
-            driftX *= STEP_CAP / length;
-            driftY *= STEP_CAP / length;
-          }
-          const moved = reflect(
-            x[2 * i] + driftX + noise * gaussian(),
-            x[2 * i + 1] + driftY + noise * gaussian(),
-          );
-          next[2 * i] = moved[0];
-          next[2 * i + 1] = moved[1];
+          x.set(next);
         }
-        x.set(next);
       }
 
       function potentialAt(px, py) {
@@ -3569,9 +3570,9 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           canvas.height = H;
         }
         const span = RADIUS * 1.08;
-        const side = Math.min(W, H);
+        const side = Math.min(W, H) * 0.92;
         const ox = (W - side) / 2;
-        const oy = (H - side) / 2;
+        const oy = (H - side) / 2 - 0.04 * H;
         const toCanvasX = (px) => ox + ((px + span) / (2 * span)) * side;
         const toCanvasY = (py) => oy + ((span - py) / (2 * span)) * side;
         const gX = (gi) => toCanvasX(span * (2 * (gi + 0.5) / GRID - 1));
@@ -3584,9 +3585,10 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         const lo = minU + 0.08 * (maxU - minU);
         const hi = maxU - 0.02 * (maxU - minU);
         ctx.strokeStyle = soft;
-        ctx.lineWidth = Math.max(0.9, dpr);
+        ctx.lineWidth = Math.max(0.75, 0.85 * dpr);
         ctx.lineJoin = "round";
         ctx.lineCap = "round";
+        ctx.miterLimit = 1.5;
         ctx.imageSmoothingEnabled = true;
         for (let k = 0; k < LEVELS; k++) {
           const level = lo + (hi - lo) * (k + 0.5) / LEVELS;
@@ -3614,30 +3616,9 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         }
       }
 
-      function tick() {
-        if (slideEl.getAttribute("aria-hidden") === "true") {
-          rafId = null;
-          return;
-        }
-        for (let k = 0; k < STEPS; k++) step();
-        draw();
-        rafId = requestAnimationFrame(tick);
-      }
-
-      function sync() {
-        if (slideEl.getAttribute("aria-hidden") === "false") {
-          if (!rafId) rafId = requestAnimationFrame(tick);
-        } else if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      }
-
-      window.addEventListener("slidechange", sync);
       window.addEventListener("resize", draw);
       generate();
       draw();
-      sync();
     })();
   </script>
 </body>
