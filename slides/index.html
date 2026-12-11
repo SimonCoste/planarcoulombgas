@@ -807,10 +807,12 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         </div>
         <div class="local-main">
           <div class="laws">
-            <article class="law">
-              <p>1. The number of points in \(Q\) is very concentrated close to the area of \(Q\): the excess \(\Delta_R = \#(X_N \cap Q) - |Q|\) is sub-Gaussian at scale \(R\) (so an empty square of side \(2R\) happens with proba \(e^{-cR^4}\), which is more rare than for the PPP \(e^{-cR^2}\)):</p>
+            <article class="law tight">
+              <p>1. Count concentration: the excess \(\Delta_R = \#(X_N \cap Q_R) - |Q_R|\) is sub-Gaussian at scale \(R\), and large deviations (\(\Delta_R \sim R^2\), e.g. an empty square) suffer an \(e^{-cR^4}\) penalty (vs. \(e^{-cR^2}\) for PPP):</p>
               \[
-                \mathbb{E}\,e^{c\Delta_R^2 / R^2} \leqslant C.
+                \mathbb{E}\,e^{c\Delta_R^2 / R^2} \leqslant C,
+                \qquad
+                \log\mathbb{E}\exp\bigl(c\Delta_R^2 \min\{1, |\Delta_R|/R^2\}\bigr) \leqslant C R^2.
               \]
             </article>
             <article class="law">
@@ -820,9 +822,12 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
               \]
             </article>
             <article class="law tight">
-              <p>3. Strong local repulsion: points in \(Q_R\) are \(\varepsilon\)-close with probability at most \(O(R^2 \varepsilon^{\beta+2})\):</p>
+              <p>3. Strong local repulsion: in the bulk, the \(k\)-point correlation density \(\rho_{N,k}\) vanishes like \(|y_i - y_j|^\beta\), hence \(\varepsilon\)-close pairs in \(Q_R\) have probability \(O(R^2 \varepsilon^{\beta+2})\):</p>
               \[
-                \mathbb{P}\bigl(\exists\, i\neq j:\ x_i\in Q_R,\ |x_i - x_j| &lt; \varepsilon\bigr) \leqslant C R^2 \varepsilon^{\beta+2}.
+                \begin{gathered}
+                  \rho_{N,k}(y_1,\ldots,y_k) \leqslant C_k \prod_{1 \leqslant i &lt; j \leqslant k} \min\{1, |y_i - y_j|\}^\beta,\\[0.25em]
+                  \mathbb{P}\bigl(\exists\, i\neq j:\ x_i\in Q_R,\ |x_i - x_j| &lt; \varepsilon\bigr) \leqslant C R^2 \varepsilon^{\beta+2}.
+                \end{gathered}
               \]
             </article>
           </div>
@@ -845,27 +850,27 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 8. RADIAL RESAMPLING -->
     <section class="slide">
       <h2>Radial resampling</h2>
-      <p class="lead-line">Goal: prove that a close pair at distance \(d \ll 1\) has probability at most \(O(d^{\beta+2})\).</p>
+      <p class="lead-line">Goal: prove the correlation bound \(\rho_{N,k} \leqslant C_k \prod_{i&lt;j}\min\{1,|y_i-y_j|\}^\beta\), then deduce the \(O(R^2 \varepsilon^{\beta+2})\) pair bound.</p>
       <div class="slide-body">
         <canvas class="resample" id="resample" width="960" height="420" role="img" aria-label="Particles inside a window move radially onto annuli, and a close pair is separated"></canvas>
         <div class="two-col">
           <div>
-            <p><strong>IDEA 1 — Radial move \(T\):</strong> move each particle in a window \(U\) independently by a random radial step of size \(s \sim 1\), producing a new configuration \(Y\).</p>
-            <p style="margin-top: 0.65rem;"><strong>IDEA 2 — Energy drops (Newton's theorem):</strong> averaging over the circle lowers every pair (\(-\log\max(r, s) \leqslant -\log r\)), and separates the close pair by \(\sim 1\):</p>
+            <p><strong>1. Radial move \(T_k\):</strong> shift the first \(k\) particles independently by \(\kappa_0\) uniform on \(\{2 &lt; |u| &lt; 3\}\). Keep the other \(N - k\) particles fixed.</p>
+            <p style="margin-top: 0.65rem;"><strong>2. Energy drop (Newton's theorem):</strong> pair energies never increase on average. Moved pairs at distance \(d &lt; 1\) drop by \(\geqslant \log(1/d)\); background costs \(O(k)\):</p>
             <div class="fit">
               \[
-                H_N(X) - \mathbb{E}_T[H_N(Y)] \geqslant \log(1/d) - O(1).
+                H_N(X) - T_k H_N(X) \geqslant \sum_{1 \leqslant i &lt; j \leqslant k} \log_+\frac{1}{|y_i - y_j|} - Ck.
               \]
             </div>
           </div>
           <div>
-            <p><strong>IDEA 3 — Jensen + volume:</strong> plugging this drop into the Gibbs density \(p_N(X) \propto e^{-\beta H_N(X)}\) via Jensen's inequality gives</p>
+            <p><strong>3. Jensen on \(e^{-\beta u}\):</strong> since \(e^{-\beta T_k H_N} \leqslant T_k(e^{-\beta H_N})\),</p>
             <div class="fit">
               \[
-                p_N(X) \leqslant C\,d^\beta\,\mathbb{E}_T[p_N(Y)].
+                p_N(X) \leqslant e^{\beta Ck} \prod_{i &lt; j} \min\{1, |y_i - y_j|\}^\beta\, (T_k p_N)(X).
               \]
             </div>
-            <p style="margin-top: 0.55rem;">Integrating over the close-pair disk (area \(\pi d^2\)) while \(T\) preserves Lebesgue measure yields total probability \(\leqslant C\,d^{\beta+2}\).</p>
+            <p style="margin-top: 0.55rem;"><strong>4. Marginalize &amp; integrate:</strong> integrating out the \(N - k\) fixed points gives the \(\rho_{N,k}\) bound (via local count moments). For \(k = 2\), integrating over \(Q_R \times B(y_1,\varepsilon)\) bounds expected close pairs by \(C R^2 \varepsilon^{\beta+2}\).</p>
           </div>
         </div>
       </div>

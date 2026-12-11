@@ -213,7 +213,9 @@ gas, including distant ones.
 
 Call a square $Q_R$ \emph{admissible} when $R \geqslant 1$ and the enlarged
 square $Q_{4R}$ lies inside the bulk $\Omega_N^\delta$. We also denote by
-$\rho_{N,k}$ the $k$-point correlation density of $X_N$.
+$\rho_{N,k}$ the $k$-point correlation density of $X_N$\footnote{For $1 \leqslant k \leqslant N$, the $k$-point correlation density is obtained by integrating out $N-k$ particles from the joint density $p_N$:
+$\rho_{N,k}(y_1,\ldots,y_k) = \frac{N!}{(N-k)!} \int_{\Sigma_N^{N-k}} p_N(y_1,\ldots,y_k,x_{k+1},\ldots,x_N)\,dx_{k+1}\cdots dx_N$ (and $\rho_{N,k} = 0$ for $k > N$). Equivalently, for any nonnegative measurable function $f$ on $(\R^2)^k$, it computes the expected sum over ordered $k$-tuples of distinct particles:
+$\E\bigl[\sum_{i_1,\ldots,i_k \text{ distinct}} f(x_{i_1},\ldots,x_{i_k})\bigr] = \int_{(\R^2)^k} f(y)\,\rho_{N,k}(y)\,dy$.}.
 
 \begin{maintheorem}[Planar local laws]\label{thm:local-laws}
 Fix $\beta, \delta > 0$. There exist constants $c, C > 0$, independent of $N$
@@ -232,7 +234,7 @@ $L = \norm{\nabla f}_\infty > 0$, then its centered linear statistic satisfies
   \log\E\exp\biggl(\frac{c}{R^2 L^2}\Bigl|\int f\,d\nu_N\Bigr|^2\biggr) \leqslant C R^2.
 \end{equation}
 
-Finally, short-range repulsion holds uniformly across all scales: for every
+Finally, short-range repulsion holds uniformly in the bulk: for every
 $0 < s < \beta + 2$ and every $0 < \varepsilon < 1$,
 \begin{equation}\label{eq:separation}
   \E\sum_{x_i \in Q_R} r_i^{-s} \leqslant C_s R^2,\qquad
@@ -259,7 +261,10 @@ empty bulk square of side $2R$ occurs with probability at most $e^{-c R^4}$,
 vastly rarer than the Poisson rate $e^{-c R^2}$. Third,
 \eqref{eq:separation}--\eqref{eq:correlations} quantify pairwise repulsion: the
 chance that two points in $Q_R$ come within distance $\varepsilon$ is at most
-$O(R^2 \varepsilon^{\beta+2})$.
+$O(R^2 \varepsilon^{\beta+2})$. Crucially, these estimates hold with the same
+constants from the microscopic scale $R = 1$ through all mesoscopic scales
+$1 \ll R \ll \sqrt N$ up to the macroscopic scale $R \asymp \sqrt N$, linking
+single-particle behavior directly to large-scale screening.
 
 Specializing \eqref{eq:local-energy} to a fixed microscopic square gives the
 only local input needed in the second half of the paper.
@@ -762,49 +767,47 @@ to $\Xi(U) - X_N(U)$ has at least one endpoint in $U$ and mutual distance $d < 1
 it adds at most $1 + \log(1/d)$ to $\Xi(U) - X_N(U)$, while contributing at least
 $\log(8/d) > 2 + \log(1/d)$ to the energy drop \eqref{eq:TH-drop}. Hence
 \[
-  \Xi(U) \leqslant H_N(X) - T H_N(X) + C_1 X_N(U).
+  \Xi(U)\leqslant H_N (X) - T H_N(X) + C_1 X_N(U).
 \]
 By Jensen's inequality, $e^{\beta\Xi(U)} p_N(X) \leqslant e^{\beta C_1 X_N(U)} T p_N(X)$.
-Integrating via \eqref{eq:adjoint} with $\lambda = e^{\beta C_1}$ bounds
-$\E e^{\beta \Xi(U)}$ by $\E[(1 + e^{\beta C_1})^{X_N(U^{+12})}]$. When
-$U = Q_R$, applying \eqref{eq:countmgf} on $B(z, 2R + 12) \supset Q_R^{+12}$
-gives $e^{C(R^2 + 1)}$; when $U = \Sigma_N^{-13}$, the deterministic bound
-$X_N(\Sigma_N) = N$ gives $(1 + e^{\beta C_1})^N \leqslant e^{C N}$.
+Integrating via \eqref{eq:adjoint} with $\lambda = e^{\beta C_1}$ bounds $\E e^{\beta \Xi(U)}$ by $\E[(1 + e^{\beta C_1})^{X_N(U^{+12})}]$. When
+$U = Q_R$, applying \eqref{eq:countmgf} on $B(z, 2R + 12) \supset Q_R^{+12}$ gives $e^{C(R^2 + 1)}$; when $U = \Sigma_N^{-13}$, the deterministic bound $X_N(\Sigma_N) = N$ gives $(1 + e^{\beta C_1})^N \leqslant e^{C N}$.
 \end{proof}
 
-Applying the same radial nudge to $k$ prescribed particle labels already yields
-the correlation and separation estimates of Theorem~\ref{thm:local-laws}.
+Applying the same radial resampling strategy to $k$ prescribed particles already yields the correlation and separation estimates of Theorem \ref{thm:local-laws}.
 
 \begin{proposition}[Correlations and separation]\label{prop:corr-sep}
 The correlation bound \eqref{eq:correlations} and the separation bounds
-\eqref{eq:separation} of Theorem~\ref{thm:local-laws} hold.
-\end{proposition}
-\begin{proof}
-Fix $k \geqslant 1$. When $\delta\sqrt N \geqslant 4$, independently displace
-the first $k$ particles by the uniform density $\kappa_0$ on $\{2 < |u| < 3\}$,
-leaving the other $N - k$ particles fixed. For any
-$y = (y_1,\ldots,y_k) \in (\Omega_N^\delta)^k$, each pair among the moved
-particles at distance $d < 1$ lowers the expected energy by at least $\log(2/d)$,
-all other pair energies are nonincreasing on average, and \eqref{eq:bg-avg}
-costs at most $C k$. Applying Jensen's inequality and integrating out the $N - k$
-unmoved coordinates gives
-\[
-  \rho_{N,k}(y)
-  \leqslant e^{C k} \prod_{1 \leqslant i < j \leqslant k} \min\{1, |y_i - y_j|\}^\beta
-       \, (K_0^{\otimes k} \rho_{N,k})(y),
-\]
-where $K_0 f = f * \kappa_0$. Since $\kappa_0$ is bounded and supported in $B_3$,
-H\"older's inequality and \eqref{eq:countmgf} bound $(K_0^{\otimes k}\rho_{N,k})(y)$
-by $C^k \E\prod_{\ell=1}^k X_N(B(y_\ell, 3)) \leqslant C^k \prod_{\ell=1}^k \norm{X_N(B(y_\ell, 3))}_k \leqslant C_k$.
-For the finitely many $N$ with $\delta\sqrt N < 4$, the background potential $b$
-is uniformly bounded on $\Sigma_N$, so \eqref{eq:correlations} holds directly.
+\eqref{eq:separation} of Theorem~\ref{thm:local-laws} hold.\end{proposition}
 
-Integrating \eqref{eq:correlations} for $k = 2$ over $y_1 \in Q_R$ and
-$|y_1 - y_2| < \varepsilon < 1$ bounds the expected number of $\varepsilon$-close
-ordered pairs with $x_i \in Q_R$ by $C R^2 \varepsilon^{\beta+2}$. Markov's
-inequality gives the second bound in \eqref{eq:separation}, and integrating the
-tail of $r_i = \frac14\min(1, \min_{j \neq i}|x_i - x_j|)$ against
-$s\varepsilon^{-s-1}\,d\varepsilon$ gives the first for every $0 < s < \beta + 2$.
+\begin{proof}
+Fix $k \geqslant 1$ and suppose first that $\delta\sqrt N \geqslant 4$. Let $T_k$ be the kernel that
+independently shifts the first $k$ particles by the uniform density $\kappa_0$
+on $\{2 < |u| < 3\}$ and fixes the $N-k$ other points. For $X = (y,x')$ with $y \in (\Omega_N^\delta)^k$, Newton's
+identity \eqref{eq:newton} and \eqref{eq:bg-avg} give
+$$H_N(X) - T_k H_N(X) \geqslant \sum_{1 \leqslant i < j \leqslant k} \log_+(1/|y_i - y_j|) -Ck.$$
+This means that every moved pair at distance $d < 1$ has its energy reduced by \emph{at least} $\log(2/d)$, while all other pairs are nonincreasing on average, and the background costs at most $Ck$.
+Since $p_N = Z_{N,\beta}^{-1} e^{-\beta H_N}$, Jensen's inequality for
+$u \mapsto e^{-\beta u}$ gives
+$e^{-\beta T_k H_N(X)} \leqslant T_k(e^{-\beta H_N})(X)$, whence
+\[
+  p_N(X) = e^{-\beta(H_N(X) - T_k H_N(X))} Z_{N,\beta}^{-1} e^{-\beta T_k H_N(X)}
+         \leqslant e^{\beta C k} \prod_{1 \leqslant i < j \leqslant k} \min\{1, |y_i - y_j|\}^\beta \, (T_k p_N)(X).
+\]
+By the definition of the correlation functions, the same bound with $\rho_{N,k}(y)$ on the left and
+$(K_0^{\otimes k}\rho_{N,k})(y)$ on the right, where $K_0 f = f * \kappa_0$.
+Because $\kappa_0 \leqslant C \mathbf{1}_{B_3}$, the expected-sum definition of
+$\rho_{N,k}$, H\"older's inequality, and \eqref{eq:countmgf} give
+$(K_0^{\otimes k}\rho_{N,k})(y) \leqslant C^k \E\bigl[\prod_{\ell=1}^k X_N(B(y_\ell, 3))\bigr] \leqslant C^k \prod_{\ell=1}^k \norm{X_N(B(y_\ell, 3))}_k \leqslant C_k$.
+
+For \eqref{eq:separation}, take $0 < \varepsilon < 1$ and count the ordered pairs of distinct particles that are $\varepsilon$-close with first endpoint in $Q_R$. By the definition of $\rho_{N,2}$ and \eqref{eq:correlations} for $k = 2$ we get
+\[\E\biggl[\sum_{i \neq j} \mathbf{1}_{\{x_i \in Q_R,\ |x_i - x_j| < \varepsilon\}}\biggr]
+  = \int_{Q_R}\int_{B(y_1,\varepsilon)} \rho_{N,2}(y_1,y_2)\,dy_2\,dy_1
+  \leqslant C_2 |Q_R| \int_0^\varepsilon 2\pi r^{\beta+1}dr.
+\]
+This is $O(R^2 \varepsilon^{\beta+2})$. Markov's inequality gives the second bound in \eqref{eq:separation}, and
+integrating the tail of $r_i$ against $s\varepsilon^{-s-1}\,d\varepsilon$ gives
+the first for every $0 < s < \beta + 2$.
 \end{proof}
 
 \section{Circle-smeared electrostatics, random cells, and replacement}\label{sec:screening}
