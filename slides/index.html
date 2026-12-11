@@ -483,10 +483,17 @@
       margin: 0 auto;
     }
 
-    .regime-canvas {
+    .bernstein-canvas {
       width: min(66rem, 100%);
-      aspect-ratio: 16 / 4.2;
-      max-height: 29vh;
+      aspect-ratio: 16 / 5.4;
+      max-height: 39vh;
+      margin: 0 auto;
+    }
+
+    .polytope-canvas {
+      width: min(62rem, 100%);
+      aspect-ratio: 16 / 6.2;
+      max-height: 52vh;
       margin: 0 auto;
     }
 
@@ -512,7 +519,8 @@
       text-align: left;
     }
 
-    .proof-box.pending {
+    .proof-box.pending,
+    .reveal.pending {
       visibility: hidden;
     }
 
@@ -1220,22 +1228,31 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       </div>
     </section>
 
-    <!-- 15. THIRD STEP: CHECKING THE SIGNS EVERYWHERE -->
+    <!-- 15a. THIRD STEP: CHECKING THE INEQUALITIES AT FIXED t -->
     <section class="slide">
-      <h2>Third step: checking the inequalities </h2>
+      <h2>Third step: checking the inequalities (fixed \(t\))</h2>
       <p class="lead-line">Now \(p_t(n) - f(n)=0\) and \(\widehat{f}(n) = 0\) for every \(n \in \mathscr{N}\). We still need to prove they stay \(\geqslant 0\) <em>everywhere</em>.</p>
       <div class="slide-body">
-        <canvas class="diagram regime-canvas" id="regimeCanvas" width="1120" height="290" role="img" aria-label="Two regimes on the squared-radius axis: fourteen Bernstein half-cells on [0, 14.5], and the periodic barrier P dominating the exponentially small tail on [14.5, infinity)"></canvas>
+        <canvas class="diagram bernstein-canvas" id="bernsteinAnimCanvas" width="1120" height="380" role="img" aria-label="Animation of Idea 2: plot the function with its half-cells, highlight one half-cell, zoom in on the quadratic zero, divide by (s minus m) squared, and verify positivity via Bernstein coefficients above the Taylor error"></canvas>
         <div class="two-col">
           <div>
-            <p><strong>IDEA 1 — Far away (\(s \geqslant 14.5\)):</strong> add a tiny positive barrier \(+\varepsilon e^{-\pi h s} P(s)\) (zero value &amp; slope at every node). The Step 2 bumps decay strictly faster, so past \(14.5\) the barrier wins.</p>
-            <p style="margin-top: 0.7rem;"><strong>IDEA 2 — Near \(0\) (\(0 \leqslant s \leqslant 14.5\)):</strong> divide out \((s - m)^2\) at each node and write the degree-\(20\) Taylor polynomial in the <em>Bernstein basis</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\) on \([0,1]\). Positive coefficients (above the Taylor error) \(\implies\) positive everywhere on the interval.</p>
+            <p><strong>IDEA 1 — Far away (\(s \geqslant 14.5\)):</strong> build a tiny barrier \(\pm\varepsilon e^{-\pi h s} P(s)\) into \(U_1, U_2\) (zero value &amp; slope at every node). The Step 2 bumps and Fourier spillovers decay strictly faster, so past \(14.5\) the barrier wins.</p>
           </div>
           <div>
-            <p><strong>IDEA 3 — Linear programming:</strong> Step 2 is linear in the node data \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\), so every Bernstein coefficient is linear in \(v(t)\). Since \(v(t)\) stays inside one fixed <strong>convex polytope</strong> \(E\), checking its finitely many corners suffices.</p>
-            <p style="margin-top: 0.7rem;"><strong>IDEA 4 — Arithmetic certificates:</strong> enclose every real number in an exact integer interval \([\ell, u]/10^{60}\) and propagate bounds in pure integer arithmetic (no floating-point error). Then check \(\ell &gt; 0\) on all 659 corners!</p>
+            <p><strong>IDEA 2 — Near \(0\) (\(0 \leqslant s \leqslant 14.5\)):</strong> on each of the \(14\) half-cells, divide out \((s - m)^2\) and write the degree-\(20\) Taylor polynomial in the <em>Bernstein basis</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\). Coefficients \(b_k &gt; \delta\) \(\implies\) positive everywhere on the interval.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 15b. THIRD STEP: ALL t AT ONCE (POLYTOPE & ARITHMETIC CERTIFICATES) -->
+    <section class="slide">
+      <h2>Third step: all \(t\) at once</h2>
+      <p class="lead-line">On each interval, the Bernstein coefficients depend on the "Gaussian data vector" \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\) and the dependenace is linear. </p>
+      <p>FACT : \(v(t)\) stays inside a fixed convex polytope \(E\).</p>
+      <div class="slide-body">
+        <canvas class="diagram polytope-canvas reveal pending" id="polytopeCanvas" width="1080" height="420" role="img" aria-label="Visual proof for all t at once: the node-data curve v(t) stays inside a convex polytope E, and the linear map sends E to intervals of Bernstein coefficients whose minimum is attained at a corner of E"></canvas>
+        <p class="reveal pending" style="max-width: 58rem; margin: 0.4rem auto 0;"><strong>Arithmetic certificates:</strong> enclose every real number in an exact integer interval \([\ell, u]/10^{60}\) and propagate bounds in pure integer arithmetic (no floating-point error). Then check \(\ell &gt; 0\) on all \(659\) corners!</p>
       </div>
     </section>
 
@@ -1450,14 +1467,24 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     }
 
     function revealPending() {
-      const pending = slides[index].querySelector(".papers-row.pending, .proof-box.pending");
+      if (typeof slides[index]._stepForward === "function" && slides[index]._stepForward()) {
+        return true;
+      }
+      const pending = slides[index].querySelector(".papers-row.pending, .proof-box.pending, .reveal.pending");
       if (!pending) return false;
       pending.classList.remove("pending");
       return true;
     }
 
+    function stepBackward() {
+      if (typeof slides[index]._stepBackward === "function" && slides[index]._stepBackward()) {
+        return true;
+      }
+      return false;
+    }
+
     window.addEventListener("slidechange", () => {
-      document.querySelectorAll(".papers-row, .proof-box").forEach((el) => {
+      document.querySelectorAll(".papers-row, .proof-box, .reveal").forEach((el) => {
         if (el.closest(".slide").getAttribute("aria-hidden") === "true") {
           el.classList.add("pending");
         }
@@ -1467,7 +1494,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     document.addEventListener("click", (event) => {
       if (event.target.closest(".stage, button, input, a, pre")) return;
       if (event.clientX < window.innerWidth * 0.16) {
-        go(-1);
+        if (!stepBackward()) go(-1);
       } else if (!revealPending()) {
         go(1);
       }
@@ -1480,7 +1507,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
         if (!revealPending()) go(1);
       } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
         event.preventDefault();
-        go(-1);
+        if (!stepBackward()) go(-1);
       } else if (event.key === "Home") {
         event.preventDefault();
         show(0);
@@ -2404,135 +2431,751 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     })();
   </script>
 
-  <!-- Visual 3: Two regimes on the s-axis -->
+  <!-- Visual 3a: Animation of Idea 2 (half-cells -> cut & zoom -> divide by (s-m)^2 -> Bernstein) -->
   <script>
     (() => {
-      const canvas = document.getElementById("regimeCanvas");
+      const canvas = document.getElementById("bernsteinAnimCanvas");
+      const slideEl = canvas.closest(".slide");
       const ctx = canvas.getContext("2d");
       const ink = "#4e1010";
       const soft = "#8c5757";
       const rule = "#dfc8c8";
       const font = '"Latin Modern Roman", serif';
 
-      function draw() {
-        const w = canvas.clientWidth;
-        const h = canvas.clientHeight;
-        if (!w || !h) return;
-        const dpr = window.devicePixelRatio || 1;
-        const W = Math.round(w * dpr);
-        const H = Math.round(h * dpr);
-        if (canvas.width !== W || canvas.height !== H) {
-          canvas.width = W;
-          canvas.height = H;
-        }
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, W, H);
+      const nearNodes = [1, 3, 4, 7, 9, 12, 13];
+      const cuts = [0, 2, 3.5, 5.5, 8, 10.5, 12.5, 14.5];
+      // Focus half-cell: [4, 5.5] around m = 4 (y = 1.5)
+      const M = 4;
+      const Y_STEP = 1.5;
+      const S_LO = M;
+      const S_HI = M + Y_STEP;
 
-        const padL = 34 * dpr, padR = 34 * dpr;
-        const sMax = 26;
-        const sx = (s) => padL + (s / sMax) * (W - padL - padR);
-        const axisY = H * 0.63;
-
-        // Cell ticks on [0, 14.5]
-        const cuts = [0, 2, 3.5, 5.5, 8, 10.5, 12.5, 14.5];
-        ctx.strokeStyle = rule;
-        ctx.lineWidth = 1.2 * dpr;
-        for (const c of cuts) {
-          ctx.beginPath();
-          ctx.moveTo(sx(c), H * 0.34);
-          ctx.lineTo(sx(c), axisY + 6 * dpr);
-          ctx.stroke();
-        }
-
-        // Split line at 14.5
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.6 * dpr;
-        ctx.setLineDash([4 * dpr, 4 * dpr]);
-        ctx.beginPath();
-        ctx.moveTo(sx(14.5), H * 0.16);
-        ctx.lineTo(sx(14.5), axisY + 26 * dpr);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Exact barrier P(s) on [14.5, 26]
-        const I = [0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31];
-        const kappa = Math.PI / 36;
-        const barrierP = (s) => {
-          let prod = 1;
-          for (const a of I) {
-            const v = 2 * Math.sin(kappa * (s - a));
-            prod *= v * v;
-          }
-          return prod;
-        };
-        const farPts = [];
-        let farMax = 1e-9;
-        for (let i = 0; i <= 220; i++) {
-          const s = 14.5 + (i / 220) * (sMax - 14.5);
-          const v = Math.pow(barrierP(s), 0.32);
-          farPts.push([s, v]);
-          if (v > farMax) farMax = v;
-        }
-        ctx.beginPath();
-        farPts.forEach(([s, v], i) => {
-          const y = axisY - (v / farMax) * 0.34 * H;
-          if (i === 0) ctx.moveTo(sx(s), y); else ctx.lineTo(sx(s), y);
-        });
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.8 * dpr;
-        ctx.stroke();
-
-        // Exponentially decaying tail
-        ctx.beginPath();
-        for (let i = 0; i <= 80; i++) {
-          const s = 14.5 + (i / 80) * (sMax - 14.5);
-          const y = axisY - 0.065 * H * Math.exp(-0.28 * (s - 14.5));
-          if (i === 0) ctx.moveTo(sx(s), y); else ctx.lineTo(sx(s), y);
-        }
-        ctx.strokeStyle = soft;
-        ctx.lineWidth = 1.4 * dpr;
-        ctx.setLineDash([4 * dpr, 3 * dpr]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Main axis
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 1.5 * dpr;
-        ctx.beginPath();
-        ctx.moveTo(sx(0), axisY);
-        ctx.lineTo(sx(sMax), axisY);
-        ctx.stroke();
-
-        // Nodes
-        const nearNodes = [1, 3, 4, 7, 9, 12, 13];
-        const farNodes = [16, 19, 21, 25];
-        ctx.font = `${11.5 * dpr}px ${font}`;
-        ctx.textAlign = "center";
-        for (const m of [...nearNodes, ...farNodes]) {
-          const x = sx(m);
-          ctx.beginPath();
-          ctx.arc(x, axisY, 3.6 * dpr, 0, 2 * Math.PI);
-          ctx.fillStyle = ink;
-          ctx.fill();
-          ctx.fillStyle = m <= 13 ? ink : soft;
-          ctx.fillText(String(m), x, axisY + 20 * dpr);
-        }
-
-        // Labels
-        ctx.fillStyle = ink;
-        ctx.font = `${13 * dpr}px ${font}`;
-        ctx.textAlign = "center";
-        ctx.fillText("near field [0, 14.5]: 14 Bernstein half-cells", (sx(0) + sx(14.5)) / 2, H * 0.18);
-        ctx.fillText("far field [14.5, \u221e): barrier P(s) beats the tail", (sx(14.5) + sx(sMax)) / 2, H * 0.18);
-
-        ctx.font = `${11.5 * dpr}px ${font}`;
-        ctx.fillStyle = soft;
-        ctx.fillText("s = 14.5", sx(14.5), axisY + 38 * dpr);
+      // Smooth C^1 arch function on [0, 14.5] vanishing quadratically at every node,
+      // and C^infinity across the window border s = 5.5 (midpoint of [4, 7]).
+      function gFocus(u) {
+        const om = 1 - u;
+        return om * om * (0.55 + 1.2 * u + 1.0 * u * u);
       }
 
-      draw();
-      window.addEventListener("resize", draw);
-      window.addEventListener("slidechange", draw);
+      const archHeights = [0.58, 0.42, 0.68, 0.52, 0.62, 0.36]; // for [1,3],[3,4],[4,7],[7,9],[9,12],[12,13]
+
+      function phiDisplay(s) {
+        if (s <= 1) {
+          const u = 1 - s;
+          return 0.72 * u * u;
+        }
+        if (s >= 13) {
+          const u = (s - 13) / 1.5;
+          return 0.44 * u * u * (1.2 - 0.3 * u);
+        }
+        if (s >= 4 && s <= 7) {
+          const u = (s - 4) / 3;
+          return 7.5 * u * u * gFocus(u);
+        }
+        for (let i = 0; i < nearNodes.length - 1; i++) {
+          const a = nearNodes[i], b = nearNodes[i + 1];
+          if (s >= a && s <= b) {
+            const u = (s - a) / (b - a);
+            return archHeights[i] * 16 * u * u * (1 - u) * (1 - u);
+          }
+        }
+        return 0;
+      }
+
+      // Exact degree-6 Bernstein coefficients of U_4(tau) = gFocus(tau / 2) on [0, 1]
+      const DEG = 6;
+      const bernCoeffs = [0.55, 0.5583, 0.5525, 0.5275, 0.4825, 0.4208, 0.35];
+      const binom = [1, 6, 15, 20, 15, 6, 1];
+      function bernEval(tau) {
+        let sum = 0;
+        for (let k = 0; k <= DEG; k++) {
+          sum += bernCoeffs[k] * binom[k] * Math.pow(tau, k) * Math.pow(1 - tau, DEG - k);
+        }
+        return sum;
+      }
+
+      // User-controlled 4-step transitions (Right/Left arrows or click)
+      const STEP_TARGETS = [
+        { zoom: 0, div: 0, bern: 0, hl: 1 }, // Step 1: full curve + half-cells
+        { zoom: 1, div: 0, bern: 0, hl: 1 }, // Step 2: zoom in on [4, 5.5]
+        { zoom: 1, div: 1, bern: 0, hl: 1 }, // Step 3: divide by (s - 4)^2
+        { zoom: 1, div: 1, bern: 1, hl: 1 }  // Step 4: Bernstein basis + min b_k > delta
+      ];
+      const TRANS_MS = 750;
+      let curStep = 1;
+      let fromState = { ...STEP_TARGETS[0] };
+      let toState = { ...STEP_TARGETS[0] };
+      let transStart = 0;
+      let rafId = null;
+
+      function ease(u) {
+        const c = Math.max(0, Math.min(1, u));
+        return c * c * (3 - 2 * c);
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function getState(now) {
+        const p = transStart ? ease((now - transStart) / TRANS_MS) : 1;
+        return {
+          zoom: lerp(fromState.zoom, toState.zoom, p),
+          div: lerp(fromState.div, toState.div, p),
+          bern: lerp(fromState.bern, toState.bern, p),
+          hl: lerp(fromState.hl, toState.hl, p),
+          step: curStep,
+          animating: p < 1
+        };
+      }
+
+      function goToStep(nextStep) {
+        const now = performance.now();
+        const cur = getState(now);
+        fromState = { zoom: cur.zoom, div: cur.div, bern: cur.bern, hl: cur.hl };
+        curStep = nextStep;
+        toState = { ...STEP_TARGETS[curStep - 1] };
+        transStart = now;
+        if (!rafId) rafId = requestAnimationFrame(drawFrame);
+      }
+
+      slideEl._stepForward = () => {
+        if (curStep < 4) {
+          goToStep(curStep + 1);
+          return true;
+        }
+        return false;
+      };
+
+      slideEl._stepBackward = () => {
+        if (curStep > 1) {
+          goToStep(curStep - 1);
+          return true;
+        }
+        return false;
+      };
+
+      function drawFrame(now) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (w && h) {
+          const dpr = window.devicePixelRatio || 1;
+          const W = Math.round(w * dpr);
+          const H = Math.round(h * dpr);
+          if (canvas.width !== W || canvas.height !== H) {
+            canvas.width = W;
+            canvas.height = H;
+          }
+
+          const st = getState(now);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, H);
+
+          const padL = 54 * dpr;
+          const padR = 44 * dpr;
+          const topY = 46 * dpr;
+          const axisY = H - 46 * dpr;
+          const plotH = axisY - topY;
+
+          // Interpolated x-domain: [0, 14.5] -> [3.82, 5.68]
+          const sMin = lerp(0, S_LO - 0.18, st.zoom);
+          const sMax = lerp(14.5, S_HI + 0.18, st.zoom);
+          const sx = (s) => padL + ((s - sMin) / (sMax - sMin)) * (W - padL - padR);
+          const sy = (val) => axisY - val * plotH * 0.92;
+
+          // Step indicator header
+          const steps = [
+            "1. Half-cells on [0, 14.5]",
+            "2. Zoom in on [m, m + y]",
+            "3. Divide by (s \u2212 m)\u00b2",
+            "4. Bernstein basis > \u03b4"
+          ];
+          ctx.textBaseline = "middle";
+          const stepGap = (W - padL - padR) / 4;
+          for (let i = 0; i < 4; i++) {
+            const cx = padL + (i + 0.5) * stepGap;
+            const active = st.step === i + 1;
+            ctx.fillStyle = active ? ink : "#b89a9a";
+            ctx.font = `${active ? "600 " : ""}${12 * dpr}px ${font}`;
+            ctx.textAlign = "center";
+            ctx.fillText(steps[i], cx, 20 * dpr);
+            if (active) {
+              const tw = ctx.measureText(steps[i]).width;
+              ctx.strokeStyle = ink;
+              ctx.lineWidth = 1.4 * dpr;
+              ctx.beginPath();
+              ctx.moveTo(cx - tw / 2, 31 * dpr);
+              ctx.lineTo(cx + tw / 2, 31 * dpr);
+              ctx.stroke();
+            }
+          }
+          ctx.textBaseline = "alphabetic";
+
+          // Clip plot area
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(padL - 8 * dpr, topY - 4 * dpr, W - padL - padR + 16 * dpr, plotH + 14 * dpr);
+          ctx.clip();
+
+          // Highlighted half-cell [4, 5.5]
+          if (st.hl > 0.01) {
+            const x0 = sx(S_LO);
+            const x1 = sx(S_HI);
+            ctx.fillStyle = `rgba(180, 95, 95, ${0.11 * st.hl * (1 - 0.55 * st.zoom)})`;
+            ctx.fillRect(x0, topY, x1 - x0, plotH);
+
+            ctx.strokeStyle = `rgba(78, 16, 16, ${0.55 * st.hl})`;
+            ctx.lineWidth = 1.3 * dpr;
+            ctx.setLineDash([4 * dpr, 4 * dpr]);
+            ctx.beginPath();
+            ctx.moveTo(x0, topY);
+            ctx.lineTo(x0, axisY);
+            ctx.moveTo(x1, topY);
+            ctx.lineTo(x1, axisY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // Other half-cell cuts (fade out on zoom)
+          const cutAlpha = 1 - st.zoom;
+          if (cutAlpha > 0.02) {
+            ctx.strokeStyle = `rgba(223, 200, 200, ${cutAlpha})`;
+            ctx.lineWidth = 1.1 * dpr;
+            for (const c of cuts) {
+              const x = sx(c);
+              ctx.beginPath();
+              ctx.moveTo(x, topY + 6 * dpr);
+              ctx.lineTo(x, axisY);
+              ctx.stroke();
+            }
+          }
+
+          // Taylor error strip [0, delta] in Stage 4
+          const delta = 0.14;
+          if (st.bern > 0.01) {
+            const x0 = sx(S_LO);
+            const x1 = sx(S_HI);
+            const yDelta = sy(delta);
+            ctx.fillStyle = `rgba(140, 87, 87, ${0.14 * st.bern})`;
+            ctx.fillRect(x0, yDelta, x1 - x0, axisY - yDelta);
+
+            ctx.strokeStyle = `rgba(140, 87, 87, ${0.8 * st.bern})`;
+            ctx.lineWidth = 1.2 * dpr;
+            ctx.setLineDash([5 * dpr, 4 * dpr]);
+            ctx.beginPath();
+            ctx.moveTo(x0, yDelta);
+            ctx.lineTo(x1, yDelta);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = `rgba(140, 87, 87, ${st.bern})`;
+            ctx.font = `${11.5 * dpr}px ${font}`;
+            ctx.textAlign = "right";
+            ctx.fillText("error bound \u03b4", x1 - 6 * dpr, yDelta - 5 * dpr);
+          }
+
+          // Full curve outside [4, 5.5] (fades out on zoom), meeting S_LO and S_HI seamlessly
+          const outAlpha = Math.max(0, 1 - 1.35 * st.zoom);
+          if (outAlpha > 0.01) {
+            ctx.strokeStyle = `rgba(78, 16, 16, ${0.55 * outAlpha})`;
+            ctx.lineWidth = 1.7 * dpr;
+            // Left segment [0, S_LO]
+            ctx.beginPath();
+            for (let i = 0; i <= 120; i++) {
+              const s = (i / 120) * S_LO;
+              const x = sx(s);
+              const y = sy(phiDisplay(s));
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            // Right segment [S_HI, 14.5]
+            ctx.beginPath();
+            for (let i = 0; i <= 220; i++) {
+              const s = S_HI + (i / 220) * (14.5 - S_HI);
+              const x = sx(s);
+              const y = sy(phiDisplay(s));
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          // Ghost of original curve on [4, 5.5] while dividing
+          if (st.div > 0.02) {
+            ctx.strokeStyle = `rgba(140, 87, 87, ${0.32 * (1 - 0.35 * st.bern)})`;
+            ctx.lineWidth = 1.3 * dpr;
+            ctx.setLineDash([4 * dpr, 4 * dpr]);
+            ctx.beginPath();
+            for (let i = 0; i <= 120; i++) {
+              const tau = i / 120;
+              const s = S_LO + Y_STEP * tau;
+              const x = sx(s);
+              const y = sy(phiDisplay(s));
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // Active curve on [4, 5.5]: morphs from phi(s) to U_m(tau) = phi(s)/(s-m)^2
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = (2.0 + 0.5 * st.zoom) * dpr;
+          ctx.beginPath();
+          for (let i = 0; i <= 140; i++) {
+            const tau = i / 140;
+            const s = S_LO + Y_STEP * tau;
+            const rawVal = phiDisplay(s);
+            const divVal = bernEval(tau);
+            const val = lerp(rawVal, divVal, st.div);
+            const x = sx(s);
+            const y = sy(val);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Upward lift arrow at tau = 0 during Stage 3
+          if (st.div > 0.05 && st.bern < 0.7) {
+            const alpha = Math.min(1, st.div * 2) * (1 - st.bern / 0.7);
+            const xArrow = sx(S_LO) + 18 * dpr;
+            const yBot = sy(0.03);
+            const yTop = sy(lerp(0.04, bernCoeffs[0] - 0.04, st.div));
+            if (yBot - yTop > 12 * dpr) {
+              ctx.strokeStyle = `rgba(78, 16, 16, ${0.75 * alpha})`;
+              ctx.fillStyle = `rgba(78, 16, 16, ${0.75 * alpha})`;
+              ctx.lineWidth = 1.4 * dpr;
+              ctx.beginPath();
+              ctx.moveTo(xArrow, yBot);
+              ctx.lineTo(xArrow, yTop);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(xArrow, yTop - 4 * dpr);
+              ctx.lineTo(xArrow - 4 * dpr, yTop + 4 * dpr);
+              ctx.lineTo(xArrow + 4 * dpr, yTop + 4 * dpr);
+              ctx.closePath();
+              ctx.fill();
+              ctx.font = `${12 * dpr}px ${font}`;
+              ctx.textAlign = "left";
+              ctx.fillText("\u00f7 (s \u2212 m)\u00b2", xArrow + 8 * dpr, (yBot + yTop) / 2 + 4 * dpr);
+            }
+          }
+
+          // Weighted Bernstein basis bumps b_k * B_{k,d}(tau) >= 0 in Stage 4
+          if (st.bern > 0.01) {
+            for (let k = 0; k <= DEG; k++) {
+              ctx.beginPath();
+              for (let i = 0; i <= 100; i++) {
+                const tau = i / 100;
+                const s = S_LO + Y_STEP * tau;
+                const term = bernCoeffs[k] * binom[k] * Math.pow(tau, k) * Math.pow(1 - tau, DEG - k);
+                const x = sx(s);
+                const y = sy(term * st.bern);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+              }
+              ctx.strokeStyle = `rgba(140, 87, 87, ${0.42 * st.bern})`;
+              ctx.lineWidth = 1.25 * dpr;
+              ctx.stroke();
+            }
+
+            // Horizontal lower bound y = min b_k > delta
+            const minVal = Math.min(...bernCoeffs);
+            const yMin = sy(minVal);
+            ctx.strokeStyle = `rgba(78, 16, 16, ${0.75 * st.bern})`;
+            ctx.lineWidth = 1.3 * dpr;
+            ctx.setLineDash([4 * dpr, 3 * dpr]);
+            ctx.beginPath();
+            ctx.moveTo(sx(S_LO), yMin);
+            ctx.lineTo(sx(S_HI), yMin);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = `rgba(78, 16, 16, ${st.bern})`;
+            ctx.font = `${12 * dpr}px ${font}`;
+            ctx.textAlign = "right";
+            ctx.fillText("min b\u2096 > \u03b4 > 0  \u2713", sx(S_HI) - 6 * dpr, yMin - 7 * dpr);
+          }
+
+          // Label for the curve
+          ctx.fillStyle = ink;
+          ctx.font = `${12.5 * dpr}px ${font}`;
+          ctx.textAlign = "left";
+          if (st.div < 0.5) {
+            const labelX = st.zoom < 0.5 ? sx(0.3) : sx(S_LO + 0.62 * Y_STEP);
+            const labelY = st.zoom < 0.5 ? topY + 20 * dpr : sy(0.56);
+            ctx.fillText("p\u209c(s) \u2212 f(s)", labelX, labelY);
+          } else {
+            ctx.fillText("(p\u209c \u2212 f)(s) / (s \u2212 m)\u00b2", sx(S_LO + 0.06 * Y_STEP), sy(0.84));
+          }
+
+          ctx.restore();
+
+          // Main horizontal axis
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(padL - 8 * dpr, axisY);
+          ctx.lineTo(W - padR + 8 * dpr, axisY);
+          ctx.stroke();
+
+          // Nodes on axis
+          ctx.font = `${11.5 * dpr}px ${font}`;
+          ctx.textAlign = "center";
+          for (const m of nearNodes) {
+            const x = sx(m);
+            if (x < padL - 6 * dpr || x > W - padR + 6 * dpr) continue;
+            const isFocus = m === M;
+            const alpha = isFocus ? 1 : Math.max(0, 1 - 1.2 * st.zoom);
+            if (alpha < 0.02) continue;
+            ctx.beginPath();
+            ctx.arc(x, axisY, (isFocus ? 4.2 : 3.3) * dpr, 0, 2 * Math.PI);
+            ctx.fillStyle = `rgba(78, 16, 16, ${alpha})`;
+            ctx.fill();
+            ctx.fillText(
+              isFocus && st.zoom > 0.65 ? `m = ${m} (\u03c4 = 0)` : String(m),
+              x,
+              axisY + 20 * dpr
+            );
+          }
+
+          // Right endpoint label when zoomed
+          if (st.zoom > 0.5) {
+            const alpha = (st.zoom - 0.5) * 2;
+            ctx.fillStyle = `rgba(140, 87, 87, ${alpha})`;
+            ctx.fillText("m + y = 5.5 (\u03c4 = 1)", sx(S_HI), axisY + 20 * dpr);
+          }
+        }
+
+        const stNow = getState(now);
+        if (slideEl.getAttribute("aria-hidden") === "false" && stNow.animating) {
+          rafId = requestAnimationFrame(drawFrame);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function sync() {
+        if (slideEl.getAttribute("aria-hidden") === "false") {
+          curStep = 1;
+          fromState = { ...STEP_TARGETS[0] };
+          toState = { ...STEP_TARGETS[0] };
+          transStart = 0;
+          drawFrame(performance.now());
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener("slidechange", sync);
+      window.addEventListener("resize", () => {
+        if (slideEl.getAttribute("aria-hidden") === "false") drawFrame(performance.now());
+      });
+      sync();
+    })();
+  </script>
+
+  <!-- Visual 3b: Purely pictorial polytope + linear functional + exact integer interval certificate -->
+  <script>
+    (() => {
+      const canvas = document.getElementById("polytopeCanvas");
+      const slideEl = canvas.closest(".slide");
+      const ctx = canvas.getContext("2d");
+      const ink = "#4e1010";
+      const soft = "#8c5757";
+      const font = '"Latin Modern Roman", serif';
+
+      // Convex polytope E in normalized [0, 1] x [0, 1] local coordinates
+      const verts = [
+        [0.14, 0.72],
+        [0.18, 0.30],
+        [0.44, 0.12],
+        [0.78, 0.18],
+        [0.90, 0.50],
+        [0.74, 0.84],
+        [0.36, 0.88]
+      ];
+
+      // Curve v(t) staying strictly inside E for u in [0, 1]
+      function curveV(u) {
+        const x = 0.25 + 0.54 * u - 0.08 * Math.sin(Math.PI * u);
+        const y = 0.74 - 0.44 * Math.pow(u, 0.85) + 0.14 * Math.sin(2 * Math.PI * u * 0.85);
+        return [x, y];
+      }
+
+      // Four illustrative linear functionals b_k(v) = c0 + cx*x + cy*y (all > delta on E)
+      const functionals = [
+        { label: "b\u2080", c0: 0.34, cx: 0.36, cy: -0.18 },
+        { label: "b\u2081", c0: 0.28, cx: 0.26, cy: 0.28 },
+        { label: "b\u2082", c0: 0.44, cx: -0.22, cy: 0.24 },
+        { label: "b\u2083", c0: 0.24, cx: 0.42, cy: 0.14 }
+      ];
+
+      function evalF(fn, pt) {
+        return fn.c0 + fn.cx * pt[0] + fn.cy * pt[1];
+      }
+
+      const fnStats = functionals.map((fn) => {
+        let minV = Infinity, maxV = -Infinity, minIdx = 0;
+        verts.forEach((v, i) => {
+          const val = evalF(fn, v);
+          if (val < minV) { minV = val; minIdx = i; }
+          if (val > maxV) maxV = val;
+        });
+        return { minV, maxV, minIdx };
+      });
+
+      let rafId = null;
+      let start = 0;
+
+      function drawArrow(x1, y1, x2, y2, dpr, color) {
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 1.6 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const head = 7 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawFrame(now) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (w && h) {
+          const dpr = window.devicePixelRatio || 1;
+          const W = Math.round(w * dpr);
+          const H = Math.round(h * dpr);
+          if (canvas.width !== W || canvas.height !== H) {
+            canvas.width = W;
+            canvas.height = H;
+          }
+
+          const elapsed = (now - start) / 1000;
+          const u = 0.5 - 0.5 * Math.cos(elapsed * 0.85);
+          const curPt = curveV(u);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, H);
+
+          const padX = 44 * dpr;
+          const topH = 44 * dpr;
+          const botH = 38 * dpr;
+          const innerH = H - topH - botH;
+
+          const p1L = padX, p1R = W * 0.44;
+          const p2L = W * 0.56, p2R = W - padX;
+
+          // Minimal math headers
+          ctx.fillStyle = ink;
+          ctx.font = `${15 * dpr}px ${font}`;
+          ctx.textAlign = "center";
+          ctx.fillText("v(t) \u2208 E", (p1L + p1R) / 2, 28 * dpr);
+          ctx.fillText("b\u2096(v)  (linear)", (p2L + p2R) / 2, 28 * dpr);
+
+          // Connecting arrow
+          const midY = topH + innerH * 0.5;
+          drawArrow(p1R + 18 * dpr, midY, p2L - 18 * dpr, midY, dpr, soft);
+
+          // PANEL 1: Convex polytope E + curve v(t) + level lines of b_0
+          const box1 = Math.min(p1R - p1L, innerH) * 0.94;
+          const ox1 = (p1L + p1R - box1) / 2;
+          const oy1 = topH + (innerH - box1) / 2;
+          const px1 = (pt) => ox1 + pt[0] * box1;
+          const py1 = (pt) => oy1 + pt[1] * box1;
+
+          ctx.beginPath();
+          verts.forEach((v, i) => {
+            if (i === 0) ctx.moveTo(px1(v), py1(v)); else ctx.lineTo(px1(v), py1(v));
+          });
+          ctx.closePath();
+          ctx.fillStyle = "rgba(180, 95, 95, 0.10)";
+          ctx.fill();
+
+          ctx.save();
+          ctx.clip();
+          const f0 = functionals[0];
+          ctx.strokeStyle = "rgba(140, 87, 87, 0.24)";
+          ctx.lineWidth = 1.1 * dpr;
+          for (let c = 0.25; c <= 0.85; c += 0.08) {
+            const xA = -0.2, xB = 1.2;
+            const yA = (c - f0.c0 - f0.cx * xA) / f0.cy;
+            const yB = (c - f0.c0 - f0.cx * xB) / f0.cy;
+            ctx.beginPath();
+            ctx.moveTo(px1([xA, yA]), py1([xA, yA]));
+            ctx.lineTo(px1([xB, yB]), py1([xB, yB]));
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.beginPath();
+          verts.forEach((v, i) => {
+            if (i === 0) ctx.moveTo(px1(v), py1(v)); else ctx.lineTo(px1(v), py1(v));
+          });
+          ctx.closePath();
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.8 * dpr;
+          ctx.stroke();
+
+          // Minimizing corner highlight
+          const minVert = verts[fnStats[0].minIdx];
+          ctx.beginPath();
+          ctx.arc(px1(minVert), py1(minVert), 9.5 * dpr, 0, 2 * Math.PI);
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.stroke();
+
+          verts.forEach((v, i) => {
+            ctx.beginPath();
+            ctx.arc(px1(v), py1(v), (i === fnStats[0].minIdx ? 4.8 : 3.6) * dpr, 0, 2 * Math.PI);
+            ctx.fillStyle = ink;
+            ctx.fill();
+          });
+
+          // Curve v(t)
+          ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const pt = curveV(i / 100);
+            if (i === 0) ctx.moveTo(px1(pt), py1(pt)); else ctx.lineTo(px1(pt), py1(pt));
+          }
+          ctx.strokeStyle = soft;
+          ctx.lineWidth = 2.0 * dpr;
+          ctx.stroke();
+
+          // Live point v(t)
+          ctx.beginPath();
+          ctx.arc(px1(curPt), py1(curPt), 5.6 * dpr, 0, 2 * Math.PI);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 2.3 * dpr;
+          ctx.stroke();
+
+          ctx.fillStyle = ink;
+          ctx.font = `${13 * dpr}px ${font}`;
+          ctx.textAlign = "left";
+          ctx.fillText("E", px1([0.80, 0.25]), py1([0.80, 0.25]) + 16 * dpr);
+          ctx.fillStyle = soft;
+          ctx.font = `${12.5 * dpr}px ${font}`;
+          ctx.fillText("v(t)", px1(curPt) + 9 * dpr, py1(curPt) - 7 * dpr);
+          ctx.fillStyle = ink;
+          ctx.textAlign = "right";
+          ctx.fillText("e*", px1(minVert) - 12 * dpr, py1(minVert) + 4 * dpr);
+
+          // PANEL 2: Linear images b_k(E) strictly above delta > 0
+          const yZero = topH + innerH * 0.88;
+          const yTop2 = topH + innerH * 0.08;
+          const yMap2 = (val) => yZero - val * (yZero - yTop2);
+          const deltaVal = 0.14;
+
+          ctx.fillStyle = "rgba(140, 87, 87, 0.13)";
+          ctx.fillRect(p2L, yMap2(deltaVal), p2R - p2L, yZero - yMap2(deltaVal));
+
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.4 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(p2L, yZero);
+          ctx.lineTo(p2R, yZero);
+          ctx.stroke();
+
+          ctx.strokeStyle = soft;
+          ctx.lineWidth = 1.1 * dpr;
+          ctx.setLineDash([4 * dpr, 3 * dpr]);
+          ctx.beginPath();
+          ctx.moveTo(p2L, yMap2(deltaVal));
+          ctx.lineTo(p2R, yMap2(deltaVal));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = ink;
+          ctx.font = `${11.5 * dpr}px ${font}`;
+          ctx.textAlign = "right";
+          ctx.fillText("0", p2L - 8 * dpr, yZero + 4 * dpr);
+          ctx.fillStyle = soft;
+          ctx.fillText("\u03b4", p2L - 8 * dpr, yMap2(deltaVal) + 4 * dpr);
+
+          const colW = (p2R - p2L) / functionals.length;
+          functionals.forEach((fn, idx) => {
+            const cx = p2L + (idx + 0.5) * colW;
+            const st = fnStats[idx];
+            const yLo = yMap2(st.minV);
+            const yHi = yMap2(st.maxV);
+            const yCur = yMap2(evalF(fn, curPt));
+
+            ctx.fillStyle = "rgba(180, 95, 95, 0.18)";
+            ctx.fillRect(cx - 10 * dpr, yHi, 20 * dpr, yLo - yHi);
+            ctx.strokeStyle = soft;
+            ctx.lineWidth = 1.4 * dpr;
+            ctx.beginPath();
+            ctx.moveTo(cx, yHi);
+            ctx.lineTo(cx, yLo);
+            ctx.stroke();
+
+            verts.forEach((v) => {
+              const yv = yMap2(evalF(fn, v));
+              ctx.beginPath();
+              ctx.moveTo(cx - 6 * dpr, yv);
+              ctx.lineTo(cx + 6 * dpr, yv);
+              ctx.strokeStyle = "rgba(78, 16, 16, 0.35)";
+              ctx.lineWidth = 1.0 * dpr;
+              ctx.stroke();
+            });
+
+            // Minimizing corner dot
+            ctx.beginPath();
+            ctx.arc(cx, yLo, 4.4 * dpr, 0, 2 * Math.PI);
+            ctx.fillStyle = ink;
+            ctx.fill();
+            if (idx === 0) {
+              ctx.beginPath();
+              ctx.arc(cx, yLo, 8.2 * dpr, 0, 2 * Math.PI);
+              ctx.strokeStyle = ink;
+              ctx.lineWidth = 1.3 * dpr;
+              ctx.stroke();
+            }
+
+            // Live b_k(v(t)) dot
+            ctx.beginPath();
+            ctx.arc(cx, yCur, 4.8 * dpr, 0, 2 * Math.PI);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 2.0 * dpr;
+            ctx.stroke();
+
+            ctx.fillStyle = ink;
+            ctx.font = `${12.5 * dpr}px ${font}`;
+            ctx.textAlign = "center";
+            ctx.fillText(fn.label, cx, yZero + 20 * dpr);
+          });
+        }
+
+        if (slideEl.getAttribute("aria-hidden") === "false") {
+          rafId = requestAnimationFrame(drawFrame);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function sync() {
+        if (slideEl.getAttribute("aria-hidden") === "false") {
+          start = performance.now();
+          if (!rafId) rafId = requestAnimationFrame(drawFrame);
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener("slidechange", sync);
+      window.addEventListener("resize", () => {
+        if (slideEl.getAttribute("aria-hidden") === "false") drawFrame(performance.now());
+      });
+      sync();
     })();
   </script>
 
