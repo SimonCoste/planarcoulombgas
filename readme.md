@@ -1,5 +1,8 @@
 # Hyperuniformity and number rigidity
 
+**Canonical repository:** [gitlab.com/SimonCoste/coulombgas](https://gitlab.com/SimonCoste/coulombgas).  
+This GitHub repository ([SimonCoste/planarcoulombgas](https://github.com/SimonCoste/planarcoulombgas)) is a public mirror for Palomar; please open issues and contribute on GitLab.
+
 The consolidated paper is [paper/main.pdf](paper/main.pdf). Its only source file is [paper/main.tex](paper/main.tex), which contains the bibliography and appendix and requires no other project files.
 
 The introduction presents the quartic spectral bound as the common step behind perimeter-order disk variance and number rigidity. The main text proves localized translation estimates by differentiating the Gibbs density, and obtains the finite-volume bound $CR^2/(\log R)^{2/3}$ without clipping. Appendix A proves the spectral theorem. The external inputs remain the Armstrong–Serfaty microscopic local law and the covariance spectral representation; the eighth moments used in the proof follow from the same local law.
