@@ -16,7 +16,7 @@ Crystallization notes: Simon Coste, "Finite-Temperature Crystallization for the 
 - [Crystallization](https://coulombgas-794b31.gitlab.io/crystallization.html): progress toward the crystallization conjecture in two dimensions.
 - [Simulation](https://coulombgas-794b31.gitlab.io/simulation.html): a 256-point Langevin simulation of the gas, with a temperature slider.
 - [Lean formalization](https://coulombgas-794b31.gitlab.io/lean.html): location and audit of the unconditional Lean 4 formalization of Theorem C.1.
-- [Presentation slides](https://coulombgas-794b31.gitlab.io/slides/): the talk of 10 December 2026. The last slide lists the seven papers behind the main results.
+- [Presentation slides](https://coulombgas-794b31.gitlab.io/slides/): the talk of 11 December 2026 (another talk will take place on 17 December 2026 in Lille). The last slide lists the seven papers behind the main results.
 
 ## Documents
 
