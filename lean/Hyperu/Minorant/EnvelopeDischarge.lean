@@ -1,9 +1,13 @@
-import Hyperu.Minorant.IdentificationPack
-import Hyperu.Minorant.FourierCoupling
-import Hyperu.Minorant.JetIdentification
-import Hyperu.Minorant.RowWidthBounds
-import Hyperu.Minorant.Theorem
-import Hyperu.Minorant.CellPolynomialDischarge
+module
+
+public import Hyperu.Minorant.IdentificationPack
+public import Hyperu.Minorant.FourierCoupling
+public import Hyperu.Minorant.JetIdentification
+public import Hyperu.Minorant.RowWidthBounds
+public import Hyperu.Minorant.Theorem
+public import Hyperu.Minorant.CellPolynomialDischarge
+
+@[expose] public section
 
 /-!
 # Final discharge interface for Theorem C.1 (~98%).

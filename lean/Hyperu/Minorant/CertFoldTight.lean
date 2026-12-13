@@ -1,5 +1,10 @@
-import Hyperu.Minorant.CertQD
-import Hyperu.Minorant.FourierP
+module
+
+public import Hyperu.Minorant.CertQD
+public import Hyperu.Minorant.FourierP
+
+@[expose] public section
+
 /-!
 # Soundness of the tight coefficient window (`foldTight` / `coeffList`).
 

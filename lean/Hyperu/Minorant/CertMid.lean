@@ -1,5 +1,8 @@
+module
 
-import Hyperu.Minorant.CertQ
+public import Hyperu.Minorant.CertQ
+
+@[expose] public section
 
 /-!
 # Midpoint values of `P(s) / (s - m)²`.
@@ -234,14 +237,14 @@ def midKs_0_1 : List ℕ := [1, 1, 5, 7, 13, 17, 23, 25, 31, 37, 41, 49, 53, 55,
 
 theorem midReady_0_1 : ∀ m ∈ midKs_0_1,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_0_1 : 0 < 1 := by
   decide
 
 theorem midCmp_0_1 : (165 : ℤ) * scale <
     (midEnc midKs_0_1 midReady_0_1 1 midPos_0_1).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_0_1 : ((165 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((0 : ℕ) : ℝ) + ((1 : ℕ) : ℝ)) / 2) / (((1 : ℕ) : ℝ) ^ 2) :=
@@ -255,14 +258,14 @@ def midKs_1_3 : List ℕ := [4, 2, 2, 4, 10, 14, 20, 22, 28, 34, 38, 46, 50, 52,
 
 theorem midReady_1_3 : ∀ m ∈ midKs_1_3,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_1_3 : 0 < 2 := by
   decide
 
 theorem midCmp_1_3 : (120 : ℤ) * scale <
     (midEnc midKs_1_3 midReady_1_3 2 midPos_1_3).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_1_3 : ((120 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((1 : ℕ) : ℝ) + ((3 : ℕ) : ℝ)) / 2) / (((2 : ℕ) : ℝ) ^ 2) :=
@@ -276,14 +279,14 @@ def midKs_3_4 : List ℕ := [7, 5, 1, 1, 7, 11, 17, 19, 25, 31, 35, 43, 47, 49, 
 
 theorem midReady_3_4 : ∀ m ∈ midKs_3_4,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_3_4 : 0 < 1 := by
   decide
 
 theorem midCmp_3_4 : (54 : ℤ) * scale <
     (midEnc midKs_3_4 midReady_3_4 1 midPos_3_4).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_3_4 : ((54 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((3 : ℕ) : ℝ) + ((4 : ℕ) : ℝ)) / 2) / (((1 : ℕ) : ℝ) ^ 2) :=
@@ -297,14 +300,14 @@ def midKs_4_7 : List ℕ := [11, 9, 5, 3, 3, 7, 13, 15, 21, 27, 31, 39, 43, 45, 
 
 theorem midReady_4_7 : ∀ m ∈ midKs_4_7,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_4_7 : 0 < 3 := by
   decide
 
 theorem midCmp_4_7 : (482 : ℤ) * scale <
     (midEnc midKs_4_7 midReady_4_7 3 midPos_4_7).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_4_7 : ((482 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((4 : ℕ) : ℝ) + ((7 : ℕ) : ℝ)) / 2) / (((3 : ℕ) : ℝ) ^ 2) :=
@@ -318,14 +321,14 @@ def midKs_7_9 : List ℕ := [16, 14, 10, 8, 2, 2, 8, 10, 16, 22, 26, 34, 38, 40,
 
 theorem midReady_7_9 : ∀ m ∈ midKs_7_9,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_7_9 : 0 < 2 := by
   decide
 
 theorem midCmp_7_9 : (656 : ℤ) * scale <
     (midEnc midKs_7_9 midReady_7_9 2 midPos_7_9).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_7_9 : ((656 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((7 : ℕ) : ℝ) + ((9 : ℕ) : ℝ)) / 2) / (((2 : ℕ) : ℝ) ^ 2) :=
@@ -339,14 +342,14 @@ def midKs_9_12 : List ℕ := [21, 19, 15, 13, 7, 3, 3, 5, 11, 17, 21, 29, 33, 35
 
 theorem midReady_9_12 : ∀ m ∈ midKs_9_12,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_9_12 : 0 < 3 := by
   decide
 
 theorem midCmp_9_12 : (111 : ℤ) * scale <
     (midEnc midKs_9_12 midReady_9_12 3 midPos_9_12).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_9_12 : ((111 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((9 : ℕ) : ℝ) + ((12 : ℕ) : ℝ)) / 2) / (((3 : ℕ) : ℝ) ^ 2) :=
@@ -360,14 +363,14 @@ def midKs_12_13 : List ℕ := [25, 23, 19, 17, 11, 7, 1, 1, 7, 13, 17, 25, 29, 3
 
 theorem midReady_12_13 : ∀ m ∈ midKs_12_13,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_12_13 : 0 < 1 := by
   decide
 
 theorem midCmp_12_13 : (337 : ℤ) * scale <
     (midEnc midKs_12_13 midReady_12_13 1 midPos_12_13).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_12_13 : ((337 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((12 : ℕ) : ℝ) + ((13 : ℕ) : ℝ)) / 2) / (((1 : ℕ) : ℝ) ^ 2) :=
@@ -381,14 +384,14 @@ def midKs_13_16 : List ℕ := [29, 27, 23, 21, 15, 11, 5, 3, 3, 9, 13, 21, 25, 2
 
 theorem midReady_13_16 : ∀ m ∈ midKs_13_16,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_13_16 : 0 < 3 := by
   decide
 
 theorem midCmp_13_16 : (313 : ℤ) * scale <
     (midEnc midKs_13_16 midReady_13_16 3 midPos_13_16).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_13_16 : ((313 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((13 : ℕ) : ℝ) + ((16 : ℕ) : ℝ)) / 2) / (((3 : ℕ) : ℝ) ^ 2) :=
@@ -402,14 +405,14 @@ def midKs_16_19 : List ℕ := [35, 33, 29, 27, 21, 17, 11, 9, 3, 3, 7, 15, 19, 2
 
 theorem midReady_16_19 : ∀ m ∈ midKs_16_19,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_16_19 : 0 < 3 := by
   decide
 
 theorem midCmp_16_19 : (926 : ℤ) * scale <
     (midEnc midKs_16_19 midReady_16_19 3 midPos_16_19).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_16_19 : ((926 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((16 : ℕ) : ℝ) + ((19 : ℕ) : ℝ)) / 2) / (((3 : ℕ) : ℝ) ^ 2) :=
@@ -423,14 +426,14 @@ def midKs_19_21 : List ℕ := [40, 38, 34, 32, 26, 22, 16, 14, 8, 2, 2, 10, 14, 
 
 theorem midReady_19_21 : ∀ m ∈ midKs_19_21,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_19_21 : 0 < 2 := by
   decide
 
 theorem midCmp_19_21 : (819 : ℤ) * scale <
     (midEnc midKs_19_21 midReady_19_21 2 midPos_19_21).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_19_21 : ((819 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((19 : ℕ) : ℝ) + ((21 : ℕ) : ℝ)) / 2) / (((2 : ℕ) : ℝ) ^ 2) :=
@@ -444,14 +447,14 @@ def midKs_21_25 : List ℕ := [46, 44, 40, 38, 32, 28, 22, 20, 14, 8, 4, 4, 8, 1
 
 theorem midReady_21_25 : ∀ m ∈ midKs_21_25,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_21_25 : 0 < 4 := by
   decide
 
 theorem midCmp_21_25 : (1908 : ℤ) * scale <
     (midEnc midKs_21_25 midReady_21_25 4 midPos_21_25).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_21_25 : ((1908 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((21 : ℕ) : ℝ) + ((25 : ℕ) : ℝ)) / 2) / (((4 : ℕ) : ℝ) ^ 2) :=
@@ -465,14 +468,14 @@ def midKs_25_27 : List ℕ := [52, 50, 46, 44, 38, 34, 28, 26, 20, 14, 10, 2, 2,
 
 theorem midReady_25_27 : ∀ m ∈ midKs_25_27,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_25_27 : 0 < 2 := by
   decide
 
 theorem midCmp_25_27 : (234 : ℤ) * scale <
     (midEnc midKs_25_27 midReady_25_27 2 midPos_25_27).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_25_27 : ((234 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((25 : ℕ) : ℝ) + ((27 : ℕ) : ℝ)) / 2) / (((2 : ℕ) : ℝ) ^ 2) :=
@@ -486,14 +489,14 @@ def midKs_27_28 : List ℕ := [55, 53, 49, 47, 41, 37, 31, 29, 23, 17, 13, 5, 1,
 
 theorem midReady_27_28 : ∀ m ∈ midKs_27_28,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_27_28 : 0 < 1 := by
   decide
 
 theorem midCmp_27_28 : (706 : ℤ) * scale <
     (midEnc midKs_27_28 midReady_27_28 1 midPos_27_28).lo * 1000 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_27_28 : ((706 : ℤ) : ℝ) / ((1000 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((27 : ℕ) : ℝ) + ((28 : ℕ) : ℝ)) / 2) / (((1 : ℕ) : ℝ) ^ 2) :=
@@ -507,14 +510,14 @@ def midKs_28_31 : List ℕ := [59, 57, 53, 51, 45, 41, 35, 33, 27, 21, 17, 9, 5,
 
 theorem midReady_28_31 : ∀ m ∈ midKs_28_31,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_28_31 : 0 < 3 := by
   decide
 
 theorem midCmp_28_31 : (680 : ℤ) * scale <
     (midEnc midKs_28_31 midReady_28_31 3 midPos_28_31).lo * 100 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_28_31 : ((680 : ℤ) : ℝ) / ((100 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((28 : ℕ) : ℝ) + ((31 : ℕ) : ℝ)) / 2) / (((3 : ℕ) : ℝ) ^ 2) :=
@@ -528,14 +531,14 @@ def midKs_31_36 : List ℕ := [67, 65, 61, 59, 53, 49, 43, 41, 35, 29, 25, 17, 1
 
 theorem midReady_31_36 : ∀ m ∈ midKs_31_36,
     0 ≤ (anglePi72 m 4 2).lo ∧ (anglePi72 m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 theorem midPos_31_36 : 0 < 5 := by
   decide
 
 theorem midCmp_31_36 : (141 : ℤ) * scale <
     (midEnc midKs_31_36 midReady_31_36 5 midPos_31_36).lo * 10 := by
-  native_decide
+  decide +kernel
 
 theorem midRatio_31_36 : ((141 : ℤ) : ℝ) / ((10 : ℤ) : ℝ) <
     (4 : ℝ) * minorantP ((((31 : ℕ) : ℝ) + ((36 : ℕ) : ℝ)) / 2) / (((5 : ℕ) : ℝ) ^ 2) :=

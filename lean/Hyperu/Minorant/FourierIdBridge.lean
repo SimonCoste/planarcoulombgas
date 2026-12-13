@@ -1,8 +1,12 @@
-import Hyperu.Minorant.FourierBCLM
-import Hyperu.Minorant.JetNodalBridge
-import Hyperu.Minorant.JetIdReduction
-import Hyperu.Minorant.FourierOperators
-import Hyperu.Minorant.UniformGainPsi
+module
+
+public import Hyperu.Minorant.FourierBCLM
+public import Hyperu.Minorant.JetNodalBridge
+public import Hyperu.Minorant.JetIdReduction
+public import Hyperu.Minorant.FourierOperators
+public import Hyperu.Minorant.UniformGainPsi
+
+@[expose] public section
 
 /-!
 # Bridge from nodal jet formulae to `FourierJetIdentification`.

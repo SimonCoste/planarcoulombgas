@@ -1,4 +1,8 @@
-import Hyperu.Minorant.Transcendental
+module
+
+public import Hyperu.Minorant.Transcendental
+
+@[expose] public section
 
 /-!
 # Enclosures of `sin` and `cos` at rational multiples of `π`.
@@ -207,7 +211,7 @@ theorem sinCosPi36_holds {m k5 k239 k : ℕ} (hlo : 0 ≤ (quarterAngle m k5 k23
 
 theorem quarterAngle_ready :
     0 ≤ (quarterAngle 1 4 2).lo ∧ (quarterAngle 1 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 /-- `8/100 < sin(π/36)`, read off a degree-4 Taylor enclosure. -/
 theorem sin_pi_div_36_gt : (8 : ℝ) / 100 < Real.sin (Real.pi / 36) := by
@@ -222,7 +226,7 @@ theorem sin_pi_div_36_gt : (8 : ℝ) / 100 < Real.sin (Real.pi / 36) := by
   have hs := (sinCosPi36_holds (m := 1) (k5 := 4) (k239 := 2) (k := 4)
     quarterAngle_ready.1 hx4 (by decide)).1
   have hcmp : (8 : ℤ) * scale <
-      (sinCosPi36 1 4 2 4 quarterAngle_ready.1).sinEnc.lo * 100 := by native_decide
+      (sinCosPi36 1 4 2 4 quarterAngle_ready.1).sinEnc.lo * 100 := by decide +kernel
   have hs0 : 0 < (scale : ℝ) := by exact_mod_cast scale_pos
   have hrat : (8 : ℝ) / 100 <
       ((sinCosPi36 1 4 2 4 quarterAngle_ready.1).sinEnc.lo : ℝ) / scale := by

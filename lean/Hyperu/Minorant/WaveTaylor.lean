@@ -1,5 +1,9 @@
-import Hyperu.Minorant.DeletedJet
-import Hyperu.Minorant.Transcendental
+module
+
+public import Hyperu.Minorant.DeletedJet
+public import Hyperu.Minorant.Transcendental
+
+@[expose] public section
 
 /-! # The geometric Taylor bound for one damped Fourier wave
 

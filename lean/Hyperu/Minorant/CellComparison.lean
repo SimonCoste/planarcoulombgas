@@ -1,4 +1,8 @@
-import Hyperu.Minorant.SignsGlobal
+module
+
+public import Hyperu.Minorant.SignsGlobal
+
+@[expose] public section
 
 /-! # From enclosed Taylor coefficients to the analytic half-cell comparison
 

@@ -1,8 +1,12 @@
-import Hyperu.Minorant.UniformGainPsi
-import Hyperu.Minorant.CertJet
-import Hyperu.Minorant.CertColumnSoundness
-import Hyperu.Minorant.TransEval
-import Hyperu.Minorant.CertQDSoundness
+module
+
+public import Hyperu.Minorant.UniformGainPsi
+public import Hyperu.Minorant.CertJet
+public import Hyperu.Minorant.CertColumnSoundness
+public import Hyperu.Minorant.TransEval
+public import Hyperu.Minorant.CertQDSoundness
+
+@[expose] public section
 
 /-!
 # Slot-variation soundness toward `PsiFinite_le_psiFW`.
@@ -486,19 +490,19 @@ theorem fourierDN_norm (n : ℕ) :
 /-- Denominator positivity for the atom `(h,H)` radicand at every slot. -/
 theorem atom_denom_lo_pos (j : ℕ) (hj : j < 16) :
     0 < (hSmall.mul hSmall |>.add ((tFreq j).mul (tFreq j))).lo := by
-  revert j hj; native_decide
+  interval_cases j <;> decide +kernel
 
 /-- Nonnegative radicand `X_k` enclosure at every slot. -/
 theorem atom_X_lo_nonneg (j : ℕ) (hj : j < 16) :
     0 ≤ (divOr bConst (hSmall.mul hSmall |>.add ((tFreq j).mul (tFreq j)))).lo := by
-  revert j hj; native_decide
+  interval_cases j <;> decide +kernel
 
 /-- Curvature radicand nonnegative for atom `(h,H)`. -/
 theorem atom_db_inner_nonneg (j : ℕ) (hj : j < 16) :
     0 ≤ ((hLarge.mul hLarge).add
       ((bConst.sub (((ofInt 2).mul hSmall).mul hLarge)).mul
         (divOr bConst (hSmall.mul hSmall |>.add ((tFreq j).mul (tFreq j)))))).lo := by
-  revert j hj; native_decide
+  interval_cases j <;> decide +kernel
 
 /-- Size certificate: negated damping `-(E_b · n)` fits the `expEnc` budget. -/
 theorem atom_Eb_n_neg_size (j n : ℕ) (hj : j < 16) (hn : n ∈ fNodes) :
@@ -506,24 +510,16 @@ theorem atom_Eb_n_neg_size (j n : ℕ) (hj : j < 16) (hn : n ∈ fNodes) :
     let I := Eb.mul (ofInt (n : ℤ))
     I.neg.hi.natAbs ≤ scale.natAbs * 2 ^ 8 ∧
       I.neg.lo.natAbs ≤ scale.natAbs * 2 ^ 8 := by
-  have h := show (List.range 16).all (fun j =>
-      fNodes.all (fun n =>
-        let Eb := (envParams hSmall hLarge (tFreq j)).2.2.2.2
-        let I := Eb.mul (ofInt (n : ℤ))
-        decide (I.neg.hi.natAbs ≤ scale.natAbs * 2 ^ 8 ∧
-          I.neg.lo.natAbs ≤ scale.natAbs * 2 ^ 8))) = true by native_decide
-  have hj' : j ∈ List.range 16 := List.mem_range.mpr hj
-  have hall := (List.all_eq_true.mp h) j hj'
-  have hn' := (List.all_eq_true.mp hall) n hn
-  simpa [decide_eq_true_eq] using hn'
+  revert n hn
+  interval_cases j <;> decide +kernel
 
 /-- `fNodes` sit among the certificate residues. -/
 theorem fNodes_mem_nodesI {n : ℕ} (hn : n ∈ fNodes) : n ∈ nodesI := by
-  revert n hn; native_decide
+  revert n hn; decide +kernel
 
 /-- Finite nodes are below `36`, so reduction is trivial. -/
 theorem fNodes_lt_36 {n : ℕ} (hn : n ∈ fNodes) : n < 36 := by
-  revert n hn; native_decide
+  revert n hn; decide +kernel
 
 theorem fNodes_mod_36 {n : ℕ} (hn : n ∈ fNodes) : n % 36 = n :=
   Nat.mod_eq_of_lt (fNodes_lt_36 hn)
@@ -633,9 +629,9 @@ theorem jetNode_term_holds (j n : ℕ) (hj : j < 16) (hn : n ∈ fNodes) :
   -- `holds` for `x/y` is the goal shape of `divOr`
   simpa [hform, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm, hnm] using hdiv
 
-private theorem fNodes_toFinset : fNodes.toFinset = minorantNodes := by native_decide
+private theorem fNodes_toFinset : fNodes.toFinset = minorantNodes := by decide +kernel
 
-private theorem fNodes_nodup : fNodes.Nodup := by native_decide
+private theorem fNodes_nodup : fNodes.Nodup := by decide +kernel
 
 /-- Folding `jetNodeAcc` from an accumulator that already holds `s`. -/
 theorem jetNodeAcc_foldl_from (j : ℕ) (hj : j < 16) :

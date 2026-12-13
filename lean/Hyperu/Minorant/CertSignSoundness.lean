@@ -1,6 +1,10 @@
-import Hyperu.Minorant.CertBoundsSoundness
-import Hyperu.Minorant.CellComparison
-import Hyperu.Minorant.WaveTaylor
+module
+
+public import Hyperu.Minorant.CertBoundsSoundness
+public import Hyperu.Minorant.CellComparison
+public import Hyperu.Minorant.WaveTaylor
+
+@[expose] public section
 
 /-!
 # Soundness of `CertSign` (Taylor remainders and half-cell sign polynomials)
@@ -118,9 +122,73 @@ def signSoundReady : Bool :=
       envReadyForCell hLarge y.abs m j && envReadyForCell hSmall y.abs m j)) &&
   decide (0 < ((ofInt 2).mul zEnc).lo)
 
+private lemma waveSpec_hLarge_eq (j : ℕ) (hj : j < 16) :
+    waveSpec hLarge j = specsHLit.getD j (zeroC, zeroC, zeroC) := by
+  rw [← specsH_eq]; unfold specsH; simp [List.getD_eq_getElem?_getD, hj]
+
+private lemma waveSpec_hSmall_eq (j : ℕ) (hj : j < 16) :
+    waveSpec hSmall j = specsHhLit.getD j (zeroC, zeroC, zeroC) := by
+  rw [← specsHh_eq]; unfold specsHh; simp [List.getD_eq_getElem?_getD, hj]
+
+private lemma envParams_hLarge_eq (j : ℕ) (hj : j < 16) :
+    envParams hLarge hSmall (tFreq j) = envLSLit.getD j envZero := by
+  rw [← envLS_eq]; simp [List.getD_eq_getElem?_getD, hj]
+
+private lemma envParams_hSmall_eq (j : ℕ) (hj : j < 16) :
+    envParams hSmall hSmall (tFreq j) = envSSLit.getD j envZero := by
+  rw [← envSS_eq]; simp [List.getD_eq_getElem?_getD, hj]
+
+private def cellCexpReadyFast (m : ℕ) (specs : List SpecTriple) (j : ℕ) : Bool :=
+  let (wa, wb, _) := specs.getD j (zeroC, zeroC, zeroC)
+  cexpReady (wa.smul (ofInt (m : ℤ))) && cexpReady (wb.smul (ofInt (m : ℤ)))
+
+private def envReadyForCellFast (k : Enclosure) (envs : List EnvTuple) (yAbs : Enclosure) (m : ℕ) (j : ℕ) : Bool :=
+  let t := tFreq j
+  let denom := (k.mul k).add (t.mul t)
+  let Xk := divOr bConst denom
+  let A := (t.mul t).add ((k.sub hSmall).mul (k.sub hSmall))
+  let B := (hSmall.mul hSmall).add ((bConst.sub (((ofInt 2).mul k).mul hSmall)).mul Xk)
+  let (_, da, db, Ea, Eb) := envs.getD j envZero
+  let argA := (Ea.mul (ofInt (m : ℤ))).neg
+  let argB := (Eb.mul (ofInt (m : ℤ))).neg
+  decide (0 < denom.lo ∧ 0 ≤ Xk.lo ∧ 0 ≤ A.lo ∧ 0 ≤ B.lo ∧
+    argA.hi.natAbs ≤ scale.natAbs * 2 ^ 10 ∧ argA.lo.natAbs ≤ scale.natAbs * 2 ^ 10 ∧
+    argB.hi.natAbs ≤ scale.natAbs * 2 ^ 10 ∧ argB.lo.natAbs ≤ scale.natAbs * 2 ^ 10 ∧
+    0 < (fact23.mul ((ofInt 1).sub ((yAbs.mul da).mul inv24))).lo ∧
+    0 < (fact23.mul ((ofInt 1).sub ((yAbs.mul db).mul inv24))).lo)
+
 set_option maxHeartbeats 0 in
 private theorem signSound_ready : signSoundReady = true := by
-  native_decide
+  unfold signSoundReady
+  have h1 : (List.range 16).all (fun j => waveSpecReady hLarge j && waveSpecReady hSmall j) = true := by
+    unfold waveSpecReady; rw [bEnc_eq]; decide +kernel
+  have h3 : decide (0 < ((ofInt 2).mul zEnc).lo) = true := by decide +kernel
+  have h2 : cells.all (fun (m, y) =>
+      (List.range 16).all (fun j =>
+        cellCexpReady m hLarge j && cellCexpReady m hSmall j &&
+        envReadyForCell hLarge y.abs m j && envReadyForCell hSmall y.abs m j)) = true := by
+    rw [List.all_eq_true]
+    intro p hp
+    rw [List.all_eq_true]
+    intro j hj
+    have hj16 : j < 16 := List.mem_range.mp hj
+    have hceH : cellCexpReady p.1 hLarge j = cellCexpReadyFast p.1 specsHLit j := by
+      unfold cellCexpReady cellCexpReadyFast; rw [waveSpec_hLarge_eq j hj16]
+    have hceHh : cellCexpReady p.1 hSmall j = cellCexpReadyFast p.1 specsHhLit j := by
+      unfold cellCexpReady cellCexpReadyFast; rw [waveSpec_hSmall_eq j hj16]
+    have henvH : envReadyForCell hLarge p.2.abs p.1 j = envReadyForCellFast hLarge envLSLit p.2.abs p.1 j := by
+      unfold envReadyForCell envReadyForCellFast; dsimp only; rw [envParams_hLarge_eq j hj16]
+    have henvHh : envReadyForCell hSmall p.2.abs p.1 j = envReadyForCellFast hSmall envSSLit p.2.abs p.1 j := by
+      unfold envReadyForCell envReadyForCellFast; dsimp only; rw [envParams_hSmall_eq j hj16]
+    rw [hceH, hceHh, henvH, henvHh]
+    have hall : cells.all (fun (m, y) =>
+        (List.range 16).all (fun j =>
+          cellCexpReadyFast m specsHLit j && cellCexpReadyFast m specsHhLit j &&
+          envReadyForCellFast hLarge envLSLit y.abs m j && envReadyForCellFast hSmall envSSLit y.abs m j)) = true := by
+      decide +kernel
+    exact (List.all_eq_true.mp (List.all_eq_true.mp hall p hp) j hj)
+  rw [h1, h2, h3]
+  rfl
 
 /-! ### 3. Soundness of `waveSpec`, `specsH`, `specsHh` -/
 

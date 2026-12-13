@@ -1,5 +1,9 @@
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.JetIdReduction
+module
+
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.JetIdReduction
+
+@[expose] public section
 
 /-!
 # Nodal form of `MatchesJets`.

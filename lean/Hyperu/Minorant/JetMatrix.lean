@@ -1,14 +1,18 @@
-import Hyperu.Minorant.Ansatz
-import Hyperu.Minorant.CertifiedInverse
-import Mathlib.Analysis.Normed.Lp.lpSpace
+module
+
+public import Hyperu.Minorant.Ansatz
+public import Hyperu.Minorant.CertifiedInverse
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+
+@[expose] public section
 
 /-! # The finite jet matrix as a bounded map on the correct ℓ¹ space -/
 
 open scoped lp ENNReal Matrix
 namespace Hyperu.Minorant
 
-private abbrev J := ℓ¹(minorantNodes × Bool, ℝ)
-private abbrev Mat := Matrix (Fin 20) (Fin 20) ℝ
+abbrev J := ℓ¹(minorantNodes × Bool, ℝ)
+abbrev Mat := Matrix (Fin 20) (Fin 20) ℝ
 
 /-- Increasing node order; the value row precedes the slope row at every node. -/
 noncomputable def finiteJetOrder : Fin 20 ≃ minorantNodes × Bool :=
@@ -41,7 +45,7 @@ theorem norm_finiteJetsOfVec (v : Fin 20 → ℝ) :
   rw [← finiteJets_roundtrip (finiteJetsOfVec v), finiteJetNorm]
   simp [finiteJets_vec_roundtrip]
 
-private noncomputable def jetMatrixLinear (A : Mat) : J →ₗ[ℝ] J where
+noncomputable def jetMatrixLinear (A : Mat) : J →ₗ[ℝ] J where
   toFun x := finiteJetsOfVec (A *ᵥ finiteJetsToVec x)
   map_add' x y := by
     have h : finiteJetsToVec (x+y) = finiteJetsToVec x + finiteJetsToVec y := rfl
@@ -50,7 +54,7 @@ private noncomputable def jetMatrixLinear (A : Mat) : J →ₗ[ℝ] J where
     have h : finiteJetsToVec (r • x) = r • finiteJetsToVec x := rfl
     rw [h, Matrix.mulVec_smul]; rfl
 
-private lemma jetMatrix_bound (A : Mat) (v : J) :
+lemma jetMatrix_bound (A : Mat) (v : J) :
     ‖jetMatrixLinear A v‖ ≤ colSumNorm A * ‖v‖ := by
   rw [finiteJetNorm, finiteJetNorm]
   change ∑ i, |finiteJetsToVec (finiteJetsOfVec (A *ᵥ finiteJetsToVec v)) i| ≤ _

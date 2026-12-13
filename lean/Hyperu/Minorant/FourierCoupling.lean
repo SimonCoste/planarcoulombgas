@@ -1,8 +1,12 @@
-import Hyperu.Minorant.OwnSideOperator
-import Hyperu.Minorant.OppositeSideOperator
-import Hyperu.Minorant.PsiBracket
-import Hyperu.Minorant.ProfileInterface
-import Hyperu.Minorant.Theorem
+module
+
+public import Hyperu.Minorant.OwnSideOperator
+public import Hyperu.Minorant.OppositeSideOperator
+public import Hyperu.Minorant.PsiBracket
+public import Hyperu.Minorant.ProfileInterface
+public import Hyperu.Minorant.Theorem
+
+@[expose] public section
 
 /-!
 # Fourier couplings dominated by the certified Ψ envelopes.
@@ -67,12 +71,12 @@ noncomputable def ownSideOnlyCoupling (plus : Bool) : OwnSideEnvelopeCoupling pl
   D := 0
   hB := by
     simpa [norm_zero] using
-      div_nonneg (by exact_mod_cast (show 0 ≤ psiFW.hi by native_decide))
+      div_nonneg (by exact_mod_cast (jetEnvSum_hi_nonneg fNodes hSmall hLarge wCols false))
         (by exact_mod_cast scale_pos.le)
   hC := ownSideOperator_norm_le
   hD := by
     simpa [norm_zero] using
-      div_nonneg (by exact_mod_cast (show 0 ≤ psiTW.hi by native_decide))
+      div_nonneg (by exact_mod_cast (jetEnvSum_hi_nonneg t0Nodes hSmall hSmall wCols true))
         (by exact_mod_cast scale_pos.le)
 
 theorem ownSideOnlyCoupling_bounds (plus : Bool) :

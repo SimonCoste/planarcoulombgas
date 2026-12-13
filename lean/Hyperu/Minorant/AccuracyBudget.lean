@@ -1,4 +1,8 @@
-import Hyperu.Minorant.CellComparison
+module
+
+public import Hyperu.Minorant.CellComparison
+
+@[expose] public section
 
 /-! # Error budgets for the fourteen half-cells and the two exterior regions
 

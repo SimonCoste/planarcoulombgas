@@ -1,8 +1,12 @@
-import Hyperu.Minorant.AccuracyBudget
-import Hyperu.Minorant.Assembly
-import Hyperu.Minorant.BlockAssembly
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.JetIdentification
+module
+
+public import Hyperu.Minorant.AccuracyBudget
+public import Hyperu.Minorant.Assembly
+public import Hyperu.Minorant.BlockAssembly
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.JetIdentification
+
+@[expose] public section
 
 /-!
 # Assembly of the sharp planar Gaussian minorant

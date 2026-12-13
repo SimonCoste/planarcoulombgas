@@ -1,4 +1,8 @@
-import Hyperu.Minorant.Profiles
+module
+
+public import Hyperu.Minorant.Profiles
+
+@[expose] public section
 
 /-! # Exact first-order Taylor remainder in the shell coordinate -/
 

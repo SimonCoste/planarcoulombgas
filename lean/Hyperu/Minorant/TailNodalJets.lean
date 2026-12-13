@@ -1,9 +1,14 @@
-import Hyperu.Minorant.SpectralRep
-import Hyperu.Minorant.CertQDSoundness
-import Hyperu.Minorant.FiniteJets
-import Hyperu.Minorant.WeightedNodalJets
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import Hyperu.Minorant.SpectralRep
+public import Hyperu.Minorant.CertQDSoundness
+public import Hyperu.Minorant.FiniteJets
+public import Hyperu.Minorant.WeightedNodalJets
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.SmoothSeries
+
+@[expose] public section
 
 /-!
 # Nodal jets of the tail profile, periodic copies of the finite profile, and Fourier derivatives.

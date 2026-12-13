@@ -1,9 +1,13 @@
-import Hyperu.Minorant.CertQD
-import Hyperu.Minorant.CertColumnSoundness
-import Hyperu.Minorant.FourierP
-import Hyperu.Minorant.QIdentity
-import Hyperu.Minorant.CertDN
-import Hyperu.Minorant.Columns
+module
+
+public import Hyperu.Minorant.CertQD
+public import Hyperu.Minorant.CertColumnSoundness
+public import Hyperu.Minorant.FourierP
+public import Hyperu.Minorant.QIdentity
+public import Hyperu.Minorant.CertDN
+public import Hyperu.Minorant.Columns
+
+@[expose] public section
 
 /-!
 # Soundness of the Fourier enclosures `qAt` / `dAt`.

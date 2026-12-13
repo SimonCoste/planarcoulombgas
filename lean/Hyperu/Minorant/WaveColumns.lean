@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Columns
-import Hyperu.Minorant.Series
+module
+
+public import Hyperu.Minorant.Columns
+public import Hyperu.Minorant.Series
+
+@[expose] public section
 
 /-!
 # Damped cosine columns as finite wave superpositions.

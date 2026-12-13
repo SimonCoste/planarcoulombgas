@@ -1,6 +1,10 @@
-import Hyperu.Minorant.CertW
-import Hyperu.Minorant.OperatorBounds
-import Hyperu.Minorant.PsiBracket
+module
+
+public import Hyperu.Minorant.CertW
+public import Hyperu.Minorant.OperatorBounds
+public import Hyperu.Minorant.PsiBracket
+
+@[expose] public section
 
 /-!
 # Continuous densities against the spectral bracket.

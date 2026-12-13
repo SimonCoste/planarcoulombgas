@@ -1,4 +1,8 @@
-import Hyperu.Minorant.CertQ
+module
+
+public import Hyperu.Minorant.CertQ
+
+@[expose] public section
 
 /-!
 # The nodal slopes `D_n`.
@@ -62,88 +66,88 @@ noncomputable def minorantDN (n : ℕ) : ℝ :=
 
 
 theorem cotReady1 : 0 ≤ (quarterAngle 1 4 2).lo ∧ (quarterAngle 1 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos1 : 0 < (sinCosPi36 1 4 2 4 cotReady1.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady3 : 0 ≤ (quarterAngle 3 4 2).lo ∧ (quarterAngle 3 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos3 : 0 < (sinCosPi36 3 4 2 4 cotReady3.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady4 : 0 ≤ (quarterAngle 4 4 2).lo ∧ (quarterAngle 4 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos4 : 0 < (sinCosPi36 4 4 2 4 cotReady4.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady7 : 0 ≤ (quarterAngle 7 4 2).lo ∧ (quarterAngle 7 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos7 : 0 < (sinCosPi36 7 4 2 4 cotReady7.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady9 : 0 ≤ (quarterAngle 9 4 2).lo ∧ (quarterAngle 9 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos9 : 0 < (sinCosPi36 9 4 2 4 cotReady9.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady12 : 0 ≤ (quarterAngle 12 4 2).lo ∧ (quarterAngle 12 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos12 : 0 < (sinCosPi36 12 4 2 4 cotReady12.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady13 : 0 ≤ (quarterAngle 13 4 2).lo ∧ (quarterAngle 13 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos13 : 0 < (sinCosPi36 13 4 2 4 cotReady13.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady16 : 0 ≤ (quarterAngle 16 4 2).lo ∧ (quarterAngle 16 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos16 : 0 < (sinCosPi36 16 4 2 4 cotReady16.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady19 : 0 ≤ (quarterAngle 19 4 2).lo ∧ (quarterAngle 19 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos19 : 0 < (sinCosPi36 19 4 2 4 cotReady19.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady21 : 0 ≤ (quarterAngle 21 4 2).lo ∧ (quarterAngle 21 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos21 : 0 < (sinCosPi36 21 4 2 4 cotReady21.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady25 : 0 ≤ (quarterAngle 25 4 2).lo ∧ (quarterAngle 25 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos25 : 0 < (sinCosPi36 25 4 2 4 cotReady25.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady27 : 0 ≤ (quarterAngle 27 4 2).lo ∧ (quarterAngle 27 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos27 : 0 < (sinCosPi36 27 4 2 4 cotReady27.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady28 : 0 ≤ (quarterAngle 28 4 2).lo ∧ (quarterAngle 28 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos28 : 0 < (sinCosPi36 28 4 2 4 cotReady28.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 theorem cotReady31 : 0 ≤ (quarterAngle 31 4 2).lo ∧ (quarterAngle 31 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos31 : 0 < (sinCosPi36 31 4 2 4 cotReady31.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 
 def cot1 : Enclosure := cotPi36 1 cotReady1.1 cotPos1
@@ -299,17 +303,17 @@ lemma d0Enc_holds : d0Enc.holds (minorantDN 0) := by
   simpa [d0Enc, minorantDN_zero_eq] using hmul
 
 theorem d0Enc_abs : d0Enc.abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_zero_lt : |minorantDN 0| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds d0Enc_holds) d0Enc_abs
 
 
 theorem cotReady2 : 0 ≤ (quarterAngle 2 4 2).lo ∧ (quarterAngle 2 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos2 : 0 < (sinCosPi36 2 4 2 4 cotReady2.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot2 : Enclosure := cotPi36 2 cotReady2.1 cotPos2
 
@@ -318,10 +322,10 @@ lemma cot2_holds : cot2.holds
   simpa [cot2] using cotPi36_holds cotReady2.1 cotReady2.2 (by decide) cotPos2
 
 theorem cotReady5 : 0 ≤ (quarterAngle 5 4 2).lo ∧ (quarterAngle 5 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos5 : 0 < (sinCosPi36 5 4 2 4 cotReady5.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot5 : Enclosure := cotPi36 5 cotReady5.1 cotPos5
 
@@ -330,10 +334,10 @@ lemma cot5_holds : cot5.holds
   simpa [cot5] using cotPi36_holds cotReady5.1 cotReady5.2 (by decide) cotPos5
 
 theorem cotReady6 : 0 ≤ (quarterAngle 6 4 2).lo ∧ (quarterAngle 6 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos6 : 0 < (sinCosPi36 6 4 2 4 cotReady6.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot6 : Enclosure := cotPi36 6 cotReady6.1 cotPos6
 
@@ -342,10 +346,10 @@ lemma cot6_holds : cot6.holds
   simpa [cot6] using cotPi36_holds cotReady6.1 cotReady6.2 (by decide) cotPos6
 
 theorem cotReady8 : 0 ≤ (quarterAngle 8 4 2).lo ∧ (quarterAngle 8 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos8 : 0 < (sinCosPi36 8 4 2 4 cotReady8.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot8 : Enclosure := cotPi36 8 cotReady8.1 cotPos8
 
@@ -354,10 +358,10 @@ lemma cot8_holds : cot8.holds
   simpa [cot8] using cotPi36_holds cotReady8.1 cotReady8.2 (by decide) cotPos8
 
 theorem cotReady10 : 0 ≤ (quarterAngle 10 4 2).lo ∧ (quarterAngle 10 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos10 : 0 < (sinCosPi36 10 4 2 4 cotReady10.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot10 : Enclosure := cotPi36 10 cotReady10.1 cotPos10
 
@@ -366,10 +370,10 @@ lemma cot10_holds : cot10.holds
   simpa [cot10] using cotPi36_holds cotReady10.1 cotReady10.2 (by decide) cotPos10
 
 theorem cotReady11 : 0 ≤ (quarterAngle 11 4 2).lo ∧ (quarterAngle 11 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos11 : 0 < (sinCosPi36 11 4 2 4 cotReady11.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot11 : Enclosure := cotPi36 11 cotReady11.1 cotPos11
 
@@ -378,10 +382,10 @@ lemma cot11_holds : cot11.holds
   simpa [cot11] using cotPi36_holds cotReady11.1 cotReady11.2 (by decide) cotPos11
 
 theorem cotReady14 : 0 ≤ (quarterAngle 14 4 2).lo ∧ (quarterAngle 14 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos14 : 0 < (sinCosPi36 14 4 2 4 cotReady14.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot14 : Enclosure := cotPi36 14 cotReady14.1 cotPos14
 
@@ -390,10 +394,10 @@ lemma cot14_holds : cot14.holds
   simpa [cot14] using cotPi36_holds cotReady14.1 cotReady14.2 (by decide) cotPos14
 
 theorem cotReady15 : 0 ≤ (quarterAngle 15 4 2).lo ∧ (quarterAngle 15 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos15 : 0 < (sinCosPi36 15 4 2 4 cotReady15.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot15 : Enclosure := cotPi36 15 cotReady15.1 cotPos15
 
@@ -402,10 +406,10 @@ lemma cot15_holds : cot15.holds
   simpa [cot15] using cotPi36_holds cotReady15.1 cotReady15.2 (by decide) cotPos15
 
 theorem cotReady17 : 0 ≤ (quarterAngle 17 4 2).lo ∧ (quarterAngle 17 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos17 : 0 < (sinCosPi36 17 4 2 4 cotReady17.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot17 : Enclosure := cotPi36 17 cotReady17.1 cotPos17
 
@@ -414,10 +418,10 @@ lemma cot17_holds : cot17.holds
   simpa [cot17] using cotPi36_holds cotReady17.1 cotReady17.2 (by decide) cotPos17
 
 theorem cotReady18 : 0 ≤ (quarterAngle 18 4 2).lo ∧ (quarterAngle 18 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos18 : 0 < (sinCosPi36 18 4 2 4 cotReady18.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot18 : Enclosure := cotPi36 18 cotReady18.1 cotPos18
 
@@ -426,10 +430,10 @@ lemma cot18_holds : cot18.holds
   simpa [cot18] using cotPi36_holds cotReady18.1 cotReady18.2 (by decide) cotPos18
 
 theorem cotReady20 : 0 ≤ (quarterAngle 20 4 2).lo ∧ (quarterAngle 20 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos20 : 0 < (sinCosPi36 20 4 2 4 cotReady20.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot20 : Enclosure := cotPi36 20 cotReady20.1 cotPos20
 
@@ -438,10 +442,10 @@ lemma cot20_holds : cot20.holds
   simpa [cot20] using cotPi36_holds cotReady20.1 cotReady20.2 (by decide) cotPos20
 
 theorem cotReady22 : 0 ≤ (quarterAngle 22 4 2).lo ∧ (quarterAngle 22 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos22 : 0 < (sinCosPi36 22 4 2 4 cotReady22.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot22 : Enclosure := cotPi36 22 cotReady22.1 cotPos22
 
@@ -450,10 +454,10 @@ lemma cot22_holds : cot22.holds
   simpa [cot22] using cotPi36_holds cotReady22.1 cotReady22.2 (by decide) cotPos22
 
 theorem cotReady23 : 0 ≤ (quarterAngle 23 4 2).lo ∧ (quarterAngle 23 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos23 : 0 < (sinCosPi36 23 4 2 4 cotReady23.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot23 : Enclosure := cotPi36 23 cotReady23.1 cotPos23
 
@@ -462,10 +466,10 @@ lemma cot23_holds : cot23.holds
   simpa [cot23] using cotPi36_holds cotReady23.1 cotReady23.2 (by decide) cotPos23
 
 theorem cotReady24 : 0 ≤ (quarterAngle 24 4 2).lo ∧ (quarterAngle 24 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos24 : 0 < (sinCosPi36 24 4 2 4 cotReady24.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot24 : Enclosure := cotPi36 24 cotReady24.1 cotPos24
 
@@ -474,10 +478,10 @@ lemma cot24_holds : cot24.holds
   simpa [cot24] using cotPi36_holds cotReady24.1 cotReady24.2 (by decide) cotPos24
 
 theorem cotReady26 : 0 ≤ (quarterAngle 26 4 2).lo ∧ (quarterAngle 26 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos26 : 0 < (sinCosPi36 26 4 2 4 cotReady26.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot26 : Enclosure := cotPi36 26 cotReady26.1 cotPos26
 
@@ -486,10 +490,10 @@ lemma cot26_holds : cot26.holds
   simpa [cot26] using cotPi36_holds cotReady26.1 cotReady26.2 (by decide) cotPos26
 
 theorem cotReady30 : 0 ≤ (quarterAngle 30 4 2).lo ∧ (quarterAngle 30 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 theorem cotPos30 : 0 < (sinCosPi36 30 4 2 4 cotReady30.1).sinEnc.lo := by
-  native_decide
+  decide +kernel
 
 def cot30 : Enclosure := cotPi36 30 cotReady30.1 cotPos30
 
@@ -683,105 +687,105 @@ lemma dNode_holds {n : ℕ} (hn : n ∈ shellResidues) : (dNode n).holds (minora
   simpa [dNode, minorantDN_eq_signed hn] using hmul
 
 theorem dNode_abs_0 : (dNode 0).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_0 : |minorantDN 0| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 0 ∈ shellResidues)))
     dNode_abs_0
 
 theorem dNode_abs_1 : (dNode 1).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_1 : |minorantDN 1| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 1 ∈ shellResidues)))
     dNode_abs_1
 
 theorem dNode_abs_3 : (dNode 3).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_3 : |minorantDN 3| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 3 ∈ shellResidues)))
     dNode_abs_3
 
 theorem dNode_abs_4 : (dNode 4).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_4 : |minorantDN 4| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 4 ∈ shellResidues)))
     dNode_abs_4
 
 theorem dNode_abs_7 : (dNode 7).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_7 : |minorantDN 7| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 7 ∈ shellResidues)))
     dNode_abs_7
 
 theorem dNode_abs_9 : (dNode 9).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_9 : |minorantDN 9| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 9 ∈ shellResidues)))
     dNode_abs_9
 
 theorem dNode_abs_12 : (dNode 12).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_12 : |minorantDN 12| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 12 ∈ shellResidues)))
     dNode_abs_12
 
 theorem dNode_abs_13 : (dNode 13).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_13 : |minorantDN 13| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 13 ∈ shellResidues)))
     dNode_abs_13
 
 theorem dNode_abs_16 : (dNode 16).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_16 : |minorantDN 16| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 16 ∈ shellResidues)))
     dNode_abs_16
 
 theorem dNode_abs_19 : (dNode 19).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_19 : |minorantDN 19| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 19 ∈ shellResidues)))
     dNode_abs_19
 
 theorem dNode_abs_21 : (dNode 21).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_21 : |minorantDN 21| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 21 ∈ shellResidues)))
     dNode_abs_21
 
 theorem dNode_abs_25 : (dNode 25).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_25 : |minorantDN 25| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 25 ∈ shellResidues)))
     dNode_abs_25
 
 theorem dNode_abs_27 : (dNode 27).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_27 : |minorantDN 27| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 27 ∈ shellResidues)))
     dNode_abs_27
 
 theorem dNode_abs_28 : (dNode 28).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_28 : |minorantDN 28| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 28 ∈ shellResidues)))
     dNode_abs_28
 
 theorem dNode_abs_31 : (dNode 31).abs.hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantDN_lt_31 : |minorantDN 31| < (283 : ℝ) / 100 := by
   exact lt_rat_of_hi (by decide) (abs_holds (dNode_holds (by decide : 31 ∈ shellResidues)))

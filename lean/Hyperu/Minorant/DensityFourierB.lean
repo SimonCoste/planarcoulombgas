@@ -1,6 +1,10 @@
-import Hyperu.Minorant.FourierIdBridge
-import Hyperu.Minorant.WaveProfile
-import Hyperu.Minorant.DensityBracket
+module
+
+public import Hyperu.Minorant.FourierIdBridge
+public import Hyperu.Minorant.WaveProfile
+public import Hyperu.Minorant.DensityBracket
+
+@[expose] public section
 
 /-!
 # Continuous-density Fourier B-columns (Lemma~\ref{lem:spectral-cols}(2)).

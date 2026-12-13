@@ -1,6 +1,10 @@
-import Hyperu.Minorant.CellPolynomialDischarge
-import Hyperu.Minorant.EnvelopeDischarge
-import Hyperu.Minorant.FourierOperators
+module
+
+public import Hyperu.Minorant.CellPolynomialDischarge
+public import Hyperu.Minorant.EnvelopeDischarge
+public import Hyperu.Minorant.FourierOperators
+
+@[expose] public section
 
 /-!
 # Profile residual discharge for Theorem C.1.

@@ -1,7 +1,11 @@
-import Hyperu.Minorant.TrueFourierId
-import Hyperu.Minorant.ComparatorTaylor
-import Hyperu.Minorant.ProfileDischarge
-import Hyperu.Minorant.DensityFourierB
+module
+
+public import Hyperu.Minorant.TrueFourierId
+public import Hyperu.Minorant.ComparatorTaylor
+public import Hyperu.Minorant.ProfileDischarge
+public import Hyperu.Minorant.DensityFourierB
+
+@[expose] public section
 
 /-!
 # Residual obligations for unconditional Theorem C.1.

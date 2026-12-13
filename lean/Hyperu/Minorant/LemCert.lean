@@ -1,13 +1,17 @@
-import Hyperu.Minorant.CertBlocks
-import Hyperu.Minorant.CertSign
-import Hyperu.Minorant.CertR
-import Hyperu.Minorant.CertW
-import Hyperu.Minorant.CertJet
-import Hyperu.Minorant.OwnSideFactor
-import Hyperu.Minorant.CertQNodes
-import Hyperu.Minorant.CertDN
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.OperatorBounds
+module
+
+public import Hyperu.Minorant.CertBlocks
+public import Hyperu.Minorant.CertSign
+public import Hyperu.Minorant.CertR
+public import Hyperu.Minorant.CertW
+public import Hyperu.Minorant.CertJet
+public import Hyperu.Minorant.OwnSideFactor
+public import Hyperu.Minorant.CertQNodes
+public import Hyperu.Minorant.CertDN
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.OperatorBounds
+
+@[expose] public section
 
 /-!
 # Analytic consequences of Lemma~\ref{lem:cert}.

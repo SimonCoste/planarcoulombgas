@@ -1,8 +1,12 @@
-import Hyperu.Minorant.TailNodalJets
-import Hyperu.Minorant.ColumnMassSoundness
-import Hyperu.Minorant.JetEnvSoundness
-import Hyperu.Minorant.JetMatrix
-import Hyperu.Minorant.SignCertificate
+module
+
+public import Hyperu.Minorant.TailNodalJets
+public import Hyperu.Minorant.ColumnMassSoundness
+public import Hyperu.Minorant.JetEnvSoundness
+public import Hyperu.Minorant.JetMatrix
+public import Hyperu.Minorant.SignCertificate
+
+@[expose] public section
 
 /-!
 # Soundness of `CertR`: `cexp`, column masses, `R`, `R₀`, `Y_f`, `inverseBlock`, `A₁`, `A₂`.
@@ -180,7 +184,7 @@ theorem slotColumns_holds (n j : ℕ) :
       · simpa using coeffList_holds ⟨j, hj⟩
       · have hgt : 15 < (j : ℤ).natAbs := by omega
         have hget : coeffList.getD j zeroC = zeroC := by
-          have hlen : coeffList.length = 16 := by native_decide
+          have hlen : coeffList.length = 16 := by decide +kernel
           simp [List.getD_eq_getElem?_getD, List.getElem?_eq_none (by omega : coeffList.length ≤ j)]
         rw [hget, minorantPCoeff_supported (j : ℤ) hgt]
         exact zeroC_holds
@@ -603,7 +607,11 @@ def certRReady : Bool :=
     decide (arg.hi.natAbs ≤ scale.natAbs * 2 ^ 8 ∧ arg.lo.natAbs ≤ scale.natAbs * 2 ^ 8))
 
 set_option maxHeartbeats 0 in
-theorem certR_ready : certRReady = true := by native_decide
+theorem certR_ready : certRReady = true := by
+  unfold certRReady
+  have hpi : piTight = piLit := piEnc_eq
+  rw [hpi]
+  decide +kernel
 
 private lemma lookupQD_holds {n : ℕ} (hn : n ∈ shellResidues) :
     let qds := nodesI.map fun m => (m, qAt piTight coeffList m, dAt piTight coeffList m)
@@ -624,8 +632,8 @@ private lemma lookupQD_holds {n : ℕ} (hn : n ∈ shellResidues) :
 private lemma fNodeAt_mem_fNodes (k : Fin 10) : fNodeAt k ∈ fNodes := by
   fin_cases k <;> decide
 
-private def certQds := nodesI.map fun n => (n, qAt piTight coeffList n, dAt piTight coeffList n)
-private def certRMat := matrixR piTight certQds ((allColumns piTight coeffList certKappa).drop 2)
+def certQds := nodesI.map fun n => (n, qAt piTight coeffList n, dAt piTight coeffList n)
+def certRMat := matrixR piTight certQds ((allColumns piTight coeffList certKappa).drop 2)
 
 private lemma matrixR_eq_flatMap_gen (pi : Enclosure) (qds : List (ℕ × Enclosure × Enclosure))
     (cols : List (List CEnclosure)) :
@@ -783,10 +791,66 @@ def gjPivotsOk (n : ℕ) (a : List (List Enclosure)) : Bool :=
       decide (0 < piv.lo ∨ piv.hi < 0) && go k (gjStep idx cur)
   go n aug
 
+private lemma gjPivotsOk_go_step {n k : ℕ} {cur nxt : List (List Enclosure)}
+    (hstep : gjStep (n - (k + 1)) cur = nxt)
+    (hpiv : decide (0 < ((cur.getD (n - (k + 1)) []).getD (n - (k + 1)) (ofInt 0)).lo ∨
+      ((cur.getD (n - (k + 1)) []).getD (n - (k + 1)) (ofInt 0)).hi < 0) = true)
+    (hrest : gjPivotsOk.go n k nxt = true) :
+    gjPivotsOk.go n (k + 1) cur = true := by
+  rw [gjPivotsOk.go, hstep, hpiv, hrest]
+  rfl
+
 set_option maxHeartbeats 0 in
 theorem resolvent_pivots_ok :
     gjPivotsOk 20 resolventPack.minusA = true ∧ gjPivotsOk 20 resolventPack.plusA = true := by
-  native_decide
+  rw [resolventPack_eq]
+  constructor
+  · unfold gjPivotsOk
+    dsimp only
+    rw [show (List.range 20) = List.range minusALit.length from rfl, minus_aug_eq]
+    refine gjPivotsOk_go_step minus_step_0 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_1 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_2 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_3 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_4 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_5 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_6 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_7 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_8 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_9 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_10 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_11 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_12 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_13 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_14 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_15 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_16 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_17 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_18 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step minus_step_19 (by decide +kernel) rfl
+  · unfold gjPivotsOk
+    dsimp only
+    rw [show (List.range 20) = List.range plusALit.length from rfl, plus_aug_eq]
+    refine gjPivotsOk_go_step plus_step_0 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_1 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_2 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_3 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_4 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_5 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_6 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_7 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_8 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_9 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_10 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_11 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_12 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_13 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_14 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_15 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_16 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_17 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_18 (by decide +kernel) ?_
+    refine gjPivotsOk_go_step plus_step_19 (by decide +kernel) rfl
 
 /-- Entrywise enclosure for rectangular `m × n` matrices. -/
 def rectEntryIn {m n : ℕ} (box : List (List Enclosure)) (A : Matrix (Fin m) (Fin n) ℝ) : Prop :=

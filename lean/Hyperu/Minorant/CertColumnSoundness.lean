@@ -1,6 +1,10 @@
-import Hyperu.Minorant.CertFoldTight
-import Hyperu.Minorant.CertJet
-import Hyperu.Minorant.Transcendental
+module
+
+public import Hyperu.Minorant.CertFoldTight
+public import Hyperu.Minorant.CertJet
+public import Hyperu.Minorant.Transcendental
+
+@[expose] public section
 
 /-!
 # Analytic meanings of certified column constants

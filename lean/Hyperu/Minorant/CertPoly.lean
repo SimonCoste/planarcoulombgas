@@ -1,4 +1,8 @@
-import Hyperu.Minorant.CertCurv
+module
+
+public import Hyperu.Minorant.CertCurv
+
+@[expose] public section
 
 /-!
 # Polytope enclosure for `α ≥ 1` (Lemma~\ref{lem:cert}, block 2).
@@ -35,6 +39,6 @@ def polytopeOk : Bool :=
 
 set_option maxHeartbeats 0 in
 theorem polytope_ok : polytopeOk = true := by
-  native_decide
+  decide +kernel
 
 end Hyperu.Minorant

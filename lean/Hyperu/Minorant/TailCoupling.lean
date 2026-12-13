@@ -1,7 +1,11 @@
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.JetMatrix
-import Hyperu.Minorant.CertR
-import Hyperu.Minorant.OmittedForcing
+module
+
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.JetMatrix
+public import Hyperu.Minorant.CertR
+public import Hyperu.Minorant.OmittedForcing
+
+@[expose] public section
 
 /-!
 # Certified tail couplings for the signed Schur system

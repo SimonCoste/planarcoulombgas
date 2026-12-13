@@ -1,6 +1,10 @@
-import Hyperu.Minorant.BlockAssembly
-import Hyperu.Minorant.Columns
-import Hyperu.Minorant.FiniteColumnMasses
+module
+
+public import Hyperu.Minorant.BlockAssembly
+public import Hyperu.Minorant.Columns
+public import Hyperu.Minorant.FiniteColumnMasses
+
+@[expose] public section
 
 /-!
 # Finite-row targets from Lemma~\ref{lem:spectral-cols}

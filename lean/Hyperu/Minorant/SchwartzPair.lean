@@ -1,7 +1,11 @@
-import Hyperu.Minorant.SchwartzGauss
-import Hyperu.Minorant.Waves
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Distribution.TemperateGrowth
+module
+
+public import Hyperu.Minorant.SchwartzGauss
+public import Hyperu.Minorant.Waves
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.Distribution.TemperateGrowth
+
+@[expose] public section
 
 /-!
 # Schwartz waves and the pairing `𝓕 F₁ = F₂`.

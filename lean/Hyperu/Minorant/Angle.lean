@@ -1,4 +1,8 @@
-import Hyperu.Minorant.TrigEnc
+module
+
+public import Hyperu.Minorant.TrigEnc
+
+@[expose] public section
 
 /-!
 # Sine and cosine of every integer multiple of `π/36`.
@@ -18,7 +22,7 @@ def smallAngles : List ℕ := List.range' 1 36
 set_option maxHeartbeats 0 in
 theorem smallAngles_ready : ∀ m ∈ smallAngles,
     0 ≤ (quarterAngle m 4 2).lo ∧ (quarterAngle m 4 2).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 lemma quarter_le {m : ℕ} (hhi : (quarterAngle m 4 2).hi * 4 ≤ scale) :
     Real.pi * m / 576 ≤ 1 / 4 := by

@@ -1,6 +1,10 @@
-import Hyperu.Minorant.Barrier
-import Hyperu.Minorant.CertMid
-import Hyperu.Minorant.CertQNodes
+module
+
+public import Hyperu.Minorant.Barrier
+public import Hyperu.Minorant.CertMid
+public import Hyperu.Minorant.CertQNodes
+
+@[expose] public section
 
 /-!
 # The sine barrier on every half-gap.

@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Interval
-import Hyperu.Minorant.Ansatz
+module
+
+public import Hyperu.Minorant.Interval
+public import Hyperu.Minorant.Ansatz
+
+@[expose] public section
 
 /-! # The fourteen certified half-cells cover the finite band -/
 

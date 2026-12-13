@@ -1,5 +1,9 @@
-import Hyperu.Minorant.SpectralInput
-import Hyperu.Minorant.CertDN
+module
+
+public import Hyperu.Minorant.SpectralInput
+public import Hyperu.Minorant.CertDN
+
+@[expose] public section
 
 /-! # Own-side jets of the removable finite columns -/
 

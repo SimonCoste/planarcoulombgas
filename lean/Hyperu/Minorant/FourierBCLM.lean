@@ -1,6 +1,10 @@
-import Hyperu.Minorant.TrueFourierB
-import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
-import Mathlib.Topology.Algebra.InfiniteSum.Order
+module
+
+public import Hyperu.Minorant.TrueFourierB
+public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+@[expose] public section
 
 /-!
 # Continuous linear map assembled from Fourier B-columns.

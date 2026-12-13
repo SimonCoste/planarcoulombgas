@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.CertOmitted
+module
+
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.CertOmitted
+
+@[expose] public section
 
 /-!
 # Omitted-target forcing in the Schur system
@@ -40,7 +44,7 @@ noncomputable def omittedFiniteMass : ℝ := (omF.hi : ℝ) / scale
 noncomputable def omittedTailMass : ℝ := (omT.hi : ℝ) / scale
 
 private theorem omF_hi_nonneg : 0 ≤ (omF.hi : ℝ) :=
-  by exact_mod_cast (show 0 ≤ omF.hi by native_decide)
+  by exact_mod_cast (show 0 ≤ omF.hi by decide +kernel)
 
 theorem omittedFiniteMass_nonneg : 0 ≤ omittedFiniteMass := by
   unfold omittedFiniteMass

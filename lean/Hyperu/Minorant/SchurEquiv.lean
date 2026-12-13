@@ -1,4 +1,8 @@
-import Hyperu.Minorant.TrueOperators
+module
+
+public import Hyperu.Minorant.TrueOperators
+
+@[expose] public section
 
 /-!
 # Equivalence between `MatchesJets` and the signed Schur block equations

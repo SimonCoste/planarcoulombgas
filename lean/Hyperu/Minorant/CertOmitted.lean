@@ -1,4 +1,8 @@
-import Hyperu.Minorant.CertJet
+module
+
+public import Hyperu.Minorant.CertJet
+
+@[expose] public section
 
 /-!
 # Omitted target envelopes (Lemma~\ref{lem:cert}(3)).
@@ -49,7 +53,7 @@ def omittedOk : Bool :=
 
 set_option maxHeartbeats 0 in
 theorem omitted_ok : omittedOk = true := by
-  native_decide
+  decide +kernel
 
 theorem om_f_scale_lt : omF.hi * (10 ^ 9 : ℤ) < 81 * scale := by
   have h := omitted_ok

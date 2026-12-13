@@ -1,5 +1,9 @@
-import Hyperu.Minorant.SchurEquiv
-import Hyperu.Minorant.AccuracyBudget
+module
+
+public import Hyperu.Minorant.SchurEquiv
+public import Hyperu.Minorant.AccuracyBudget
+
+@[expose] public section
 
 /-!
 # Profile accuracy, comparator identification, and curvature bounds
@@ -25,8 +29,8 @@ private def varC_sum_le_120_check : Bool :=
 private def varD_sum_le_120_check : Bool :=
   decide (((List.range 15).map fun k => (wColD.getD (k + 1) (Enclosure.ofInt 0)).hi).sum ≤ 120 * scale)
 
-private lemma varC_sum_check_ok : varC_sum_le_120_check = true := by native_decide
-private lemma varD_sum_check_ok : varD_sum_le_120_check = true := by native_decide
+private lemma varC_sum_check_ok : varC_sum_le_120_check = true := by decide +kernel
+private lemma varD_sum_check_ok : varD_sum_le_120_check = true := by decide +kernel
 
 private lemma list_range15_sum_eq_Icc (f : ℕ → ℝ) :
     ∑ j ∈ Finset.Icc (1 : ℤ) 15, f j.toNat =

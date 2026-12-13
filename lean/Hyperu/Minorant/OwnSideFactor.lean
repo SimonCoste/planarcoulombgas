@@ -1,6 +1,10 @@
-import Hyperu.Minorant.Transcendental
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Hyperu.Minorant.Transcendental
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # One bound from the third block of the certificate.

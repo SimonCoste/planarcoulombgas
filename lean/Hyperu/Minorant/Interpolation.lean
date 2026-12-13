@@ -1,9 +1,13 @@
-import Hyperu.Minorant.JetMatrix
-import Hyperu.Minorant.Ansatz
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.FiniteJets
-import Hyperu.Minorant.Schur
-import Mathlib.Analysis.Normed.Lp.lpSpace
+module
+
+public import Hyperu.Minorant.JetMatrix
+public import Hyperu.Minorant.Ansatz
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.FiniteJets
+public import Hyperu.Minorant.Schur
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+
+@[expose] public section
 
 /-!
 # Schur complement bounds for the node system.

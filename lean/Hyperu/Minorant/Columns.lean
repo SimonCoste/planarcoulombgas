@@ -1,8 +1,12 @@
-import Hyperu.Minorant.FourierP
-import Hyperu.Minorant.SineBarrier
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Hyperu.Minorant.FourierP
+public import Hyperu.Minorant.SineBarrier
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-!
 # Folded column masses and tail variations.

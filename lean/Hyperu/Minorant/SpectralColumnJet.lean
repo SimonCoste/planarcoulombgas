@@ -1,6 +1,10 @@
-import Hyperu.Minorant.FiniteColumnTargets
-import Hyperu.Minorant.JetIdentification
-import Hyperu.Minorant.Profiles
+module
+
+public import Hyperu.Minorant.FiniteColumnTargets
+public import Hyperu.Minorant.JetIdentification
+public import Hyperu.Minorant.Profiles
+
+@[expose] public section
 
 /-!
 # Spectral columns versus finite jet rows (Lemma~\ref{lem:spectral-cols})

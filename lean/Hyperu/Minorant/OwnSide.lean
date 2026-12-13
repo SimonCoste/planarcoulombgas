@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Ansatz
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Hyperu.Minorant.Ansatz
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 /-!
 # Own-side tail.

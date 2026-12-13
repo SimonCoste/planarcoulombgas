@@ -1,6 +1,10 @@
-import Hyperu.Minorant.ProfileDischarge
-import Hyperu.Minorant.JetNodalBridge
-import Hyperu.Minorant.CurvatureTransfer
+module
+
+public import Hyperu.Minorant.ProfileDischarge
+public import Hyperu.Minorant.JetNodalBridge
+public import Hyperu.Minorant.CurvatureTransfer
+
+@[expose] public section
 
 /-!
 # Residual-ball Lipschitz for profile accuracy.

@@ -1,8 +1,12 @@
-import Hyperu.Minorant.FiniteColumnTargets
-import Hyperu.Minorant.RowWidthBounds
-import Hyperu.Minorant.FourierCoupling
-import Hyperu.Minorant.JetIdentification
-import Hyperu.Minorant.ProfileInterface
+module
+
+public import Hyperu.Minorant.FiniteColumnTargets
+public import Hyperu.Minorant.RowWidthBounds
+public import Hyperu.Minorant.FourierCoupling
+public import Hyperu.Minorant.JetIdentification
+public import Hyperu.Minorant.ProfileInterface
+
+@[expose] public section
 
 /-!
 # Identification pack for Theorem C.1.

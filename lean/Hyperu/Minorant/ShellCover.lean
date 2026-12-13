@@ -1,6 +1,10 @@
-import Hyperu.Minorant.SineBound
-import Hyperu.Minorant.Ansatz
-import Mathlib.Algebra.Order.Round
+module
+
+public import Hyperu.Minorant.SineBound
+public import Hyperu.Minorant.Ansatz
+public import Mathlib.Algebra.Order.Round
+
+@[expose] public section
 
 /-! # Choosing the node in the large-radius sign argument -/
 

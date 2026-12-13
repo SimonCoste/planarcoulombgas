@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp planar Gaussian minorants (Theorem C.1)"
+  description: >-
+    Existence, for every inverse temperature α > 0, of a radial real Schwartz
+    function on the plane that minorizes the Gaussian k_α(x) = exp(-π α ‖x‖²),
+    has a real nonnegative Fourier transform, contacts the Gaussian at every
+    nonzero point of the unit-covolume triangular lattice A₂, and vanishes on
+    the dual lattice A₂* away from the origin.
+  authors:
+    - "Simon Coste"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Simon Coste"
+
+classification:
+  arxiv: ["math.CA", "math.MG"]
+  msc2020: ["42B10", "52C07", "33C10", "68V20"]
+
+sources:
+  - title: "The Planar Coulomb Gas"
+    authors:
+      - "Simon Coste"
+    id: "https://coulombgas-794b31.gitlab.io/main.pdf"
+    type: "preprint"
+    location: "https://coulombgas-794b31.gitlab.io/main.pdf"
+    relationship: "formalizes"
+    note: >-
+      Appendix C, Theorem C.1 (label thm:minorant). The Lean structure uses
+      complex-valued Schwartz maps with a real-valuedness hypothesis, matching
+      the paper's real-valued minorant.
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "An atomic certificate for triangular-lattice universal optimality"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026"
+    type: "preprint"
+    location: "https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026"
+    relationship: "adapts"
+    note: "Source of the atomic-certificate argument adapted in Appendix C."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes Theorem C.1 of Appendix C for every α > 0, including the
+    self-duality reduction, the certified interpolation, and the Schwartz
+    minorant properties. Does not formalize the rest of the survey
+    (local laws, hyperuniformity, rigidity, GFF, free energy, crystallization).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Composer", "Grok", "GPT", "Claude", "Gemini"]
+      framework: "Cursor / Antigravity"
+      tool_setup: "AI-assisted Lean 4 / Mathlib formalization in the nested lake project lean/"
+      cost:
+        wall_time: "multi-session"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Interactive agent sessions on the nested Lean project."
+  spend_usd: "subscription-based"
+  notes: >-
+    Human-directed formalization of Appendix C. All interval-arithmetic
+    certificates are verified purely in the Lean kernel (via literal caching
+    and decide +kernel, with zero native_decide / Lean.ofReduceBool).
+
+fidelity:
+  divergences: >-
+    The paper states a real-valued Schwartz minorant f : ℝ² → ℝ. The Lean
+    statement uses SchwartzMap Plane ℂ with (f x).im = 0 and a real Fourier
+    transform. Lattice, Gaussian, Fourier normalization, contact, and vanishing
+    match Appendix C. Interval certificates use scale 10^60.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement audit against Appendix C of the survey complete. Full build of
+    Hyperu, Challenge, and Solution passes with module headers on all 129
+    files, and #print axioms Solution.theorem_C1 reports only
+    [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Hyperu.Minorant"
+  statements:
+    - source: "Theorem C.1 / thm:minorant, Appendix C"
+      lean: "theorem_C1"
+      module: "Challenge"
+      status: "adapted"
+      note: >-
+        Same quantifiers and normalizations; complex-valued representation of
+        a real Schwartz function.
+    - source: "Theorem C.1 / thm:minorant, Appendix C"
+      lean: "Hyperu.Minorant.theorem_C1"
+      module: "Hyperu.Minorant.TheoremC1Unconditional"
+      status: "proved"
+      note: "Library theorem assembled from the certified construction."
+
+acknowledgements: >-
+  Mathlib, Palomar template, OpenAI atomic-certificate preprint, and the
+  survey The Planar Coulomb Gas.

@@ -1,7 +1,11 @@
-import Hyperu.Minorant.FiniteJets
-import Hyperu.Minorant.LinearJets
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.JetIdReduction
+module
+
+public import Hyperu.Minorant.FiniteJets
+public import Hyperu.Minorant.LinearJets
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.JetIdReduction
+
+@[expose] public section
 
 /-!
 # Nodal equations from finite-profile jets.

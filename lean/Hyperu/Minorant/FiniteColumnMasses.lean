@@ -1,4 +1,8 @@
-import Hyperu.Minorant.Columns
+module
+
+public import Hyperu.Minorant.Columns
+
+@[expose] public section
 
 open Complex
 

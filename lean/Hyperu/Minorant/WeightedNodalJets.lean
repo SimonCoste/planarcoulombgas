@@ -1,6 +1,10 @@
-import Hyperu.Minorant.NodalEquations
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.Profiles
+module
+
+public import Hyperu.Minorant.NodalEquations
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.Profiles
+
+@[expose] public section
 
 /-!
 # Weighted nodal jets of the finite profile.

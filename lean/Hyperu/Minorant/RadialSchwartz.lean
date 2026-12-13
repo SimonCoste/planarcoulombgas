@@ -1,7 +1,11 @@
-import Hyperu.Minorant.Ansatz
-import Hyperu.Minorant.SchwartzGauss
-import Hyperu.Minorant.SchwartzPair
-import Mathlib.Analysis.Distribution.TemperateGrowth
+module
+
+public import Hyperu.Minorant.Ansatz
+public import Hyperu.Minorant.SchwartzGauss
+public import Hyperu.Minorant.SchwartzPair
+public import Mathlib.Analysis.Distribution.TemperateGrowth
+
+@[expose] public section
 
 /-!
 # Radial profiles on `Plane` via `s = minorantS x`.

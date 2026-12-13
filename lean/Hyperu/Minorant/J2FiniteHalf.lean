@@ -1,4 +1,8 @@
-import Hyperu.Minorant.J1FiniteHalf
+module
+
+public import Hyperu.Minorant.J1FiniteHalf
+
+@[expose] public section
 
 /-!
 # Finite half of `J₂` at nodal radii.

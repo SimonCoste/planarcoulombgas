@@ -1,6 +1,10 @@
-import Hyperu.Minorant.TrigEnc
-import Hyperu.Minorant.QIdentity
-import Hyperu.Minorant.FourierP
+module
+
+public import Hyperu.Minorant.TrigEnc
+public import Hyperu.Minorant.QIdentity
+public import Hyperu.Minorant.FourierP
+
+@[expose] public section
 
 /-!
 # The nodal constants `Q_n`.
@@ -87,7 +91,7 @@ def q3Diffs : List ℕ := [3, 2, 1, 4, 6, 9, 10, 13, 16, 18, 22, 24, 25, 28]
 
 theorem q3Diffs_ready : ∀ m ∈ q3Diffs,
     0 ≤ (quarterAngle m 4 2).lo ∧ (quarterAngle m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  decide +kernel
 
 /-- Enclosure of `Q_3`. -/
 def q3Enc : Enclosure :=
@@ -113,7 +117,7 @@ theorem minorantQN_three_gt : (157 : ℝ) / 1000 <
   have hprod := sinSqProd_holds q3Diffs (fun m hm => (q3Diffs_ready m hm).1)
     (fun m hm => (q3Diffs_ready m hm).2.1) (fun m hm => (q3Diffs_ready m hm).2.2)
   have henc := mul_holds hconst hprod
-  have hcmp : (157 : ℤ) * scale < q3Enc.lo * 1000 := by native_decide
+  have hcmp : (157 : ℤ) * scale < q3Enc.lo * 1000 := by decide +kernel
   have hs : 0 < (scale : ℝ) := by exact_mod_cast scale_pos
   have hrat : (157 : ℝ) / 1000 < (q3Enc.lo : ℝ) / scale := by
     rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 1000) hs]
@@ -247,7 +251,7 @@ theorem minorantQN_three_pos : (157 : ℝ) / 1000 < minorantQN 3 := by
 
 theorem q3_cmp : (157 : ℤ) * scale < (nodeEnc q3Diffs q3Diffs_ready).lo * 1000 ∧
     (nodeEnc q3Diffs q3Diffs_ready).hi < 40 * scale := by
-  native_decide
+  decide +kernel
 
 theorem minorantQN_three_range : (157 : ℝ) / 1000 < minorantQN 3 ∧ minorantQN 3 < 40 :=
   minorantQN_in_range q3Diffs q3Diffs_ready

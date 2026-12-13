@@ -1,6 +1,10 @@
-import Hyperu.Minorant.FourierIdBridge
-import Hyperu.Minorant.JetIdentification
-import Hyperu.Minorant.NodalEquations
+module
+
+public import Hyperu.Minorant.FourierIdBridge
+public import Hyperu.Minorant.JetIdentification
+public import Hyperu.Minorant.NodalEquations
+
+@[expose] public section
 
 /-!
 # Coefficient jets of `restoreNodes`.

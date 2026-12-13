@@ -1,6 +1,10 @@
-import Hyperu.Minorant.CertR
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Hyperu.Minorant.CertR
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-!
 # From the residual certificate to a real inverse bound.

@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Lattice
-import Mathlib.Tactic
+module
+
+public import Hyperu.Minorant.Lattice
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Modulo-36 interpolation ansatz.

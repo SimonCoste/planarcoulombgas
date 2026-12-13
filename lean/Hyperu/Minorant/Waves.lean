@@ -1,6 +1,10 @@
-import Hyperu.Minorant.Gaussian
-import Hyperu.Minorant.Ansatz
-import Mathlib.Tactic
+module
+
+public import Hyperu.Minorant.Gaussian
+public import Hyperu.Minorant.Ansatz
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Fourier waves.

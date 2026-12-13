@@ -1,5 +1,9 @@
-import Hyperu.Minorant.OwnSideMap
-import Mathlib.Analysis.Normed.Lp.lpSpace
+module
+
+public import Hyperu.Minorant.OwnSideMap
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+
+@[expose] public section
 
 /-!
 # Own-side replication operator on the jet spaces.
@@ -46,7 +50,7 @@ lemma ownSideGain_nonneg : 0 ≤ ownSideGain := by
 noncomputable def ownSideTarget (n : minorantNodes) (b : Bool) : minorantTail × Bool :=
   (⟨n.val + 36, node_add_period_mem_tail n⟩, b)
 
-private abbrev TailE := fun _ : minorantTail × Bool ↦ ℝ
+abbrev TailE := fun _ : minorantTail × Bool ↦ ℝ
 
 /-- Underlying linear map sending each finite slot to its first-period copy. -/
 noncomputable def ownSideLinear : FiniteJets →ₗ[ℝ] TailJets where
@@ -72,7 +76,7 @@ private theorem finiteJets_norm_eq_sum (u : FiniteJets) :
   rw [lp.norm_eq_tsum_rpow hp]
   simp [tsum_fintype, Real.norm_eq_abs, ENNReal.toReal_one, Real.rpow_one]
 
-private theorem ownSideLinear_norm_le (u : FiniteJets) :
+theorem ownSideLinear_norm_le (u : FiniteJets) :
     ‖ownSideLinear u‖ ≤ ownSideGain * ‖u‖ := by
   have hp : (0 : ℝ≥0∞) < 1 := by norm_num
   have htri :
@@ -104,16 +108,16 @@ theorem ownSideOperator_admissible :
   ownSide_admissible_for_C ownSideOperator_norm_le
 
 private lemma psiFW_hi_nonneg : 0 ≤ (psiFW.hi : ℝ) :=
-  by exact_mod_cast (show 0 ≤ psiFW.hi by native_decide)
+  by exact_mod_cast (jetEnvSum_hi_nonneg fNodes hSmall hLarge wCols false)
 
 private lemma psiTW_hi_nonneg : 0 ≤ (psiTW.hi : ℝ) :=
-  by exact_mod_cast (show 0 ≤ psiTW.hi by native_decide)
+  by exact_mod_cast (jetEnvSum_hi_nonneg t0Nodes hSmall hSmall wCols true)
 
-private lemma zero_le_psiFW_scale :
+lemma zero_le_psiFW_scale :
     ‖(0 : TailJets →L[ℝ] FiniteJets)‖ ≤ (psiFW.hi : ℝ) / scale := by
   simpa [norm_zero] using div_nonneg psiFW_hi_nonneg (by exact_mod_cast scale_pos.le)
 
-private lemma zero_le_psiTW_scale :
+lemma zero_le_psiTW_scale :
     ‖(0 : TailJets →L[ℝ] TailJets)‖ ≤ (psiTW.hi : ℝ) / scale := by
   simpa [norm_zero] using div_nonneg psiTW_hi_nonneg (by exact_mod_cast scale_pos.le)
 

@@ -1,103 +1,107 @@
-import Hyperu.Minorant.Lattice
-import Hyperu.Minorant.Gaussian
-import Hyperu.Minorant.SchwartzGauss
-import Hyperu.Minorant.Reduction
-import Hyperu.Minorant.Ansatz
-import Hyperu.Minorant.Spectral
-import Hyperu.Minorant.FourierP
-import Hyperu.Minorant.Waves
-import Hyperu.Minorant.WaveProfile
-import Hyperu.Minorant.Tail
-import Hyperu.Minorant.Columns
-import Hyperu.Minorant.OwnSide
-import Hyperu.Minorant.Envelope
-import Hyperu.Minorant.SchwartzPair
-import Hyperu.Minorant.Series
-import Hyperu.Minorant.Interval
-import Hyperu.Minorant.Transcendental
-import Hyperu.Minorant.ToyResolvent
-import Hyperu.Minorant.OwnSideFactor
-import Hyperu.Minorant.Signs
-import Hyperu.Minorant.TrigEnc
-import Hyperu.Minorant.QIdentity
-import Hyperu.Minorant.CertQ
-import Hyperu.Minorant.CertQNodes
-import Hyperu.Minorant.CertDN
-import Hyperu.Minorant.CertMid
-import Hyperu.Minorant.SineBarrier
-import Hyperu.Minorant.SineBound
-import Hyperu.Minorant.CertW
-import Hyperu.Minorant.Angle
-import Hyperu.Minorant.TransEval
-import Hyperu.Minorant.CertQD
-import Hyperu.Minorant.CertR
-import Hyperu.Minorant.ResolventBound
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.OperatorBounds
-import Hyperu.Minorant.WaveColumns
-import Hyperu.Minorant.CertJet
-import Hyperu.Minorant.CertOmitted
-import Hyperu.Minorant.CertCurv
-import Hyperu.Minorant.CertPoly
-import Hyperu.Minorant.CertSign
-import Hyperu.Minorant.CertBlocks
-import Hyperu.Minorant.RadialSchwartz
-import Hyperu.Minorant.AnsatzUI
-import Hyperu.Minorant.SignsGlobal
-import Hyperu.Minorant.Profiles
-import Hyperu.Minorant.LemCert
-import Hyperu.Minorant.OmittedForcing
-import Hyperu.Minorant.BlockAssembly
-import Hyperu.Minorant.TailCoupling
-import Hyperu.Minorant.PsiBounds
-import Hyperu.Minorant.PsiBracket
-import Hyperu.Minorant.ProfileInterface
-import Hyperu.Minorant.FiniteColumnTargets
-import Hyperu.Minorant.FiniteColumnMasses
-import Hyperu.Minorant.CertFoldTight
-import Hyperu.Minorant.CertColumnSoundness
-import Hyperu.Minorant.ResolventRowTarget
-import Hyperu.Minorant.JetIdentification
-import Hyperu.Minorant.SpectralColumnJet
-import Hyperu.Minorant.Theorem
-import Hyperu.Minorant.FourierCoupling
-import Hyperu.Minorant.DensityBracket
-import Hyperu.Minorant.OwnSideMap
-import Hyperu.Minorant.OwnSideOperator
-import Hyperu.Minorant.RowWidthBounds
-import Hyperu.Minorant.OppositeSideOperator
-import Hyperu.Minorant.IdentificationPack
-import Hyperu.Minorant.EnvelopeDischarge
-import Hyperu.Minorant.CellPolynomialDischarge
-import Hyperu.Minorant.ColumnMassSoundness
-import Hyperu.Minorant.FourierOperators
-import Hyperu.Minorant.ProfileDischarge
-import Hyperu.Minorant.JetIdReduction
-import Hyperu.Minorant.LinearJets
-import Hyperu.Minorant.TrueFourierB
-import Hyperu.Minorant.NodalEquations
-import Hyperu.Minorant.WeightedNodalJets
-import Hyperu.Minorant.J1FiniteHalf
-import Hyperu.Minorant.J2FiniteHalf
-import Hyperu.Minorant.JetNodalBridge
-import Hyperu.Minorant.FourierBCLM
-import Hyperu.Minorant.FourierIdBridge
-import Hyperu.Minorant.ProfileLipschitz
-import Hyperu.Minorant.RestoreJetEq
-import Hyperu.Minorant.UniformGainPsi
-import Hyperu.Minorant.JetEnvSoundness
-import Hyperu.Minorant.CertQDSoundness
-import Hyperu.Minorant.TrueFourierId
-import Hyperu.Minorant.ComparatorProximity
-import Hyperu.Minorant.ComparatorTaylor
-import Hyperu.Minorant.TheoremC1
-import Hyperu.Minorant.DensityFourierB
-import Hyperu.Minorant.SpectralRep
-import Hyperu.Minorant.TailNodalJets
-import Hyperu.Minorant.CertRSoundness
-import Hyperu.Minorant.CertBoundsSoundness
-import Hyperu.Minorant.CertSignSoundness
-import Hyperu.Minorant.TrueOperators
-import Hyperu.Minorant.SchurEquiv
-import Hyperu.Minorant.ProfileBounds
-import Hyperu.Minorant.TheoremC1Unconditional
+module
+
+public import Hyperu.Minorant.Lattice
+public import Hyperu.Minorant.Gaussian
+public import Hyperu.Minorant.SchwartzGauss
+public import Hyperu.Minorant.Reduction
+public import Hyperu.Minorant.Ansatz
+public import Hyperu.Minorant.Spectral
+public import Hyperu.Minorant.FourierP
+public import Hyperu.Minorant.Waves
+public import Hyperu.Minorant.WaveProfile
+public import Hyperu.Minorant.Tail
+public import Hyperu.Minorant.Columns
+public import Hyperu.Minorant.OwnSide
+public import Hyperu.Minorant.Envelope
+public import Hyperu.Minorant.SchwartzPair
+public import Hyperu.Minorant.Series
+public import Hyperu.Minorant.Interval
+public import Hyperu.Minorant.Transcendental
+public import Hyperu.Minorant.ToyResolvent
+public import Hyperu.Minorant.OwnSideFactor
+public import Hyperu.Minorant.Signs
+public import Hyperu.Minorant.TrigEnc
+public import Hyperu.Minorant.QIdentity
+public import Hyperu.Minorant.CertQ
+public import Hyperu.Minorant.CertQNodes
+public import Hyperu.Minorant.CertDN
+public import Hyperu.Minorant.CertMid
+public import Hyperu.Minorant.SineBarrier
+public import Hyperu.Minorant.SineBound
+public import Hyperu.Minorant.CertW
+public import Hyperu.Minorant.Angle
+public import Hyperu.Minorant.TransEval
+public import Hyperu.Minorant.CertQD
+public import Hyperu.Minorant.CertR
+public import Hyperu.Minorant.ResolventBound
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.OperatorBounds
+public import Hyperu.Minorant.WaveColumns
+public import Hyperu.Minorant.CertJet
+public import Hyperu.Minorant.CertOmitted
+public import Hyperu.Minorant.CertCurv
+public import Hyperu.Minorant.CertPoly
+public import Hyperu.Minorant.CertSign
+public import Hyperu.Minorant.CertBlocks
+public import Hyperu.Minorant.RadialSchwartz
+public import Hyperu.Minorant.AnsatzUI
+public import Hyperu.Minorant.SignsGlobal
+public import Hyperu.Minorant.Profiles
+public import Hyperu.Minorant.LemCert
+public import Hyperu.Minorant.OmittedForcing
+public import Hyperu.Minorant.BlockAssembly
+public import Hyperu.Minorant.TailCoupling
+public import Hyperu.Minorant.PsiBounds
+public import Hyperu.Minorant.PsiBracket
+public import Hyperu.Minorant.ProfileInterface
+public import Hyperu.Minorant.FiniteColumnTargets
+public import Hyperu.Minorant.FiniteColumnMasses
+public import Hyperu.Minorant.CertFoldTight
+public import Hyperu.Minorant.CertColumnSoundness
+public import Hyperu.Minorant.ResolventRowTarget
+public import Hyperu.Minorant.JetIdentification
+public import Hyperu.Minorant.SpectralColumnJet
+public import Hyperu.Minorant.Theorem
+public import Hyperu.Minorant.FourierCoupling
+public import Hyperu.Minorant.DensityBracket
+public import Hyperu.Minorant.OwnSideMap
+public import Hyperu.Minorant.OwnSideOperator
+public import Hyperu.Minorant.RowWidthBounds
+public import Hyperu.Minorant.OppositeSideOperator
+public import Hyperu.Minorant.IdentificationPack
+public import Hyperu.Minorant.EnvelopeDischarge
+public import Hyperu.Minorant.CellPolynomialDischarge
+public import Hyperu.Minorant.ColumnMassSoundness
+public import Hyperu.Minorant.FourierOperators
+public import Hyperu.Minorant.ProfileDischarge
+public import Hyperu.Minorant.JetIdReduction
+public import Hyperu.Minorant.LinearJets
+public import Hyperu.Minorant.TrueFourierB
+public import Hyperu.Minorant.NodalEquations
+public import Hyperu.Minorant.WeightedNodalJets
+public import Hyperu.Minorant.J1FiniteHalf
+public import Hyperu.Minorant.J2FiniteHalf
+public import Hyperu.Minorant.JetNodalBridge
+public import Hyperu.Minorant.FourierBCLM
+public import Hyperu.Minorant.FourierIdBridge
+public import Hyperu.Minorant.ProfileLipschitz
+public import Hyperu.Minorant.RestoreJetEq
+public import Hyperu.Minorant.UniformGainPsi
+public import Hyperu.Minorant.JetEnvSoundness
+public import Hyperu.Minorant.CertQDSoundness
+public import Hyperu.Minorant.TrueFourierId
+public import Hyperu.Minorant.ComparatorProximity
+public import Hyperu.Minorant.ComparatorTaylor
+public import Hyperu.Minorant.TheoremC1
+public import Hyperu.Minorant.DensityFourierB
+public import Hyperu.Minorant.SpectralRep
+public import Hyperu.Minorant.TailNodalJets
+public import Hyperu.Minorant.CertRSoundness
+public import Hyperu.Minorant.CertBoundsSoundness
+public import Hyperu.Minorant.CertSignSoundness
+public import Hyperu.Minorant.TrueOperators
+public import Hyperu.Minorant.SchurEquiv
+public import Hyperu.Minorant.ProfileBounds
+public import Hyperu.Minorant.TheoremC1Unconditional
+
+@[expose] public section

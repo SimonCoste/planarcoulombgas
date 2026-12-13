@@ -1,4 +1,8 @@
-import Hyperu.Minorant.TrigEnc
+module
+
+public import Hyperu.Minorant.TrigEnc
+
+@[expose] public section
 
 /-!
 # Enclosures of `exp`, `sin`, and `cos` at a computed real.
@@ -266,7 +270,7 @@ theorem expTermEnc_zero_lo_pos (I : Enclosure) :
   have heq : expTermEnc I 0 = expTermEnc (ofInt 0) 0 := by
     unfold expTermEnc; simp [mulPow]
   rw [heq]
-  native_decide
+  decide +kernel
 
 /-- Two full turns of the Machin enclosure. -/
 def twoPiEnc : Enclosure := (ofInt 2).mul (piEnclosure 30 8)
@@ -298,14 +302,14 @@ def expOneEnc : Enclosure := expEnc (ofRat 1 1 (by decide))
 
 set_option maxHeartbeats 0 in
 theorem expOne_bounds : 2 * scale < expOneEnc.lo ∧ expOneEnc.hi < 3 * scale := by
-  native_decide
+  decide +kernel
 
 def sinPiSix : Enclosure := (cosSinAny ((piEnclosure 30 8).div (ofInt 6)
     (Or.inl (by simpa [ofInt] using mul_pos (by decide : (0 : ℤ) < 6) scale_pos)))).sinEnc
 
 set_option maxHeartbeats 0 in
 theorem sinPiSix_bounds : 4 * scale < sinPiSix.lo * 10 ∧ sinPiSix.hi * 10 < 6 * scale := by
-  native_decide
+  decide +kernel
 
 /-! ### Signed exponential soundness -/
 
@@ -333,7 +337,7 @@ theorem expPartial_lo_ge_scale {I : Enclosure} (hI : 0 ≤ I.lo) :
   | 1, _ => by
       have heq : expTermEnc I 0 = expTermEnc (ofInt 0) 0 := by
         unfold expTermEnc; simp [mulPow]
-      have hterm : (expTermEnc (ofInt 0) 0).lo = scale := by native_decide
+      have hterm : (expTermEnc (ofInt 0) 0).lo = scale := by decide +kernel
       change scale ≤ (ofInt 0).lo + (expTermEnc I 0).lo
       have h0 : (ofInt (0 : ℤ)).lo = 0 := by simp [ofInt]
       rw [h0, heq, hterm, zero_add]

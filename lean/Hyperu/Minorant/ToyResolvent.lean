@@ -1,4 +1,8 @@
-import Hyperu.Minorant.Interval
+module
+
+public import Hyperu.Minorant.Interval
+
+@[expose] public section
 
 /-!
 # A short certificate.
@@ -29,7 +33,7 @@ lemma toyDenom_holds : toyDenom.holds (1 - ((63 : ℝ) / 500) ^ 2) := by
 
 lemma toyDenom_pos : 0 < toyDenom.lo := by
   unfold toyDenom toySq toyR sub add neg mul cornerMin cornerMax ofInt ofRat scale
-  native_decide
+  decide +kernel
 
 /-- Step 3, invert. -/
 def toyEntry : Enclosure := toyDenom.invPos toyDenom_pos
@@ -41,13 +45,13 @@ lemma toyEntry_holds : toyEntry.holds ((1 - ((63 : ℝ) / 500) ^ 2)⁻¹) := by
 theorem toyEntry_hi : toyEntry.hi =
     1016132113432860086737037202628937003873495616406062650641586 := by
   unfold toyEntry toyDenom toySq toyR invPos sub add neg mul cornerMin cornerMax ofInt ofRat scale
-  native_decide
+  decide +kernel
 
 /-- Step 4. The enclosed entry lies strictly below `102/100`. -/
 theorem toyResolvent_lt : (1 - ((63 : ℝ) / 500) ^ 2)⁻¹ < (102 : ℝ) / 100 := by
   refine lt_rat_of_hi (q := 100) (p := 102) (by norm_num) toyEntry_holds ?_
   rw [toyEntry_hi]
   unfold scale
-  native_decide
+  decide +kernel
 
 end Hyperu.Minorant.Enclosure

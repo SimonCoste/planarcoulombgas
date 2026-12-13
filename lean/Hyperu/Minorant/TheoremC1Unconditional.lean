@@ -1,5 +1,9 @@
-import Hyperu.Minorant.ProfileBounds
-import Hyperu.Minorant.Theorem
+module
+
+public import Hyperu.Minorant.ProfileBounds
+public import Hyperu.Minorant.Theorem
+
+@[expose] public section
 
 /-!
 # Unconditional formalization of Theorem C.1 (Sharp planar Gaussian minorants)

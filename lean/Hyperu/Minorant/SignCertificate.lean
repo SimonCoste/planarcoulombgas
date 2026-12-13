@@ -1,7 +1,11 @@
-import Hyperu.Minorant.CertSign
-import Hyperu.Minorant.Profiles
-import Hyperu.Minorant.Bernstein
-import Hyperu.Minorant.OwnSideFactor
+module
+
+public import Hyperu.Minorant.CertSign
+public import Hyperu.Minorant.Profiles
+public import Hyperu.Minorant.Bernstein
+public import Hyperu.Minorant.OwnSideFactor
+
+@[expose] public section
 
 /-! # Real semantics of the half-cell sign certificate
 
@@ -53,7 +57,7 @@ theorem gaussian_z_lt {α : ℝ} (hα : 1 ≤ α) : minorantZ α hα < Z := by
   norm_num [minorantH, Z] at hpi hden ⊢
   linarith
 
-private theorem gaussian_w_le {z : ℝ} (hz : 0 < z) (hzZ : z ≤ Z) : Real.exp (-2/z) ≤ W := by
+theorem gaussian_w_le {z : ℝ} (hz : 0 < z) (hzZ : z ≤ Z) : Real.exp (-2/z) ≤ W := by
   have hb : Real.exp (-2 / Z) ≤ W := by
     have hsum := Real.sum_le_exp_of_nonneg (by norm_num : 0 ≤ (2 : ℝ)/Z) 12
     rw [neg_div, Real.exp_neg, inv_eq_one_div, div_le_iff₀ (Real.exp_pos _)]

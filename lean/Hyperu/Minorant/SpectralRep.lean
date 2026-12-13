@@ -1,7 +1,11 @@
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.WaveTaylor
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.WaveTaylor
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Exact spectral and Fourier representations of the ansatz inputs.

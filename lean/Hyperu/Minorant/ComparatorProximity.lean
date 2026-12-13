@@ -1,6 +1,10 @@
-import Hyperu.Minorant.ProfileLipschitz
-import Hyperu.Minorant.AccuracyBudget
-import Hyperu.Minorant.CellPolynomialDischarge
+module
+
+public import Hyperu.Minorant.ProfileLipschitz
+public import Hyperu.Minorant.AccuracyBudget
+public import Hyperu.Minorant.CellPolynomialDischarge
+
+@[expose] public section
 
 /-!
 # Comparator half-budget proximity.
@@ -109,6 +113,27 @@ theorem OrdinaryJetProximityBall.of_near_taylor_lipschitz {α : ℝ} {hα : 1 �
     (OrdinaryJetProximityHalf.of_near_taylor hnear hhalf)
     (OrdinaryProximityModulus.of_lipschitz hlip)
 
+private lemma foldl_encMax_hi_nonneg_list (start : Enclosure) (hs : 0 ≤ start.hi)
+    (xs : List Enclosure) :
+    0 ≤ (xs.foldl encMax start).hi := by
+  induction xs generalizing start with
+  | nil => simpa
+  | cons _ _ ih => exact ih _ (encMax_hi_nonneg start _ hs)
+
+private lemma mul_hi_nonneg_of_hi' {a b : Enclosure} (ha : 0 ≤ a.hi) (hb : 0 ≤ b.hi) :
+    0 ≤ (a.mul b).hi := by
+  have hcm : 0 ≤ Enclosure.cornerMax a b := by
+    unfold Enclosure.cornerMax
+    exact le_trans (mul_nonneg ha hb) (le_trans (le_max_right _ _) (le_max_right _ _))
+  exact le_trans (Int.ediv_nonneg hcm scale_pos.le) (Enclosure.floor_le_ceil (n := Enclosure.cornerMax a b) scale_pos)
+
+private lemma valL_hi_nonneg (s0 : Enclosure) : 0 ≤ (valL s0).hi := by
+  unfold valL dotMAbs
+  have h0 : 0 ≤ (Enclosure.ofInt 0).hi := by simp [Enclosure.ofInt]
+  have h1 := foldl_encMax_hi_nonneg_list (Enclosure.ofInt 0) h0 (mAbsCols.map (dotCol ((List.range 16).map fun j => curvRowA s0 j)))
+  have h2 := foldl_encMax_hi_nonneg_list (Enclosure.ofInt 0) h0 (mAbsCols.map (dotCol ((List.range 16).map fun j => curvRowB s0 j)))
+  exact mul_hi_nonneg_of_hi' (add_nonneg h1 h2) (by decide)
+
 private lemma nodeBudget_cellStep_nonneg {m : ℕ} {Y : Enclosure}
     (_hrow : (m, Y) ∈ cells) :
     0 ≤ nodeBudget (cellStep m Y) := by
@@ -116,7 +141,9 @@ private lemma nodeBudget_cellStep_nonneg {m : ℕ} {Y : Enclosure}
     unfold cellStep; split_ifs <;> simp
   have hhi : ∀ i : ℕ, i ≤ 2 → 0 ≤ (valL (threshold i)).hi ∧
       0 ≤ (valT (threshold i)).hi := by
-    intro i hi; interval_cases i <;> native_decide
+    intro i hi
+    refine ⟨valL_hi_nonneg _, ?_⟩
+    interval_cases i <;> decide +kernel
   rcases hstep with h | h | h
   · have ⟨hL, hT⟩ := hhi 0 (by decide)
     unfold nodeBudget finiteCurv tailCurv upper
@@ -165,7 +192,7 @@ theorem CellEnvelopeHypotheses.of_comparator_near_taylor {α : ℝ} {hα : 1 ≤
       have hall : cells.all (fun r =>
           match ordTgt1 r.1 (ySignZ r.2) with
           | none => decide (r.1 = 1)
-          | some _ => true) = true := by native_decide
+          | some _ => true) = true := by decide +kernel
       have htable := List.all_eq_true.mp hall (m, Y) hrow
       cases hcase : ordTgt1 m (ySignZ Y) with
       | some _ => exact (hord (by simp [ordinaryCell, hcase])).elim

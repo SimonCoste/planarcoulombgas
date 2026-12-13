@@ -1,7 +1,11 @@
-import Hyperu.Minorant.FourierOperators
-import Hyperu.Minorant.TrueFourierB
-import Hyperu.Minorant.JetIdentification
-import Hyperu.Minorant.ExactPair
+module
+
+public import Hyperu.Minorant.FourierOperators
+public import Hyperu.Minorant.TrueFourierB
+public import Hyperu.Minorant.JetIdentification
+public import Hyperu.Minorant.ExactPair
+
+@[expose] public section
 
 /-!
 # Reduction of Fourier jet identification.

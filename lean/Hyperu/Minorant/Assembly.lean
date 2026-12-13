@@ -1,4 +1,8 @@
-import Hyperu.Minorant.ExactPair
+module
+
+public import Hyperu.Minorant.ExactPair
+
+@[expose] public section
 
 /-! # Normalization, lattice contact, and reciprocal temperature
 
@@ -28,7 +32,7 @@ noncomputable def normalizer (z : ℝ) : ℝ := minorantQN 1 * z * Real.exp (1 /
 lemma normalizer_pos {z : ℝ} (hz : 0 < z) : 0 < normalizer z :=
   mul_pos (mul_pos minorantQN_one_pos hz) (Real.exp_pos _)
 
-private theorem undo_weight (s t D : ℝ) :
+theorem undo_weight (s t D : ℝ) :
     D⁻¹ * t = Real.exp (-(Real.pi * (minorantH : ℝ)) * s) * (minorantJWeight s * t) / D := by
   rw [minorantJWeight, neg_mul, Real.exp_neg]
   field_simp [Real.exp_ne_zero]

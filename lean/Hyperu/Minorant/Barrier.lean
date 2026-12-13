@@ -1,4 +1,8 @@
-import Hyperu.Minorant.SineBarrier
+module
+
+public import Hyperu.Minorant.SineBarrier
+
+@[expose] public section
 
 /-!
 # The sine barrier.

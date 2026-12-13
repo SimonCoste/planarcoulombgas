@@ -1,6 +1,10 @@
-import Hyperu.Minorant.AccuracyBudget
-import Hyperu.Minorant.CurvatureTransfer
-import Hyperu.Minorant.PsiBounds
+module
+
+public import Hyperu.Minorant.AccuracyBudget
+public import Hyperu.Minorant.CurvatureTransfer
+public import Hyperu.Minorant.PsiBounds
+
+@[expose] public section
 
 /-!
 # Profile-accuracy interface for Schur solutions.

@@ -1,6 +1,10 @@
-import Hyperu.Minorant.OwnSideFactor
-import Hyperu.Minorant.PsiBounds
-import Hyperu.Minorant.TailCoupling
+module
+
+public import Hyperu.Minorant.OwnSideFactor
+public import Hyperu.Minorant.PsiBounds
+public import Hyperu.Minorant.TailCoupling
+
+@[expose] public section
 
 /-!
 # Own-side gain against the Schur constant.

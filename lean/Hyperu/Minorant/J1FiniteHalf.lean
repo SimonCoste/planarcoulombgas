@@ -1,6 +1,10 @@
-import Hyperu.Minorant.WeightedNodalJets
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.SpectralInput
+module
+
+public import Hyperu.Minorant.WeightedNodalJets
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.SpectralInput
+
+@[expose] public section
 
 /-!
 # Finite half of `J₁` at nodal radii.

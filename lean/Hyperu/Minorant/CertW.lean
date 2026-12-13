@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Columns
-import Hyperu.Minorant.TrigEnc
+module
+
+public import Hyperu.Minorant.Columns
+public import Hyperu.Minorant.TrigEnc
+
+@[expose] public section
 
 /-!
 # The tail variation `‖W‖`.
@@ -35,7 +39,11 @@ def wAngleList : List ℕ := [2, 6, 8, 14, 18, 20, 24, 26, 32]
 set_option maxHeartbeats 0 in
 theorem angles_ready : ∀ m ∈ wAngleList,
     0 ≤ (quarterAngle m 4 2).lo ∧ (quarterAngle m 4 2).hi * 4 ≤ scale ∧ 0 < m := by
-  native_decide
+  intro m hm
+  have : m = 2 ∨ m = 6 ∨ m = 8 ∨ m = 14 ∨ m = 18 ∨ m = 20 ∨ m = 24 ∨ m = 26 ∨ m = 32 := by
+    simpa [wAngleList] using hm
+  rcases this with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals decide +kernel
 
 def mem2 : 2 ∈ wAngleList := by decide
 def mem6 : 6 ∈ wAngleList := by decide
@@ -609,11 +617,11 @@ lemma wD_holds :
 
 set_option maxHeartbeats 0 in
 theorem wC_bound : wC.hi < 119 * scale := by
-  native_decide
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem wD_bound : wD.hi < 119 * scale := by
-  native_decide
+  decide +kernel
 
 lemma sub_nat (j ℓ : ℕ) (h : j ≤ ℓ) :
     ((ℓ : ℤ) - (j : ℤ) : ℝ) = ((ℓ - j : ℕ) : ℝ) := by

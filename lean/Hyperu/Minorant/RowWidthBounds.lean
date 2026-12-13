@@ -1,4 +1,8 @@
-import Hyperu.Minorant.FiniteColumnTargets
+module
+
+public import Hyperu.Minorant.FiniteColumnTargets
+
+@[expose] public section
 
 /-!
 # Enclosure widths of the picked interpolation rows.
@@ -20,13 +24,15 @@ set_option maxHeartbeats 0 in
 theorem a1_interp_widths_lt_1e8 :
     (List.range 20).all (fun i =>
       decide (entryWidth a1Matrix (i + 2) * (10 ^ 8 : ℤ) < scale)) = true := by
-  native_decide
+  rw [a1Matrix_eq]
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem a2_interp_widths_lt_1e8 :
     (List.range 20).all (fun i =>
       decide (entryWidth a2Matrix (i + 2) * (10 ^ 8 : ℤ) < scale)) = true := by
-  native_decide
+  rw [a2Matrix_eq]
+  decide +kernel
 
 theorem a1_entry_width_lt (i : Fin 20) :
     (entryWidth a1Matrix (interiorRow i) : ℝ) / scale < (1 : ℝ) / 10 ^ 8 := by

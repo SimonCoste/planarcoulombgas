@@ -1,9 +1,13 @@
-import Hyperu.Minorant.Ansatz
-import Hyperu.Minorant.QIdentity
-import Hyperu.Minorant.CertQNodes
-import Hyperu.Minorant.Signs
-import Hyperu.Minorant.SchwartzGauss
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Hyperu.Minorant.Ansatz
+public import Hyperu.Minorant.QIdentity
+public import Hyperu.Minorant.CertQNodes
+public import Hyperu.Minorant.Signs
+public import Hyperu.Minorant.SchwartzGauss
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-!
 # Radial profiles `z`, `G_z`, and the Gaussian comparison.

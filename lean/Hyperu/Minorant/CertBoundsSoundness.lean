@@ -1,6 +1,10 @@
-import Hyperu.Minorant.CertRSoundness
-import Hyperu.Minorant.CertCurv
-import Hyperu.Minorant.AccuracyBudget
+module
+
+public import Hyperu.Minorant.CertRSoundness
+public import Hyperu.Minorant.CertCurv
+public import Hyperu.Minorant.AccuracyBudget
+
+@[expose] public section
 
 /-!
 # Soundness of `CertJet`, `CertOmitted`, and `CertCurv`.
@@ -139,7 +143,7 @@ theorem expPoint_holds_10 {p : ℤ} (hp : p.natAbs ≤ scale.natAbs * 2 ^ 10) :
       unfold expSmall
       have h1 : scale ≤ (expPartial (halved I.neg h) 20).lo := by
         have hbase_eq : scale ≤ ((ofInt 1).div (ofInt 1) (Or.inl (by simpa [ofInt] using scale_pos))).lo := by
-          native_decide
+          decide +kernel
         have hgen : ∀ N, scale ≤ (expPartial (halved I.neg h) (N + 1)).lo := by
           intro N
           induction N with
@@ -234,15 +238,15 @@ theorem envParams_Ea_holds (k v t : Enclosure) {κ : ℝ} (hk : k.holds κ) :
   exact mul_holds piTight_holds (sub_holds hk hSmall_holds)
 
 /-- Every tail node `n : minorantTail` uniquely decomposes as `m + 36 * q` with `m ∈ t0Nodes`. -/
-lemma t0Nodes_nodup : t0Nodes.Nodup := by native_decide
+lemma t0Nodes_nodup : t0Nodes.Nodup := by decide +kernel
 
 lemma t0Nodes_mem_shellResidues {m : ℕ} (hm : m ∈ t0Nodes) : m % 36 ∈ shellResidues := by
-  revert m hm; native_decide
+  revert m hm; decide +kernel
 
 lemma t0Nodes_mem_minorantTail {m : ℕ} (hm : m ∈ t0Nodes) : m ∈ minorantTail := by
   have hres : m % 36 ∈ shellResidues := t0Nodes_mem_shellResidues hm
-  have hpos : 0 < m := by revert m hm; native_decide
-  have hnotF : m ∉ minorantNodes := by revert m hm; native_decide
+  have hpos : 0 < m := by revert m hm; decide +kernel
+  have hnotF : m ∉ minorantNodes := by revert m hm; decide +kernel
   exact ⟨⟨hpos, hres⟩, hnotF⟩
 
 /-- Bijection between `t0Nodes.toFinset × ℕ` and `minorantTail`: `(m, q) ↦ m + 36 * q`. -/
@@ -255,20 +259,20 @@ def tailEquiv : {m // m ∈ t0Nodes.toFinset} × ℕ ≃ minorantTail where
       rw [Nat.add_mul_mod_self_left]; exact hmt.1.2
     have hnotF : p.1.val + 36 * p.2 ∉ minorantNodes := by
       intro hF
-      have h21 : p.1.val + 36 * p.2 ≤ 21 := (by native_decide : ∀ x ∈ minorantNodes, x ≤ 21) _ hF
-      have h25 : 25 ≤ p.1.val := (by native_decide : ∀ x ∈ t0Nodes, 25 ≤ x) _ hm
+      have h21 : p.1.val + 36 * p.2 ≤ 21 := (by decide +kernel : ∀ x ∈ minorantNodes, x ≤ 21) _ hF
+      have h25 : 25 ≤ p.1.val := (by decide +kernel : ∀ x ∈ t0Nodes, 25 ≤ x) _ hm
       omega
     exact ⟨⟨hpos, hres⟩, hnotF⟩⟩
   invFun n :=
     if hlt : n.val % 36 < 25 then
       ⟨⟨n.val % 36 + 36, by
         have hres := n.property.1.2
-        have : ∀ r ∈ shellResidues, r < 25 → r + 36 ∈ t0Nodes.toFinset := by native_decide
+        have : ∀ r ∈ shellResidues, r < 25 → r + 36 ∈ t0Nodes.toFinset := by decide +kernel
         exact this _ hres hlt⟩, n.val / 36 - 1⟩
     else
       ⟨⟨n.val % 36, by
         have hres := n.property.1.2
-        have : ∀ r ∈ shellResidues, ¬ r < 25 → r ∈ t0Nodes.toFinset := by native_decide
+        have : ∀ r ∈ shellResidues, ¬ r < 25 → r ∈ t0Nodes.toFinset := by decide +kernel
         exact this _ hres hlt⟩, n.val / 36⟩
   left_inv p := by
     have hm : p.1.val ∈ t0Nodes := List.mem_toFinset.mp p.1.property
@@ -276,14 +280,14 @@ def tailEquiv : {m // m ∈ t0Nodes.toFinset} × ℕ ≃ minorantTail where
     have hdiv_add : (p.1.val + 36 * p.2) / 36 = p.1.val / 36 + p.2 := by omega
     by_cases hlt : p.1.val % 36 < 25
     · have hm_eq : p.1.val = p.1.val % 36 + 36 := by
-        have : ∀ x ∈ t0Nodes, x % 36 < 25 → x = x % 36 + 36 := by native_decide
+        have : ∀ x ∈ t0Nodes, x % 36 < 25 → x = x % 36 + 36 := by decide +kernel
         exact this _ hm hlt
       have hm_div : p.1.val / 36 = 1 := by omega
       ext
       · dsimp only; rw [dif_pos (by rw [hmod_add]; exact hlt)]; dsimp only; rw [hmod_add]; exact hm_eq.symm
       · dsimp only; rw [dif_pos (by rw [hmod_add]; exact hlt)]; dsimp only; omega
     · have hm_eq : p.1.val = p.1.val % 36 := by
-        have : ∀ x ∈ t0Nodes, ¬ x % 36 < 25 → x = x % 36 := by native_decide
+        have : ∀ x ∈ t0Nodes, ¬ x % 36 < 25 → x = x % 36 := by decide +kernel
         exact this _ hm hlt
       have hm_div : p.1.val / 36 = 0 := by omega
       ext
@@ -301,7 +305,7 @@ def tailEquiv : {m // m ∈ t0Nodes.toFinset} × ℕ ≃ minorantTail where
         have hpos := n.property.1.1
         have hnotF := n.property.2
         have hF : n.val ∈ minorantNodes := by
-          have : ∀ k < 25, 0 < k → k % 36 ∈ shellResidues → k ∈ minorantNodes := by native_decide
+          have : ∀ k < 25, 0 < k → k % 36 ∈ shellResidues → k ∈ minorantNodes := by decide +kernel
           exact this n.val hn_lt hpos hres
         exact hnotF hF
       dsimp only
@@ -383,10 +387,10 @@ def tailJetReadyFor (k v : Enclosure) : Bool :=
       decide (I.neg.hi.natAbs ≤ scale.natAbs * 2 ^ 10 ∧ I.neg.lo.natAbs ≤ scale.natAbs * 2 ^ 10)
 
 set_option maxHeartbeats 0 in
-theorem tailJet_ready_Hh : tailJetReadyFor hLarge hSmall = true := by native_decide
+theorem tailJet_ready_Hh : tailJetReadyFor hLarge hSmall = true := by decide +kernel
 
 set_option maxHeartbeats 0 in
-theorem tailJet_ready_hh : tailJetReadyFor hSmall hSmall = true := by native_decide
+theorem tailJet_ready_hh : tailJetReadyFor hSmall hSmall = true := by decide +kernel
 
 /-- Real tail-row sum `∑'_{n ∈ T} jetEnvelope k v n t_j Q_{n%36} D_{n%36}`. -/
 noncomputable def tailJetRowSum (κ ν : ℝ) (j : ℕ) : ℝ :=
@@ -403,7 +407,7 @@ private lemma jetEnvelope_eq_mul_exp (κ ν : ℝ) (n j : ℕ) (hn : n % 36 ∈ 
   unfold jetEnvelope
   have hQpos : 0 < minorantQN (n % 36) := by
     rw [← fourierQN_eq_minorantQN hn]
-    exact fourierQN_pos_of_mem _ ((by native_decide : ∀ r ∈ shellResidues, r ∈ nodesI) _ hn)
+    exact fourierQN_pos_of_mem _ ((by decide +kernel : ∀ r ∈ shellResidues, r ∈ nodesI) _ hn)
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos hQpos, Complex.norm_real, Real.norm_eq_abs]
   ring
 
@@ -443,7 +447,7 @@ theorem jetRow_tail_holds (kEnc vEnc : Enclosure) {κ ν : ℝ}
       let num := (fac.mul ell).mul (expNeg (Eb.mul (ofInt (m : ℤ))))
       (divOr num q).holds (g (m % 36) * Real.exp (-(waveE κ ν (minorantAtom (j : ℤ)) * (m : ℝ)))) := by
     have hres := t0Nodes_mem_shellResidues hm
-    have hmI : m % 36 ∈ nodesI := (by native_decide : ∀ r ∈ shellResidues, r ∈ nodesI) _ hres
+    have hmI : m % 36 ∈ nodesI := (by decide +kernel : ∀ r ∈ shellResidues, r ∈ nodesI) _ hres
     have hq := qAt_holds_minorantQN (m % 36) hres
     have hd := abs_holds (dAt_holds_minorantDN hres)
     have hq_pos : 0 < (qAt piTight coeffList (m % 36)).lo :=
@@ -654,7 +658,7 @@ def omittedReady : Bool :=
     decide (arg.hi.natAbs ≤ scale.natAbs * 2 ^ 10 ∧ arg.lo.natAbs ≤ scale.natAbs * 2 ^ 10))
 
 set_option maxHeartbeats 0 in
-theorem omitted_ready : omittedReady = true := by native_decide
+theorem omitted_ready : omittedReady = true := by decide +kernel
 
 private lemma zEnc_holds : zEnc.holds SignCertificate.Z := ofRat_holds 391 1000 (by decide)
 
@@ -663,13 +667,13 @@ private lemma etaEnc_holds : etaEnc.holds (minorantEta : ℝ) := by
 
 private lemma minorantQN_pos_of_res {r : ℕ} (hr : r ∈ shellResidues) : 0 < minorantQN r := by
   rw [← fourierQN_eq_minorantQN hr]
-  exact fourierQN_pos_of_mem r ((by native_decide : ∀ x ∈ shellResidues, x ∈ nodesI) r hr)
+  exact fourierQN_pos_of_mem r ((by decide +kernel : ∀ x ∈ shellResidues, x ∈ nodesI) r hr)
 
 private lemma omFNodes_ge_9 {n : ℕ} (hn : n ∈ omFNodes) : 9 ≤ n := by
-  revert n hn; native_decide
+  revert n hn; decide +kernel
 
 private lemma omFNodes_mem_shell {n : ℕ} (hn : n ∈ omFNodes) : n ∈ shellResidues := by
-  revert n hn; native_decide
+  revert n hn; decide +kernel
 
 /-- Certified upper bound on the finite omitted-target envelope (`< 8.1 × 10⁻⁸`). -/
 theorem omF_bound {z : ℝ} (hz0 : 0 < z) (hzZ : z ≤ SignCertificate.Z) :
@@ -715,8 +719,8 @@ theorem omF_bound {z : ℝ} (hz0 : 0 < z) (hzZ : z ≤ SignCertificate.Z) :
         ((minorantQN 1 / minorantQN n) *
           (1 + SignCertificate.Z + SignCertificate.Z * |Real.pi * (minorantEta : ℝ) - minorantDN n|) *
           Real.exp (Real.pi * (minorantEta : ℝ) * n + (1 - (n : ℝ)) / SignCertificate.Z)) := by
-    have hres : n ∈ shellResidues := (by revert n hn; native_decide)
-    have hnI : n ∈ nodesI := (by native_decide : ∀ r ∈ shellResidues, r ∈ nodesI) _ hres
+    have hres : n ∈ shellResidues := (by revert n hn; decide +kernel)
+    have hnI : n ∈ nodesI := (by decide +kernel : ∀ r ∈ shellResidues, r ∈ nodesI) _ hres
     have hqn := qAt_holds_minorantQN n hres
     have hdn := dAt_holds_minorantDN hres
     have hq_pos : 0 < (qAt piTight coeffList n).lo :=
@@ -762,7 +766,7 @@ theorem omF_bound {z : ℝ} (hz0 : 0 < z) (hzZ : z ≤ SignCertificate.Z) :
               Real.exp (Real.pi * (minorantEta : ℝ) * x + (1 - (x : ℝ)) / SignCertificate.Z) := by
         rw [List.toFinset_cons, Finset.sum_insert (by simpa [List.mem_toFinset] using hnot)]; ring
       rw [hsum_eq]; exact hrec
-  have homF := hfold omFNodes (ofInt 0) 0 (by native_decide) (fun _ h => h) (by simpa using ofInt_holds 0)
+  have homF := hfold omFNodes (ofInt 0) 0 (by decide +kernel) (fun _ h => h) (by simpa using ofInt_holds 0)
   rw [zero_add] at homF
   have hsum_le : (∑ n ∈ omFNodes.toFinset,
       (minorantQN 1 / minorantQN n) *
@@ -846,7 +850,7 @@ theorem omT_bound {z : ℝ} (hz0 : 0 < z) (hzZ : z ≤ SignCertificate.Z) :
         (gZ (m % 36) * Real.exp (-(1 / SignCertificate.Z * (m : ℝ)))) := by
     rw [hrewZ m]
     have hres := t0Nodes_mem_shellResidues hm
-    have hmI : m % 36 ∈ nodesI := (by native_decide : ∀ r ∈ shellResidues, r ∈ nodesI) _ hres
+    have hmI : m % 36 ∈ nodesI := (by decide +kernel : ∀ r ∈ shellResidues, r ∈ nodesI) _ hres
     have hqm := qAt_holds_minorantQN (m % 36) hres
     have hdm := dAt_holds_minorantDN hres
     have hq_pos : 0 < (qAt piTight coeffList (m % 36)).lo :=
@@ -958,7 +962,7 @@ def curvReady : Bool :=
         argBh.hi.natAbs ≤ scale.natAbs * 2 ^ 10 ∧ argBh.lo.natAbs ≤ scale.natAbs * 2 ^ 10)
 
 set_option maxHeartbeats 0 in
-theorem curv_ready : curvReady = true := by native_decide
+theorem curv_ready : curvReady = true := by decide +kernel
 
 /-- Certified finite-column curvature bound at anchor `i : Fin 5` for any pair `idx₁, idx₂ : Fin 22`. -/
 theorem valL_bound_pair (i : Fin 5) (idx₁ idx₂ : Fin 22) :

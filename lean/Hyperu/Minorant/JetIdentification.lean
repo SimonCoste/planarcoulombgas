@@ -1,5 +1,9 @@
-import Hyperu.Minorant.BlockAssembly
-import Hyperu.Minorant.FiniteJets
+module
+
+public import Hyperu.Minorant.BlockAssembly
+public import Hyperu.Minorant.FiniteJets
+
+@[expose] public section
 
 /-!
 # Identification of Fourier jets with the certified Schur system

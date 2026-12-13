@@ -1,6 +1,10 @@
-import Hyperu.Minorant.SpectralInput
-import Hyperu.Minorant.RadialSchwartz
-import Hyperu.Minorant.Profiles
+module
+
+public import Hyperu.Minorant.SpectralInput
+public import Hyperu.Minorant.RadialSchwartz
+public import Hyperu.Minorant.Profiles
+
+@[expose] public section
 
 /-! # The real radial Fourier pair and its weighted profiles -/
 

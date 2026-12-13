@@ -1,5 +1,9 @@
-import Hyperu.Minorant.FourierOperators
-import Mathlib.Analysis.Normed.Lp.lpSpace
+module
+
+public import Hyperu.Minorant.FourierOperators
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+
+@[expose] public section
 
 /-!
 # Continuous Fourier opposite-side map from entry bounds.
@@ -13,7 +17,7 @@ open scoped lp ENNReal
 
 namespace Hyperu.Minorant
 
-private abbrev FiniteE := fun _ : minorantNodes × Bool ↦ ℝ
+abbrev FiniteE := fun _ : minorantNodes × Bool ↦ ℝ
 
 /-- Finite-jet response of a unit cosine mass at one tail node. -/
 noncomputable def fourierBColumnCsc (src : ℕ) : FiniteJets :=

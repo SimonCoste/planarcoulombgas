@@ -1,4 +1,8 @@
-import Hyperu.Minorant.ResolventBound
+module
+
+public import Hyperu.Minorant.ResolventBound
+
+@[expose] public section
 
 /-! # Inverting every real matrix in the two certified interval boxes
 

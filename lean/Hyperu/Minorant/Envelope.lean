@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Waves
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Hyperu.Minorant.Waves
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # Jet envelope.

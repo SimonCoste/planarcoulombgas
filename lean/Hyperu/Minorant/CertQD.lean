@@ -1,5 +1,9 @@
-import Hyperu.Minorant.CertW
-import Hyperu.Minorant.Angle
+module
+
+public import Hyperu.Minorant.CertW
+public import Hyperu.Minorant.Angle
+
+@[expose] public section
 
 /-!
 # Fourier enclosures of `Q_n` and `D_n`.
@@ -17,18 +21,18 @@ def nodesI : List ℕ := [0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31]
 set_option maxHeartbeats 0 in
 theorem baseReady : ∀ m ∈ smallAngles,
     0 ≤ (quarterAngle m 30 8).lo ∧ (quarterAngle m 30 8).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 def tightAngles : List ℕ := [2, 6, 8, 14, 18, 20, 24, 26, 32]
 
 set_option maxHeartbeats 0 in
 theorem tightReady : ∀ m ∈ tightAngles,
     0 ≤ (quarterAngle m 30 8).lo ∧ (quarterAngle m 30 8).hi * 4 ≤ scale := by
-  native_decide
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem tightAngles_pos : ∀ m ∈ tightAngles, 0 < m := by
-  native_decide
+  decide +kernel
 
 def pairDirectT (m : ℕ) (hm : m ∈ tightAngles) : CEnclosure × CEnclosure :=
   let sc := sinCosPi36 m 30 8 8 (tightReady m hm).1
@@ -122,6 +126,6 @@ def qdOk : Bool :=
 
 set_option maxHeartbeats 0 in
 theorem qd_ok : qdOk = true := by
-  native_decide
+  decide +kernel
 
 end Hyperu.Minorant

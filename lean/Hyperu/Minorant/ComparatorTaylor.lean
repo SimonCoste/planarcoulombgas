@@ -1,8 +1,12 @@
-import Hyperu.Minorant.ComparatorProximity
-import Hyperu.Minorant.DeletedJet
-import Hyperu.Minorant.IdentificationPack
-import Hyperu.Minorant.J1FiniteHalf
-import Hyperu.Minorant.J2FiniteHalf
+module
+
+public import Hyperu.Minorant.ComparatorProximity
+public import Hyperu.Minorant.DeletedJet
+public import Hyperu.Minorant.IdentificationPack
+public import Hyperu.Minorant.J1FiniteHalf
+public import Hyperu.Minorant.J2FiniteHalf
+
+@[expose] public section
 
 /-!
 # Taylor proximity of the comparator jets.

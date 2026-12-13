@@ -1,8 +1,12 @@
-import Hyperu.Minorant.CertJet
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.OperatorBounds
-import Hyperu.Minorant.OwnSideFactor
-import Hyperu.Minorant.TailCoupling
+module
+
+public import Hyperu.Minorant.CertJet
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.OperatorBounds
+public import Hyperu.Minorant.OwnSideFactor
+public import Hyperu.Minorant.TailCoupling
+
+@[expose] public section
 
 /-!
 # Certified Ψ bounds against the Schur constants.

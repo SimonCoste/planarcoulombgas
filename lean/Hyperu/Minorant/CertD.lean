@@ -1,4 +1,8 @@
-import Hyperu.Minorant.CertQ
+module
+
+public import Hyperu.Minorant.CertQ
+
+@[expose] public section
 
 open Hyperu.Minorant Hyperu.Minorant.Enclosure
 
@@ -10,99 +14,99 @@ def d0Diffs : List ℕ := [1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31]
 
 
 def cot1 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 1 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 1 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 1 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 1 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 1 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 1 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot3 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 3 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 3 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 3 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 3 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 3 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 3 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot4 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 4 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 4 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 4 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 4 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 4 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 4 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot7 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 7 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 7 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 7 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 7 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 7 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 7 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot9 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 9 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 9 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 9 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 9 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 9 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 9 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot12 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 12 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 12 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 12 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 12 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 12 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 12 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot13 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 13 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 13 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 13 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 13 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 13 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 13 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot16 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 16 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 16 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 16 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 16 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 16 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 16 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot19 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 19 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 19 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 19 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 19 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 19 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 19 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot21 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 21 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 21 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 21 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 21 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 21 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 21 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot25 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 25 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 25 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 25 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 25 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 25 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 25 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot27 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 27 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 27 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 27 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 27 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 27 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 27 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot28 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 28 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 28 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 28 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 28 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 28 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 28 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
 
 def cot31 : Enclosure :=
-  let hlo : 0 ≤ (quarterAngle 31 4 2).lo := by native_decide
-  let hpos : 0 < (sinCosPi36 31 4 2 4 hlo).sinEnc.lo := by native_decide
+  let hlo : 0 ≤ (quarterAngle 31 4 2).lo := by decide +kernel
+  let hpos : 0 < (sinCosPi36 31 4 2 4 hlo).sinEnc.lo := by decide +kernel
   ((sinCosPi36 31 4 2 4 hlo).cosEnc).div
     ((sinCosPi36 31 4 2 4 hlo).sinEnc) (Or.inl hpos)
 
@@ -115,5 +119,5 @@ def d0Scale : Enclosure :=
 def d0Enc : Enclosure := (d0Scale.mul cotSum0).neg
 
 theorem d0_abs : (d0Scale.mul cotSum0).hi * 100 < 283 * scale := by
-  native_decide
+  decide +kernel
 

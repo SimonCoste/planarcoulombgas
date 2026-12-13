@@ -1,4 +1,8 @@
-import Hyperu.Minorant.ExactPair
+module
+
+public import Hyperu.Minorant.ExactPair
+
+@[expose] public section
 
 /-! # Public names for the modulo-36 Fourier ansatz
 

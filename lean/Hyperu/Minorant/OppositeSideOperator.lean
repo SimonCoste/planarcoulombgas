@@ -1,6 +1,10 @@
-import Hyperu.Minorant.OwnSideOperator
-import Hyperu.Minorant.OmittedForcing
-import Mathlib.Analysis.Normed.Lp.lpSpace
+module
+
+public import Hyperu.Minorant.OwnSideOperator
+public import Hyperu.Minorant.OmittedForcing
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+
+@[expose] public section
 
 /-!
 # Opposite-side envelope operators on the jet spaces.
@@ -22,11 +26,11 @@ noncomputable def oppositeSideGainB : ℝ := (psiFW.hi : ℝ) / scale
 noncomputable def oppositeSideGainD : ℝ := (psiTW.hi : ℝ) / scale
 
 lemma oppositeSideGainB_nonneg : 0 ≤ oppositeSideGainB :=
-  div_nonneg (by exact_mod_cast (show 0 ≤ psiFW.hi by native_decide))
+  div_nonneg (by exact_mod_cast (jetEnvSum_hi_nonneg fNodes hSmall hLarge wCols false))
     (by exact_mod_cast scale_pos.le)
 
 lemma oppositeSideGainD_nonneg : 0 ≤ oppositeSideGainD :=
-  div_nonneg (by exact_mod_cast (show 0 ≤ psiTW.hi by native_decide))
+  div_nonneg (by exact_mod_cast (jetEnvSum_hi_nonneg t0Nodes hSmall hSmall wCols true))
     (by exact_mod_cast scale_pos.le)
 
 theorem oppositeSideGainB_lt_schurB : oppositeSideGainB < schurB :=
@@ -39,7 +43,6 @@ theorem oppositeSideGainD_lt_schurDelta : oppositeSideGainD < schurDelta :=
 noncomputable def oppositeSideAnchor : minorantTail × Bool :=
   ownSideTarget ⟨1, by decide⟩ false
 
-private abbrev TailE := fun _ : minorantTail × Bool ↦ ℝ
 
 private lemma tail_add_apply (w₁ w₂ : TailJets) (i : minorantTail × Bool) :
     (w₁ + w₂) i = w₁ i + w₂ i := by
@@ -62,7 +65,7 @@ noncomputable def oppositeSideBLinear : TailJets →ₗ[ℝ] FiniteJets where
     rw [tail_smul_apply, RingHom.id_apply, smul_smul]
     ring
 
-private theorem oppositeSideBLinear_norm_le (w : TailJets) :
+theorem oppositeSideBLinear_norm_le (w : TailJets) :
     ‖oppositeSideBLinear w‖ ≤ oppositeSideGainB * ‖w‖ := by
   have hnorm : ‖oppositeSideBLinear w‖ =
       |oppositeSideGainB * w oppositeSideAnchor| * ‖finiteUnitDir‖ := by
@@ -101,7 +104,7 @@ noncomputable def oppositeSideDLinear : TailJets →ₗ[ℝ] TailJets where
     rw [tail_smul_apply, RingHom.id_apply, mul_left_comm oppositeSideGainD c,
       ← smul_eq_mul (a := c), lp.single_smul]
 
-private theorem oppositeSideDLinear_norm_le (w : TailJets) :
+theorem oppositeSideDLinear_norm_le (w : TailJets) :
     ‖oppositeSideDLinear w‖ ≤ oppositeSideGainD * ‖w‖ := by
   have hp : (0 : ℝ≥0∞) < 1 := by norm_num
   have hnorm : ‖oppositeSideDLinear w‖ =

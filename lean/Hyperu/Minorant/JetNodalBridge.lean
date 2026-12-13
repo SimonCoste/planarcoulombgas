@@ -1,7 +1,11 @@
-import Hyperu.Minorant.J1FiniteHalf
-import Hyperu.Minorant.J2FiniteHalf
-import Hyperu.Minorant.NodalEquations
-import Hyperu.Minorant.LinearJets
+module
+
+public import Hyperu.Minorant.J1FiniteHalf
+public import Hyperu.Minorant.J2FiniteHalf
+public import Hyperu.Minorant.NodalEquations
+public import Hyperu.Minorant.LinearJets
+
+@[expose] public section
 
 /-!
 # Nodal bridge from weighted finite profiles to `MatchesJets`.

@@ -1,8 +1,12 @@
-import Hyperu.Minorant.Envelope
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.OwnSide
-import Hyperu.Minorant.OwnSideFactor
-import Hyperu.Minorant.Waves
+module
+
+public import Hyperu.Minorant.Envelope
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.OwnSide
+public import Hyperu.Minorant.OwnSideFactor
+public import Hyperu.Minorant.Waves
+
+@[expose] public section
 
 /-!
 # Scalar bounds for the tail couplings.

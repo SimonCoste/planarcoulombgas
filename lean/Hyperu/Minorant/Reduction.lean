@@ -1,8 +1,12 @@
-import Hyperu.Minorant.SchwartzGauss
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Tactic
+module
+
+public import Hyperu.Minorant.SchwartzGauss
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Reduction of the minorant from `α < 1` to `α ≥ 1`.

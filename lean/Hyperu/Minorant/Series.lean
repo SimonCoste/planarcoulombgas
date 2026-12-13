@@ -1,6 +1,10 @@
-import Hyperu.Minorant.SchwartzPair
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
+
+public import Hyperu.Minorant.SchwartzPair
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+@[expose] public section
 
 /-!
 # Schwartz convergence of wave series.

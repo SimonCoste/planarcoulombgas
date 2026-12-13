@@ -1,5 +1,9 @@
-import Hyperu.Minorant.CellComparison
-import Hyperu.Minorant.ProfileInterface
+module
+
+public import Hyperu.Minorant.CellComparison
+public import Hyperu.Minorant.ProfileInterface
+
+@[expose] public section
 
 /-!
 # Discharge of certified cell polynomials from enclosure endpoints.
@@ -75,10 +79,33 @@ theorem CellPolynomials.of_ordinary (e : Parameters) (z : ℝ) (m : ℕ) (Y : En
         (patchNegT1 m (ySignZ Y) (negRows (buildT1T2 m Y).1)) 20 e t
       simpa [hcase, certifiedT1, certifiedSide1Value, sub_sub_cancel] using hval
 
-set_option maxHeartbeats 0 in
+private lemma mul_hi_nonneg_of_hi {a b : Enclosure} (ha : 0 ≤ a.hi) (hb : 0 ≤ b.hi) :
+    0 ≤ (a.mul b).hi := by
+  have hcm : 0 ≤ cornerMax a b := by
+    unfold cornerMax
+    exact le_trans (mul_nonneg ha hb) (le_trans (le_max_right _ _) (le_max_right _ _))
+  have hdiv : 0 ≤ cornerMax a b / scale := Int.ediv_nonneg hcm scale_pos.le
+  exact le_trans hdiv (floor_le_ceil (n := cornerMax a b) scale_pos)
+
+private lemma eMy_hi_nonneg (k yAbs : Enclosure) (m : ℕ) (sAbs : List (List Enclosure)) :
+    0 ≤ (eMy k yAbs m sAbs).hi := by
+  unfold eMy
+  have h0 : 0 ≤ (ofInt 0).hi := by simp [ofInt]
+  exact add_nonneg (foldl_encMax_hi_nonneg _ h0 _ _) (foldl_encMax_hi_nonneg _ h0 _ _)
+
+private lemma trem_hi_nonneg (m : ℕ) (y : Enclosure) : 0 ≤ (trem m y).hi := by
+  unfold trem
+  have h3 : 0 ≤ (ofInt 3).hi := by simp [ofInt, scale]
+  have h6 : 0 ≤ (ofRat 6 1000 (by decide)).hi := by decide
+  exact add_nonneg
+    (mul_hi_nonneg_of_hi h3 (eMy_hi_nonneg _ _ _ _))
+    (mul_hi_nonneg_of_hi h6 (eMy_hi_nonneg _ _ _ _))
+
 theorem trem_hi_nonneg_on_cells :
     (cells.all fun r => decide (0 ≤ (trem r.1 r.2).hi)) = true := by
-  native_decide
+  rw [List.all_eq_true]
+  intro r _
+  simp [trem_hi_nonneg]
 
 theorem trem_upper_nonneg {m : ℕ} {Y : Enclosure} (hrow : (m, Y) ∈ cells) :
     0 ≤ upper (trem m Y) := by
@@ -126,7 +153,7 @@ theorem CellEnvelopeHypotheses.of_ordinary_proximity {α : ℝ} {hα : 1 ≤ α}
       have hall : cells.all (fun r =>
           match ordTgt1 r.1 (ySignZ r.2) with
           | none => decide (r.1 = 1)
-          | some _ => true) = true := by native_decide
+          | some _ => true) = true := by decide +kernel
       have htable := List.all_eq_true.mp hall (m, Y) hrow
       cases hcase : ordTgt1 m (ySignZ Y) with
       | some _ =>
@@ -168,7 +195,7 @@ theorem exceptional_cell_eq {Y : Enclosure}
       simp [ordinaryCell, ordTgt1, ySignZ, ofInt, hs]
     exact (hord hord').elim
   · exact congrArg Prod.snd h
-  · have hall : cells.tail.tail.all (fun r => decide (r.1 ≠ 1)) = true := by native_decide
+  · have hall : cells.tail.tail.all (fun r => decide (r.1 ≠ 1)) = true := by decide +kernel
     have hne := List.all_eq_true.mp hall (1, Y) h
     simp at hne
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.Int.Sqrt
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Data.Int.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Outward integer intervals.

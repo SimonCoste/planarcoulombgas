@@ -1,6 +1,10 @@
-import Hyperu.Minorant.Spectral
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Tactic
+module
+
+public import Hyperu.Minorant.Spectral
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Fourier expansion of the sine-square product.

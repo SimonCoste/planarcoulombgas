@@ -1,4 +1,8 @@
-import Hyperu.Minorant.TailCoupling
+module
+
+public import Hyperu.Minorant.TailCoupling
+
+@[expose] public section
 
 /-!
 # Certified resolvents and finite comparators from Lemma~\ref{lem:cert}.

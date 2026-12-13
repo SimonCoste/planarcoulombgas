@@ -1,8 +1,12 @@
-import Hyperu.Minorant.WaveTaylor
-import Hyperu.Minorant.SignCertificate
-import Hyperu.Minorant.SineBound
-import Hyperu.Minorant.CellCover
-import Hyperu.Minorant.CurvatureTransfer
+module
+
+public import Hyperu.Minorant.WaveTaylor
+public import Hyperu.Minorant.SignCertificate
+public import Hyperu.Minorant.SineBound
+public import Hyperu.Minorant.CellCover
+public import Hyperu.Minorant.CurvatureTransfer
+
+@[expose] public section
 
 /-!
 # Global sign comparison for the unmodified Fourier pair

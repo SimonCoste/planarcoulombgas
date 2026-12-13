@@ -1,8 +1,12 @@
-import Hyperu.Minorant.CertSignSoundness
-import Hyperu.Minorant.Interpolation
-import Hyperu.Minorant.UniformGainPsi
-import Hyperu.Minorant.OwnSideFactor
-import Hyperu.Minorant.TailNodalJets
+module
+
+public import Hyperu.Minorant.CertSignSoundness
+public import Hyperu.Minorant.Interpolation
+public import Hyperu.Minorant.UniformGainPsi
+public import Hyperu.Minorant.OwnSideFactor
+public import Hyperu.Minorant.TailNodalJets
+
+@[expose] public section
 
 /-!
 # True real Schur operators and certified `JetBlocks.Bounds`
@@ -343,7 +347,7 @@ def slotJetPair (w : TailJets) (v s Q D : ℝ) : ℝ × ℝ :=
         Complex.exp (I * Real.pi * waveZeta (minorantH : ℝ) v t * s)).re
   (val / Q, (der - D * val) / Q)
 
-private lemma slotDensity_add (w₁ w₂ : TailJets) (j : ℤ) (t : ℝ) :
+lemma slotDensity_add (w₁ w₂ : TailJets) (j : ℤ) (t : ℝ) :
     slotDensity (jetsToNodes 0 (w₁ + w₂)) j t =
       slotDensity (jetsToNodes 0 w₁) j t + slotDensity (jetsToNodes 0 w₂) j t := by
   have h1 := slotDensity_hasSum (jetsToNodes 0 w₁) j t
@@ -361,7 +365,7 @@ private lemma slotDensity_add (w₁ w₂ : TailJets) (j : ℤ) (t : ℝ) :
     push_cast; ring
   exact h12.unique hsum
 
-private lemma slotDensity_smul (r : ℝ) (w : TailJets) (j : ℤ) (t : ℝ) :
+lemma slotDensity_smul (r : ℝ) (w : TailJets) (j : ℤ) (t : ℝ) :
     slotDensity (jetsToNodes 0 (r • w)) j t =
       (r : ℂ) * slotDensity (jetsToNodes 0 w) j t := by
   have h1 := slotDensity_hasSum (jetsToNodes 0 w) j t
@@ -378,7 +382,7 @@ private lemma slotDensity_smul (r : ℝ) (w : TailJets) (j : ℤ) (t : ℝ) :
     push_cast; ring
   exact hr.unique hsum
 
-private lemma slotJetPair_add (w₁ w₂ : TailJets) (v s Q D : ℝ) :
+lemma slotJetPair_add (w₁ w₂ : TailJets) (v s Q D : ℝ) :
     slotJetPair (w₁ + w₂) v s Q D =
       ((slotJetPair w₁ v s Q D).1 + (slotJetPair w₂ v s Q D).1,
        (slotJetPair w₁ v s Q D).2 + (slotJetPair w₂ v s Q D).2) := by
@@ -476,7 +480,7 @@ private lemma slotJetPair_add (w₁ w₂ : TailJets) (v s Q D : ℝ) :
     rw [hsum_d, hsum_v]; ring
   exact Prod.ext hval hder
 
-private lemma slotJetPair_smul (r : ℝ) (w : TailJets) (v s Q D : ℝ) :
+lemma slotJetPair_smul (r : ℝ) (w : TailJets) (v s Q D : ℝ) :
     slotJetPair (r • w) v s Q D =
       (r * (slotJetPair w v s Q D).1, r * (slotJetPair w v s Q D).2) := by
   have hval : (slotJetPair (r • w) v s Q D).1 = r * (slotJetPair w v s Q D).1 := by
@@ -547,7 +551,7 @@ private lemma slotJetPair_smul (r : ℝ) (w : TailJets) (v s Q D : ℝ) :
 
 /-- Pointwise jet bound for `slotJetPair w v s Q D` in terms of `tailDensityC`/`tailDensityD`
 and `jetEnvelope` at right slot endpoints `minorantAtom j`. -/
-private lemma slotJetPair_norm_le (w : TailJets) {v s Q D : ℝ}
+lemma slotJetPair_norm_le (w : TailJets) {v s Q D : ℝ}
     (hv : v = (minorantH : ℝ) ∨ v = (minorantHH : ℝ)) (hs : 1 ≤ s) (hQ : 0 < Q) :
     |(slotJetPair w v s Q D).1| + |(slotJetPair w v s Q D).2| ≤
       ∑' m : minorantTail,
@@ -991,7 +995,7 @@ private lemma slotJetPair_norm_le (w : TailJets) {v s Q D : ℝ}
     congr 1 <;> refine Finset.sum_congr rfl fun j _ => by ring
   exact htsum_eq.le
 
-private def realBLinear : TailJets →ₗ[ℝ] FiniteJets where
+def realBLinear : TailJets →ₗ[ℝ] FiniteJets where
   toFun w := ⟨fun ⟨n, b⟩ =>
     let p := slotJetPair w (minorantHH : ℝ) (n.val : ℝ) (minorantQN n.val) (minorantDN n.val)
     if b then -p.2 else -p.1, Memℓp.all _⟩
@@ -1007,7 +1011,7 @@ private def realBLinear : TailJets →ₗ[ℝ] FiniteJets where
       r * (if b then -(slotJetPair w _ _ _ _).2 else -(slotJetPair w _ _ _ _).1)
     rw [slotJetPair_smul]; cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
 
-private lemma realBLinear_bound (w : TailJets) : ‖realBLinear w‖ ≤ schurB * ‖w‖ := by
+lemma realBLinear_bound (w : TailJets) : ‖realBLinear w‖ ≤ schurB * ‖w‖ := by
   have hnorm : ‖realBLinear w‖ = ∑ n : minorantNodes,
       (|(slotJetPair w (minorantHH : ℝ) (n.val : ℝ) (minorantQN n.val) (minorantDN n.val)).1| +
        |(slotJetPair w (minorantHH : ℝ) (n.val : ℝ) (minorantQN n.val) (minorantDN n.val)).2|) := by
@@ -1100,7 +1104,7 @@ lemma realB_norm_le : ‖realB‖ ≤ schurB :=
 
 /-! ### 7. Own-side finite-to-tail operator `realA_own` and fixed `realA_own_c0` -/
 
-private lemma geom_eta_36_sum (r : ℕ) :
+lemma geom_eta_36_sum (r : ℕ) :
     Summable (fun k : ℕ => Real.exp (-(Real.pi * (minorantEta : ℝ)) * (r + 36 * (k + 1) : ℕ))) ∧
     ∑' k : ℕ, Real.exp (-(Real.pi * (minorantEta : ℝ)) * (r + 36 * (k + 1) : ℕ)) ≤
       1 / (Real.exp (36 * Real.pi / 5) - 1) := by
@@ -1130,7 +1134,7 @@ private lemma geom_eta_36_sum (r : ℕ) :
   rw [mul_assoc, ← div_eq_mul_inv, hfrac]
   exact mul_le_of_le_one_left (div_nonneg zero_le_one (sub_nonneg.mpr (Real.one_le_exp hα.le))) hr_le
 
-private lemma ownSide_tail_sum {r : ℕ} (hr : r ∈ minorantNodes ∨ r = 0) (c d : ℝ) :
+lemma ownSide_tail_sum {r : ℕ} (hr : r ∈ minorantNodes ∨ r = 0) (c d : ℝ) :
     Summable (fun m : minorantTail =>
       if m.val % 36 = r then
         Real.exp (-(Real.pi * (minorantEta : ℝ)) * m.val) * (|c| + |d - Real.pi * (minorantEta : ℝ) * c|)
@@ -1207,7 +1211,7 @@ private lemma ownSide_tail_sum {r : ℕ} (hr : r ∈ minorantNodes ∨ r = 0) (c
   linarith [show (1 / (Real.exp (36 * Real.pi / 5) - 1)) * ((1 + Real.pi / 5) * (|c| + |d|)) =
       ((1 + Real.pi / 5) / (Real.exp (36 * Real.pi / 5) - 1)) * (|c| + |d|) by ring]
 
-private def realA_own_fun (u : FiniteJets) (x : minorantTail × Bool) : ℝ :=
+def realA_own_fun (u : FiniteJets) (x : minorantTail × Bool) : ℝ :=
   let r := x.1.val % 36
   let e := Real.exp (-(Real.pi * (minorantEta : ℝ)) * x.1.val)
   if h : r ∈ minorantNodes then
@@ -1215,7 +1219,7 @@ private def realA_own_fun (u : FiniteJets) (x : minorantTail × Bool) : ℝ :=
     else e * u (⟨r, h⟩, false)
   else 0
 
-private lemma realA_own_summable_and_bound (u : FiniteJets) :
+lemma realA_own_summable_and_bound (u : FiniteJets) :
     Summable (fun m : minorantTail => |realA_own_fun u (m, false)| + |realA_own_fun u (m, true)|) ∧
     (∑' m : minorantTail, (|realA_own_fun u (m, false)| + |realA_own_fun u (m, true)|)) ≤
       ((1 + Real.pi / 5) / (Real.exp (36 * Real.pi / 5) - 1)) * ‖u‖ := by
@@ -1251,7 +1255,7 @@ private lemma realA_own_summable_and_bound (u : FiniteJets) :
   rw [hnorm_u, Finset.mul_sum]
   exact Finset.sum_le_sum fun n _ => (hsum_n n).2
 
-private def realA_ownLinear : FiniteJets →ₗ[ℝ] TailJets where
+def realA_ownLinear : FiniteJets →ₗ[ℝ] TailJets where
   toFun u := tailJetsOfFun (realA_own_fun u) (realA_own_summable_and_bound u).1
   map_add' u₁ u₂ := by
     apply lp.ext; funext ⟨m, b⟩
@@ -1286,14 +1290,14 @@ lemma realA_own_norm_le :
     linarith
   exact realA_ownLinear.mkContinuous_norm_le (div_nonneg (by positivity) hden.le) _
 
-private def realA_own_c0_fun (x : minorantTail × Bool) : ℝ :=
+def realA_own_c0_fun (x : minorantTail × Bool) : ℝ :=
   let e := Real.exp (-(Real.pi * (minorantEta : ℝ)) * x.1.val)
   if x.1.val % 36 = 0 then
     if x.2 then e * (-Real.pi * (minorantEta : ℝ) * (minorantC0 : ℝ))
     else e * (minorantC0 : ℝ)
   else 0
 
-private lemma realA_own_c0_summable_and_bound :
+lemma realA_own_c0_summable_and_bound :
     Summable (fun m : minorantTail => |realA_own_c0_fun (m, false)| + |realA_own_c0_fun (m, true)|) ∧
     (∑' m : minorantTail, (|realA_own_c0_fun (m, false)| + |realA_own_c0_fun (m, true)|)) ≤
       ((1 + Real.pi / 5) / (Real.exp (36 * Real.pi / 5) - 1)) * |(minorantC0 : ℝ)| := by
@@ -1337,7 +1341,7 @@ def colTailJetFun (κ : ℝ) (col : Fin 16 → ℂ) (x : minorantTail × Bool) :
       Complex.exp (I * Real.pi * waveZeta κ (minorantH : ℝ) (minorantAtom (j.val : ℤ)) * x.1.val)).re
   if x.2 then (der - D * val) / Q else val / Q
 
-private lemma colTailJetFun_norm_le {κ : ℝ} (hκ : 0 < κ) (col : Fin 16 → ℂ) (m : minorantTail) :
+lemma colTailJetFun_norm_le {κ : ℝ} (hκ : 0 < κ) (col : Fin 16 → ℂ) (m : minorantTail) :
     |colTailJetFun κ col (m, false)| + |colTailJetFun κ col (m, true)| ≤
       ∑ j : Fin 16,
         jetEnvelope κ (minorantH : ℝ) (m.val : ℝ) (minorantAtom (j.val : ℤ))
@@ -1447,7 +1451,7 @@ private lemma colTailJetFun_norm_le {κ : ℝ} (hκ : 0 < κ) (col : Fin 16 → 
           (minorantQN (m.val % 36) : ℂ) (minorantDN (m.val % 36) : ℂ) := hmul
     _ = _ := mul_comm _ _
 
-private lemma tailJetRowSum_summable (κ : ℝ) (hκ : κ = (minorantHH : ℝ) ∨ κ = (minorantH : ℝ)) (j : Fin 16) :
+lemma tailJetRowSum_summable (κ : ℝ) (hκ : κ = (minorantHH : ℝ) ∨ κ = (minorantH : ℝ)) (j : Fin 16) :
     Summable (fun m : minorantTail =>
       jetEnvelope κ (minorantH : ℝ) (m.val : ℝ) (minorantAtom (j.val : ℤ))
         (minorantQN (m.val % 36) : ℂ) (minorantDN (m.val % 36) : ℂ)) := by
@@ -1455,7 +1459,7 @@ private lemma tailJetRowSum_summable (κ : ℝ) (hκ : κ = (minorantHH : ℝ) �
   · exact (jetRow_tail_holds hLarge hSmall hLarge_holds hSmall_holds tailJet_ready_Hh j.val j.isLt).1
   · exact (jetRow_tail_holds hSmall hSmall hSmall_holds hSmall_holds tailJet_ready_hh j.val j.isLt).1
 
-private lemma colTailJet_summable_and_bound {κ : ℝ} (hκ : κ = (minorantHH : ℝ) ∨ κ = (minorantH : ℝ))
+lemma colTailJet_summable_and_bound {κ : ℝ} (hκ : κ = (minorantHH : ℝ) ∨ κ = (minorantH : ℝ))
     (col : Fin 16 → ℂ) :
     Summable (fun m : minorantTail => |colTailJetFun κ col (m, false)| + |colTailJetFun κ col (m, true)|) ∧
     (∑' m : minorantTail, (|colTailJetFun κ col (m, false)| + |colTailJetFun κ col (m, true)|)) ≤
@@ -1494,7 +1498,7 @@ lemma realLColTailJet_norm_lt (idx : Fin 22) : ‖realLColTailJet idx‖ < 7 / 1
   rw [realLColTailJet, norm_tailJetsOfFun]
   exact lt_of_le_of_lt (colTailJet_summable_and_bound (Or.inl rfl) (realLCol idx)).2 (psiTM_bound idx)
 
-private def realC_oppLinear : FiniteJets →ₗ[ℝ] TailJets where
+def realC_oppLinear : FiniteJets →ₗ[ℝ] TailJets where
   toFun u := ∑ k : Fin 20, finiteJetsToVec u k • realLColTailJet ⟨k.val + 2, by omega⟩
   map_add' u₁ u₂ := by
     simp only [← Finset.sum_add_distrib]
@@ -1507,7 +1511,7 @@ private def realC_oppLinear : FiniteJets →ₗ[ℝ] TailJets where
       change (r * u (finiteJetOrder k)) • _ = _
       rw [mul_smul]; rfl
 
-private lemma realC_oppLinear_bound (u : FiniteJets) :
+lemma realC_oppLinear_bound (u : FiniteJets) :
     ‖realC_oppLinear u‖ ≤ (7 / 10 ^ 15 : ℝ) * ‖u‖ := by
   have hnorm_u : ‖u‖ = ∑ k : Fin 20, |finiteJetsToVec u k| := by
     have h := norm_finiteJetsOfVec (finiteJetsToVec u)
@@ -1542,12 +1546,12 @@ lemma realC_v_norm_lt : ‖realC_v‖ < 127 / 10 ^ 9 := by
 
 /-! ### 9. Opposite-side tail-to-tail operator `realD` (`‖realD‖ ≤ schurDelta = 3 / 10^8`) -/
 
-private def realD_fun (w : TailJets) (x : minorantTail × Bool) : ℝ :=
+def realD_fun (w : TailJets) (x : minorantTail × Bool) : ℝ :=
   let r := x.1.val % 36
   let p := slotJetPair w (minorantH : ℝ) (x.1.val : ℝ) (minorantQN r) (minorantDN r)
   if x.2 then p.2 else p.1
 
-private lemma realD_summable_and_bound (w : TailJets) :
+lemma realD_summable_and_bound (w : TailJets) :
     Summable (fun m : minorantTail => |realD_fun w (m, false)| + |realD_fun w (m, true)|) ∧
     (∑' m : minorantTail, (|realD_fun w (m, false)| + |realD_fun w (m, true)|)) ≤
       (23 / 10 ^ 9 : ℝ) * ‖w‖ := by
@@ -1680,7 +1684,7 @@ private lemma realD_summable_and_bound (w : TailJets) :
           (((summable_lp_tail_factor w false).add (summable_lp_tail_factor w true)).mul_left _)
     _ = (23 / 10 ^ 9 : ℝ) * ‖w‖ := by rw [tsum_mul_left, tailJets_norm_eq]
 
-private def realDLinear : TailJets →ₗ[ℝ] TailJets where
+def realDLinear : TailJets →ₗ[ℝ] TailJets where
   toFun w := tailJetsOfFun (realD_fun w) (realD_summable_and_bound w).1
   map_add' w₁ w₂ := by
     apply lp.ext; funext ⟨m, b⟩
@@ -1778,12 +1782,12 @@ lemma real_r_norm_le {α : ℝ} (hα : 1 ≤ α) : ‖real_r hα‖ ≤ finiteRe
           rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hsub]
   exact (hle.trans (omF_bound hz0 hzZ).le).trans (by norm_num [finiteResidual])
 
-private def real_omT_fun (z : ℝ) (x : minorantTail × Bool) : ℝ :=
+def real_omT_fun (z : ℝ) (x : minorantTail × Bool) : ℝ :=
   let r := x.1.val % 36
   let fac := (minorantQN 1 / minorantQN r) * Real.exp ((1 - (x.1.val : ℝ)) / z)
   if x.2 then fac * (-1 - z * minorantDN r) else fac * z
 
-private lemma real_omT_summable_and_bound {z : ℝ} (hz0 : 0 < z) (hzZ : z ≤ SignCertificate.Z) :
+lemma real_omT_summable_and_bound {z : ℝ} (hz0 : 0 < z) (hzZ : z ≤ SignCertificate.Z) :
     Summable (fun m : minorantTail => |real_omT_fun z (m, false)| + |real_omT_fun z (m, true)|) ∧
     (∑' m : minorantTail, (|real_omT_fun z (m, false)| + |real_omT_fun z (m, true)|)) < 92 / 10 ^ 30 := by
   have hQ1 : 0 < minorantQN 1 := minorantQN_one_pos

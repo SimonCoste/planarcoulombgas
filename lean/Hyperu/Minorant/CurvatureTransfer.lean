@@ -1,6 +1,10 @@
-import Hyperu.Minorant.ExactPair
-import Hyperu.Minorant.ShellCover
-import Mathlib.Analysis.Calculus.Taylor
+module
+
+public import Hyperu.Minorant.ExactPair
+public import Hyperu.Minorant.ShellCover
+public import Mathlib.Analysis.Calculus.Taylor
+
+@[expose] public section
 
 /-! # Propagation from a double contact using the curvature of the smooth remainder -/
 

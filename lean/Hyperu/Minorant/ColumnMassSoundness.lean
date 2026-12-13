@@ -1,7 +1,11 @@
-import Hyperu.Minorant.CertR
-import Hyperu.Minorant.CertFoldTight
-import Hyperu.Minorant.CertColumnSoundness
-import Hyperu.Minorant.Columns
+module
+
+public import Hyperu.Minorant.CertR
+public import Hyperu.Minorant.CertFoldTight
+public import Hyperu.Minorant.CertColumnSoundness
+public import Hyperu.Minorant.Columns
+
+@[expose] public section
 
 /-!
 # Soundness of `slotColumns` against folded masses.

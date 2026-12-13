@@ -1,12 +1,16 @@
-import Hyperu.Minorant.OwnSideOperator
-import Hyperu.Minorant.OppositeSideOperator
-import Hyperu.Minorant.WaveProfile
-import Hyperu.Minorant.PsiBracket
-import Hyperu.Minorant.FourierCoupling
-import Hyperu.Minorant.CertDN
-import Hyperu.Minorant.CertQNodes
-import Hyperu.Minorant.IdentificationPack
-import Mathlib.Analysis.Normed.Lp.lpSpace
+module
+
+public import Hyperu.Minorant.OwnSideOperator
+public import Hyperu.Minorant.OppositeSideOperator
+public import Hyperu.Minorant.WaveProfile
+public import Hyperu.Minorant.PsiBracket
+public import Hyperu.Minorant.FourierCoupling
+public import Hyperu.Minorant.CertDN
+public import Hyperu.Minorant.CertQNodes
+public import Hyperu.Minorant.IdentificationPack
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+
+@[expose] public section
 
 /-!
 # Fourier opposite-side operators and the C.1 identification interface.

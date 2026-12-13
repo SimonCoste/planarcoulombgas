@@ -1,8 +1,12 @@
-import Hyperu.Minorant.Ansatz
-import Hyperu.Minorant.Columns
-import Hyperu.Minorant.Reduction
-import Hyperu.Minorant.SchwartzPair
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
+module
+
+public import Hyperu.Minorant.Ansatz
+public import Hyperu.Minorant.Columns
+public import Hyperu.Minorant.Reduction
+public import Hyperu.Minorant.SchwartzPair
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+
+@[expose] public section
 
 /-! # The finite and infinite parts of the radial input
 

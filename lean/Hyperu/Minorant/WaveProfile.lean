@@ -1,10 +1,14 @@
-import Hyperu.Minorant.OperatorBounds
-import Hyperu.Minorant.OwnSide
-import Hyperu.Minorant.Profiles
-import Hyperu.Minorant.RadialSchwartz
-import Hyperu.Minorant.Tail
-import Hyperu.Minorant.WaveColumns
-import Hyperu.Minorant.Waves
+module
+
+public import Hyperu.Minorant.OperatorBounds
+public import Hyperu.Minorant.OwnSide
+public import Hyperu.Minorant.Profiles
+public import Hyperu.Minorant.RadialSchwartz
+public import Hyperu.Minorant.Tail
+public import Hyperu.Minorant.WaveColumns
+public import Hyperu.Minorant.Waves
+
+@[expose] public section
 
 /-!
 # One opposite-side Fourier wave, in jet coordinates.
@@ -421,7 +425,7 @@ theorem column_cot_wave_jet_le_endpoint {n k s : ℝ} (hk : 0 < k) (hs : 1 ≤ s
   simpa [mul_assoc, mul_left_comm, mul_comm] using
     mul_le_mul_of_nonneg_left hplain (norm_nonneg (columnCot (j : ℤ) n))
 
-private noncomputable def columnPref (mass : ℤ → ℝ → ℂ) (n : ℝ) (Q D : ℂ) : ℝ :=
+noncomputable def columnPref (mass : ℤ → ℝ → ℂ) (n : ℝ) (Q D : ℂ) : ℝ :=
   ∑ j ∈ Finset.range 16,
     ‖mass (j : ℤ) n‖ * ‖Q‖⁻¹ *
       (1 + ‖D‖ + ‖Complex.I * Real.pi *

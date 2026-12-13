@@ -1,6 +1,10 @@
-import Hyperu.Minorant.Columns
-import Hyperu.Minorant.OperatorBounds
-import Hyperu.Minorant.WaveProfile
+module
+
+public import Hyperu.Minorant.Columns
+public import Hyperu.Minorant.OperatorBounds
+public import Hyperu.Minorant.WaveProfile
+
+@[expose] public section
 
 /-!
 # Analytic Ψ brackets against the spectral measure.

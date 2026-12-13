@@ -1,9 +1,13 @@
-import Hyperu.Minorant.TrueFourierB
-import Hyperu.Minorant.PsiBracket
-import Hyperu.Minorant.CertW
-import Hyperu.Minorant.CertJet
-import Hyperu.Minorant.DensityBracket
-import Hyperu.Minorant.CertQDSoundness
+module
+
+public import Hyperu.Minorant.TrueFourierB
+public import Hyperu.Minorant.PsiBracket
+public import Hyperu.Minorant.CertW
+public import Hyperu.Minorant.CertJet
+public import Hyperu.Minorant.DensityBracket
+public import Hyperu.Minorant.CertQDSoundness
+
+@[expose] public section
 
 /-!
 # Relating `uniformBGain` to the spectral Ψ bracket.

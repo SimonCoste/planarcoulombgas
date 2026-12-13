@@ -1,7 +1,11 @@
-import Hyperu.Minorant.RestoreJetEq
-import Hyperu.Minorant.FourierIdBridge
-import Hyperu.Minorant.FourierBCLM
-import Hyperu.Minorant.JetIdReduction
+module
+
+public import Hyperu.Minorant.RestoreJetEq
+public import Hyperu.Minorant.FourierIdBridge
+public import Hyperu.Minorant.FourierBCLM
+public import Hyperu.Minorant.JetIdReduction
+
+@[expose] public section
 
 /-!
 # Analytic identification of restored jets with the true Fourier Schur pack.

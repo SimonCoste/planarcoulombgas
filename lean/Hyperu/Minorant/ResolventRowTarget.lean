@@ -1,5 +1,9 @@
-import Hyperu.Minorant.FiniteColumnTargets
-import Hyperu.Minorant.CertSign
+module
+
+public import Hyperu.Minorant.FiniteColumnTargets
+public import Hyperu.Minorant.CertSign
+
+@[expose] public section
 
 /-!
 # Resolvent rows versus folded column masses

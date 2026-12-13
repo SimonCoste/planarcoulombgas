@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! # Schur elimination on a Banach tail
 

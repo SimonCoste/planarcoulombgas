@@ -1,5 +1,9 @@
-import Hyperu.Minorant.Spectral
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
+
+public import Hyperu.Minorant.Spectral
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+@[expose] public section
 
 /-!
 # The nodal constant as a limit of `P`.
