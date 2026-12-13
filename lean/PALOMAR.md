@@ -3,6 +3,32 @@
 This nested Lake project is a **local preparation** for a Palomar entry. It is
 not a submission. Nothing here was pushed, tagged, or sent to Palomar.
 
+## Canonical repository
+
+The source of truth is GitLab:
+
+**https://gitlab.com/SimonCoste/coulombgas**
+
+The public GitHub repository
+
+**https://github.com/SimonCoste/planarcoulombgas**
+
+is only a **mirror** so that Palomar (which expects GitHub) can fetch a fixed
+commit. Please browse, open issues, and contribute on GitLab. Do not treat the
+GitHub copy as the development home.
+
+GitLab can keep the GitHub mirror up to date automatically via **push
+mirroring** (Settings → Repository → Mirroring repositories → direction
+**Push**, URL `https://github.com/SimonCoste/planarcoulombgas.git`, username
++ fine-grained PAT with Contents write access, and Workflows write access if
+`.github/workflows` is present). After each push to GitLab, the mirror usually
+updates within a few minutes. Push only to GitLab; never push divergent
+commits to the GitHub mirror.
+
+Palomar allows a nested Lake project: on the submission form, set the project
+path to `lean`. An Apache-2.0 `LICENSE` is at the repository root (required
+even for a nested `lean/` project).
+
 ## Layout
 
 | Path | Role |
@@ -20,11 +46,10 @@ Project path relative to the repository root: `lean`.
 
 Palomar currently expects:
 
-1. A **public GitHub** repository. This project lives on GitLab
-   (`gitlab.com/SimonCoste/coulombgas`). A public GitHub mirror would have to
-   be created outside this folder.
-2. An **Apache-2.0 `LICENSE` at the repository root**. That file is not in
-   this nested project and was not added.
+1. A **public GitHub** repository — use the mirror
+   `https://github.com/SimonCoste/planarcoulombgas` and submit with project
+   path `lean`.
+2. An **Apache-2.0 `LICENSE` at the repository root** (present as `LICENSE`).
 3. A fixed 40-character commit SHA of a public snapshot, then the
    [submission form](https://palomar-registry.org/how-to-submit).
 4. Every `.lean` file in the submitted tree using the Lean `module` header,
