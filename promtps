@@ -1,5 +1,0 @@
-In a separate folder experiments, build a standalone generator for a 64-points Coulomb gas in 2d, and then plot 4 realizations, and show them in a readme. 
-
-Now, plot the energy function around one 32-points Coulomb gas, but in the style of @mit_1873_plate2.jpg , with level lines and old-school typography. Save it as a png. 
-
-Create a very small interactive website so that I can generate a 32 points Coulomb gas and then change the temperature and see it recompose. 

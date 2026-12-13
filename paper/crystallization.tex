@@ -54,14 +54,16 @@ Gaussian slack estimates. A complex weight on the first-shell bonds
 cancels the linear variation of the circulation around a triangle.
 The square root of the minimum flow cost per site approximates
 $\sqrt{1-m_6^2}$ to order $\beta^{-1/2}$.
-Conditioning on particle addresses gives the leading harmonic pressure
-and yields alignment on windows of side $o(\beta^{201/200}/\log\beta)$
-as $\beta\to\infty$.
+Conditioning on a local lattice and its exceptions gives the leading harmonic
+pressure and yields alignment on windows of side $o(\beta^{11/10}/\log\beta)$
+as $\beta\to\infty$, as well as an exponential tail bound for dislocation annuli.
 For arbitrarily large windows at fixed $\beta$, I give a sufficient
 condition on the negative part of the circulation covariance.
-I also study the related problem of controlling Burgers circulation
-through geometric rigidity, surface free energies and dislocation
-estimates. Proving long-range sixfold order in the unrestricted
+I also establish an unconditional perimeter-order anharmonic surface free
+energy on a fixed triangular lattice (allowing cubic terms), a low-frequency
+Coulomb determinant comparison on neutral elliptic configurations, and a
+relaxed multi-dipole quadratic free-energy comparison for the full torus
+Coulomb Hamiltonian. Proving long-range sixfold order in the unrestricted
 particle law remains open.
 \end{abstract}
 \maketitle
@@ -729,7 +731,7 @@ with this restriction. Dividing by the upper bound gives
 \]
 Corollary~\ref{cor:winding-cost} needs $o(N)$ at fixed $\beta$.
 The harmonic comparison in Theorem~\ref{thm:thermal-cost} below
-improves the right side to $CN\beta^{-1/200}\log\beta$.
+improves the right side to $CN\beta^{-1/10}\log\beta$.
 
 \subsection{Sixfold order and a minimum flow}\label{sec:six-flow}
 
@@ -951,31 +953,36 @@ partition comparison dominates the perimeter cost.
 \subsection{The thermal contribution to the energy}\label{sec:thermal-cost}
 
 The linear scale above comes from charging the entire excess energy to
-misorientation. I now condition on the cells occupied by the particles.
-The fluctuations inside the cells account for the harmonic contribution
-to the free energy. The conditional mean positions therefore have a
-smaller energy budget for changing orientation.
+misorientation. I now condition on a discrete record $I=I(X)$ that specifies
+a local lattice and its exceptions in each small block, recording positions
+up to a tolerance $h$. This avoids recording which side of a fine grid line
+a nearly predictable particle lies on. The fluctuations around the conditional
+mean positions account for the harmonic contribution to the free energy, leaving
+the conditional means with a much smaller energy budget for changing orientation.
 
-Write $E_T$ for the part of the excess energy with Gaussian parameters
-$1/T\leqslant\alpha\leqslant T$, $T\geqslant2$. Thus $E_T$ is the
-difference of the periodic pair sums, counted once per unordered pair,
-for the potential
+For $0<1/T<U$, write $E_{T,U}$ for the part of the excess energy with Gaussian
+parameters $1/T\leqslant\alpha\leqslant U$. Thus $E_{T,U}$ is the difference
+of the periodic pair sums, counted once per unordered pair, for the potential
 \[
- K_T(x)=\tfrac12\int_{1/T}^T e^{-\pi\alpha |x|^2}\,\frac{d\alpha}{\alpha}.
+ K_{T,U}(x)=\tfrac12\int_{1/T}^U e^{-\pi\alpha |x|^2}\,\frac{d\alpha}{\alpha}.
 \]
-The heat representation of the torus Green function and the comparison
-at each scale give $0\leqslant E_2\leqslant E_T\leqslant E$.
+When $T=U=2$ this is $E_2$. The heat representation of the torus Green
+function and the comparison at each scale give
+$0\leqslant E_2\leqslant E_{T,U}\leqslant E$.
 In particular $E_2$ controls both slacks used in the proof of
 Lemma~\ref{lem:quadratic-circulation}.
 
 \begin{theorem}[Harmonic pressure and conditional means]\label{thm:thermal-cost}
 Assume the Gaussian comparisons and quantitative slacks of
 Section~\ref{sec:torus-comp} and the local crystallinity estimates above.
-Put $\ell=\beta^{1/200}$ and $\xi_\beta=\ell^{-1}\log\ell$.
-For all sufficiently large $\beta$ and $p\geqslant C\ell^{22}$,
-partition $T_p$ into equal fine rhombi of side comparable with
-$h=\ell^5/\sqrt\beta$. Let $I$ give the cell of each labeled particle
-and $Y_i=\E[X_i\mid I]$ in the lift of that cell. Then
+Put
+\[
+ b=\beta^{1/20},\qquad \xi_\beta=b^{-2}\log b,\qquad h=b^{-8}.
+\]
+For all sufficiently large $\beta$ and $p\geqslant C b^{12}$, there is a
+measurable discrete record $I=I(X)$ with conditional mean positions
+$Y_i=\E[X_i\mid I]$ in the corresponding lifts such that $|X_i-Y_i|\leqslant Ch$
+and
 \begin{align}
  \frac1N\log Z(\beta)&=-1-\log\beta+f_{\rm h}+O(\xi_\beta),
  \label{eq:thermal-pressure}\\
@@ -985,191 +992,204 @@ and $Y_i=\E[X_i\mid I]$ in the lift of that cell. Then
 \end{align}
 Here $Z$ is normalized as in Proposition~\ref{prop:triangle-entropy},
 $D$ is the winding deficit, and $f_{\rm h}$ is defined below.
-The powers in the proof merely separate the length scales.
 \end{theorem}
 
 \begin{proof}
 \emph{The harmonic constant.}
-Let $H_T(k)=\sum_{v\in A_2\setminus\{0\}}\nabla^2 K_T(v)
-(1-\cos(k\cdot v))$ on the Brillouin torus, with normalized area $dk_*$.
-This is the Hessian symbol of $E_T$ at $A_2$. The symbols increase
-in the positive matrix order. Indeed every added interval of Gaussian
-scales is minimized by $A_2$ on every integer-period torus. This proves
-the assertion first at periodic frequencies and then by density.
-The first-shell well implies $H_2(k)\geqslant c|k|^2 I_2$ in a centered
-Brillouin cell. To see it, the three bond directions give a lower bound
-by $c\sum_{j=1}^3 |e^{ik\cdot v_j}-1|^2 v_j\otimes v_j$. At least two
-independent terms are active away from zero, and the same holds for
-the quadratic part on the unit circle.
+Let $H_{T,U}(k)=\sum_{v\in A_2\setminus\{0\}}\nabla^2 K_{T,U}(v)
+(1-\cos(k\cdot v))$ on the Brillouin torus, with normalized area $dk_*$
+and cycle frequencies ($e_k(x)=e^{2\pi i k\cdot x}$).
+This is the Hessian symbol of $E_{T,U}$ at $A_2$. The symbols increase
+in the positive matrix order as the parameter interval expands. Indeed every
+added interval of Gaussian scales is minimized by $A_2$ on every integer-period
+torus. This proves the assertion first at periodic frequencies and then by
+density. The first-shell well implies $H_{2,2}(k)\geqslant c|k|^2 I_2$ in a
+centered Brillouin cell. To see it, the three bond directions give a lower bound
+by $c\sum_{j=1}^3 |e_k(v_j)-1|^2 v_j\otimes v_j$. At least two independent terms
+are active away from zero, and the same holds for the quadratic part on the
+unit circle.
 
-Since $\Delta K_T(x)=2\pi(T^{-1}e^{-\pi|x|^2/T}-T e^{-\pi T|x|^2})$,
-Poisson summation gives $\tr H_\infty(k)=2\pi$ for $k\ne0$ in the
-limit and $H_\infty(0)=0$. This limit at periodic frequencies is the
-full Coulomb Hessian, by differentiation of the heat representation
-away from diagonal pairs. Define
+Take $T=b^2\log b$, $U=C_2\log b$ (for a sufficiently large constant $C_2$),
+and $\tau=b^{-2}$. Since
+$\Delta K_{T,U}(x)=2\pi(T^{-1}e^{-\pi|x|^2/T}-Ue^{-\pi U|x|^2})$,
+Poisson summation gives $\tr(H_\infty-H_{T,U})(k)\leqslant C(e^{-cT|k|^2}+Ue^{-cU})$
+for $k\ne0$ in the centered Brillouin cell, where $H_\infty$ is the full
+Coulomb Hessian symbol ($\tr H_\infty(k)=2\pi$ for $k\ne0$, $H_\infty(0)=0$).
+Define
 \[
  f_{\rm h}=\log(2\pi)-\tfrac12\int\log\det H_\infty(k)\,dk_* .
 \]
-The integral is finite by the lower bound. Take $T=\ell^{14}$ and
-$\tau=\ell^{-4}$. The integrals of $\log\det H_T$ and the periodic
-frequency average of $\log\det(H_\infty+\tau I_2)$ both differ from
-$\int\log\det H_\infty$ by $O(\ell^{-3})$. Here are details.
-Adding $\tau I_2$ to either symbol costs $O(\tau|\log\tau|)$ in the
-integral by the quadratic lower bound. At positive mass the replacement
-of $H_T$ by $H_\infty$ costs at most $\tau^{-1}$ times the mean trace
-difference, which is $O(1/T)$ before multiplication, for either average.
-Indeed the continuum mean trace of $H_T$ is
-$\sum_{v\ne0}\Delta K_T(v)=2\pi(1-1/T)+O(T e^{-cT})$.
-In the periodic mean only the terms $v\in pA_2$ are additionally
-omitted, with exponentially small error since $p\gg\sqrt T$.
-Finally $|\nabla_k H_T|\leqslant C\sqrt T$ by summing
-$|v|\,|\nabla^2 K_T(v)|$, so the massive Riemann sum error is
-$O(\sqrt T/(\tau p))$.
+The integral is finite by the quadratic lower bound. Both the normalized
+integral of $\log\det H_{T,U}$ and the normalized periodic sum of
+$\log\det(H_\infty+\tau I_2)$ lie within $O(\xi_\beta)$ of
+$\int\log\det H_\infty\,dk_*$. Indeed adding $\tau I_2$ to either symbol costs
+$O(\tau|\log\tau|)=O(\xi_\beta)$ by the quadratic lower bound. In the massive
+comparison on $|k|\leqslant C_3/b$ bound the log difference by $C\log b$
+(since the disk has normalized count $O(b^{-2})$ in both the integral and the
+periodic sum), and outside use the trace estimate divided by $\tau$, taking
+$C_2,C_3$ sufficiently large. Finally the massive $H_{T,U}$ Riemann sum costs
+$O(\sqrt T/(\tau p))$ by the derivative bound obtained by summing
+$|v|\,|\nabla^2 K_{T,U}(v)|$ off zero.
 
 \emph{Lower bound inside the winding event.}
 Write $H$ for the periodic Hessian with symbol $H_\infty$.
-On the tube $X_x=x+u_x$, $|u_x|\leqslant\ell^{-80}$, the error in
-replacing $\beta E$ by $\beta\langle u,Hu\rangle/2$ is at most
-$CN\beta\ell^{-240}$ by absolute summability of the third derivatives
-$O(|v|^{-3})$ over lattice images. The first variation vanishes.
-Use the larger quadratic form $H+\tau I$. Its centered Gaussian at
-inverse temperature $\beta$ assigns the tube probability at least
-$(1-Ce^{-c\ell^{36}})^N$, by the Gaussian correlation inequality
-\cite{royen} applied to the disks and the covariance bound
-$(\beta\tau)^{-1}I$. The ellipsoid
-$\beta\langle u,Hu\rangle\leqslant4N$ has probability at least $1/2$
-by Markov's inequality and can be intersected with the tube by the
-same inequality of Royen. On this intersection the horizontal rows
-give $D\leqslant C_0/\beta$, since the length minus the horizontal
-projection of a bond is at most $C|u_{x+v_1}-u_x|^2$ and $H$ controls
-the sum of those squares. The $N!$ permutations of the tube are disjoint.
-Gaussian integration and Stirling's formula therefore give
+On the tube $X_x=x+u_x$, $|u_x|\leqslant h$, the error in replacing $\beta E$
+by $\beta\langle u,Hu\rangle/2$ is at most $CN\beta h^3=O(Nb^{-4})$ by
+absolute summability of the third derivatives $O(|v|^{-3})$ over lattice
+images. The first variation vanishes. Use the larger quadratic form
+$H+\tau I$. Its centered Gaussian at inverse temperature $\beta$ assigns each
+disk $|u_x|\leqslant h$ probability at least $1-Ce^{-c\beta\tau h^2}=1-Ce^{-cb^2}$,
+by the covariance bound $(\beta\tau)^{-1}I$. The ellipsoid
+$\beta\langle u,Hu\rangle\leqslant4N$ has probability at least $1/2$ by
+Markov's inequality, and by Royen's Gaussian correlation inequality~\cite{royen}
+their joint probability is at least the product. On this intersection the
+horizontal rows give $D\leqslant C_0/\beta$, since the length minus the
+horizontal projection of a bond is at most $C|u_{x+v_1}-u_x|^2$ and $H$
+controls the sum of those squares. The $N!$ permutations of the tube are
+disjoint. Gaussian integration and Stirling's formula therefore give
 \[
  N^{-1}\log\int_{\{D\leqslant C_0/\beta\}}e^{-\beta E}\,dU
  \geqslant -1-\log\beta+f_{\rm h}-C\xi_\beta .
 \]
 
-\emph{Entropy of the occupied cells.}
-For the canonical law write $\mathscr I_h$ for the vector of fine-cell
-counts. We claim its discrete entropy is $O(N\xi_\beta)$.
-For the following two block arguments group consecutive fine cells
-in both grid directions into rhombi or parallelograms of sides between
-$s$ and $2s$ up to fixed factors, distributing remainders evenly.
-For a block of diameter $O(s)$ use the good event of
-Proposition~\ref{prop:local-cryst} in a concentric ball of radius $C s$
-with tolerance $\delta$. Its failure probability is at most
-$Cs^2/(\beta\delta^2)$ by the local proof and
-Proposition~\ref{prop:triangle-entropy}. The constants are uniform
-for $p$ larger than a fixed multiple of $s$.
+\emph{Charts on blocks.}
+Use nested parallelogram partitions of $T_p$, with sides comparable to $s=b$
+and $s=b^7$, subdividing larger blocks evenly and rounding the number of
+subdivisions and large blocks along each period. In a concentric disk of
+radius $C_1 s$ use the local pair slack and the number of marked hole cells of
+Section~\ref{sec:torus-comp}, with fixed tolerance and fixed margins, and denote
+their sum by $W$. By stationarity and Proposition~\ref{prop:triangle-entropy},
+$\E W\leqslant Cs^2/\beta$. If $W$ is sufficiently small, all Delaunay triangles
+throughout a slightly smaller disk are good, their areas are bounded below,
+and the integrated squared distance of the inverse equilateral gradients from
+rotations is at most $CW$. By small-cell packing, the number of particles in
+the block is always at most $C(s^2+W)$.
 
-On this event the particles in the block agree with one rotated,
-translated $A_2$ to accuracy $Cs^2\delta$, provided this is small.
-Indeed a straight segment through the enlarged block meets $O(s)$
-triangles by their bounded diameters and positive areas. Successive
-reference directions agree modulo $\pi/3$ to $O(\delta)$.
-Starting at one particle, a path of $O(s)$ bonds along those triangles
-therefore puts each particle within $Cs^2\delta$ of a lattice site.
-The sites are distinct by separation. Apply this also in a fixed collar.
-Every site in the block or its inner collar has a particle within $0.85a$
-by the no-hole condition, and this particle must be matched to that site
-since $0.85a+Cs^2\delta<a$.
+When $W$ is small, there is a single lattice chart on the disk: at every
+interior vertex exactly six nearly equilateral angles sum to $2\pi$, so
+developing across adjacent edges has no holonomy around each vertex and hence
+none on the disk (perturbing loops to cross edges transversely and contracting
+via backtracks and vertex circuits). Thus the inverse affine gradients have a
+continuous piecewise affine primitive $\psi$ sending the vertices to lattice
+sites. By geometric rigidity on a disk~\cite{fjm} there exist a rotation $Q$
+and a vector $t$ such that $w(x)=\psi(x)-Qx-t$ satisfies, on a disk still
+containing the block with a margin comparable to $s$,
+\begin{equation}\label{eq:chart-block}
+ \int|\nabla w|^2\leqslant CW,\qquad
+ \sum_{x_i}|w(x_i)|^2\leqslant Cs^2 W .
+\end{equation}
+For the second bound choose $t$ by the mean, apply Poincar\'e's inequality,
+and use equivalence of affine element norms on the uniformly regular triangles.
+The first estimate gives $\|\nabla w\|_\infty\leqslant C\sqrt W$ on a slightly
+smaller disk since each triangle has area bounded below, so $\psi$ is
+bi-Lipschitz there. Moreover $|w|\leqslant Cs\sqrt W$ by the mean choice and
+the gradient bound. For $W\leqslant c_0$ with $c_0$ small, the chart covers
+every lattice site predicted in the block and a fixed collar, and each such
+site has a vertex as preimage since the images are equilateral lattice triangles.
 
-Use $s=\ell$ and $\delta=\ell^2/\sqrt\beta$. The error is $O(h/\ell)$
-and the failure probability is $O(\ell^{-2})$. On success record a
-lattice origin near the block center and an angle to precisions
-$h/\ell$ and $h/\ell^2$, costing $O(\log\ell)$ bits per block.
-The predicted cell counts need corrections only for particles within
-$Ch/\ell$ of a fine grid line, or within that distance of the block
-boundary on either side. Their expected total number is $O(N/\ell)$
-by stationarity. On failure record all particle addresses in the block.
-Their expected total number is $O(N/\ell^2+N/\beta)$, since in each
-block the particle count is at most $Cs^2$ plus $C$ times its pair
-slack by the small-cell packing bound. Each correction is an insertion
-or deletion at a local address costing $O(\log\ell)$ bits.
-One flag per block and a unary length for each list give a decodable
-code of the claimed expected length. Thus the entropy of $I$ is at most
-$\log(N!)+CN\xi_\beta$.
+\emph{A lattice and a list of exceptions.}
+Using the small blocks $s=b$, we record every labeled position to within $Ch$
+with discrete entropy
+\begin{equation}\label{eq:thermal-entropy}
+ \mathrm{Ent}_{\rm disc}(I)\leqslant\log(N!)+CNb^{-2}\log b .
+\end{equation}
+On a block with $W\leqslant c_0$, specify the rigid lattice $Q^{-1}(A_2-t)$
+to within $h$ throughout the block and its collar: rounding the lattice origin
+near the block center to $O(h)$ and the angle to $O(h/s)$ takes $O(\log b)$
+bits. Start with the list of predicted sites in the block; keep a prediction
+if its associated particle belongs to the block and lies within $2h$ of it,
+delete all other predictions, and insert the actual unmatched particles at
+precision $h$ (recording deletion indices and fine cells of insertions). Each
+edit is charged either to a particle in the enlarged chart with $|w(x_i)|>h$
+or to a particle within $2h$ of the block boundary, since the rounded
+prediction error is at most $h+|w(x_i)|$. By \eqref{eq:chart-block} and
+stationarity, the expected total number of edits divided by $N$ is at most
+$C(s^2/(\beta h^2)+h/s)\leqslant Cb^{-2}$. On a failed block ($W>c_0$),
+record all particle positions to precision $h$; by packing and $\E W\leqslant Cs^2/\beta$,
+the expected fraction recorded this way is $O(s^2/\beta)$. All local lists
+have polynomially many possible addresses in $b$, independently of $p$. One
+flag and unary list lengths per block suffice, and one permutation of the
+assembled lists gives all labels. This proves \eqref{eq:thermal-entropy}. We
+also include the block of each label at both scales in $I$; all choices can be
+made measurably (for instance by choosing the first minimizing rotation in
+angle order).
 
 \emph{The conditional quadratic form.}
-Put $u=X-Y$, so $|u_i|\leqslant Ch$ and $\E[u\mid I]=0$.
-Use blocks of side comparable with $s=\ell^{22}$ and
-$\delta=\ell^{-60}$. Call a block good given $I$ if some configuration
-with these addresses satisfies the enlarged good event there.
-Fix one such witness for each good block. The lattice chart just
-constructed then labels its particles at $Y$ with error
-$O(s^2\delta+h)=O(\ell^{-16})$. It has no missing sites away from a
-fixed boundary collar. Let $M$ count the particles in the other blocks.
-The failure and packing estimates give $\E M\leqslant CN\ell^{-36}$.
-Let $A_I$ be block diagonal, with the principal restriction of the
-infinite lattice Hessian of $K_T$ to the corresponding sites of each
-good block, rotated into the chart, and zero on the other particles.
-We claim
+Draw $X'$ independently of $X$ given $I$, with the same conditional law. The
+block of every label is unchanged, and $X,X'$ and $Y$ differ by at most $Ch$
+per particle. Use the large blocks $s=b^7$. When $W(X')\leqslant c_0$, use the
+frame of $X'$ and the principal restriction of the infinite flat Hessian for
+$K_{T,U}$ to the corresponding reference sites; use zero in failed blocks. Call
+the direct sum $A_I$. By packing and the first moment of $W$, the expected
+fraction of failed particles is $O(s^2/\beta)=O(b^{-6})$. Successful particles
+are separated even across block boundaries by the enlarged charts. With
+$u=X-Y$ in the recorded lifts, we claim
 \begin{equation}\label{eq:thermal-quadratic}
- \beta\E E(X)\geqslant\beta\E E_T(Y)
-      +\tfrac\beta2\E\langle u,A_Iu\rangle-CN\xi_\beta .
+ \beta\E E(X)\geqslant\beta\E E_{T,U}(Y)
+      +\tfrac\beta2\E\langle u,A_I u\rangle-CN\xi_\beta .
 \end{equation}
-Expand $E_T$ at $Y$. The linear part vanishes conditionally. For
-$j=2,3$ differentiation gives
-$|\nabla^j K_T(x)|\leqslant C_j\min(T^{j/2},|x|^{-j})e^{-c|x|^2/T}$.
+Expand $E_{T,U}$ at $Y$. The linear part vanishes conditionally. For $j=2,3$,
+differentiation gives $|\nabla^j K_{T,U}(x)|\leqslant C_j\min(U^{j/2},|x|^{-j})e^{-c|x|^2/T}$.
 In fixed small cells with occupancies $n_z$ we have
-$\sum_z n_z^2\leqslant C(N+E(X))$ by the pair well. Thus the expected
-cubic remainder per site after scaling is $O(\beta h^3 T^{3/2})$
-by summability of $(1+|z|)^{-3}$ and $2n_z n_y\leqslant n_z^2+n_y^2$.
-These bounds allow displacements $O(h)$ within the cells, including
-coincident means.
+$\sum_z n_z^2\leqslant C(N+E(X))$ by the pair well. Hence the scaled expected
+cubic error per particle is at most $C\beta h^3 U^{3/2}=O(b^{-4}(\log b)^{3/2})=o(\xi_\beta)$
+by summability in dimension two; this applies along all interpolated segments
+since they move particles by $O(h)$ only.
 
-For clarity, the expected entrywise sum of block norms of
-$D^2 E_T(Y)-A_I$, divided by $N$, is bounded by
-\[
- C\left(T(\ell^{-36}+\beta^{-1})
- +\ell^{-16}+\ell^{9-22}\log T+e^{-c\ell^4}\right).
-\]
-Indeed pairs touching a failed block cost $CT$ per failed particle
-against the separated good particles, using the summable Gaussian tail
-and the $O(\log T)$ sum away from zero. The failed particles alone
-have squared occupancy sum at most $C(M+E(X))$, giving the same estimate
-by convolution. Good particles are uniformly separated also across
-block boundaries, by the enlarged witness and the common addresses.
-Within one good block, moving to the reference sites costs
-$C\ell^{-16}$ per row by summability of the third derivatives away
-from zero. Rows within $\ell^9$ of the boundary have total absolute
-interaction at most $C\log T$ each, including the reference diagonal.
-There are at most $CN\ell^{9-22}$ such good rows. For the other rows
-both the omitted exterior interactions and missing reference sites
-are beyond distance $\ell^9-O(1)$ and have Gaussian tails.
-This counts diagonal as well as off-diagonal terms by writing the
-Hessian as a sum over pairs. After multiplication by $\beta h^2=\ell^{10}$
-the first three errors are respectively $O(\ell^{-12})$, $O(\ell^{-6})$
-and $O(\ell^{-3}\log\ell)$. The scaled cubic error per particle
-is $O(\ell^{-64})$. This proves \eqref{eq:thermal-quadratic}.
+We bound the expected sum of block norms of $D^2 E_{T,U}(Y)-A_I$, divided by
+$N$, before multiplication by $\beta h^2=b^4$:
+\begin{itemize}
+\item Pairs touching failures cost $O(b^{-6}\log b)$: against separated
+particles the absolute row sum is $O(U+\log T)$, and among failed particles
+alone the squared occupancy bound $C(M+E(X))$ (with $M$ their count) sums
+the cell kernel by convolution, counting diagonal contributions as well.
+\item Across successful block boundaries, count pairs by dyadic distance
+$r\geqslant1$ (including smaller distances in the first shell). There are at
+most $Csr$ starting sites per block and $Cr^2$ neighbors per site for
+$r\leqslant s$ (likewise for omitted reference neighbors contributing to the
+flat diagonal, since a site at physical boundary distance $>Cr$ has the whole
+reference ball of radius $r$ in its chart and block). By the Hessian bound,
+the shell cost per particle is $C(r/s)e^{-cr^2/T}$, and larger distances have
+a Gaussian tail, giving $O(\sqrt T/s)=O(b^{-6}\sqrt{\log b})$.
+\item Within a successful block, replacing $Y$ by $X'$ costs $O(h)=O(b^{-8})$
+per row. For $X'$ itself, for an offset $z$ with $0<|z|\leqslant b^2$, taking
+translates of a fixed path of $O(|z|)$ nearest steps in the enlarged chart
+gives $\sum_x |w(x[z])-w(x)|^2\leqslant C|z|^2 W$ (where $x[z]$ is the
+particle at chart offset $z$), since any edge occurs at most $C|z|$ times and
+\eqref{eq:chart-block} bounds the squared edge differences. By Cauchy--Schwarz
+and the third-derivative bound, the absolute error for offset $z$ is at most
+$C|z|^{-3}s|z|\sqrt W$. Summing and taking expectations gives
+$C\log b/\sqrt\beta=Cb^{-10}\log b$ per particle since $\E W(X')\leqslant Cs^2/\beta$.
+Offsets beyond $b^2$ cost $O_M(b^{-M})$ by the bi-Lipschitz bound and Gaussian
+decay.
+\end{itemize}
+After multiplication by $b^4$, every error term is $O(\xi_\beta)$. This proves
+\eqref{eq:thermal-quadratic}.
 
 \emph{Upper bound.}
 For any finite site set $\Omega$, the log determinant of the principal
-restriction of the lattice Hessian of $K_T$ is at least
-$|\Omega|\int\log\det H_T\,dk_*$. Apply scalar Jensen to the spectral
-measure of each normalized eigenvector of the restriction extended
-by zero, then sum over the eigenbasis. The logarithm is integrable
-by the quadratic lower bound. Thus, writing $\mathrm h$ for differential
-entropy with respect to Lebesgue measure, the Gaussian entropy inequality
-on the good coordinates gives
+restriction of the lattice Hessian of $K_{T,U}$ is at least
+$|\Omega|\int\log\det H_{T,U}\,dk_*$, by Jensen's inequality on the spectral
+measures of its eigenvectors extended by zero. Applying the Gaussian entropy
+inequality conditional on $I,X'$ (since $X'$ gives no further information on
+$X$ once $I$ is given) and bounding failed coordinates by their log cell area
+$O(\log b)$ yields
 \[
- \mathrm h(X\mid I)-\tfrac\beta2\E\langle u,A_Iu\rangle
+ \mathrm h(X\mid I)-\tfrac\beta2\E\langle u,A_I u\rangle
  \leqslant N(-\log\beta+f_{\rm h})+CN\xi_\beta .
 \]
-Here we used conditional subadditivity and bounded the other coordinates
-by their log cell area, at a loss of $O(\log\ell)$ per failed particle.
-Finally $\log Z=\mathrm h(X)-N\log N-\beta\E E(X)$ and
-$\mathrm h(X)=\mathrm h(X\mid I)+\mathrm{Ent}_{\rm disc}(I)$.
-Combining the bounds yields
+Combining $\log Z=\mathrm h(X\mid I)+\mathrm{Ent}_{\rm disc}(I)-N\log N-\beta\E E(X)$
+with \eqref{eq:thermal-entropy}, \eqref{eq:thermal-quadratic}, and Stirling's
+formula gives
 \[
  N^{-1}\log Z\leqslant -1-\log\beta+f_{\rm h}+C\xi_\beta
-                        -\beta N^{-1}\E E_T(Y).
+                        -\beta N^{-1}\E E_{T,U}(Y).
 \]
 Comparison with the restricted lower bound proves both assertions.
 \end{proof}
 
 \begin{corollary}[Mean thermal energy]\label{cor:thermal-energy}
-For $p\geqslant C'\beta^{22/200}$ under the same assumptions,
+For $p\geqslant C'\beta^{3/5}$ under the same assumptions,
 \[
  \frac{\beta}{N}\E_{P_{p,\beta}} E=1+O(\sqrt{\xi_\beta}) .
 \]
@@ -1234,7 +1254,7 @@ $L\geqslant a$ on the periodic lift and in its subsequential bulk limits,
  \E[1-|A_L|^2]\leqslant
  \frac C\beta\big(1+(L/a)\xi_\beta\big).
 \end{equation}
-In particular alignment holds for $L/a=o(\beta^{201/200}/\log\beta)$.
+In particular alignment holds for $L/a=o(\beta^{11/10}/\log\beta)$.
 For $0<s\leqslant1$ the torus estimate improves to
 \begin{equation}\label{eq:thermal-barrier}
  P_{p,\beta}(1-|A_{T_p}|^2\geqslant s)
@@ -2751,6 +2771,157 @@ Theorem~\ref{thm:anharmonic-surface} from a globally convexified model
 $\widehat H_\Omega$ to the unrestricted particle integral with large-field
 polymers and fluctuating defects remains open.
 
+\subsection{Unconditional anharmonic surface free energy}\label{sec:uncond-surface}
+Both hypotheses of Theorem~\ref{thm:anharmonic-surface}---and even the parity
+assumption on $r$---can be bypassed completely by comparing whole Gaussian
+covariances rather than estimating pointwise boundary responses along a Langevin
+flow. Write $D z(x)=(z(x+v_j)-z(x))_{j=1}^3$ and let $\mathscr H$ be the
+harmonic Coulomb operator above, with spectral lower bound
+$\mathscr H\geqslant c D^*D$. For finite $U\subset A_2$ let $\mathscr H_U$ be
+its principal restriction, $b(U)$ the number of crossing nearest-neighbor bonds,
+and
+\[
+ Z_U(\beta)=\int\exp\left(-\tfrac\beta2 z^\top\mathscr H_U z
+             -\beta\sum_{x\in A_2} r(Dz(x))\right)\,dz_U ,
+ \qquad z_{U^c}=0 ,
+\]
+so the sum includes the bonds entering $U$. On the periodic lattice $T_p$
+use the sampled symbol of $\mathscr H$ and integrate on the orthogonal
+complement of translations with Euclidean volume.
+
+\begin{theorem}[Unconditional anharmonic surface free energy]\label{thm:anharmonic-surface-uncond}
+Suppose $r\in\mathscr C^2(\R^6)$, $r(0)=0$, and $-\delta I\leqslant D^2 r\leqslant K I$,
+where $0\leqslant\delta<c$. For each $\beta>0$ the periodic pressure
+$g_\beta=\lim_{p\to\infty}N^{-1}\log Z_{T_p}(\beta)$ exists. If the exterior
+vertex boundary of $U\subset A_2$ is connected, then
+\[
+ \left|\log Z_U(\beta)-|U|g_\beta\right|\leqslant C b(U).
+\]
+The constant $C$ depends only on $c-\delta$, $K$, and $\mathscr H$ (in
+particular, it is independent of $\beta$). No parity assumption on $r$ is
+needed, so cubic terms are allowed.
+\end{theorem}
+
+The proof relies on a general comparison for Gaussian integrals (writing
+$\|\cdot\|_1$ for the trace norm, $\mathrm{HS}$ for Hilbert--Schmidt,
+$L(A)=\log\E e^{-F(Aw)}$ for a standard real Gaussian $w$, and $\E_A$ for
+expectation under this tilt) together with a trace-norm cutting bound.
+
+\begin{lemma}[Gaussian covariance comparison]\label{lem:gauss-compare}
+Suppose $\|A\|,\|B\|,\|F''\|_\infty\leqslant C_0$ and both
+$\frac12|w|^2+F(Aw)$ and $\frac12|w|^2+F(Bw)$ have Hessian at least
+$\lambda I$, $\lambda>0$. If
+\[
+ \|\E_A F'(Aw)\|^2+\|B-A\|_{\mathrm{HS}}^2+\|BB^*-AA^*\|_1\leqslant h ,
+\]
+then
+\[
+ |L(B)-L(A)|+\|\E_B F'(Bw)\|^2\leqslant C h ,
+\]
+where $C$ depends only on $C_0,\lambda$.
+\end{lemma}
+\begin{proof}
+Put $J=B-A$, $G=F(Bw)-F(Aw)$, and $f=F'(Aw)$. Integration by parts gives
+$\E_A w=-A^*\E_A f$, and the Brascamp--Lieb inequality bounds the covariance
+operators of $w,f$ by $CI$. Hence $\E_A|Jw|^2+\E_A|J^*f|^2\leqslant Ch$, and
+$\E_A|\nabla G|^2\leqslant Ch$ by the Lipschitz bound on $F'$. Taylor expansion
+leaves only $\E_A[f^\top Jw]$ to estimate in $\E_A G$. A second integration by
+parts gives
+\[
+ \E_A[f^\top Jw]=\tr\left(JA^*\,\E_A[F''(Aw)-ff^\top]\right).
+\]
+For the centered covariance and the Hessian we may replace $JA^*$ by its
+symmetric part $(BB^*-AA^*-JJ^*)/2$, of trace norm at most $h$; for the product
+of means use the operator norm of $JA^*$. Thus $|\E_A G|\leqslant Ch$.
+
+Interpolate by the density proportional to $e^{-tG}$ relative to the $A$-tilt,
+whose potential has Hessian at least $\lambda I$ throughout. For
+$u(t)=\E_t|\nabla G|^2$, the covariance formula and Brascamp--Lieb give
+$|u'(t)|\leqslant\sqrt{\Var_t(|\nabla G|^2)\Var_t(G)}\leqslant Cu(t)$ since
+$\nabla^2 G$ is bounded. Consequently $\Var_t G\leqslant Ch$, and integrating
+the first two derivatives of the log integral proves the first assertion. The
+mean of $F'(Bw)$ at $t=0$ has norm $O(\sqrt h)$ by the Lipschitz bound, and
+its derivative in every unit direction is $O(\sqrt h)$ by the same covariance
+estimate, proving the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:anharmonic-surface-uncond}]
+Set $T=D\mathscr H^{-1/2}$ on the periodic lattice, with value zero on
+constants. Write $P$ for restriction by zeroing coordinates outside $U$ (on
+either site or gradient variables) and $P'=I-P$. We first claim that for fixed
+$U$ and all sufficiently large $p$,
+\begin{equation}\label{eq:surface-cut}
+ \|PTP'\|_1+\|P'TP\|_1\leqslant C b(U).
+\end{equation}
+Away from the origin the symbol of $T$ is smooth, and its derivatives of order
+$m$ near zero are $O_m(|k|^{-m})$ by the Ewald split in
+Theorem~\ref{thm:ewald-convexity}: on each rescaled annulus $k=s\theta$, the
+eigenprojections are smooth with uniform derivative bounds for small $s$, the
+large eigenvalue is bounded below, the small one divided by $s^2$ is smooth
+and bounded below, and the difference symbol is $O(s)$ with all rescaled
+derivatives. Splitting into smooth dyadic frequency annuli of radii $s=2^{-j}$
+down to $s\asymp p^{-1}$ (absorbing smooth high frequencies in the first piece)
+and factoring each piece as $A_s B_s$ with a smooth cutoff equal to one on its
+support, both kernels satisfy $C_m s^2(1+s\,\dist(x,y))^{-m}$ bounds by
+Fourier integration by parts and periodization. Expanding over intermediate
+sites gives $\|P A_s B_s P'\|_1\leqslant\sum_z\|PA_s(\cdot,z)\|_{\mathrm{HS}}
+\|B_s(z,\cdot)P'\|_{\mathrm{HS}}$. Each factor is at most $Cs$, and the one
+across the boundary from $z$ gains $(1+s\,d(z))^{-4}$ where $d(z)$ is the
+distance to the boundary. Since a walk of length $Cb(U)$ visits the exterior
+boundary, its $t$-neighborhood has $O(b(U)t+t^2)$ sites for $t\geqslant1$,
+giving $C(b(U)s+1)$; for $sb(U)<1$, the first factor is also bounded by
+$Cs^2 b(U)(1+s\,d(z))^{-4}$ since $|U|\leqslant C b(U)^2$ and the diameter is
+$O(b(U))$, giving $O(s b(U))$. Summing both ranges and interchanging $P,P'$
+proves \eqref{eq:surface-cut}.
+
+Now scale out $\beta$ via $R(t)=\beta r(t/\sqrt\beta)$, subtracting its linear
+part at zero. On the full torus tilt by $\sum_x R((Tw)_x)$ and further
+subtract from $R(t)$ the linear function $\E_T[R'((Tw)_0)]\cdot t$ computed
+before this second subtraction. Both operations preserve the full and Dirichlet
+energies since gradients sum to zero, and by translation invariance
+$F(y)=\sum_x R(y_x)$ satisfies $\E_T F'(Tw)=0$. All maps below have norm at
+most $c^{-1/2}$, so the common convexity constant for
+Lemma~\ref{lem:gauss-compare} is $1-\delta/c$.
+
+Put $S=PTP+P'TP'$. By \eqref{eq:surface-cut}, both $\|S-T\|_{\mathrm{HS}}^2$
+and $\|SS^*-TT^*\|_1$ are $O(b(U))$, so Lemma~\ref{lem:gauss-compare} yields
+$L(PTP)+L(P'TP')=L(S)=L(T)+O(b(U))$ and $\|\E_S F'(Sw)\|^2\leqslant Cb(U)$.
+Writing $\nu,\gamma$ for the full tilt and product Gaussian and
+$\nu_U,\gamma_U$ for their marginals, the chain rule and monotonicity of
+conditional relative entropy (summing over all translates of $U$ in one fixed
+site ordering) give $\mathrm{Ent}(\nu_U\mid\gamma_U)\leqslant(|U|/N)\mathrm{Ent}(\nu\mid\gamma)$.
+Under $\nu$, replacing $PTw$ by $PTPw$ in $F$ costs $O(b(U))$ in expectation
+(using $\E_T|PTP'w|^2\leqslant Cb(U)$ and Brascamp--Lieb for the linear term),
+so the variational bound with trial law $\nu_U$ gives
+$L(PTP)\geqslant(|U|/N)L(T)-Cb(U)$. Applying this to $U^c$ as well yields
+$L(PTP)=(|U|/N)L(T)+O(b(U))$.
+
+Finally, let $H$ be the periodic harmonic matrix with eigenvalue $1$ added on
+translations, and let $Q$ project orthogonally onto $H^{1/2}\operatorname{Ran}P$
+on site variables, so $TQw$ has the exact Dirichlet gradient law. We have
+\[
+ \|PT(I-Q)\|_{\mathrm{HS}}^2\leqslant Cb(U)+o_{p\to\infty}(1),\qquad
+ \|P'TQ\|_{\mathrm{HS}}^2\leqslant Cb(U).
+\]
+For the second bound only the rows of entering bonds survive; for the first,
+the diagonal differences of $PTT^*P-PTQT^*P$ converge for fixed $U$ by Riemann
+sums, and the limiting missing variance per interior bond is at most
+$C/(1+d)^2$ by restricting to an inscribed hexagon and applying
+Proposition~\ref{prop:disk-cond-var}. Applying Lemma~\ref{lem:gauss-compare}
+first to $PTP,PT$ and then to $PT,TQ$ (retaining only rows in $U$ and exterior
+sites with entering bonds, where $|R'(0)|\leqslant C$ by centering and the
+Lipschitz bound) gives
+\[
+ L(TQ)=(|U|/N)L(T)+O(b(U))+o_{p\to\infty}(1).
+\]
+For fixed $U$ the left side converges to the Dirichlet log integral relative to
+its harmonic value. Since $|L(T)|\leqslant CN$, any two subsequential limits of
+$L(T)/N$ differ by at most $Cb(U)/|U|$; growing rhombi give uniqueness, and
+restoring the harmonic factors via Proposition~\ref{prop:harmonic-surface} and
+the logarithmic singularity of $\log\det\widehat{\mathscr H}$ at zero completes
+the proof.
+\end{proof}
+
 \subsection{Exact sign average}\label{sec:sign}
 Fix the positions of $n$ neutral clusters, with a sign $s_i=\pm1$ for each
 cluster and a real coupling $W_{ij}$ on each edge of a finite simple
@@ -4202,6 +4373,61 @@ to be $Cr^2(1+\log\beta)/\beta$, uniformly in $R\geqslant2r$.
 This removes the growth with $R$ but gives no decay in the separation.
 The deterministic logarithmic cost is additive; turning it into an
 exponential insertion estimate requires control of thermal fluctuations.
+Using the conditional means of Theorem~\ref{thm:thermal-cost} does yield an
+exponential tail bound in the unrestricted gas, though still with a
+subextensive area factor $CN\xi_\beta$.
+
+\begin{corollary}[Exponential annular tail in the unrestricted gas]\label{cor:annular-tail}
+Under the assumptions of Theorem~\ref{thm:thermal-cost} (with
+$\xi_\beta=\beta^{-1/10}\log\beta$), choose any measurable family of embedded
+annuli with disjoint interiors, inner radii $r_i\geqslant a$, and outer radii
+$R_i\geqslant2r_i$, satisfying the small edge tolerance and locally exact
+inverse frame condition of Proposition~\ref{prop:annular-cost} with period
+$b_i$. Put $M(X)=\sum_i |b_i|^2\lfloor\log_2(R_i/r_i)\rfloor$ (zero for the
+empty family). Then for $t\geqslant0$,
+\[
+ \E_{P_{p,\beta}} M\leqslant CN\xi_\beta/\beta,\qquad
+ P_{p,\beta}(M\geqslant t)\leqslant \exp(CN\xi_\beta-c\beta t).
+\]
+\end{corollary}
+\begin{proof}
+We first show that $M(X)\leqslant C E_2(Y)$ for \emph{every} perturbation
+$Y$ of $X$ by at most $Ch$ per particle. On each complete dyadic subannulus
+$A=\{\rho<|x-x_0|<2\rho\}$ interpolate the perturbation affinely on the
+original triangles. The resulting map $f$ is within $Ch$ of the identity and
+its derivative differs from $I$ by $Ch$, using the regular shape of the
+triangles. On $A$ the displacement is Lipschitz with constant $Ch$ in
+Euclidean distance since any two points can be joined inside by a curve of
+length at most a constant times their distance. Hence $f$ is injective there,
+and its image contains the concentric annulus of radii $5\rho/4,7\rho/4$ by
+the boundary distance and homotopy to the identity. Transporting the inverse
+frame $F$ to $(F(Df)^{-1})\circ f^{-1}$ leaves its period unchanged, and the
+two-sector rigidity estimate of Proposition~\ref{prop:annular-cost} on the
+smaller annulus charges $c|b_i|^2$ to its integrated squared distance from
+rotations. On each mapped triangle the transported matrix sends the new edges
+to the original ideal edges, so its squared distance is bounded by the sum of
+the three pair slacks in $Y$ by the first-shell well. Over all subannuli the
+original triangle pieces have disjoint interiors, the Jacobians are bounded,
+and each original edge is counted on at most two triangles. This proves
+$M(X)\leqslant C E_2(Y)$ with no Delaunay requirement on $Y$; taking the
+conditional means of Theorem~\ref{thm:thermal-cost} gives the expectation
+estimate.
+
+For the tail bound, let $d=-\log P_{p,\beta}(M\geqslant t)$, assumed finite.
+Condition on $\{M\geqslant t\}$ and average the resulting law over uniform
+translations, translating the selected annuli as well. The marginal relative
+entropy with respect to the Gibbs law is at most $d$ by convexity. If
+$d\leqslant N$, its mean excess is $O(N/\beta)$ by
+Proposition~\ref{prop:triangle-entropy}, so the entire pressure upper bound
+of Theorem~\ref{thm:thermal-cost} applies to this marginal with its own
+conditional means (as only stationarity and the mean excess were used until
+the final entropy identity, whose left side becomes $\log Z-d$). Comparison
+with the same lower bound gives $\beta\E E_2(Y)\leqslant CN\xi_\beta+d$.
+Since $t\leqslant M(X)\leqslant CE_2(Y)$ for each translated sample with its
+selected annuli, rearranging gives the bound. If $d>N$, apply the same
+deterministic estimate at $Y=X$ together with the mean excess bound
+$C(N+d)/\beta\leqslant 2Cd/\beta$.
+\end{proof}
 
 \subsection{Integrating fluctuations in an annular period sector}\label{sec:sector}
 The preceding energy estimate loses an area factor when converted to a
@@ -5355,6 +5581,244 @@ of $D_{2R}$, and invoking~(a) proves \eqref{eq:seam-free-logdet}. Assertion~(c)
 follows immediately from~(b).
 \end{proof}
 
+\subsection{Full-Coulomb dipole relaxation, determinant comparison, and core translation}\label{sec:full-coulomb-dipole}
+Theorem~\ref{thm:continuum-dipole-free-energy} treats a single dipole in the
+short-range Ewald--cutoff Hamiltonian $H_{\rm loc}$ with frozen cores and a
+frozen exterior. I now upgrade this comparison to the \emph{full torus Coulomb
+Hamiltonian} $H_{T_p}$ with \emph{several} prescribed glide dipoles at different
+separations, keeping the linear force term $DH_{T_p}(Y)[u]$ in the quadratic
+Taylor polynomial and allowing each core disk to translate as a rigid block.
+
+Throughout this subsection, frequencies are in cycles per unit length
+($e_k(x)=e^{2\pi i k\cdot x}$), and $v_1=(a,0)$, $v_2=(a/2,1/a)$, $v_3=v_2-v_1$
+are the forward neighbors of $A_2$. A configuration $Y$ of $N$ points on $T_p$
+has a periodic straight triangulation with separation bounded below, edges
+bounded above, and angles bounded away from zero. On each face except for a
+set $\mathscr B$, the edge vectors differ by at most $\delta_0$ from oriented
+nearest neighbors of $A_2$ in a common fixed frame, so each good triangle
+develops from a reference triangle with derivative $I+E_T$. Put
+\[
+ J=|\mathscr B|+\sum_{T\notin\mathscr B}|E_T|^2 .
+\]
+A site on an exceptional face is called exceptional. At ordinary sites, let
+$g_j(x)$ be the physical edge from $x$ with reference direction $v_j$ minus
+$v_j$ (zero at exceptional sites), and define the matrix $M$ by
+$M v_j=\sum_x g_j(x)$ for $j=1,2$.
+
+\begin{lemma}[Local charts and first variation]\label{lem:local-chart}
+One has $|\tr M|\leqslant CJ$. For a ball of radius $m\geqslant 1$ around an
+ordinary site, discard centers within $C_1 m$ of exceptional sites (at most
+$Cm^2 J$ centers). On the remaining balls the sites admit reference coordinates
+$z$ centered at the given site, covering the reference ball of radius $m$ and
+the physical ball of radius $m$ if the chart is enlarged by a fixed factor.
+Writing $z+\Delta_x(z)$ for the physical offset,
+\[
+ \sum_x\Delta_x(z)=M z+O((1+m)^C J),\qquad
+ \sum_x\max_{|z|\leqslant m}|\Delta_x(z)|^2
+       \leqslant C(1+m)^C J \qquad (|z|\leqslant m),
+\]
+where the sums use retained centers and the powers are absolute. Consequently,
+for any scalar function $f$ smooth away from zero, rapidly decreasing there
+with its first two derivatives, and invariant under the dihedral symmetries of
+$A_2$,
+\begin{equation}\label{eq:pair-sum-J}
+ \left|\sum_{x\in Y}\sum_{y\ne x} f(y-x)
+       -N\sum_{z\in A_2\setminus\{0\}}f(z)\right|\leqslant C_f J .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the enlarged physical disk the inverse edge labeling integrates to a
+continuous piecewise affine bi-Lipschitz chart with derivative $I+O(\delta_0)$
+and zero distributional curl. For each $z$ take a fixed path of $O(m)$ signed
+steps in $v_1,v_2$ within a fixed multiple of the reference disk; summing
+along the path gives $Mz+O(m^3 J)$, and squaring and summing over $O(m^2)$
+offsets gives the second bound. Since $\sum_{T\notin\mathscr B}E_T=2M+O(J)$
+and the $2N$ faces of reference area $1/2$ have physical area $N$, expanding
+$\det(I+E_T)=1+\tr E_T+\det E_T$ proves $|\tr M|\leqslant CJ$. For
+\eqref{eq:pair-sum-J}, split $f$ by a smooth radial dyadic partition, discard
+the centers above on each shell, Taylor expand at $z$, and use dihedral
+invariance to reduce the surviving linear term $\sum_z Df(z)Mz$ to a multiple
+of $\tr M$.
+\end{proof}
+
+Next, take the short-range Ewald potential $G_{\rm loc}$ of
+Theorem~\ref{thm:ewald-convexity} with fixed sufficiently small cutoff $k_0$,
+and let $H_Y$ be its pair Hessian with $K(z)=D^2 G_{\rm loc}(z)$. Write $D_Y$
+for differences on unoriented triangulation edges, and let $H$ denote $H_Y$
+augmented by positive springs of bounded stiffness on at most $CJ$ such edges.
+
+\begin{lemma}[Uniform ellipticity away from the cores]\label{lem:core-ellipticity}
+For sufficiently small $\delta_0$ there exist a radius $m_0$, a stiffness $A$,
+and $c_0>0$ depending only on the fixed geometry and potential such that adding
+springs of stiffness $A$ on edges within $m_0$ of exceptional sites yields
+\begin{equation}\label{eq:core-ell}
+ c_0 D_Y^*D_Y\leqslant H\leqslant C D_Y^*D_Y .
+\end{equation}
+In particular $H_Y$ satisfies these bounds on displacements vanishing on all
+endpoints of those edges.
+\end{lemma}
+\begin{proof}
+The upper bound follows by joining pairs of distance $\leqslant m$ along
+$O(1+m)$ triangulation edges and using rapid decay. If no fixed choices work
+for the lower bound, take $\delta_0\to0$, radii and stiffnesses $\to\infty$,
+and $\|D_Y u\|^2=1$ with modified form $o(1)$. Then the squared gradient mass
+near exceptional sites vanishes. Passing to a diagonal subsequence of the
+correlations $\sum_x h(x+z)h(x)^*$ of forward differences on ordinary charts
+yields a positive matrix measure $\mu$ of total trace $1$ on the Brillouin
+torus. Off zero $\mu$ is supported on $h_j=(e_k(v_j)-1)w$ by the commuting
+difference identities, and at zero on $h_j=Fv_j$. The limiting form is the
+integral of the flat lattice form on these symbols: off zero $h_0(k)\geqslant
+c\sum_j|e_k(v_j)-1|^2 I$, while at zero $Q(F)=c_T|F|^2+(c_L-c_T)(\tr F)^2+c_*\det F$
+(with $c_T=1/8$, $c_L=1/(2\alpha_0)-c_T>c_T$). Since the signed areas of
+interpolated triangles sum to zero, the determinant term integrates to zero at
+the zero atom (and vanishes identically at nonzero frequencies by conjugation
+symmetry). Hence the limiting form is bounded below by a positive constant,
+contradicting $o(1)$.
+\end{proof}
+
+Now assume exact low-mode neutrality $\sum_{x\in Y}e_k(x)=0$ for
+$0<|k|\leqslant 2k_0$ in $p^{-1}A_2^*$ and \eqref{eq:core-ell} (all inverses
+omitting translations). Set $\mathscr K=\{k\in p^{-1}A_2^*:0<|k|\leqslant k_0\}$,
+$U_k w=N^{-1/2}(e_k(x)w)_{x\in Y}$, $U=(U_k)_{k\in\mathscr K}$ (so $U^*U=I$),
+and $h=\operatorname{diag}(h_0(k))_{k\in\mathscr K}$. For any positive
+semidefinite block multiplier $D=(D_k)$ on $\mathscr K$ covariant under lattice
+symmetries, define $M_Y=D^{1/2}U^*H^{-1}UD^{1/2}$ and $M_0=D^{1/2}h^{-1}D^{1/2}$;
+for the Coulomb multiplier $D_k=2\pi\chi(k)e^{-\pi|k|^2/\alpha_0}kk^\top/|k|^2$,
+$UDU^*$ is the long-range Hessian.
+
+\begin{theorem}[Low-frequency and complete Coulomb determinants]\label{thm:coulomb-det}
+Uniformly in $p$ and in the size of $D$,
+\begin{align}
+ \left|\tr\big((I+M_0)^{-1}(M_Y-M_0)\big)\right|&\leqslant CJ,\label{eq:coulomb-trace}\\
+ \left|\log\det(I+M_Y)-\log\det(I+M_0)\right|&\leqslant CJ.\label{eq:coulomb-det}
+\end{align}
+Moreover, writing $H_0$ for the flat periodic short-range matrix, $U_0$ for
+sampling on $A_2$, and $\det'$ for the determinant off translations, for the
+Coulomb multiplier (and also for $D=0$) we have
+\begin{equation}\label{eq:full-harm-det}
+ \left|\log\frac{\det'(H+UDU^*)}{\det'(H_0+U_0DU_0^*)}\right|\leqslant C(1+J).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For mean-zero $u$, $\|(I-UU^*)u\|^2+\sum_{k\in\mathscr K}|k|^2|U_k^*u|^2\asymp\|D_Y u\|^2$
+by interpolating low modes and reproducing via a Schwartz kernel (using
+neutrality). Setting $W=Uh^{-1/2}$ and $R=HW-Uh^{1/2}$, this duality together
+with the site error bound $\sum_x|L_x(f)|^2\leqslant CJ$ from
+Lemma~\ref{lem:local-chart} (summing over $q$ via Fourier series in $n\in\Z^2$
+before taking the site bound for $W^*R$) yields $\|H^{-1/2}R\|_{\mathrm{HS}}^2\leqslant CJ$.
+Since $S=h^{1/2}U^*H^{-1}Uh^{1/2}$ satisfies $S-I=-(W^*HW-I)+R^*H^{-1}R$,
+the trace in \eqref{eq:coulomb-trace} splits into a trace-norm remainder $O(J)$
+and a linear term $\tr V^*(S-I)V$ (with $V=h^{-1/2}D^{1/2}(I+M_0)^{-1/2}$)
+handled by \eqref{eq:pair-sum-J}. Taylor expansion of the logarithm then gives
+\eqref{eq:coulomb-det}. For \eqref{eq:full-harm-det}, add a smooth radial
+cutoff $\phi I$ supported in $|k|<k_0$ equal to $I$ near zero (including $k=0$)
+to remove the acoustic singularity, producing uniformly positive massive
+operators $A_Y,A_0$; telescoping polynomial approximations $P_n(A_Y)$ of
+$\log A_Y$ up to $n\asymp\sqrt p$ with spatial cutoffs and applying
+Lemma~\ref{lem:local-chart} gives $|\tr\log A_Y-\tr\log A_0|\leqslant C(1+J)$,
+and \eqref{eq:coulomb-det} completes the proof.
+\end{proof}
+
+To construct neutral glide dipoles without a global seam penalty, we first
+neutralize a general unit-cell partition. Let $X=\{x_j\}$ be separated and
+let a fixed bounded set $B$ of area $1$ parametrize a partition of $T_p$ into
+unit-area cells by measure-preserving maps $t\mapsto x_j+t+e_j(t)$ ($t\in B$)
+with $|e_j(t)|\leqslant b_j\leqslant C_0$. Write $\mu=\sum_j\delta_{x_j}$.
+
+\begin{lemma}[Cell neutralization]\label{lem:cell-neutralize}
+For all small enough $\kappa>0$ depending only on the indicated bounds,
+$N^{-1}\sum_{0<|k|\leqslant2\kappa}|\widehat\mu(k)|^2/|k|^2\leqslant C\sum_j b_j^2$,
+and there is a smooth periodic vector field $s$ such that $Y=\{x_j+s(x_j)\}$
+is neutral through $2\kappa$ and
+\[
+ \|s\|_\infty+\kappa^{-1}\|\nabla s\|_\infty\leqslant C\sup_j b_j,\qquad
+ \|s\|_2^2+\sum_j|s(x_j)|^2\leqslant C\sum_j b_j^2 .
+\]
+\end{lemma}
+\begin{proof}
+With the vector measure $Q=\sum_j\int_B\int_0^1 e_j(t)\,\delta_{x_j+t+ue_j(t)}\,du\,dt$,
+we have $1=\mathbf{1}_B*\mu-\operatorname{div}Q$. Defining $q$ by
+$\widehat q(k)=\widehat\phi(k)\widehat Q(k)/\widehat{\mathbf{1}_B}(k)$ (where
+$\widehat\phi$ is a smooth cutoff equal to $1$ through $2\kappa$ and supported
+through $3\kappa$) gives $\operatorname{div}q=\phi*(\mu-1)$ and the first
+bound by Parseval. Writing $F_s=\sum_j\int_0^1 s(x_j)\,\delta_{x_j+u s(x_j)}\,du$,
+solving the contraction $s=q+\phi*(s\,dx-F_s)$ for small $\kappa$ yields
+$\widehat F_s=\widehat q$ on $|k|\leqslant2\kappa$, hence exact neutrality.
+\end{proof}
+
+\begin{theorem}[Neutral glide dipole]\label{thm:glide-dipole}
+Fix the Ewald split with $k_0$ sufficiently small. For a horizontal glide
+dipole of separation $R$ with $p\geqslant 10R$ and $R$ large enough, there is
+a construction with bounded cores such that $H_{\rm lr}^{\rm lo}(Y)=0$,
+$J(Y)\leqslant C\log R$, and $H_{T_p}(Y)-H_{T_p}(A_2)\leqslant C\log R$.
+Moreover Theorem~\ref{thm:coulomb-det} holds for $Y$ with right side $C\log R$
+after adding springs on bounded neighborhoods of the two cores only.
+\end{theorem}
+\begin{proof}
+Using the stream function $\psi(z)=\frac{a}{2\pi}y\arg((z-z_+)/(z-z_-))\chi(z/R)\prod_\pm\zeta(|z-z_\pm|)$
+(with $z_\pm=\pm R/2$ and $y=0$ halfway between two rows), take the time-one
+area-preserving flow $\Phi$ separately on each side of $y=0$. On unit-area
+rectangles around lattice sites, the cell errors satisfy $b_j\leqslant C/(1+d(x_j))$
+for $d=\min_\pm|z-z_\pm|$, so $\sum b_j^2\leqslant C\log R$. Applying
+Lemma~\ref{lem:cell-neutralize} with $\kappa=k_0$ (and a weighted supremum
+norm with $w(x)=1+k_0 d(x)$ to ensure $|s(x)|\leqslant C/(1+k_0 d(x))$) gives
+neutrality and preserves the Delaunay reference triangles outside fixed core
+disks, yielding $J(Y)\leqslant C\log R$ and the energy and determinant bounds.
+\end{proof}
+
+Finally, choose $m$ horizontal segments of lengths $R_i$ with midpoints halfway
+between lattice rows, $p\geqslant 10\max R_i$, and disjoint disks of radii
+$3R_i$ about their midpoints. Carry out the construction of
+Theorem~\ref{thm:glide-dipole} on all segments and correct the union by a
+single field $s$, retaining the original lattice labels. Around each endpoint
+take the group of labels in the disk of fixed radius $L$ about it, and let
+$\mathscr V_L$ be the subspace of mean-zero displacements constant within each
+group. Define the full quadratic Taylor polynomial
+\[
+ \mathscr E_Y(u)=H_{T_p}(Y)-H_{T_p}(A_2)
+     +D H_{T_p}(Y)[u]+\tfrac12 D^2 H_{T_p}(Y)[u,u],
+ \qquad Z_Y^{(2)}=\int_{\mathscr V_L}e^{-\beta\mathscr E_Y(u)}\,du,
+\]
+and write $Z_{A_2}^{(2)}$ for the same integral at $A_2$, with $S=\sum_i\log R_i$.
+
+\begin{theorem}[Relaxation of several dipoles in the full Coulomb quadratic approximation]\label{thm:multi-dipole-relax}
+There exist fixed $L,R_*,c,C>0$ (independent of $p,m$, and $R_i$) such that
+whenever every $R_i\geqslant R_*$,
+\[
+ cS\leqslant\min_{\mathscr V_L}\mathscr E_Y\leqslant CS,\qquad
+ e^{-(C\beta+C)S}\leqslant\frac{Z_Y^{(2)}}{Z_{A_2}^{(2)}}\leqslant e^{-(c\beta-C)S}.
+\]
+Consequently, if one endpoint is fixed and the second is chosen among lattice
+translates subject to the glide constraint and $p\geqslant 10R$, the sum of
+the quadratic ratios over $R\geqslant r\geqslant R_*$ is at most
+$C r^{2+C-c\beta}$ for sufficiently large $\beta$, uniformly in $p$.
+\end{theorem}
+\begin{proof}
+For $L$ large enough and $R_*\gg L$, all springs of
+Lemma~\ref{lem:core-ellipticity} vanish on $\mathscr V_L$, so the quadratic
+part of $\mathscr E_Y$ controls $\|D_Y u\|^2$ on $\mathscr V_L$. By path
+summation in Lemma~\ref{lem:local-chart} and $\int_{T_p}\operatorname{div}u=0$,
+the force satisfies $|DH_{T_p}(Y)[u]|\leqslant C\sqrt S\,\|D_Y u\|$. For the
+energy lower bound, if $\min_{\mathscr V_L}\mathscr E_Y/S\to0$ along a
+sequence with $L\to\infty$ and $\min_i R_i/L\to\infty$, expanding the
+short-range Taylor polynomial in radial shells gives
+$\sum_{T\notin\mathscr B}(\frac12 Q(A_T)-t\det A_T)+o(S)$ via the correlation
+measure of Lemma~\ref{lem:core-ellipticity}, where $A_T$ is the deformed face
+derivative minus $I$. Since $\frac12 Q(F)-t\det F=c_T|\operatorname{sym}F|^2+\frac12(c_L-2c_T)(\tr F)^2$
+with $c_L>2c_T$, this forces $\sum_T|\operatorname{sym}A_T|^2=o(S)$,
+contradicting Korn's inequality on two overlapping $3\pi/2$ sectors across the
+$\asymp S$ disjoint dyadic annuli around the endpoints (each carrying period $a$).
+For the integral estimate, let $B$ have orthonormal rows spanning the
+within-group contrasts (kernel $\mathscr V_L$). Block elimination gives
+$\det(A|_{\mathscr V_L})=\det' A\,\det(BA^{-1}B^*)$ with
+$c_L' I\leqslant BA^{-1}B^*\leqslant C_L' I$ (since $B u$ is evaluated by
+paths in disjoint bounded disks around the groups). Since the springs have
+zero compression on $\mathscr V_L$, Theorem~\ref{thm:coulomb-det} implies that
+the two compressed log determinants differ by $O(S)$; completing the square on
+$\mathscr V_L$ yields the ratio bound, and summing over $O((2^j r)^2)$ offsets
+in each dyadic shell proves the final sum bound.
+\end{proof}
+
 \subsection{Continuum large-field polymers, incompressible Coulomb coupling, two-loop anharmonicity, and nested hierarchies}\label{sec:four-estimates}
 I now establish four continuum results directly targeting the four components
 of the short-range unlabeled particle-to-defect bridge on $(T_p)^N/S_N$:
@@ -5834,11 +6298,12 @@ gives a separate sufficient condition for the conjectured rate:
 the first-shell winding event $D\leqslant C_0/\beta$ must have zero
 logarithmic cost per particle along some sequence of growing tori.
 Theorem~\ref{thm:thermal-cost} bounds that cost per particle by
-$C\beta^{-1/200}\log\beta$. The bound vanishes in the low-temperature
+$C\beta^{-1/10}\log\beta$ (by recording a local lattice and a list of
+exceptions in small blocks). The bound vanishes in the low-temperature
 limit and leaves a positive allowance at each fixed $\beta$.
 Theorem~\ref{thm:six-flow} gives a two-sided comparison using a
 minimum flow that allows broken rows. Corollary~\ref{cor:thermal-alignment}
-yields alignment on scales $L/a=o(\beta^{201/200}/\log\beta)$. For the limit at fixed
+yields alignment on scales $L/a=o(\beta^{11/10}/\log\beta)$. For the limit at fixed
 $\beta$, Corollary~\ref{cor:bulk-tail} isolates a sufficient estimate
 on the negative part of the signed circulation correlations in one
 bulk state.
@@ -5896,7 +6361,12 @@ Proposition~\ref{prop:nonlocal-schur-bl}, Theorem~\ref{thm:anharmonic-surface},
 and Proposition~\ref{prop:beurling-hessian} reduce the two-sided bound via
 synchronous Langevin coupling and the discrete Beurling--Ahlfors factorization
 of $\mathscr H_H$ to the boundary-layer estimate \eqref{eq:bdy-layer-hardy} and
-the cubic Langevin response.
+the cubic Langevin response; Theorem~\ref{thm:anharmonic-surface-uncond}
+bypasses both conditional hypotheses (and the parity assumption, allowing
+cubic terms) unconditionally on any finite $U\subset A_2$ with connected
+exterior boundary by comparing whole Gaussian covariances via
+Lemma~\ref{lem:gauss-compare} and the trace-norm cutting estimate
+\eqref{eq:surface-cut}.
 
 \paragraph{3. All-scale confinement in nonlocal Coulomb, anharmonic, and nonlinear $\mathrm{SO}(2)$ dislocation solids.}
 Proposition~\ref{prop:interacting-dielectric} extends single-scale dielectric
@@ -5927,7 +6397,12 @@ continuum dipole free-energy theorem
 $+(\frac{1}{\pi}-\frac14)R$ pointwise Volterra seam penalty and the
 fractional-slip barrier of Section~\ref{sec:slip-test} by the exact
 Euler--area identity and an $\ell^2$ heat-kernel bound
-$|\frac12\log\det H_1-\frac12\log\det H_0|\leqslant C\log(R/r_0)$), the four
+$|\frac12\log\det H_1-\frac12\log\det H_0|\leqslant C\log(R/r_0)$),
+its full-Coulomb multi-dipole upgrade with force and rigid core translations
+(Theorems~\ref{thm:coulomb-det}, \ref{thm:glide-dipole},
+and~\ref{thm:multi-dipole-relax}),
+the exponential annular tail bound in the unrestricted gas
+(Corollary~\ref{cor:annular-tail}), the four
 continuum bridge results of Section~\ref{sec:four-estimates}
 (Theorems~\ref{thm:continuum-large-field-polymers}
 and~\ref{thm:incompressible-dipole-coulomb} and

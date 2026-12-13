@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.55cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype,xcolor,fancyhdr,tikz}
+\definecolor{bleu}{RGB}{22,63,97}
+\definecolor{vert}{RGB}{0,93,85}
+\usepackage[unicode,colorlinks,linkcolor=bleu,citecolor=vert,urlcolor=bleu,
+pdftitle={L'ordre à six directions dans le gaz de Coulomb plan}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{bleu}Gaz de Coulomb plan}
+\fancyhead[R]{\small\color{bleu}Ordre à six directions}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.43em}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Hh}{\mathscr H}
+\newcommand{\etoile}[3]{%
+  \begin{scope}[shift={(#1,0)},rotate=#2,color=#3]
+  \foreach \angleb in {0,60,...,300}{
+    \draw[line width=.8pt] (0,0)--(\angleb:.59);
+    \fill (\angleb:.59) circle(2.2pt);}
+  \fill (0,0) circle(2.7pt);
+  \end{scope}}
+\newcommand{\sujet}[1]{\par\smallskip\textcolor{bleu}{\textbf{#1}}\enspace}
+\newcommand{\partie}[1]{\clearpage\section{#1}}
+\newtheoremstyle{court}{6pt}{5pt}{\normalfont}{}{\bfseries\color{vert}}{.}{.45em}{}
+\theoremstyle{court}
+\newtheorem*{theoreme}{Théorème}
+\newtheorem*{lemme}{Lemme}
+\newtheorem*{corollaire}{Corollaire}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{.25cm}
+{\color{bleu}\huge\bfseries L'ordre à six directions\\[.22em]dans le gaz de Coulomb plan\par}
+\vspace{.55cm}
+{\large Jusqu'où voit-on une orientation commune à basse température\,?\par}
+\vspace{.40cm}
+{\color{vert}\hrule height .9pt}
+\vspace{.5cm}
+{\large\bfseries Résumé}\par
+Dans un réseau triangulaire, les six voisins d'une particule dessinent
+une étoile. Si je retrouve la même étoile à l'autre bout de l'échantillon,
+a-t-elle encore la même orientation\,? Toute la difficulté vient de ce
+que deux régions peuvent être presque parfaites et tournées l'une par
+rapport à l'autre.
+
+\begin{center}
+\begin{tikzpicture}
+ \etoile{0}{0}{bleu}\etoile{1.8}{0}{bleu}
+ \node[font=\small] at (.9,-1.02) {Même orientation};
+ \draw[bleu!35] (3.85,.64)--(3.85,-1.14);
+ \etoile{5.9}{0}{bleu}\etoile{7.7}{30}{vert}
+ \node[font=\small] at (6.8,-1.02) {Orientations décalées de $30^\circ$};
+\end{tikzpicture}
+\end{center}
+
+Sous les hypothèses de comparaison gaussienne du manuscrit
+\cite{crystal}, j'obtiens une orientation commune, en moyenne spatiale,
+sur un carré de côté $L$, dès que la distance idéale $a$ entre voisins
+et la longueur $L$ vérifient
+\[
+ \boxed{\displaystyle \frac{L}{a}=o\!\left(\frac{\beta^{11/10}}{\log\beta}\right)}
+ \qquad\text{lorsque l'inverse de la température $\beta$ tend vers l'infini.}
+\]
+La loi de Gibbs autorise tous les défauts. La preuve sépare les vibrations
+thermiques de ce qui peut changer l'orientation à grande distance.
+L'argument tient en deux opérations. Je décris chaque petit bloc par
+un réseau et ses exceptions. Je compare ensuite l'énergie des fluctuations
+autour de cette description à celle du cristal harmonique.
+
+La conjecture demande que l'ordre persiste dans des carrés arbitrairement
+grands à température \emph{fixée}. Cette question reste ouverte.
+\vspace{.45cm}
+{\color{vert}\hrule height .45pt}
+\vspace{.25cm}
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\partie{Ce que mesure le théorème}\label{sec:mesure}
+Dans le plan, des particules de même charge se repoussent selon le
+potentiel $-\log |x|$. La densité moyenne vaut un et un fond uniforme
+compense leur charge. Le réseau triangulaire $\Lambda$ a pour distance
+entre voisins $a=(2/\sqrt3)^{1/2}$.
+
+\sujet{Une seule direction pour six liaisons.}
+À une liaison d'angle $\theta$ j'associe le nombre complexe $e^{6i\theta}$.
+Les six angles d'une étoile parfaite donnent la même valeur. On note
+$B(z)$ la moyenne locale de ces nombres autour de $z$, puis
+\[
+ A_L=\frac1{L^2}\int_{[0,L)^2} B(z)\,dz .
+\]
+Précisément, le couple ordonné $(x,y)$ de particules distinctes reçoit
+le poids $v(x-z)w(y-x)$. Si $T$ désigne la somme des poids, nous
+divisons la somme pondérée par $\max(1,T)$. Les fonctions radiales
+continues $v,w$ sont positives ou nulles, à support compact, avec
+$v\geqslant1$ sur le disque de rayon $a$. Le support de $w$ est dans
+une couronne étroite autour de $a$, excluant $0$ et $\sqrt3\,a$, avec $w(a)=1$.
+Ainsi $|B|\leqslant1$, même dans une région vide.
+
+Une translation du cristal ne change rien au signal. Deux grains de
+même aire tournés de $30^\circ$ l'un par rapport à l'autre donnent en
+revanche des signaux opposés. Leur moyenne s'annule à l'erreur de bord
+près. C'est pour cette raison que je prends le module \emph{après}
+la moyenne spatiale.
+
+\begin{theoreme}[Alignement sur une fenêtre croissante]
+Sous les hypothèses de la page~\pageref{sec:geo}, pour $\beta$ assez
+grand et tout $L\geqslant a$,
+\begin{equation}\label{eq:principal}
+ \E\left[1-|A_L|^2\right]\leqslant
+ C\left(\frac1\beta+\frac{L}{a}\frac{\log\beta}{\beta^{11/10}}\right).
+\end{equation}
+Cette borne vaut pour les limites locales de la loi de Gibbs périodique
+et déjà sur le tore $\R^2/(p\Lambda)$, prolongé par périodicité, avec
+$N=p^2$ particules et $p\geqslant C\beta^{3/5}$.
+\end{theoreme}
+
+\sujet{Que signifie «\,commune\,»\,?}
+Dans chaque carré, choisissons $\theta_L$ de sorte que
+$e^{6i\theta_L}$ ait la direction de $A_L$, arbitrairement si $A_L=0$.
+En développant le carré nous obtenons
+\[
+ \frac1{L^2}\int_{[0,L)^2}|B(z)-e^{6i\theta_L}|^2\,dz
+ \leqslant 2(1-|A_L|)\leqslant 2(1-|A_L|^2).
+\]
+La fraction d'aire où l'écart dépasse une tolérance fixée tend donc
+vers zéro en probabilité aux échelles du résumé. L'angle choisi peut
+varier d'un échantillon à l'autre.
+
+\sujet{Une échelle qui distingue les deux bornes.}
+Prenons $L/a=\beta^{21/20}$. Le terme dépendant de $L$ dans le
+corollaire~2.13 de \cite{crystal} est alors d'ordre
+$\beta^{9/200}\log\beta$, ce qui ne donne plus d'information.
+Dans \eqref{eq:principal}, il est d'ordre $\beta^{-1/20}\log\beta$
+et tend vers zéro. Le gain porte sur la taille des régions dont on
+contrôle simultanément l'orientation. Il ne prédit pas la taille
+maximale d'un cristal.
+
+\sujet{Un échantillon entier.}
+Sur un tore de taille $p\sim\beta^{21/20}$, le corollaire~7.2
+de \cite{estimations} donne même, pour tout $\delta\in(0,1)$ fixé
+et $\beta$ assez grand,
+$\PP(1-|A_{\rm tore}|^2\geqslant\delta)\leqslant e^{-c\delta\beta p}$,
+où $A_{\rm tore}$ est la moyenne sur tout le tore.
+
+\partie{Des triangles à la fenêtre}\label{sec:geo}
+Notons $E(X)$ l'excès d'énergie du tore sur le réseau triangulaire,
+et $E_2(X)$ la part obtenue en ne conservant dans la représentation
+gaussienne du logarithme que les paramètres de $[1/2,2]$.
+Pour un intervalle $J$, le potentiel correspondant est la périodisation de
+$\frac12\int_J e^{-\pi\alpha |x|^2}\,d\alpha/\alpha$,
+comptée une fois par paire.
+
+\sujet{Ce que je reprends du manuscrit.}
+J'utilise les hypothèses du théorème~2.10 de \cite{crystal}. Le réseau
+minimise les sommes gaussiennes à chaque paramètre, et les écarts
+quantitatifs dans l'espace direct et en Fourier donnent les contrôles
+suivants. La somme des $(|e|^2/a^2-1)^2$ sur les paires de longueur
+au plus $1{,}70a$ est bornée par $CE_2$. Les cellules d'un quadrillage
+fin au voisinage d'un disque vide de rayon $0{,}85a$ sont au nombre
+d'au plus $CE_2$. Enfin $\E[E(X)]\leqslant CN/\beta$
+\cite[proposition 2.3]{crystal}. Je prends ces résultats comme points de départ.
+
+\sujet{Pourquoi les erreurs s'additionnent au carré.}
+Sur un bon triangle de Delaunay, les trois côtés sont proches de $a$.
+Écrivons ses arêtes orientées $e_j$ comme des nombres complexes et posons
+$f(e)=a^6/e^5$. Aux six directions idéales $e^0=a e^{i(\theta+k\pi/3)}$,
+\[
+ f(e^0)=e^{-6i\theta}e^0,\qquad f'(e^0)=-5e^{-6i\theta}.
+\]
+La dérivée est la même pour les trois côtés. Comme $\sum_j e_j=0$,
+les termes linéaires disparaissent dans $r=\sum_j f(e_j)$.
+La forme linéaire réelle à valeurs complexes $F$ définie sur le triangle
+par $F e_j=f(e_j)-r/3$ est donc proche de la multiplication par
+$e^{-6i\theta}$. Sur les mauvais triangles posons $F=0$.
+
+Écrivons $g_X=\overline{B_X}$ et $\mu=\rot F=\partial_1F_2-\partial_2F_1$.
+Cette mesure additionne les sauts tangentiels de $F$ le long des arêtes.
+Sur une arête entre deux bons triangles les termes $f$ s'annulent par imparité. Il reste
+les erreurs quadratiques des deux triangles. Les mauvais triangles et
+leur voisinage de largeur fixe sont couverts par $O(E_2)$ cellules
+marquées grâce aux deux contrôles ci-dessus. La comparaison locale des
+directions de \cite[lemme 2.6]{crystal} donne ainsi
+\[
+ \|\mu\|_{\rm TV}+\|F-g_X\,{\rm Id}\|_2^2+
+ \int(1-|B_X|^2)\leqslant CE_2(X),\qquad \|F\|_\infty\leqslant C .
+\]
+
+\sujet{Un raccourci par la chaleur.}
+Avec $P_t=e^{t\Delta}$ sur le tore,
+$\|P_t\mu\|_\infty\leqslant C/\sqrt t$ par dérivation du noyau gaussien
+périodisé. Le symbole de $\rot(b\,{\rm Id})$ a pour module
+$2\pi|k|$ fois celui de $b$. Par Parseval,
+\begin{equation}\label{eq:chaleur}
+ \langle g_X,(1-P_{L^2})g_X\rangle
+ \leqslant C\|F-g_X\,{\rm Id}\|_2^2+
+ 2\int_0^{L^2}\langle\mu,P_t\mu\rangle\,dt
+ \leqslant C L E_2(X).
+\end{equation}
+En effet, l'intégrale a pour multiplicateur
+$(1-e^{-4\pi^2L^2|k|^2})/(4\pi^2|k|^2)$ hors de zéro.
+La dernière inégalité utilise la variation totale de $\mu$ et
+$\int_0^{L^2}t^{-1/2}\,dt=2L$. C'est ici qu'apparaît la longueur
+de la fenêtre plutôt que son aire.
+
+Notons $m_L$ la transformée de Fourier de la mesure uniforme sur le
+carré. Comme $1-|m_L(k)|^2\leqslant C\min(1,L^2|k|^2)$, la même
+majoration contrôle la perte de norme au carré quand on moyenne $B_X$
+sur le carré. En ajoutant $\int(1-|B_X|^2)$ et en divisant par $N$,
+on borne le déficit moyen sur les origines par $C(1+L/a)E_2(X)/N$.
+
+\partie{Séparer les vibrations des changements d'orientation}\label{sec:codage}
+Appliquée à la configuration thermique, la borne précédente donne une erreur
+d'ordre $L/\beta$. Elle attribue à une possible désorientation
+tout l'excès d'énergie, y compris les petites vibrations autour d'un
+même réseau. Pour séparer les deux contributions, je pose
+\[
+ b=\beta^{1/20},\qquad h=b^{-8},\qquad \xi=b^{-2}\log b .
+\]
+Ici $b$ désigne une échelle de longueur. La précision $h$ est plus
+grossière que l'échelle thermique $\beta^{-1/2}=b^{-10}$.
+
+\begin{lemme}[Positions moyennes, {\cite[théorème 7.1]{estimations}}]
+On peut décrire les positions par une donnée discrète $I=I(X)$ telle que,
+pour $Y_i=\E[X_i\mid I]$ dans la carte locale indiquée par $I$,
+\begin{equation}\label{eq:moyennes}
+ \max_i |X_i-Y_i|\leqslant Ch,\qquad
+ \frac1N\E[E_2(Y)]\leqslant C\frac{\xi}{\beta}.
+\end{equation}
+\end{lemme}
+
+\sujet{Pourquoi ce lemme suffit.}
+Le lemme~2.12 de \cite{crystal} donne
+$\int |B_X-B_Y|^2\leqslant C(E_2(X)+E_2(Y))$.
+L'idée est d'interpoler les déplacements sur les triangles.
+Les trois variations de longueur contrôlent la partie symétrique
+du gradient et l'inégalité de Korn périodique contrôle alors le
+gradient entier. C'est essentiel, car une comparaison par $h^2$
+seul serait trop coûteuse.
+
+Dans \eqref{eq:chaleur}, remplaçons $g_X$ par $g_Y$.
+Comme $(1-P_{L^2})^{1/2}$ est une contraction, nous payons l'écart
+précédent une seule fois. La perte locale $\int(1-|B_X|^2)$ reste
+contrôlée par $CE_2(X)$. Après moyenne spatiale et stationnarité de $X$,
+\[
+ \E[1-|A_L|^2]\leqslant
+ \frac C N \E\left[E_2(X)+(1+L/a)E_2(Y)\right].
+\]
+C'est \eqref{eq:principal}. Seule l'énergie des positions moyennes
+porte le facteur $L$. La continuité bornée de $A_L$ pour $L$ fixé
+permet ensuite de passer aux limites locales.
+
+\sujet{Comment décrire un bloc.}
+Dans un bloc de côté $s$ élargi d'un facteur fixe, soit $W$ la somme
+des erreurs de longueur au carré et du nombre de cellules signalant
+un vide. On a $\E W\leqslant Cs^2/\beta$. Si $W$ est petit, les triangles
+sont presque équilatéraux et chaque sommet intérieur a six voisins.
+On peut les développer sur le réseau triangulaire dans tout le disque
+contenant le bloc. Par rigidité géométrique puis Poincaré, après choix
+de la meilleure rotation et translation, les erreurs de position $w_i$
+et leurs différences satisfont
+\[
+ \sum_i|w_i|^2\leqslant Cs^2 W,\qquad
+ \sum_{i\sim j}|w_i-w_j|^2\leqslant CW.
+\]
+Prenons $s=b$. On arrondit l'origine du réseau à $h$ près et son angle à $h/s$ près. On corrige les sites dont la prédiction est à plus de $2h$ de la particule, ainsi que les entrées et sorties au bord.
+La proportion moyenne de corrections est au plus
+$C(s^2/(\beta h^2)+h/s)=O(b^{-2})$ par la première borne et la bande
+de largeur $O(h)$ au bord. Dans les blocs où $W$ est trop grand, on
+inscrit tout. Ils contiennent en moyenne une fraction $O(s^2/\beta)$
+des particules par le contrôle des paires proches.
+Une permutation attribue les étiquettes. À $O(\log b)$ bits par bloc ou
+correction, l'entropie discrète vérifie
+$\Hh(I)\leqslant\log(N!)+CN\xi$.
+
+\partie{Pourquoi les positions moyennes coûtent si peu}\label{sec:pression}
+Le calcul consiste à obtenir deux fois la même constante dans la
+pression $P=N^{-1}\log Z$, où $Z$ intègre $e^{-\beta E}$ contre la loi
+uniforme des $N$ points étiquetés. Soit $H_\infty(k)$ le symbole de
+la hessienne du cristal et $dk_*$ la mesure uniforme de masse un sur
+une cellule réciproque. Posons
+\[
+ P_{\rm h}=-1-\log\beta+\log(2\pi)
+             -\tfrac12\int\log\det H_\infty(k)\,dk_* .
+\]
+La preuve de \eqref{eq:moyennes} tient à l'encadrement
+\begin{equation}\label{eq:pression}
+ P_{\rm h}-C\xi\leqslant P\leqslant
+ P_{\rm h}+C\xi-\frac{\beta}{N}\E[E_2(Y)].
+\end{equation}
+
+\sujet{La minoration.}
+Restreignons l'intégrale aux déplacements d'amplitude inférieure
+à $h$ autour du réseau. L'erreur de Taylor par site dans l'exposant
+est $O(\beta h^3)=O(b^{-4})$ car les dérivées troisièmes sont sommables.
+Ajoutons $b^{-2}{\rm Id}$ à la hessienne. Le coût sur le logarithme
+du déterminant par site est $O(\xi)$ puisque les valeurs propres
+sont minorées par $c|k|^2$. Sous la gaussienne ainsi obtenue, chaque
+contrainte de déplacement a probabilité au moins $1-Ce^{-c b^2}$.
+L'inégalité de corrélation gaussienne donne le produit comme minorant
+de leur intersection. Les $N!$ permutations sont disjointes et
+$N^{-1}\log(N!)-\log N=-1+o(\xi)$.
+
+\sujet{La majoration.}
+Posons $u=X-Y$. Une copie $X'$ tirée indépendamment de $X$ sachant
+$I$ fixe les repères sans révéler davantage sur $u$.
+Gardons les paramètres gaussiens entre $1/T$ et $U$, avec
+$T=b^2\log b$ et $U=C_0\log b$. L'excès décroît et reste supérieur à
+$E_2$. Dans des blocs de côté $s=b^7$, la hessienne du réseau restreinte
+aux sites indiqués par $X'$ définit une matrice $A$ par blocs, nulle
+sur les blocs défaillants. Le terme linéaire s'annule en moyenne.
+Le calcul de \cite[section 7.3]{estimations} donne
+\[
+ \beta\E[E(X)]\geqslant \beta\E[E_2(Y)]
+        +\tfrac\beta2\E\langle u,Au\rangle-CN\xi .
+\]
+Voici pourquoi ces puissances suffisent. Avant le facteur
+$\beta h^2=b^4$, les blocs défaillants coûtent par site
+$O((s^2/\beta)\log b)$ et les bords $O(\sqrt T/s)$.
+En effet une paire de portée $r$ ne traverse un bord que depuis une
+fraction $O(r/s)$ des sites. La somme sur les échelles dyadiques
+jusqu'à $\sqrt T$ est géométrique. À l'intérieur, les différences
+$w_i-w_j$ de la page précédente coûtent $O(\beta^{-1/2}\log b)$,
+auxquelles s'ajoute $O(h)$. Chaque erreur est donc $O(\xi)$ après
+multiplication. Le reste cubique coûte $O(\beta h^3 U^{3/2})$.
+
+\sujet{L'annulation.}
+L'entropie différentielle de $X$ vaut $\Hh(I)+\mathrm h(X\mid I)$.
+Sur chaque bon bloc, la gaussienne maximise l'entropie à coût
+quadratique fixé. Avec le faible coût des blocs défaillants, il vient
+\[
+ \mathrm h(X\mid I)-\tfrac\beta2\E\langle u,Au\rangle
+ \leqslant N(P_{\rm h}+1)+CN\xi .
+\]
+En effet, par concavité du logarithme, le logarithme du déterminant de
+chaque restriction est au moins le nombre de sites fois la moyenne
+de $\log\det H_{T,U}$ pour le potentiel tronqué. Le remplacement de
+$H_{T,U}$ par $H_\infty$ coûte $O(\xi)$ en moyenne
+\cite[section 7.3]{estimations}. En reportant dans
+$NP=\mathrm h(X)-N\log N-\beta\E[E(X)]$, on retrouve exactement
+$P_{\rm h}$ et le dernier terme de \eqref{eq:pression}. Cela prouve
+\eqref{eq:moyennes}.
+
+\partie{Les défauts et la limite à température fixée}\label{sec:limite}
+Un défaut peut faire échouer le repérage sur le réseau idéal. Si, en
+suivant un circuit dans une zone presque triangulaire, on revient
+décalé d'un pas dans les coordonnées idéales, on a entouré une
+dislocation. Deux dislocations de décalages opposés forment un dipôle.
+La distance $R$ entre elles compte autant que le nombre de cœurs.
+
+\sujet{Dans le gaz de Coulomb.}
+Autour d'une dislocation isolée, doubler le rayon du circuit coûte
+une quantité d'énergie minorée par une constante tant que la couronne
+reste presque triangulaire. Le coût cumulé est donc au moins
+$c\log R$. Pour des couronnes disjointes, de rayons $r_i,R_i$ et de
+décalages $d_i$ dans les conditions de \cite[corollaire 7.2]{estimations},
+posons $M=\sum_i |d_i|^2\lfloor\log_2(R_i/r_i)\rfloor$. La preuve
+précédente s'applique après conditionnement sur un événement rare.
+Elle donne
+\[
+ \frac{\E M}{N}\leqslant C\frac{\xi}{\beta},
+ \qquad
+ \PP(M\geqslant t)\leqslant \exp(CN\xi-c\beta t).
+\]
+C'est une contrainte sur le coût total des défauts. Pour un seul
+dipôle de taille comparable à celle du tore, le terme positif est
+d'ordre $p^2\xi$ et le gain d'ordre $\beta\log p$. À $\beta$ fixé, le
+premier finit par l'emporter.
+
+\sujet{Dans deux modèles auxiliaires.}
+Le résultat de surface \cite[théorème 2.1]{estimations} concerne les
+vibrations sur un réseau fixé. Pour des perturbations lisses de
+hessienne contrôlée, même dissymétriques, l'erreur entre l'énergie libre
+d'un grain et sa valeur de volume est au plus proportionnelle au périmètre.
+Cette erreur peut encore dépasser $\log R$.
+
+Pour des dipôles de glissement prescrits dans des disques disjoints, les
+sections~3 à~6 de \cite{estimations} vont plus loin. Une correction des
+basses fréquences et une comparaison des déterminants dans les
+coordonnées physiques évitent de compter une ligne artificielle
+entre les deux cœurs. En intégrant le développement quadratique
+de l'énergie, force comprise, et en autorisant chaque cœur à se
+translater en bloc, on obtient
+\[
+ \frac{Z_{\text{dipôles}}^{(2)}}{Z_{\rm cristal}^{(2)}}
+ \leqslant \prod_i R_i^{-c\beta+C}.
+\]
+À basse température, cette puissance suffit à sommer sur les positions
+admissibles du second cœur dans le réseau. Les intégrales portent sur des déplacements
+contraints autour de configurations choisies. Elles ne donnent pas
+les probabilités des dipôles dans le gaz.
+
+\sujet{Ce qu'il faudrait encore démontrer.}
+La conjecture demande, pour tout $\beta$ assez grand mais fixé, un
+état d'équilibre stationnaire tel que
+$\lim_{L\to\infty}\E|A_L|^2\geqslant1-C/\beta$.
+La borne \eqref{eq:principal} perd son contenu dans cette limite.
+Il manque un contrôle des changements d'orientation à toutes les
+échelles, en présence des autres défauts et des fluctuations non
+quadratiques, sans payer une erreur proportionnelle à l'aire.
+
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{orientation}
+\endgroup
+\end{document}
