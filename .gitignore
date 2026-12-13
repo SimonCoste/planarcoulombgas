@@ -26,3 +26,6 @@
 
 # Franklin build output
 site/__site/
+
+# Private Palomar submission status URL
+.palomar-status.url

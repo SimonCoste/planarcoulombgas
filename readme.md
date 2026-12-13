@@ -41,13 +41,9 @@ References downloaded into [docs/](docs/) are for research; they are not needed 
 
 ## Palomar
 
-Theorem C.1 is submitted to [Palomar](https://palomar-registry.org/) from the nested Lake project in `lean/` (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`). Palomar fetches the public GitHub mirror at a fixed commit; use project path `lean`.
+Theorem C.1 is submitted to [Palomar](https://palomar-registry.org/) from the nested Lake project in `lean/` (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`). Palomar fetches the public GitHub mirror at a fixed commit; use project path `lean`. Preparation notes: [lean/PALOMAR.md](lean/PALOMAR.md). How to submit: [palomar-registry.org/how-to-submit](https://palomar-registry.org/how-to-submit).
 
-Status page:
-
-https://submit.palomar-registry.org/s#90d9d6767b4c3cd0402c28469701ee87e053bfc058550d9cab782d3ce24ffe46
-
-How to submit: [palomar-registry.org/how-to-submit](https://palomar-registry.org/how-to-submit).
+The private submission status URL is kept only locally (gitignored), not in this repository.
 
 ## Research notes
 
