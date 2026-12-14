@@ -444,28 +444,6 @@ private lemma addAt_getD (xs : List Enclosure) (i k : ℕ) (x : Enclosure) (hk :
   simp only [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hlt,
     Option.map_some, Option.getD_some]
 
-private lemma atRow_length (rows : List (List Enclosure)) (r col : ℕ) (x : Enclosure) :
-    (atRow rows r col x).length = rows.length :=
-  setAt_length _ _ _
-
-private lemma atRow_getD (rows : List (List Enclosure)) (r col r' col' : ℕ) (x : Enclosure)
-    (hr : r < rows.length) (hcol' : col' < 8) :
-    ((atRow rows r col x).getD r' []).getD col' (ofInt 0) =
-      if r' = r ∧ col' = col then
-        ((rows.getD r' []).getD col' (ofInt 0)).add x
-      else
-        (rows.getD r' []).getD col' (ofInt 0) := by
-  unfold atRow setRow
-  rw [setAt_getD rows r r' _ [] hr]
-  by_cases hrr : r' = r
-  · subst hrr
-    rw [if_pos rfl, addAt_getD _ col col' x hcol']
-    have hdef : rows.getD r' (List.replicate 8 (ofInt 0)) = rows.getD r' [] := by
-      simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hr, Option.getD_some]
-    rw [hdef]
-    by_cases hcc : col' = col <;> simp [hcc]
-  · simp [hrr]
-
 private lemma ofRat_one_holds (n : ℕ) (hn : 0 < (n : ℤ)) :
     (ofRat 1 n hn).holds (1 / (n : ℝ)) := by
   simpa using ofRat_holds 1 n hn
@@ -475,80 +453,6 @@ private lemma invStepDen_holds (r : ℕ) (hr : r < 20) :
   interval_cases r <;>
     (simp only [invStepDen, List.getD_cons_zero, List.getD_cons_succ];
      exact ofRat_one_holds _ (by decide))
-
-private lemma contribSlot_holds (j : ℕ) (sa1 sa2 : List (List CEnclosure))
-    (v1 v2 : Fin 8 → ℂ)
-    (hsa1 : ∀ c : Fin 8, ((sa1.getD j []).getD c.val zeroC).holds (v1 c))
-    (hsa2 : ∀ c : Fin 8, ((sa2.getD j []).getD c.val zeroC).holds (v2 c))
-    {aR bR : CEnclosure} {za zb : ℂ} (ha : aR.holds za) (hb : bR.holds zb)
-    (r : ℕ) (hr : r ≤ 20)
-    (t1 t2 : List (List Enclosure)) (ht1len : t1.length = 21) (ht2len : t2.length = 21)
-    (f1 f2 : ℕ → Fin 8 → ℝ)
-    (ht1 : SignCertificate.PowersHold t1 20 f1) (ht2 : SignCertificate.PowersHold t2 20 f2) :
-    let res := contribSlot j sa1 sa2 aR bR r t1 t2
-    res.1.length = 21 ∧ res.2.length = 21 ∧
-    SignCertificate.PowersHold res.1 20 (fun r' c => f1 r' c + if r' = r then (za * v1 c + zb * v2 c).re else 0) ∧
-    SignCertificate.PowersHold res.2 20 (fun r' c => f2 r' c + if r' = r then (za * v2 c + zb * v1 c).re else 0) := by
-  unfold contribSlot
-  have hgen : ∀ n (hn : n ≤ 8),
-      let res := (List.range n).foldl (fun (acc1, acc2) col =>
-        let c1 := (sa1.getD j []).getD col zeroC
-        let c2 := (sa2.getD j []).getD col zeroC
-        let term1 := (aR.mul c1).add (bR.mul c2)
-        let term2 := (aR.mul c2).add (bR.mul c1)
-        (atRow acc1 r col term1.re, atRow acc2 r col term2.re)) (t1, t2)
-      res.1.length = 21 ∧ res.2.length = 21 ∧
-      SignCertificate.PowersHold res.1 20
-        (fun r' c => f1 r' c + if r' = r ∧ c.val < n then (za * v1 c + zb * v2 c).re else 0) ∧
-      SignCertificate.PowersHold res.2 20
-        (fun r' c => f2 r' c + if r' = r ∧ c.val < n then (za * v2 c + zb * v1 c).re else 0) := by
-    intro n hn
-    induction n with
-    | zero =>
-      simpa [SignCertificate.PowersHold, SignCertificate.RowHolds] using ⟨ht1len, ht2len, ht1, ht2⟩
-    | succ k ih =>
-      obtain ⟨hl1, hl2, hp1, hp2⟩ := ih (by omega)
-      rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
-      dsimp only
-      refine ⟨by rw [atRow_length, hl1], by rw [atRow_length, hl2], ?_, ?_⟩
-      · intro r' hr' c
-        rw [atRow_getD _ r k r' c.val _ (by rw [hl1]; omega) c.isLt]
-        by_cases hrc : r' = r ∧ c.val = k
-        · obtain ⟨rfl, hc⟩ := hrc
-          rw [if_pos ⟨rfl, hc⟩]
-          have h1 := hp1 r' hr' c
-          simp only [hc, lt_self_iff_false, and_false, ↓reduceIte, add_zero] at h1
-          have hterm := (CEnclosure.add_holds (CEnclosure.mul_holds ha (hsa1 c)) (CEnclosure.mul_holds hb (hsa2 c))).1
-          have hadd := add_holds h1 (by simpa [hc] using hterm)
-          simpa [hc] using hadd
-        · rw [if_neg hrc]
-          have h1 := hp1 r' hr' c
-          have hiff : (r' = r ∧ c.val < k) ↔ (r' = r ∧ c.val < k + 1) := by
-            constructor
-            · rintro ⟨h1, h2⟩; exact ⟨h1, by omega⟩
-            · rintro ⟨h1, h2⟩; exact ⟨h1, by have : c.val ≠ k := fun hc => hrc ⟨h1, hc⟩; omega⟩
-          simpa [hiff] using h1
-      · intro r' hr' c
-        rw [atRow_getD _ r k r' c.val _ (by rw [hl2]; omega) c.isLt]
-        by_cases hrc : r' = r ∧ c.val = k
-        · obtain ⟨rfl, hc⟩ := hrc
-          rw [if_pos ⟨rfl, hc⟩]
-          have h2 := hp2 r' hr' c
-          simp only [hc, lt_self_iff_false, and_false, ↓reduceIte, add_zero] at h2
-          have hterm := (CEnclosure.add_holds (CEnclosure.mul_holds ha (hsa2 c)) (CEnclosure.mul_holds hb (hsa1 c))).1
-          have hadd := add_holds h2 (by simpa [hc] using hterm)
-          simpa [hc] using hadd
-        · rw [if_neg hrc]
-          have h2 := hp2 r' hr' c
-          have hiff : (r' = r ∧ c.val < k) ↔ (r' = r ∧ c.val < k + 1) := by
-            constructor
-            · rintro ⟨h1, h2⟩; exact ⟨h1, by omega⟩
-            · rintro ⟨h1, h2⟩; exact ⟨h1, by have : c.val ≠ k := fun hc => hrc ⟨h1, hc⟩; omega⟩
-          simpa [hiff] using h2
-  obtain ⟨hl1, hl2, hp1, hp2⟩ := hgen 8 le_rfl
-  refine ⟨hl1, hl2, ?_, ?_⟩
-  · intro r' hr' c; simpa [c.isLt] using hp1 r' hr' c
-  · intro r' hr' c; simpa [c.isLt] using hp2 r' hr' c
 
 private lemma halfC_holds : halfC.holds ((1 / 2 : ℝ) : ℂ) := by
   exact ⟨by simpa [halfC] using ofRat_holds 1 2 (by decide), by simpa [halfC] using ofInt_holds 0⟩
@@ -579,92 +483,34 @@ private lemma holds_of_eq {I : Enclosure} {x y : ℝ} (h : I.holds x) (heq : x =
 private lemma holds_of_enc_eq {I J : Enclosure} {x : ℝ} (h : I.holds x) (heq : I = J) : J.holds x :=
   heq ▸ h
 
-private def contribJStep (yEnc : Enclosure) (j : ℕ) (waE wbE : CEnclosure)
-    (sa1 sa2 : List (List CEnclosure))
-    (st : CEnclosure × CEnclosure × List (List Enclosure) × List (List Enclosure)) (r : ℕ) :
-    CEnclosure × CEnclosure × List (List Enclosure) × List (List Enclosure) :=
-  let (aR, bR, t1, t2) := st
-  let (t1', t2') := contribSlot j sa1 sa2 aR bR r t1 t2
-  let (aR', bR') :=
-    if r < 20 then
-      let den := invStepDen.getD r (ofRat 1 3 (by decide))
-      (aR.mul (waE.smul (yEnc.mul den)), bR.mul (wbE.smul (yEnc.mul den)))
-    else (aR, bR)
-  (aR', bR', t1', t2')
+private lemma waveCoeffEnc_holds {wE init : CEnclosure} {w c : ℂ}
+    {m : ℕ} {yE : Enclosure} {y : ℝ} (hy : yE.holds y) (hw : wE.holds w)
+    (hi : init.holds (wavePowCoeff m y w 0 * c)) (r : ℕ) (hr : r ≤ 20) :
+    (waveCoeffEnc wE init yE r).holds (wavePowCoeff m y w r * c) := by
+  induction r with
+  | zero => exact hi
+  | succ r ih =>
+    rw [waveCoeffEnc, wavePowCoeff_succ]
+    have hden := mul_holds hy (invStepDen_holds r (by omega))
+    have hstep := CEnclosure.smul_holds hden hw
+    convert CEnclosure.mul_holds (ih (by omega)) hstep using 1
+    ring
 
-private lemma contribJ_loop_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : yEnc.holds y)
-    (j : ℕ) {waE wbE : CEnclosure} {wa wb lam : ℂ}
-    (hwa : waE.holds wa) (hwb : wbE.holds wb)
-    (sa1 sa2 : List (List CEnclosure)) (v1 v2 : Fin 8 → ℂ)
+private lemma addWaveRows_holds (j : ℕ) (sa1 sa2 : List (List CEnclosure))
+    (v1 v2 : Fin 8 → ℂ)
     (hsa1 : ∀ c : Fin 8, ((sa1.getD j []).getD c.val zeroC).holds (v1 c))
     (hsa2 : ∀ c : Fin 8, ((sa2.getD j []).getD c.val zeroC).holds (v2 c))
-    (a0 b0 : CEnclosure) (ha0 : a0.holds (wavePowCoeff m y wa 0)) (hb0 : b0.holds (wavePowCoeff m y wb 0 * lam))
-    (t1 t2 : List (List Enclosure)) (ht1len : t1.length = 21) (ht2len : t2.length = 21)
-    (f1 f2 : ℕ → Fin 8 → ℝ)
-    (ht1 : SignCertificate.PowersHold t1 20 f1) (ht2 : SignCertificate.PowersHold t2 20 f2)
-    (N : ℕ) (hN : N ≤ 21) :
-    let st := (List.range N).foldl (contribJStep yEnc j waE wbE sa1 sa2) (a0, b0, t1, t2)
-    (N < 21 → st.1.holds (wavePowCoeff m y wa N) ∧ st.2.1.holds (wavePowCoeff m y wb N * lam)) ∧
-    st.2.2.1.length = 21 ∧ st.2.2.2.length = 21 ∧
-    SignCertificate.PowersHold st.2.2.1 20
-      (fun r c => f1 r c + if r < N then (wavePowCoeff m y wa r * v1 c + wavePowCoeff m y wb r * lam * v2 c).re else 0) ∧
-    SignCertificate.PowersHold st.2.2.2 20
-      (fun r c => f2 r c + if r < N then (wavePowCoeff m y wa r * v2 c + wavePowCoeff m y wb r * lam * v1 c).re else 0) := by
-  induction N with
-  | zero =>
-    refine ⟨fun _ => ⟨ha0, hb0⟩, ht1len, ht2len, ?_, ?_⟩
-    · intro r hr c; simpa using ht1 r hr c
-    · intro r hr c; simpa using ht2 r hr c
-  | succ k ih =>
-    obtain ⟨hab_ih, hl1, hl2, hp1, hp2⟩ := ih (by omega)
-    obtain ⟨ha_k, hb_k⟩ := hab_ih (by omega)
-    rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
-    dsimp only [contribJStep]
-    have hslot := contribSlot_holds j sa1 sa2 v1 v2 hsa1 hsa2 ha_k hb_k k (by omega)
-      _ _ hl1 hl2 _ _ hp1 hp2
-    obtain ⟨hl1', hl2', hp1', hp2'⟩ := hslot
-    refine ⟨?_, hl1', hl2', ?_, ?_⟩
-    · intro hk21
-      have hk20 : k < 20 := by omega
-      rw [if_pos hk20]
-      have hden := invStepDen_holds k hk20
-      have hwa_sm : (waE.smul (yEnc.mul (invStepDen.getD k (ofRat 1 3 (by decide))))).holds
-          (wa * ((y * (1 / ((k + 3 : ℕ) : ℝ)) : ℝ) : ℂ)) := by
-        simpa [mul_comm] using CEnclosure.smul_holds (mul_holds hy hden) hwa
-      have hwb_sm : (wbE.smul (yEnc.mul (invStepDen.getD k (ofRat 1 3 (by decide))))).holds
-          (wb * ((y * (1 / ((k + 3 : ℕ) : ℝ)) : ℝ) : ℂ)) := by
-        simpa [mul_comm] using CEnclosure.smul_holds (mul_holds hy hden) hwb
-      have hwa_step := CEnclosure.mul_holds ha_k hwa_sm
-      have hwb_step := CEnclosure.mul_holds hb_k hwb_sm
-      refine ⟨?_, ?_⟩
-      · rwa [wavePowCoeff_succ]
-      · convert hwb_step using 1; rw [wavePowCoeff_succ]; ring
-    · intro r hr c
-      have h := hp1' r hr c
-      have heq : (f1 r c + if r < k then (wavePowCoeff m y wa r * v1 c + wavePowCoeff m y wb r * lam * v2 c).re else 0) +
-          (if r = k then (wavePowCoeff m y wa k * v1 c + wavePowCoeff m y wb k * lam * v2 c).re else 0) =
-          f1 r c + if r < k + 1 then (wavePowCoeff m y wa r * v1 c + wavePowCoeff m y wb r * lam * v2 c).re else 0 := by
-        by_cases h1 : r < k
-        · have hne : r ≠ k := by omega
-          simp [h1, hne, Nat.lt_succ_of_lt h1]
-        · by_cases h2 : r = k
-          · subst h2; simp [h1]
-          · have hlt : ¬ r < k + 1 := by omega
-            simp [h1, h2, hlt]
-      exact holds_of_eq h heq
-    · intro r hr c
-      have h := hp2' r hr c
-      have heq : (f2 r c + if r < k then (wavePowCoeff m y wa r * v2 c + wavePowCoeff m y wb r * lam * v1 c).re else 0) +
-          (if r = k then (wavePowCoeff m y wa k * v2 c + wavePowCoeff m y wb k * lam * v1 c).re else 0) =
-          f2 r c + if r < k + 1 then (wavePowCoeff m y wa r * v2 c + wavePowCoeff m y wb r * lam * v1 c).re else 0 := by
-        by_cases h1 : r < k
-        · have hne : r ≠ k := by omega
-          simp [h1, hne, Nat.lt_succ_of_lt h1]
-        · by_cases h2 : r = k
-          · subst h2; simp [h1]
-          · have hlt : ¬ r < k + 1 := by omega
-            simp [h1, h2, hlt]
-      exact holds_of_eq h heq
+    {a b : ℕ → CEnclosure} {za zb : ℕ → ℂ}
+    (ha : ∀ r ≤ 20, (a r).holds (za r)) (hb : ∀ r ≤ 20, (b r).holds (zb r))
+    (rows : List (List Enclosure)) (f : ℕ → Fin 8 → ℝ)
+    (ht : SignCertificate.PowersHold rows 20 f) :
+    SignCertificate.PowersHold (addWaveRows j sa1 sa2 a b rows) 20
+      (fun r c => f r c + (za r * v1 c + zb r * v2 c).re) := by
+  intro r hr c
+  have hterm := (CEnclosure.add_holds (CEnclosure.mul_holds (ha r hr) (hsa1 c))
+    (CEnclosure.mul_holds (hb r hr) (hsa2 c))).1
+  simpa [addWaveRows, List.getD_eq_getElem?_getD, show r < 21 by omega, c.isLt]
+    using add_holds (ht r hr c) hterm
 
 private lemma contribJ_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : yEnc.holds y)
     (j : ℕ) {waE wbE lamE : CEnclosure} {wa wb lam : ℂ}
@@ -674,7 +520,7 @@ private lemma contribJ_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : yEnc.h
     (sa1 sa2 : List (List CEnclosure)) (v1 v2 : Fin 8 → ℂ)
     (hsa1 : ∀ c : Fin 8, ((sa1.getD j []).getD c.val zeroC).holds (v1 c))
     (hsa2 : ∀ c : Fin 8, ((sa2.getD j []).getD c.val zeroC).holds (v2 c))
-    (t1 t2 : List (List Enclosure)) (ht1len : t1.length = 21) (ht2len : t2.length = 21)
+    (t1 t2 : List (List Enclosure))
     (f1 f2 : ℕ → Fin 8 → ℝ)
     (ht1 : SignCertificate.PowersHold t1 20 f1) (ht2 : SignCertificate.PowersHold t2 20 f2) :
     let res := contribJ m yEnc j waE wbE lamE sa1 sa2 t1 t2
@@ -704,21 +550,13 @@ private lemma contribJ_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : yEnc.h
         hlam)
       halfC_holds
     convert h1 using 1; ring
-  obtain ⟨_, hl1, hl2, hp1, hp2⟩ :=
-    contribJ_loop_holds m hy j hwa hwb sa1 sa2 v1 v2 hsa1 hsa2 _ _ ha0 hb0 t1 t2 ht1len ht2len f1 f2 ht1 ht2 21 le_rfl
-  refine ⟨hl1, hl2, ?_, ?_⟩
-  · intro r hr c
-    have h := hp1 r hr c
-    have heq : (f1 r c + if r < 21 then (wavePowCoeff m y wa r * v1 c + wavePowCoeff m y wb r * lam * v2 c).re else 0) =
-        f1 r c + (wavePowCoeff m y wa r * v1 c + wavePowCoeff m y wb r * lam * v2 c).re := by
-      rw [if_pos (by omega)]
-    exact holds_of_eq h heq
-  · intro r hr c
-    have h := hp2 r hr c
-    have heq : (f2 r c + if r < 21 then (wavePowCoeff m y wa r * v2 c + wavePowCoeff m y wb r * lam * v1 c).re else 0) =
-        f2 r c + (wavePowCoeff m y wa r * v2 c + wavePowCoeff m y wb r * lam * v1 c).re := by
-      rw [if_pos (by omega)]
-    exact holds_of_eq h heq
+  rw [← mul_one (wavePowCoeff m y wa 0)] at ha0
+  have ha := waveCoeffEnc_holds (m := m) hy hwa ha0
+  simp only [mul_one] at ha
+  have hb := waveCoeffEnc_holds (m := m) hy hwb hb0
+  exact ⟨by simp [contribJ, addWaveRows], by simp [contribJ, addWaveRows],
+    addWaveRows_holds j sa1 sa2 v1 v2 hsa1 hsa2 ha hb t1 f1 ht1,
+    addWaveRows_holds j sa2 sa1 v2 v1 hsa2 hsa1 ha hb t2 f2 ht2⟩
 
 private lemma addSpecBundle_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : yEnc.holds y)
     {kEnc : Enclosure} {κ : ℝ} (hk : kEnc.holds κ)
@@ -761,7 +599,7 @@ private lemma addSpecBundle_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : y
     | zero =>
       simpa [SignCertificate.PowersHold, SignCertificate.RowHolds] using ⟨ht1len, ht2len, ht1, ht2⟩
     | succ k ih =>
-      obtain ⟨hl1, hl2, hp1, hp2⟩ := ih (by omega)
+      obtain ⟨_, _, hp1, hp2⟩ := ih (by omega)
       rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
       dsimp only
       have hspec_get : specs.getD k (zeroC, zeroC, zeroC) = waveSpec kEnc k := by
@@ -774,7 +612,7 @@ private lemma addSpecBundle_holds (m : ℕ) {yEnc : Enclosure} {y : ℝ} (hy : y
       have hJ := contribJ_holds m hy k hwa hwb hlam hcr.1 hcr.2
         sa1 sa2 (v1 ⟨k, by omega⟩) (v2 ⟨k, by omega⟩)
         (hsa1 ⟨k, by omega⟩) (hsa2 ⟨k, by omega⟩)
-        _ _ hl1 hl2 _ _ hp1 hp2
+        _ _ _ _ hp1 hp2
       obtain ⟨hl1', hl2', hp1', hp2'⟩ := hJ
       refine ⟨hl1', hl2', ?_, ?_⟩
       · intro r hr c

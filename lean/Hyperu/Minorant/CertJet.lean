@@ -354,7 +354,9 @@ theorem jet_ok : jetOk = true := by
   rw [jetEnvSum_eq_fast t0Nodes (by decide) hLarge hSmall envLSLit envLS_eq]
   rw [jetEnvSum_eq_fast t0Nodes (by decide) hSmall hSmall envSSLit envSS_eq]
   rw [jetEnvSum_eq_fast t0Nodes (by decide) hSmall hSmall envSSLit envSS_eq]
-  decide +kernel
+  -- A separate kernel reduction for each envelope bounds replay memory.
+  rw [decide_eq_true_iff]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 end JetCache
 

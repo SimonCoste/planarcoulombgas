@@ -41,7 +41,10 @@ References downloaded into [docs/](docs/) are for research; they are not needed 
 
 ## Palomar
 
-Theorem C.1 is submitted to [Palomar](https://palomar-registry.org/) from the nested Lake project in `lean/` (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`). Palomar fetches the public GitHub mirror at a fixed commit; use project path `lean`. Preparation notes: [lean/PALOMAR.md](lean/PALOMAR.md). How to submit: [palomar-registry.org/how-to-submit](https://palomar-registry.org/how-to-submit).
+The [submission notes](lean/PALOMAR.md) give the checks for Theorem C.1.
+Use the full commit SHA on the [GitHub mirror](https://github.com/SimonCoste/planarcoulombgas),
+project path `lean` and Comparator path `lean/comparator.json`.
+Palomar reads `lean/formalization.yaml` by default.
 
 The private submission status URL is kept only locally (gitignored), not in this repository.
 

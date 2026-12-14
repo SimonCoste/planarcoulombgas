@@ -1,33 +1,27 @@
 # Palomar preparation (Theorem C.1)
 
-This nested Lake project is a **local preparation** for a Palomar entry. It is
-not a submission. Nothing here was pushed, tagged, or sent to Palomar.
+This nested Lake project contains the statement and proof of Theorem C.1
+for Palomar. Each submission refers to a fixed commit on the GitHub mirror.
 
-## Canonical repository
+## Resubmitting C.1
 
-The source of truth is GitLab:
+Use the [submission form](https://submit.palomar-registry.org/) with the
+following repository-relative paths. A failed verification needs a new
+submission at the corrected commit.
 
-**https://gitlab.com/SimonCoste/coulombgas**
+| Field | Value |
+|---|---|
+| Repository | `https://github.com/SimonCoste/planarcoulombgas` |
+| Commit | Full 40-character SHA of the tested snapshot on GitHub |
+| Project path | `lean` |
+| Comparator configuration | `lean/comparator.json` |
+| Metadata | `lean/formalization.yaml` (the default for this project) |
+| Theorem selected by Comparator | `theorem_C1` |
 
-The public GitHub repository
-
-**https://github.com/SimonCoste/planarcoulombgas**
-
-is only a **mirror** so that Palomar (which expects GitHub) can fetch a fixed
-commit. Please browse, open issues, and contribute on GitLab. Do not treat the
-GitHub copy as the development home.
-
-GitLab can keep the GitHub mirror up to date automatically via **push
-mirroring** (Settings → Repository → Mirroring repositories → direction
-**Push**, URL `https://github.com/SimonCoste/planarcoulombgas.git`, username
-+ fine-grained PAT with Contents write access, and Workflows write access if
-`.github/workflows` is present). After each push to GitLab, the mirror usually
-updates within a few minutes. Push only to GitLab; never push divergent
-commits to the GitHub mirror.
-
-Palomar allows a nested Lake project: on the submission form, set the project
-path to `lean`. An Apache-2.0 `LICENSE` is at the repository root (required
-even for a nested `lean/` project).
+[GitLab](https://gitlab.com/SimonCoste/coulombgas) is the canonical repository
+for development and issues. Push to GitLab and check that its GitHub mirror
+has the same commit before using the form. Keep the private status link out
+of version control.
 
 ## Layout
 
@@ -37,57 +31,77 @@ even for a nested `lean/` project).
 | `Solution.lean` | Same names and types, proved from `Hyperu.Minorant.theorem_C1` |
 | `comparator.json` | Comparator configuration |
 | `formalization.yaml` | Palomar metadata (schema v0.4) |
-| `lakefile.toml` | Hyperu library, Challenge, Solution; `dumpCerts` is not a default target |
+| `lakefile.toml` | Hyperu library, Challenge and Solution |
 | `Hyperu/` | Substantive formalization of Appendix C |
 
-Project path relative to the repository root: `lean`.
+## Checks before submission
 
-## Official Palomar workflow (not executed)
+The repository has an Apache-2.0 `LICENSE` at its root. Keep the Lean module
+headers on all project sources and each source within 10,000 lines. The
+Challenge has tighter limits of 1,000 lines and 100 KiB.
 
-Palomar currently expects:
+For a full mechanical preflight use the
+[Palomar reusable workflow](https://github.com/PalomarRegistry/PalomarSubmission#readme)
+with the source commit and paths above, `mode: full` and
+`execution_profile: palomar-standard-v1`. Pin the workflow and
+`pipeline_commit` to the same revision of PalomarSubmission. A passing run
+checks mechanical verification only. Palomar handles rendering, editorial
+review and registration separately.
 
-1. A **public GitHub** repository — use the mirror
-   `https://github.com/SimonCoste/planarcoulombgas` and submit with project
-   path `lean`.
-2. An **Apache-2.0 `LICENSE` at the repository root** (present as `LICENSE`).
-3. A fixed 40-character commit SHA of a public snapshot, then the
-   [submission form](https://palomar-registry.org/how-to-submit).
-4. Every `.lean` file in the submitted tree using the Lean `module` header,
-   Challenge ≤ 1000 lines / 100 KiB, and Solution axioms among
-   `propext`, `Classical.choice`, `Quot.sound` only (`native_decide` /
-   `Lean.ofReduceBool` forbidden).
-
-Rules: [how to submit](https://palomar-registry.org/how-to-submit),
-[policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md),
-[template](https://github.com/PalomarRegistry/PalomarTemplate),
-[agent protocol](https://submit.palomar-registry.org/llms.txt).
+See the [submission guide](https://palomar-registry.org/how-to-submit),
+[policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
+and [agent protocol](https://submit.palomar-registry.org/llms.txt).
 
 ## Local Comparator
 
-If `bwrap` and the Palomar Comparator executable are available:
+`theorem_C1` is the only proof left open in `Challenge.lean`. Keep
+`definition_names` empty. [Palomar](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md#23-comparator-configuration)
+reserves that list for definitions whose bodies the solution must supply.
+`MinorantAt` is a structure and the lattice and Gaussian are already defined.
+Comparator checks them as dependencies of the theorem.
 
-```
+Both modules use `@[expose] public section` so that Lean gives the auxiliary
+proofs in these definitions the same names. With `public section` alone,
+private names include the module name and the comparison fails at `A2dual`.
+
+From `lean/`, run the comparator bundled with Lean 4.35 on a Linux host
+with working Bubblewrap.
+
+```bash
+lake build Hyperu Challenge Solution
 lake comparator
 ```
 
-That local run is not Palomar verification. The GitHub Actions workflow from
-the template is the official check, and it was not added.
+The local command compares the statements, checks the axioms and replays
+the proof in Lean. [Palomar's verification policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/docs/specification.md)
+also requires independent replay with con-ron or, if con-ron cannot decide,
+con-leche. Palomar runs NanoDa separately and ignores the optional local
+`enable_nanoda` switch. A NanoDa stack overflow is a warning.
 
 ## Verification status
 
-- **Full build**: `lake build Hyperu Challenge Solution` passes (3,940 jobs).
-- **Axiom audit**: `#print axioms theorem_C1` (in `Solution`) reports only
-  `[propext, Classical.choice, Quot.sound]` — zero `sorryAx`, zero
-  `Lean.ofReduceBool`, and zero `native_decide` anywhere in the codebase.
-- **Module headers**: all 129 `.lean` files in `lean/` use the Lean `module`
-  header (`@[expose] public section` in `Hyperu/`).
-- **Challenge limits**: `Challenge.lean` is 78 lines / 3.1 KiB (limit: 1000
-  lines / 100 KiB), Mathlib imports only, deliberate `sorry`.
-- **Comparator**: `bwrap` is installed locally, while the `comparator`
-  executable is not installed on this machine; `comparator.json` is configured
-  for `Challenge` vs `Solution`.
+- `lake build Hyperu Challenge Solution` passes.
+- After `import Solution`, `#print axioms theorem_C1` reports only
+  `[propext, Classical.choice, Quot.sound]`.
+- All 129 project Lean files use the Lean `module` header. The longest
+  has 2,107 lines.
+- `Challenge.lean` has 78 lines and 3,139 bytes. It imports only Mathlib
+  and contains one deliberate `sorry`.
 
 ## Certificates and kernel reduction
+
+The proof of the matrix bounds transports the four norms and residuals
+together along `resolventPack_eq` before taking projections. This lets the
+kernel use the checked Gauss–Jordan tables for both inequalities. The
+column checks run in two groups. Each jet estimate and each Taylor
+remainder has its own kernel proof.
+
+For each of the 14 sign cells, `CertSign.lean` builds two tables of Taylor
+coefficients. The proof records their integer endpoints after every four
+waves. Mathlib's `eval%` proposes these values. Lean checks all entries of
+each block with `decide +kernel` before using them in the next block.
+This bounds the memory needed to replay a single proof. The final tables
+are then used to check the Bernstein inequalities.
 
 All interval-arithmetic certificates (`CertR`, `CertRSoundness`,
 `RowWidthBounds`, `CertJet`, `CertCurv`, `CertSign`, `CertSignSoundness`)

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
-public section
+@[expose] public section
 
 /-!
 # Proved solution

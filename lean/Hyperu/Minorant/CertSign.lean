@@ -3,6 +3,8 @@ module
 public import Hyperu.Minorant.CertPoly
 public import Hyperu.Minorant.CertJet
 public import Hyperu.Minorant.TrigEnc
+meta import Hyperu.Minorant.CertJet
+import Mathlib.Tactic.Eval
 
 @[expose] public section
 
@@ -76,32 +78,33 @@ def invStepDen : List Enclosure :=
   , ofRat 1 15 (by decide), ofRat 1 16 (by decide), ofRat 1 17 (by decide), ofRat 1 18 (by decide)
   , ofRat 1 19 (by decide), ofRat 1 20 (by decide), ofRat 1 21 (by decide), ofRat 1 22 (by decide) ]
 
-def atRow (rows : List (List Enclosure)) (r col : ℕ) (x : Enclosure) : List (List Enclosure) :=
-  setRow rows r (addAt (rows.getD r (List.replicate 8 (ofInt 0))) col x)
+/-- Taylor recurrence for one wave. The initial coefficient includes the
+exponential and, for the transformed wave, its multiplier. -/
+def waveCoeffEnc (w init : CEnclosure) (y : Enclosure) : ℕ → CEnclosure
+  | 0 => init
+  | r + 1 =>
+    let den := invStepDen.getD r (ofRat 1 3 (by decide))
+    (waveCoeffEnc w init y r).mul (w.smul (y.mul den))
 
-def contribSlot (j : ℕ) (sa1 sa2 : List (List CEnclosure)) (aR bR : CEnclosure)
-    (r : ℕ) (t1 t2 : List (List Enclosure)) : List (List Enclosure) × List (List Enclosure) :=
-  (List.range 8).foldl (fun (acc1, acc2) col =>
-    let c1 := (sa1.getD j []).getD col zeroC
-    let c2 := (sa2.getD j []).getD col zeroC
-    let term1 := (aR.mul c1).add (bR.mul c2)
-    let term2 := (aR.mul c2).add (bR.mul c1)
-    (atRow acc1 r col term1.re, atRow acc2 r col term2.re)) (t1, t2)
+/-- Each new coefficient only needs the previous value at the same position.
+Produce whole rows directly to keep kernel replay independent of the order
+in which the other entries of the table are evaluated. -/
+def addWaveRows (j : ℕ) (sa1 sa2 : List (List CEnclosure)) (a b : ℕ → CEnclosure)
+    (rows : List (List Enclosure)) : List (List Enclosure) :=
+  (List.range 21).map fun r =>
+    (List.range 8).map fun col =>
+      let c1 := (sa1.getD j []).getD col zeroC
+      let c2 := (sa2.getD j []).getD col zeroC
+      let term := ((a r).mul c1).add ((b r).mul c2)
+      ((rows.getD r []).getD col (ofInt 0)).add term.re
 
 def contribJ (m : ℕ) (y : Enclosure) (j : ℕ) (wa wb lam : CEnclosure)
     (sa1 sa2 : List (List CEnclosure)) (t1 t2 : List (List Enclosure)) : List (List Enclosure) × List (List Enclosure) :=
   let a0 := ((wa.mul wa).mul (cexp (wa.smul (ofInt (m : ℤ))))).mul halfC
   let b0 := (((wb.mul wb).mul (cexp (wb.smul (ofInt (m : ℤ))))).mul lam).mul halfC
-  let (_, _, t1f, t2f) :=
-    (List.range 21).foldl (fun (aR, bR, t1, t2) r =>
-      let (t1', t2') := contribSlot j sa1 sa2 aR bR r t1 t2
-      let (aR', bR') :=
-        if r < 20 then
-          let den := invStepDen.getD r (ofRat 1 3 (by decide))
-          (aR.mul (wa.smul (y.mul den)), bR.mul (wb.smul (y.mul den)))
-        else (aR, bR)
-      (aR', bR', t1', t2')) (a0, b0, t1, t2)
-  (t1f, t2f)
+  let a := waveCoeffEnc wa a0 y
+  let b := waveCoeffEnc wb b0 y
+  (addWaveRows j sa1 sa2 a b t1, addWaveRows j sa2 sa1 a b t2)
 
 def addSpecBundle (m : ℕ) (y : Enclosure)
     (specs : List (CEnclosure × CEnclosure × CEnclosure))
@@ -591,11 +594,63 @@ lemma buildT1T2_eq_fast (m : ℕ) (y : Enclosure) :
       addSpecBundle m y specsHhLit sa1VLit sa2VLit t1 t2 := by
   unfold buildT1T2; rw [specsH_eq, specsHh_eq, sa1M_eq, sa2M_eq, sa1V_eq, sa2V_eq]
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-theorem excT1Rows_eq : excT1Rows = excT1Lit := by
-  unfold excT1Rows; rw [buildT1T2_eq_fast]
-  exact matEqB_eq (by decide +kernel)
+/- A single reduction of the two 16-wave sums uses more memory than the
+standard verification runner provides. Record both power tables every four
+waves. The evaluator supplies only candidate integer endpoints. For each
+step the kernel recomputes all entries from the preceding certified tables. -/
+private abbrev Rows := List (List Enclosure)
+private abbrev Tables := Rows × Rows
+private abbrev Endpoints := List (List (ℤ × ℤ))
+private abbrev Trace := List (Endpoints × Endpoints)
+
+private def endpoints (rows : Rows) : Endpoints :=
+  rows.map fun row => row.map fun x => (x.lo, x.hi)
+
+private def restore (t : Endpoints) : Rows :=
+  t.map fun row => row.map fun p =>
+    if h : p.1 ≤ p.2 then ⟨p.1, p.2, h⟩ else ofInt 0
+
+private def tablesAt (ts : Trace) : ℕ → Tables
+  | 0 => (powRows0, powRows0)
+  | i + 1 =>
+    let t := ts.getD i ([], [])
+    (restore t.1, restore t.2)
+
+private def block (m : ℕ) (y : Enclosure) (i : ℕ) (t : Tables) : Tables :=
+  let (specs, sa1, sa2) := if i < 4 then (specsHLit, sa1MLit, sa2MLit)
+    else (specsHhLit, sa1VLit, sa2VLit)
+  (List.range' (4 * (i % 4)) 4).foldl (fun (t1, t2) j =>
+    let (wa, wb, lam) := specs.getD j (zeroC, zeroC, zeroC)
+    contribJ m y j wa wb lam sa1 sa2 t1 t2) t
+
+private def checkpoints (m : ℕ) (y : Enclosure) : Trace :=
+  let ts := (List.range 8).scanl (fun t i => block m y i t) (powRows0, powRows0)
+  ts.tail.map fun t => (endpoints t.1, endpoints t.2)
+
+private def blockOk (m : ℕ) (y : Enclosure) (ts : Trace) (i : ℕ) : Bool :=
+  let t := block m y i (tablesAt ts i)
+  let u := tablesAt ts (i + 1)
+  matEqB t.1 u.1 && matEqB t.2 u.2
+
+private lemma block_eq {m : ℕ} {y : Enclosure} {ts : Trace} {i : ℕ}
+    (h : blockOk m y ts i = true) :
+    block m y i (tablesAt ts i) = tablesAt ts (i + 1) := by
+  obtain ⟨h₁, h₂⟩ := Bool.and_eq_true_iff.mp h
+  exact Prod.ext (matEqB_eq h₁) (matEqB_eq h₂)
+
+private lemma buildT1T2_cached (m : ℕ) (y : Enclosure) (ts : Trace)
+    (h0 : blockOk m y ts 0 = true) (h1 : blockOk m y ts 1 = true)
+    (h2 : blockOk m y ts 2 = true) (h3 : blockOk m y ts 3 = true)
+    (h4 : blockOk m y ts 4 = true) (h5 : blockOk m y ts 5 = true)
+    (h6 : blockOk m y ts 6 = true) (h7 : blockOk m y ts 7 = true) :
+    buildT1T2 m y = tablesAt ts 8 := by
+  rw [buildT1T2_eq_fast]
+  simp only [addSpecBundle, show List.range 16 =
+    List.range' 0 4 ++ List.range' 4 4 ++ List.range' 8 4 ++ List.range' 12 4 by decide,
+    List.foldl_append]
+  rw [← block_eq h7, ← block_eq h6, ← block_eq h5, ← block_eq h4,
+      ← block_eq h3, ← block_eq h2, ← block_eq h1, ← block_eq h0]
+  rfl
 
 set_option maxHeartbeats 0 in
 private lemma taylorCells_ok : taylorCellsOk = true := by
@@ -604,67 +659,161 @@ private lemma taylorCells_ok : taylorCellsOk = true := by
     eMy_eq_fast hSmall envSSLit envSS_eq,
     taylorDenomsOk_eq_fast hLarge envLSLit envLS_eq,
     taylorDenomsOk_eq_fast hSmall envSSLit envSS_eq]
+  -- Check each remainder separately, just as for the Bernstein tests.
+  simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
+  repeat' first | apply And.intro | decide +kernel
+
+section
+-- Keep only one block reduction live while compiling this module.
+set_option Elab.async false
+set_option maxRecDepth 200000
+
+private def cache0 : Trace := eval% checkpoints 1 (ofInt (-1))
+
+private lemma cached0 : buildT1T2 1 (ofInt (-1)) = tablesAt cache0 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_0 : ordinaryOk 1 (ofInt (-1)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached0, q1_eq]
   decide +kernel
 
-set_option maxHeartbeats 0 in
-private lemma ordinaryCell_ok (m : ℕ) (y : Enclosure)
-    (h : (let (t1, t2) := let (t1, t2) := addSpecBundle m y specsHLit sa1MLit sa2MLit powRows0 powRows0; addSpecBundle m y specsHhLit sa1VLit sa2VLit t1 t2
-          let sign := ySignZ y
-          let ok2 := decide ((bernsteinMinE t2 20).lo > (ordTgt2 m sign).hi)
-          let ok1 := match ordTgt1 m sign with
-            | none => true
-            | some tgt1 =>
-              let q1 := (lookupQD qdsLit 1).1
-              let negT1 := negRows t1
-              let negT1 := if m = 1 ∧ sign = -1 then setRow negT1 0 (addAt (negT1.getD 0 (List.replicate 8 (ofInt 0))) 1 (divOr q1 ((ofInt 2).mul zEnc))) else if m = 3 then setRow negT1 0 (addAt (negT1.getD 0 (List.replicate 8 (ofInt 0))) 3 ((ofRat 4 5 (by decide)).mul q1)) else negT1
-              decide ((bernsteinMinE negT1 20).lo > tgt1.hi)
-          ok2 && ok1) = true) : ordinaryOk m y = true := by
-  unfold ordinaryOk patchNegT1
-  rw [buildT1T2_eq_fast, q1_eq]
-  exact h
+private def cache1 : Trace := eval% checkpoints 1 (ofInt 1)
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_0 : ordinaryOk 1 (ofInt (-1)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_1 : ordinaryOk 1 (ofInt 1) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_2 : ordinaryOk 3 (ofInt (-1)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_3 : ordinaryOk 3 (ofRat 1 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_4 : ordinaryOk 4 (ofRat (-1) 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_5 : ordinaryOk 4 (ofRat 3 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_6 : ordinaryOk 7 (ofRat (-3) 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_7 : ordinaryOk 7 (ofInt 1) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_8 : ordinaryOk 9 (ofInt (-1)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_9 : ordinaryOk 9 (ofRat 3 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_10 : ordinaryOk 12 (ofRat (-3) 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_11 : ordinaryOk 12 (ofRat 1 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_12 : ordinaryOk 13 (ofRat (-1) 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 200000 in
-private lemma ordCell_13 : ordinaryOk 13 (ofRat 3 2 (by decide)) = true := ordinaryCell_ok _ _ (by decide +kernel)
+private lemma cached1 : buildT1T2 1 (ofInt 1) = tablesAt cache1 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_1 : ordinaryOk 1 (ofInt 1) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached1, q1_eq]
+  decide +kernel
+
+private def cache2 : Trace := eval% checkpoints 3 (ofInt (-1))
+
+private lemma cached2 : buildT1T2 3 (ofInt (-1)) = tablesAt cache2 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_2 : ordinaryOk 3 (ofInt (-1)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached2, q1_eq]
+  decide +kernel
+
+private def cache3 : Trace := eval% checkpoints 3 (ofRat 1 2 (by decide))
+
+private lemma cached3 : buildT1T2 3 (ofRat 1 2 (by decide)) = tablesAt cache3 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_3 : ordinaryOk 3 (ofRat 1 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached3, q1_eq]
+  decide +kernel
+
+private def cache4 : Trace := eval% checkpoints 4 (ofRat (-1) 2 (by decide))
+
+private lemma cached4 : buildT1T2 4 (ofRat (-1) 2 (by decide)) = tablesAt cache4 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_4 : ordinaryOk 4 (ofRat (-1) 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached4, q1_eq]
+  decide +kernel
+
+private def cache5 : Trace := eval% checkpoints 4 (ofRat 3 2 (by decide))
+
+private lemma cached5 : buildT1T2 4 (ofRat 3 2 (by decide)) = tablesAt cache5 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_5 : ordinaryOk 4 (ofRat 3 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached5, q1_eq]
+  decide +kernel
+
+private def cache6 : Trace := eval% checkpoints 7 (ofRat (-3) 2 (by decide))
+
+private lemma cached6 : buildT1T2 7 (ofRat (-3) 2 (by decide)) = tablesAt cache6 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_6 : ordinaryOk 7 (ofRat (-3) 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached6, q1_eq]
+  decide +kernel
+
+private def cache7 : Trace := eval% checkpoints 7 (ofInt 1)
+
+private lemma cached7 : buildT1T2 7 (ofInt 1) = tablesAt cache7 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_7 : ordinaryOk 7 (ofInt 1) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached7, q1_eq]
+  decide +kernel
+
+private def cache8 : Trace := eval% checkpoints 9 (ofInt (-1))
+
+private lemma cached8 : buildT1T2 9 (ofInt (-1)) = tablesAt cache8 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_8 : ordinaryOk 9 (ofInt (-1)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached8, q1_eq]
+  decide +kernel
+
+private def cache9 : Trace := eval% checkpoints 9 (ofRat 3 2 (by decide))
+
+private lemma cached9 : buildT1T2 9 (ofRat 3 2 (by decide)) = tablesAt cache9 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_9 : ordinaryOk 9 (ofRat 3 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached9, q1_eq]
+  decide +kernel
+
+private def cache10 : Trace := eval% checkpoints 12 (ofRat (-3) 2 (by decide))
+
+private lemma cached10 : buildT1T2 12 (ofRat (-3) 2 (by decide)) = tablesAt cache10 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_10 : ordinaryOk 12 (ofRat (-3) 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached10, q1_eq]
+  decide +kernel
+
+private def cache11 : Trace := eval% checkpoints 12 (ofRat 1 2 (by decide))
+
+private lemma cached11 : buildT1T2 12 (ofRat 1 2 (by decide)) = tablesAt cache11 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_11 : ordinaryOk 12 (ofRat 1 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached11, q1_eq]
+  decide +kernel
+
+private def cache12 : Trace := eval% checkpoints 13 (ofRat (-1) 2 (by decide))
+
+private lemma cached12 : buildT1T2 13 (ofRat (-1) 2 (by decide)) = tablesAt cache12 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_12 : ordinaryOk 13 (ofRat (-1) 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached12, q1_eq]
+  decide +kernel
+
+private def cache13 : Trace := eval% checkpoints 13 (ofRat 3 2 (by decide))
+
+private lemma cached13 : buildT1T2 13 (ofRat 3 2 (by decide)) = tablesAt cache13 8 := by
+  apply buildT1T2_cached <;> decide +kernel
+
+private lemma ordCell_13 : ordinaryOk 13 (ofRat 3 2 (by decide)) = true := by
+  unfold ordinaryOk patchNegT1
+  rw [cached13, q1_eq]
+  decide +kernel
+
+theorem excT1Rows_eq : excT1Rows = excT1Lit := by
+  unfold excT1Rows
+  rw [cached1]
+  exact matEqB_eq (by decide +kernel)
+
+end
 
 private lemma ordinaryCells_ok : ordinaryCellsOk = true := by
   unfold ordinaryCellsOk cells
