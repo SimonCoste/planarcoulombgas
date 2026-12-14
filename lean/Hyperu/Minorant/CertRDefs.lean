@@ -265,10 +265,11 @@ def resolventPack : ResolventPack :=
   { minusA, plusA, minusB := inverseBlock minusA, plusB := inverseBlock plusA }
 
 /-- Column-sum norms of the two resolvents, then the two identity gaps. -/
-def resolventNorms : Int × Int × Int × Int :=
-  let p := resolventPack
+def packNumbers (p : ResolventPack) : ℤ × ℤ × ℤ × ℤ :=
   ( (columnNorm p.minusB).hi, (columnNorm p.plusB).hi
   , identityGap (matMul p.minusA p.minusB), identityGap (matMul p.plusA p.plusB) )
+
+def resolventNorms : ℤ × ℤ × ℤ × ℤ := packNumbers resolventPack
 
 /-- Upper endpoints of `sup ‖A₁ e‖` and `sup ‖A₂ e‖`. -/
 def blockNorms : Int × Int :=

@@ -276,10 +276,6 @@ private theorem inverse_shapes : Square resolventPack.minusB ∧ Square resolven
 -- `resolventNorms`; their numerical contents have already been checked.
 attribute [local irreducible] columnNorm identityGap matMul resolventPack
 
-private def packNumbers (p : ResolventPack) : ℤ × ℤ × ℤ × ℤ :=
-  ((columnNorm p.minusB).hi, (columnNorm p.plusB).hi,
-    identityGap (matMul p.minusA p.minusB), identityGap (matMul p.plusA p.plusB))
-
 private lemma pack_inverses (p : ResolventPack) (q : ℤ × ℤ × ℤ × ℤ) (e : q = packNumbers p)
     (hs : Square p.minusA ∧ Square p.plusA) (hb : Square p.minusB ∧ Square p.plusB)
     (hg : q.2.2.1 * 20 < scale ∧ q.2.2.2 * 20 < scale)

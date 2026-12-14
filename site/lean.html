@@ -65,9 +65,9 @@
     </p>
 
     <ul>
-      <li><strong>Full compilation.</strong> Running <code>cd lean &amp;&amp; lake build Hyperu</code> builds the entire library cleanly with exit code 0 (3,931 jobs).</li>
+      <li><strong>Full compilation.</strong> Running <code>cd lean &amp;&amp; lake build Hyperu Challenge Solution</code> builds the library and both Palomar modules.</li>
       <li><strong>No gaps or custom axioms.</strong> A source-wide check across <code>lean/Hyperu/</code> confirms zero occurrences of <code>sorry</code> and zero user-declared <code>axiom</code>s.</li>
-      <li><strong>Kernel axiom inspection.</strong> Running <code>#print axioms Hyperu.Minorant.theorem_C1</code> verifies that the theorem depends solely on Lean's standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) together with Lean's <code>native_decide</code> evaluations for the finite rational interval-arithmetic certificates in <code>Cert*.lean</code>.</li>
+      <li><strong>Kernel axiom inspection.</strong> Running <code>#print axioms Hyperu.Minorant.theorem_C1</code> reports only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Lean checks the interval arithmetic certificates with <code>decide +kernel</code>.</li>
       <li><strong>Statement check.</strong> The target type <code>MinorantAt α</code> in <code>Reduction.lean</code> is written directly against Mathlib's <code>SchwartzMap</code>, Fourier transform, and planar lattice definitions, independent of the internal certificate machinery.</li>
     </ul>
 

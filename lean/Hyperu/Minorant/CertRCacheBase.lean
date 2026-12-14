@@ -265,9 +265,19 @@ set_option maxHeartbeats 0 in
 theorem qds_eq : (nodesI.map fun n => (n, qAt piLit coeffListLit n, dAt piLit coeffListLit n)) = qdsLit :=
   qdsEqB_eq (by decide +kernel)
 
+-- Split at a node boundary so the checker can release the first six
+-- pairs of columns before computing the last five.
+private lemma splitColumns {xs ys : List (List CEnclosure)}
+    (h₁ : cmatEqB (xs.take 12) (ys.take 12) = true)
+    (h₂ : cmatEqB (xs.drop 12) (ys.drop 12) = true) : xs = ys := by
+  calc
+    xs = xs.take 12 ++ xs.drop 12 := (List.take_append_drop 12 xs).symm
+    _ = ys.take 12 ++ ys.drop 12 := by rw [cmatEqB_eq h₁, cmatEqB_eq h₂]
+    _ = ys := List.take_append_drop 12 ys
+
 set_option maxHeartbeats 0 in
-theorem allCols_eq : allColumns piLit coeffListLit kapLit = allColsLit :=
-  cmatEqB_eq (by decide +kernel)
+theorem allCols_eq : allColumns piLit coeffListLit kapLit = allColsLit := by
+  apply splitColumns <;> decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem vCol_eq : vColumn coeffListLit = vColLit :=

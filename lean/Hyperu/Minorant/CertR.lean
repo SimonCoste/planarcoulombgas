@@ -128,13 +128,17 @@ theorem resolventPack_eq :
   rw [piEnc_eq, coeffList_eq, kap_eq, qds_eq, allCols_eq, matrixR_eq,
       minusA_eq, plusA_eq, minus_inverseBlock_eq, plus_inverseBlock_eq]
 
+-- Transport the whole tuple before projecting. Reducing the projections
+-- first can force the kernel to reconstruct both Gauss–Jordan inverses.
+private theorem resolventNorms_eq :
+    resolventNorms = packNumbers ⟨minusALit, plusALit, minusBLit, plusBLit⟩ :=
+  congrArg packNumbers resolventPack_eq
+
 set_option maxHeartbeats 0 in
 theorem resolvent_norms_lt :
     resolventNorms.1 * 100 < 1616 * scale ∧ resolventNorms.2.1 * 100 < 389 * scale ∧
       resolventNorms.2.2.1 * 20 < scale ∧ resolventNorms.2.2.2 * 20 < scale := by
-  unfold resolventNorms
-  dsimp only
-  rw [resolventPack_eq]
+  rw [resolventNorms_eq]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -152,9 +156,7 @@ set_option maxHeartbeats 0 in
 theorem resolvent_slack :
     resolventNorms.1 * 100 < 1616 * (scale - 20 * resolventNorms.2.2.1) ∧
       resolventNorms.2.1 * 100 < 389 * (scale - 20 * resolventNorms.2.2.2) := by
-  unfold resolventNorms
-  dsimp only
-  rw [resolventPack_eq]
+  rw [resolventNorms_eq]
   decide +kernel
 
 theorem resolventMinus_lt : (resolventNorms.1 : ℝ) / scale < (1616 : ℝ) / 100 := by

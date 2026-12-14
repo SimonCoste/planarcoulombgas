@@ -4,11 +4,12 @@ version: "v0.4"
 project:
   name: "Sharp planar Gaussian minorants (Theorem C.1)"
   description: >-
-    Existence, for every inverse temperature α > 0, of a radial real Schwartz
-    function on the plane that minorizes the Gaussian k_α(x) = exp(-π α ‖x‖²),
-    has a real nonnegative Fourier transform, contacts the Gaussian at every
-    nonzero point of the unit-covolume triangular lattice A₂, and vanishes on
-    the dual lattice A₂* away from the origin.
+    For every α > 0, a real radial Schwartz function on the plane lies below
+    the Gaussian k_α(x) = exp(-π α ‖x‖²) and agrees with it at every nonzero
+    point of the unit-covolume triangular lattice A₂. Its Fourier transform
+    is real and nonnegative everywhere and vanishes at every nonzero point
+    of the dual lattice A₂*. These equalities make the Poisson summation
+    bound for Gaussian energy sharp on A₂.
   authors:
     - "Simon Coste"
   license: "Apache-2.0"
@@ -24,7 +25,7 @@ sources:
     authors:
       - "Simon Coste"
     id: "https://coulombgas-794b31.gitlab.io/main.pdf"
-    type: "preprint"
+    type: "paper"
     location: "https://coulombgas-794b31.gitlab.io/main.pdf"
     relationship: "formalizes"
     note: >-
@@ -37,14 +38,23 @@ sources:
     authors:
       - "OpenAI"
     id: "https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026"
-    type: "preprint"
+    type: "paper"
     location: "https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026"
     relationship: "adapts"
-    note: "Source of the atomic-certificate argument adapted in Appendix C."
+    note: >-
+      Appendix C adapts the atomic interpolation argument for Theorem 1.2.
+      The submitted statement retains the minorant and Fourier conditions.
     license: "unknown"
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/main/lean/docs/090.md"
+    relationship: "other"
+    note: >-
+      The OpenAI challenges AtomicGaussian and TriangularGaussian also specify
+      the construction for α ≥ 1. This project proves the existence statement
+      of Appendix C using its own Hyperu library. It has no Lean dependency
+      on the OpenAI development and claims no priority for the result.
 
 status:
   scope: >-
@@ -60,18 +70,22 @@ automation:
   methods:
     - method: "agent"
       models: ["Composer", "Grok", "GPT", "Claude", "Gemini"]
-      framework: "Cursor / Antigravity"
-      tool_setup: "AI-assisted Lean 4 / Mathlib formalization in the nested lake project lean/"
+      framework: "Cursor / Antigravity / Codex"
+      tool_setup: "AI-assisted Lean 4 and Mathlib development in lean/"
       cost:
         wall_time: "multi-session"
         spend_usd: "subscription-based"
         hardware: "local machine"
-      prompting_notes: "Interactive agent sessions on the nested Lean project."
+      prompting_notes: >-
+        Interactive sessions on the proof and interval arithmetic certificates.
+        Codex also prepared the Challenge and Solution for comparison and
+        tested the proof export.
   spend_usd: "subscription-based"
   notes: >-
     Human-directed formalization of Appendix C. All interval-arithmetic
-    certificates are verified purely in the Lean kernel (via literal caching
-    and decide +kernel, with zero native_decide / Lean.ofReduceBool).
+    certificates are verified in the Lean kernel with decide +kernel. In
+    CertSign, eval% generates candidate integer endpoints for groups of four
+    waves. The kernel checks each group against the preceding tables.
 
 fidelity:
   divergences: >-
@@ -82,12 +96,11 @@ fidelity:
 
 review:
   status: "self-assessed"
-  reviewers:
-    - "none"
+  reviewers: []
   notes: >-
     Statement audit against Appendix C of the survey complete. Full build of
     Hyperu, Challenge, and Solution passes with module headers on all 129
-    files, and #print axioms Solution.theorem_C1 reports only
+    files, and #print axioms theorem_C1 after importing Solution reports only
     [propext, Classical.choice, Quot.sound].
 
 alignment:
