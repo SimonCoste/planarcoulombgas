@@ -2661,6 +2661,38 @@ by
   P(n + u) = Q_n u^2 \bigl(1 + D_n u + O(u^2)\bigr) \qquad (u \to 0).
 \end{equation}
 
+\emph{Why $36$?}
+The modulus $36 = 4 \times 9$ is the smallest period that leaves a comfortable
+Fourier-decay margin without making the finite interpolation block large. For
+any modulus $M$ and allowed residue set $I_M \subset \Z/M\Z$ of the Eisenstein
+norm $m^2 + mn + n^2$, the sine-square barrier
+$\prod_{a \in I_M}(2\sin\frac{\pi}{M}(s - a))^2$ is a trigonometric polynomial
+in $s$ whose highest frequency in $e^{i\pi t s}$ is $t_{\max} = 2|I_M|/M$, twice
+the density of the periodic superset. Under the two-dimensional Fourier
+transform, a damped wave $e^{-\pi(h - it)s}$ maps to a Gaussian in the dual
+coordinate $s' = b|\xi|^2$ with exponential decay rate
+$\operatorname{Re}\bigl(B/(h - it)\bigr) = B h/(h^2 + t^2)$, where $B = 4/3$.
+For the Fourier transform of the barrier and the pole tails to decay strictly
+faster than $e^{-\pi h s'}$---which is what makes the barrier win at infinity
+and renders the infinite tail contractive---we need $B h/(h^2 + t_{\max}^2) > h$,
+that is,
+\[
+  h^2 + t_{\max}^2 < \frac{4}{3},
+\]
+and in particular the superset density $|I_M|/M$ must lie strictly below
+$1/\sqrt{3} \approx 0.577$. Modulo~$4$ ($|I_4|/4 = 3/4$) and modulo~$3$
+($|I_3|/3 = 2/3$) both fail this threshold; modulo~$9$ ($|I_9|/9 = 5/9 \approx
+0.556$, since $6 \bmod 9$ cannot occur) barely clears it, leaving almost no room
+for $h$. Combining $4$ and $3$ gives modulo~$12$ (density $6/12 = 1/2$,
+$t_{\max} = 1$), which was used in~\cite{OpenAI-heat} but with a tight margin
+that required a $168 \times 168$ finite block. Refining to $36 = 4 \times 9$
+drops the density to $15/36 = 5/12$ and $t_{\max}$ to $5/6$, opening a wide
+margin ($h^2 + t_{\max}^2 \approx 0.81 \ll 4/3$) that shrinks the finite system
+to $20 \times 20$. Higher moduli offer sharply diminishing returns: modulo~$8$
+removes no new residues over modulo~$4$, modulo~$16$ and modulo~$27$ trim only
+$1/16$ and $1/27$, and the next prime modulus~$25$ trims $4/25$ at the cost of
+multiplying the period by~$25$.
+
 Fix $c_{1,0} = c_{2,0} = \frac{11}{25}$, $d_{1,0} = d_{2,0} = 0$,
 $C_1 = -\frac{3}{500}$, and $C_2 = \frac{3}{500}$. For finite lists
 $u_i = (c_{i,n}, d_{i,n})_{n \in f} \in \R^{20}$ and summable tail lists
