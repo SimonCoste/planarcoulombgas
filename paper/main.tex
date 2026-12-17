@@ -2612,6 +2612,15 @@ The construction proceeds in four stages:
   \item \emph{Certifying the global signs between nodes.} Once values and first derivatives match at every node $m \in \mathscr{N}$, both $G_z - J_1$ and $J_2$ vanish quadratically at $m$, so dividing by $(s-m)^2$ yields smooth ``deleted-jet remainders'' $U_m$ whose positivity guarantees $f_\alpha \leqslant k_\alpha$ and $\widehat f_\alpha \geqslant 0$ globally. On the compact interval $[0, 14.5]$, degree-$20$ Taylor polynomials certified by exact integer interval arithmetic (Lemma~\ref{lem:cert}) prove strict positivity on fourteen half-cells; for $s \geqslant 14.5$, the positive sine-square barrier $P(s)$ dominates the exponentially small pole tails.
 \end{enumerate}
 
+Figure~\ref{fig:minorant} displays the resulting minorant $f$, its Fourier transform $\widehat f$, and the self-dual heat kernel $p_t$ at $t = \frac{1}{4\pi}$ ($\alpha = 1$), both directly near the first shell and after undamping by $e^{\pi h s}$ to reveal the double tangencies across the modulo-$36$ grid $\mathscr{N}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../illustrations/out/minorant_f.pdf}
+  \caption{The sharp planar Gaussian minorant $f$ and its Fourier transform $\widehat f$ for the self-dual heat kernel $p_t(x) = e^{-\pi|x|^2}$ ($t = \frac{1}{4\pi}$, $\alpha = 1$), computed from the $20 \times 20$ system in~\eqref{eq:appB-finitesol}, plotted in the squared-radius coordinate $s = b|x|^2$ (and $b|\xi|^2$ for $\widehat f$). \emph{Top-left:} linear view near the first shell $s = 1$, where $f$ touches $p_t$ from below and $\widehat f$ touches $0$ from above to second order. \emph{Top-right:} raw $f$ and $p_t$ on a symmetric-log vertical scale, displaying the tangential contacts at $s = 1, 3, 4, 7$ and the negative lobes of $f$ in between. \emph{Bottom:} multiplying by $e^{\pi h s}$ ($h = \frac{17}{50}$) cancels the $e^{-\pi h s}$ decay so that the double tangencies remain visible across the entire modulo-$36$ grid $\mathscr{N}$, both on the $A_2$ shells $m^2 + mn + n^2$ (burgundy) and on the extra superset nodes $40, 45 \in \mathscr{N} \setminus A_2$ (amber, magnified in the inset).}
+  \label{fig:minorant}
+\end{figure}
+
 \subsection{Lattice self-duality and reduction to $\alpha \geqslant 1$}
 Let $M$ be the $2\times 2$ matrix with columns $b^{-1/2}(1,0)^T$ and
 $b^{-1/2}(\frac12, b)^T$ ($A_2 = M\Z^2$, $\det M = 1$), and let

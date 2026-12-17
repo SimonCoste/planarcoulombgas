@@ -1394,6 +1394,15 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       </div>
     </section>
 
+    <!-- 15a-bis. THE ACTUAL MINORANT f AND ITS FOURIER TRANSFORM -->
+    <section class="slide">
+      <h2>What does \(f\) look like? (\(t = \frac{1}{4\pi}\))</h2>
+      <p class="lead-line">Solution of the \(20\times 20\) system for the self-dual heat kernel \(p_t(x) = e^{-\pi|x|^2}\): \(f \leqslant p_t\) and \(\widehat{f} \geqslant 0\), tangent to second order on the entire modulo-\(36\) grid.</p>
+      <div class="slide-body">
+        <img src="openai/minorant_f.svg" alt="Plot of the minorant f, its Fourier transform f-hat, and the heat kernel p_t in linear and undamped exp(pi h s) views, highlighting the A2 shells and the extra modulo-36 superset nodes 40 and 45" style="width: min(100%, 62rem); max-height: 68vh; height: auto; background: #fff; border: 1px solid var(--rule); padding: 0.45rem;">
+      </div>
+    </section>
+
     <!-- 15b. THIRD STEP: ALL t AT ONCE (POLYTOPE & ARITHMETIC CERTIFICATES) -->
     <section class="slide">
       <h2>Third step: all \(t\) at once</h2>

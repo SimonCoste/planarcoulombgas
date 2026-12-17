@@ -1351,6 +1351,15 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       </div>
     </section>
 
+    <!-- 15a-bis. THE ACTUAL MINORANT f AND ITS FOURIER TRANSFORM -->
+    <section class="slide">
+      <h2>À quoi ressemble \(f\) ? (\(t = \frac{1}{4\pi}\))</h2>
+      <p class="lead-line">Solution du système \(20\times 20\) pour le noyau de la chaleur auto-dual \(p_t(x) = e^{-\pi|x|^2}\) : \(f \leqslant p_t\) et \(\widehat{f} \geqslant 0\), tangents à l'ordre deux sur toute la grille modulo \(36\).</p>
+      <div class="slide-body">
+        <img src="openai/minorant_f.svg" alt="Tracé de la minorante f, de sa transformée de Fourier f chapeau et du noyau de la chaleur p_t en échelle linéaire et renormalisée par exp(pi h s), avec les couches de A2 et les nœuds supplémentaires 40 et 45 du sur-ensemble modulo 36" style="width: min(100%, 62rem); max-height: 68vh; height: auto; background: #fff; border: 1px solid var(--rule); padding: 0.45rem;">
+      </div>
+    </section>
+
     <!-- 15b. THIRD STEP: ALL t AT ONCE (POLYTOPE & ARITHMETIC CERTIFICATES) -->
     <section class="slide">
       <h2>Troisième étape : tous les \(t\) à la fois</h2>
