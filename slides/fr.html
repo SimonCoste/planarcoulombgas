@@ -1220,14 +1220,15 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
           </div>
           <p>Dans la coordonnée renormalisée \(s = |x|^2 / d^2\), les rayons où se trouvent des points du réseau (les <em>couches</em>) sont les entiers positifs \(m^2 + mn + n^2\) : \(1, 3, 4, 7, 9, 12, 13, \ldots\)</p>
           <p>Cet ensemble est irrégulier, donc on regarde les restes modulo \(36\) : tout \(m^2 + mn + n^2\) appartient à l'ensemble à 15 éléments \(I = \{0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31\}\). </p>
-          <p>GRANDE IDÉE : prendre tous les entiers positifs dont le reste est dans \(I\). On obtient un sur-ensemble \(36\)-périodique \(\mathscr{N} = (36\mathbb{Z} + I) \cap (0,\infty) \subset \mathbb{N}\) qui contient les rayons de \(A_2\) (et davantage).</p>
+          <p>GRANDE IDÉE : prendre tous les entiers positifs dont le reste est dans \(I\). On obtient un sur-ensemble \(36\)-périodique \(\mathscr{N} = (36\mathbb{Z} + I) \cap (0,\infty) \subset \mathbb{N}\) qui contient les rayons de \(A_2\) (mais pas que).</p>
+          <p class="soft">densité de \(\mathscr{N} = 15/36 = 5/12 \approx 0{,}417\).</p>
           <p>GRAND OUTIL : le produit \(36\)-périodique</p>
           <div class="fit">
             \[
               P(s) = \prod_{a\in I}\Bigl(2\sin\frac{\pi}{36}(s - a)\Bigr)^2 \geqslant 0
             \]
           </div>
-          <p class="soft">s'annule à l'ordre deux en chaque point de \(\mathscr{N}\) et uniquement là.</p>
+          <p class="soft">s'annule à l'ordre 2 sur \(\mathscr{N}\).</p>
         </div>
         <div class="half">
           <div class="rhs-stack">
@@ -1313,18 +1314,18 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
       <div class="halves">
         <div class="half">
           <p>BUT PRÉLIMINAIRE : trouver \(f\) telle que \(f(n) = p_t(n)\) et \(\hat{f}(n) = 0\) + conditions d'ordre deux, pour tout \(n \in \mathscr{N}\).</p>
-          <p>On cherche deux fonctions radiales \(U_1, U_2\) et on pose</p>
+          <p>On cherche deux fonctions radiales \(U_1, U_2\), on pose</p>
           \[
             f = U_1 + \widehat{U}_2, \qquad \widehat{f} = U_2 + \widehat{U}_1.
           \]
-          <p>IDÉE : chercher \(U_1\) et \(U_2\) comme combinaisons linéaires de</p>
+          <p>et on cherche \(U_1\) et \(U_2\) comme combinaisons linéaires de</p>
           \[
             P_n = \frac{P(x)}{(x - n)^2}, \qquad Q_n = \frac{P(x)}{x - n}.
           \]
-          <p>Il faut maintenant ajuster chaque nœud \(n\) comme demandé. Le système devient un système linéaire infini pour tous les coefficients.</p>
+          <p>=> Système linéaire infini.</p>
           <ul style="margin: 0; padding-left: 1.15em; text-align: left; display: flex; flex-direction: column; gap: 0.55rem;">
             <li>dix premiers nœuds \((s \leqslant 21)\) : inverser un système \(20\times 20\)</li>
-            <li>queue \((s \geqslant 25)\) : contraction de norme \(&lt; 2\cdot 10^{-6}\), résolue par perturbation</li>
+            <li>reste \((s \geqslant 25)\) : petite perturbation de norme \(&lt; 2\cdot 10^{-6}\)</li>
           </ul>
         </div>
         <div class="half">
@@ -1336,15 +1337,15 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 15a. THIRD STEP: CHECKING THE INEQUALITIES AT FIXED t -->
     <section class="slide">
       <h2>Étape 3 : vérifier les inégalités (\(t\) fixé)</h2>
-      <p class="lead-line">On a maintenant \(p_t(n) - f(n)=0\) et \(\widehat{f}(n) = 0\) pour tout \(n \in \mathscr{N}\). Il reste à prouver qu'elles restent \(\geqslant 0\) <em>partout</em>.</p>
+      <p class="lead-line">On a maintenant \(p_t(n) - f(n)=0\) et \(\widehat{f}(n) = 0\) pour tout \(n \in \mathscr{N}\). Il faut prouver que \(f-p_t, \widehat{f}\geqslant 0\) <em>partout</em>.</p>
       <div class="slide-body">
         <canvas class="diagram bernstein-canvas" id="bernsteinAnimCanvas" width="1120" height="380" role="img" aria-label="Animation de l'idée 2 : tracer la fonction avec ses demi-cellules, surligner une demi-cellule, zoomer sur le zéro quadratique, diviser par (s moins m) au carré, et vérifier la positivité via les coefficients de Bernstein au-dessus de l'erreur de Taylor"></canvas>
         <div class="two-col">
           <div>
-            <p><strong>IDÉE 1 — Loin (\(s \geqslant 14.5\)) :</strong> intégrer une minuscule barrière \(\pm\varepsilon e^{-\pi h s} P(s)\) dans \(U_1, U_2\) (valeur et pente nulles à chaque nœud). Les bosses de l'étape 2 et les queues de Fourier décroissent strictement plus vite, donc au-delà de \(14.5\) la barrière l'emporte.</p>
+            <p><strong>CAS 1 — \(s\) grand (\(\geqslant 14.5\)) :</strong> intégrer une barrière \(\pm\varepsilon e^{-\pi h s} P(s)\) dans \(U_1, U_2\). Les \(P_n\) de l'étape 2 et les queues de Fourier décroissent plus vite que la barrière si on choisit bien \(h\)...</p>
           </div>
           <div>
-            <p><strong>IDÉE 2 — Près de \(0\) (\(0 \leqslant s \leqslant 14.5\)) :</strong> sur chacune des \(14\) demi-cellules, diviser par \((s - m)^2\) et écrire le polynôme de Taylor de degré \(20\) dans la <em>base de Bernstein</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\). Coefficients \(b_k &gt; \delta\) \(\implies\) positif partout sur l'intervalle.</p>
+            <p><strong>CAS 2 — \(s\) petit (\( \leqslant 14.5\)) :</strong> sur chacun des \(14\) intervalles, diviser par \((s - m)^2\) et écrire le polynôme de Taylor de degré \(20\) dans la <em>base de Bernstein</em> \(\binom{20}{k}\tau^k(1-\tau)^{20-k} \geqslant 0\). Coefficients \(b_k &gt; \delta\) \(\implies\) positif partout sur l'intervalle.</p>
           </div>
         </div>
       </div>
@@ -1353,7 +1354,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 15b. THIRD STEP: ALL t AT ONCE (POLYTOPE & ARITHMETIC CERTIFICATES) -->
     <section class="slide">
       <h2>Troisième étape : tous les \(t\) à la fois</h2>
-      <p class="lead-line">Sur chaque intervalle, les coefficients de Bernstein dépendent du « vecteur de données gaussiennes » \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\) et cette dépendance est linéaire. </p>
+      <p class="lead-line">Sur chaque intervalle, les coefficients de Bernstein dépendent linéairement du « vecteur de données gaussiennes » \(v(t) = \bigl(p_t(1), p_t'(1), p_t(3), \ldots\bigr)\). </p>
       <p>FAIT : \(v(t)\) reste dans un polytope convexe fixe \(E\).</p>
       <div class="slide-body">
         <canvas class="diagram polytope-canvas reveal pending" id="polytopeCanvas" width="1080" height="420" role="img" aria-label="Preuve visuelle pour tous les t à la fois : la courbe v(t) reste dans un polytope convexe E, et l'application linéaire envoie E sur des intervalles de coefficients de Bernstein dont le minimum est atteint en un sommet de E"></canvas>
@@ -1461,7 +1462,7 @@ z = np.linalg.eigvals(g) / np.sqrt(2 * np.pi)</pre>
     <!-- 19. FIELD + QUESTIONS -->
     <section class="slide slide-field">
       <canvas class="field-canvas" id="field" width="1280" height="720" role="img" aria-label="Soixante-quatre particules du gaz de Coulomb planaire avec les lignes de niveau du potentiel électrostatique"></canvas>
-      <p class="field-caption">Questions ?</p>
+      <p class="field-caption">c'est fini...</p>
     </section>
 
   </div>

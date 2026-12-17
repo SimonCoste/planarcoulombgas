@@ -2629,6 +2629,103 @@ $\widehat f_\alpha = \alpha^{-1}(k_\beta - f_\beta) \geqslant 0$, while
 radiality and $A_2^* = J A_2$ transfer \eqref{eq:minorant-contact} directly. It
 therefore suffices to prove Theorem~\ref{thm:minorant} for $\alpha \geqslant 1$.
 
+\subsection{Why $36$?}
+
+To turn the irregular shells of $A_2$---the positive integers of the form
+$q(m, n) = m^2 + mn + n^2$---into a periodic grid, we pick a modulus $M$ and
+keep the set $I_M \subset \{0, 1, \ldots, M - 1\}$ of all remainders that
+$q(m, n)$ can leave modulo~$M$. Every nonzero shell then lies in the
+$M$-periodic superset $\mathscr{N}_M = (M\Z + I_M) \cap (0, \infty)$, and the
+product
+\[
+  P_M(s) = \prod_{a \in I_M}\Bigl(2\sin\frac{\pi}{M}(s - a)\Bigr)^2
+\]
+is nonnegative, $M$-periodic, and vanishes to order two at every node of
+$\mathscr{N}_M$. Choosing $M$ is a tug-of-war: we want $\mathscr{N}_M$ to be as
+sparse as possible (small density $|I_M|/M$), while keeping the period $M$ small
+so that the finite linear system stays manageable.
+
+\emph{Step 1: Why sparsity is mandatory.}
+Each factor $\bigl(2\sin\frac{\pi}{M}(s - a)\bigr)^2 = 2 - e^{\frac{2\pi i}{M}(s - a)} - e^{-\frac{2\pi i}{M}(s - a)}$
+oscillates at frequency $2/M$ in units of $e^{i\pi t s}$. Multiplying $|I_M|$
+such factors together produces a finite sum of waves $e^{i\pi t s}$ whose
+highest frequency is
+\[
+  t_{\max} = \frac{2|I_M|}{M},
+\]
+simply twice the density of $\mathscr{N}_M$.
+
+In our construction, we damp $P_M(s)$ by $e^{-\pi h s}$ (with $s = b|x|^2$ and
+$b = \sqrt{3}/2$), so we work with damped waves $e^{-\pi(h - it)b|x|^2}$. By the
+standard two-dimensional Gaussian Fourier transform, $e^{-\pi z |x|^2}$ maps to
+$z^{-1} e^{-\pi|\xi|^2 / z}$. Setting $z = b(h - it)$ and $s' = b|\xi|^2$, the
+transformed wave decays in $s'$ at exponential rate
+\[
+  \operatorname{Re}\!\left(\frac{1}{b^2(h - it)}\right)
+  = \frac{4}{3}\,\frac{h}{h^2 + t^2},
+\]
+since $b^{-2} = 4/3$. For the Fourier transform of the damped barrier and the
+pole tails to decay \emph{strictly faster} than $e^{-\pi h s'}$---which is what
+lets the barrier dominate at infinity and makes the infinite tail contractive---we
+need this rate to exceed $h$ even at the worst frequency $t = t_{\max}$:
+\[
+  \frac{4}{3}\,\frac{h}{h^2 + t_{\max}^2} > h
+  \qquad\Longleftrightarrow\qquad
+  h^2 + t_{\max}^2 < \frac{4}{3}.
+\]
+Even before choosing $h > 0$, this forces $t_{\max} < 2/\sqrt{3}$, that is,
+\[
+  \frac{|I_M|}{M} < \frac{1}{\sqrt{3}} \approx 0.577.
+\]
+Moreover, the farther the density sits below $1/\sqrt{3}$, the more room we have
+for $h$, the faster the Fourier tails decay, and the smaller the finite linear
+system needs to be.
+
+\emph{Step 2: Testing small moduli by hand.}
+Let us check which remainders $q(m, n) = m^2 + mn + n^2$ can actually produce:
+\begin{itemize}
+  \item \emph{Modulo~$4$:} if $m, n$ are both even, $q(m, n) \equiv 0$; if one
+  is even and one is odd, $q(m, n) \equiv 1$; if both are odd,
+  $q(m, n) \equiv 1 + 1 + 1 = 3$. Thus $2 \bmod 4$ is impossible, leaving $3$
+  remainders out of $4$ (density $3/4 = 0.75$). This fails the threshold $0.577$.
+  \item \emph{Modulo~$3$:} writing $q(m, n) = (m - n)^2 + 3mn$, we see that
+  $q(m, n) \equiv (m - n)^2 \pmod 3$, which can only be $0$ or $1$. Thus
+  $2 \bmod 3$ is impossible, leaving $2$ remainders out of $3$ (density
+  $2/3 \approx 0.667$), which also fails.
+  \item \emph{Modulo~$9$:} we can push the modulo-$3$ argument one step further.
+  Whenever $3$ divides $q(m, n)$, it must divide $m - n$, so $m \equiv n \pmod 3$,
+  and therefore $q(m, n) = (m - n)^2 + 3mn \equiv 3m^2 \pmod 9$. Since $m^2$ is
+  $0$ or $1 \bmod 3$, the number $3m^2$ can only be $0$ or $3 \bmod 9$, never
+  $6 \bmod 9$. Hence only $\{0, 1, 3, 4, 7\}$ occur modulo~$9$: $5$ remainders
+  out of $9$ (density $5/9 \approx 0.556$). This barely clears $0.577$, leaving
+  almost no room for $h$.
+  \item \emph{Modulo~$12 = 4 \times 3$:} combining modulo~$4$ and modulo~$3$ by
+  the Chinese remainder theorem leaves $3 \times 2 = 6$ remainders out of $12$,
+  so density $1/2$ and $t_{\max} = 1$. This works ($1 < 4/3$) and was used
+  in~\cite{OpenAI-heat}, but the margin $4/3 - 1 = 1/3$ is still tight, forcing
+  slow decay and a $168 \times 168$ finite system.
+  \item \emph{Modulo~$36 = 4 \times 9$:} combining modulo~$4$ and modulo~$9$
+  leaves $3 \times 5 = 15$ remainders out of $36$, so density
+  $15/36 = 5/12 \approx 0.417$ and $t_{\max} = 5/6$. Now
+  $t_{\max}^2 = 25/36 \approx 0.694$, opening a wide margin below $4/3 \approx 1.333$.
+  With $h = 17/50$, we get $h^2 + t_{\max}^2 \approx 0.81 \ll 4/3$, which speeds
+  up the decay enough to shrink the finite system from $168 \times 168$ down to
+  $20 \times 20$.
+\end{itemize}
+
+\emph{Step 3: Why stop at $36$?}
+Larger moduli buy very little extra sparsity at a steep cost in period. Modulo~$8$
+forbids no new remainders beyond modulo~$4$ (for example,
+$q(3, 1) = 13 \equiv 5 \bmod 8$, so all six residues $\{0, 1, 3, 4, 5, 7\}$ occur,
+still density $3/4$). Modulo~$16$ removes only a single extra residue
+($8 \bmod 16$), and modulo~$27$ removes only a single extra residue
+($18 \bmod 27$) while tripling the period. Finally, modulo~$5$ gives no
+restriction at all (every remainder $\{0, 1, 2, 3, 4\}$ occurs, for instance
+$q(2, 2) = 12 \equiv 2 \bmod 5$); one must go all the way to modulo~$25$ to
+exclude $\{5, 10, 15, 20\}$, multiplying the period by~$25$. Thus $36 = 4 \times 9$
+is the natural stopping point: the smallest modulus that gives a comfortable
+Fourier-decay margin while keeping the period and the finite linear system small.
+
 \subsection{The modulo-36 interpolation ansatz and spectral measures}
 Fix the rational parameters
 \[
@@ -2660,38 +2757,6 @@ by
 \begin{equation}\label{eq:appB-QD}
   P(n + u) = Q_n u^2 \bigl(1 + D_n u + O(u^2)\bigr) \qquad (u \to 0).
 \end{equation}
-
-\emph{Why $36$?}
-The modulus $36 = 4 \times 9$ is the smallest period that leaves a comfortable
-Fourier-decay margin without making the finite interpolation block large. For
-any modulus $M$ and allowed residue set $I_M \subset \Z/M\Z$ of the Eisenstein
-norm $m^2 + mn + n^2$, the sine-square barrier
-$\prod_{a \in I_M}(2\sin\frac{\pi}{M}(s - a))^2$ is a trigonometric polynomial
-in $s$ whose highest frequency in $e^{i\pi t s}$ is $t_{\max} = 2|I_M|/M$, twice
-the density of the periodic superset. Under the two-dimensional Fourier
-transform, a damped wave $e^{-\pi(h - it)s}$ maps to a Gaussian in the dual
-coordinate $s' = b|\xi|^2$ with exponential decay rate
-$\operatorname{Re}\bigl(B/(h - it)\bigr) = B h/(h^2 + t^2)$, where $B = 4/3$.
-For the Fourier transform of the barrier and the pole tails to decay strictly
-faster than $e^{-\pi h s'}$---which is what makes the barrier win at infinity
-and renders the infinite tail contractive---we need $B h/(h^2 + t_{\max}^2) > h$,
-that is,
-\[
-  h^2 + t_{\max}^2 < \frac{4}{3},
-\]
-and in particular the superset density $|I_M|/M$ must lie strictly below
-$1/\sqrt{3} \approx 0.577$. Modulo~$4$ ($|I_4|/4 = 3/4$) and modulo~$3$
-($|I_3|/3 = 2/3$) both fail this threshold; modulo~$9$ ($|I_9|/9 = 5/9 \approx
-0.556$, since $6 \bmod 9$ cannot occur) barely clears it, leaving almost no room
-for $h$. Combining $4$ and $3$ gives modulo~$12$ (density $6/12 = 1/2$,
-$t_{\max} = 1$), which was used in~\cite{OpenAI-heat} but with a tight margin
-that required a $168 \times 168$ finite block. Refining to $36 = 4 \times 9$
-drops the density to $15/36 = 5/12$ and $t_{\max}$ to $5/6$, opening a wide
-margin ($h^2 + t_{\max}^2 \approx 0.81 \ll 4/3$) that shrinks the finite system
-to $20 \times 20$. Higher moduli offer sharply diminishing returns: modulo~$8$
-removes no new residues over modulo~$4$, modulo~$16$ and modulo~$27$ trim only
-$1/16$ and $1/27$, and the next prime modulus~$25$ trims $4/25$ at the cost of
-multiplying the period by~$25$.
 
 Fix $c_{1,0} = c_{2,0} = \frac{11}{25}$, $d_{1,0} = d_{2,0} = 0$,
 $C_1 = -\frac{3}{500}$, and $C_2 = \frac{3}{500}$. For finite lists
